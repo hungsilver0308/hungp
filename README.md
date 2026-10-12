@@ -4,18 +4,17 @@ Source and current browser build for the Cloudflare Pages project [`hungp.pages.
 
 ## Deploy to Cloudflare Pages
 
-The repository root is the Pages upload directory. It contains the current prebuilt game entry (`assets/game.hungp-v83.js`), the page entry point, static assets, and `_worker.js` for forwarding API and WebSocket requests to the configured backend.
+Every push to `main` deploys this repository root to the Pages project `hungp` via [GitHub Actions](.github/workflows/deploy-pages.yml). The root contains the current prebuilt game entry (`assets/game.hungp-v83.js`), static assets, and `_worker.js` for forwarding API and WebSocket requests to the configured backend.
 
-From the repository root, run:
+### Required GitHub Actions secrets
 
-```powershell
-./deploy-cloudflare.ps1
-```
+Add these under **Settings → Secrets and variables → Actions → New repository secret**:
 
-The script runs `wrangler pages deploy . --project-name hungp`. Wrangler must be able to authenticate to the Cloudflare account that owns the `hungp` Pages project. To run the command directly, use:
+- `CLOUDFLARE_ACCOUNT_ID`: the Cloudflare account ID that owns the Pages project.
+- `CLOUDFLARE_API_TOKEN`: a Cloudflare API token scoped to that account with **Cloudflare Pages: Edit** permission.
 
-```powershell
-npx --yes wrangler pages deploy . --project-name hungp
-```
+The workflow also supports manual runs from the repository's **Actions** tab. It uses the same secrets and deploy command as automatic runs.
+
+For a manual deployment from the local repository, run `./deploy-cloudflare.ps1`; Wrangler must already be authenticated to the owning Cloudflare account.
 
 `wrangler.jsonc` also uses the project name `hungp` and contains the Worker static-assets configuration. Keep that name aligned with the Pages project when changing deployment settings.
