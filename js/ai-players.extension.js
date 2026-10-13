@@ -84,7 +84,7 @@
     return {fac,factionKey:fac,sex,__noShadow:true,eq};
   }
   function aiJx(avatar){
-    if(!nm||!nm.tabs||!lm())return null;
+    if(!nm||!nm.tabs)return null;
     const old={fac:I.fac,sex:I.sex,eq:I.eq,ride:I.ride,jx:j.jx,for:j.jxHorseFallbackFor,row:j.jxHorseFallbackRow};
     try{
       I.fac=avatar.fac; I.sex=avatar.sex; I.eq=avatar.eq; I.ride=true;
@@ -93,7 +93,9 @@
       const pool=JX_HORSE_FALLBACK_ROWS.filter(row=>jxHorseRowReady(conf.sx,row));
       if(!pool.length)return null;
       const row=aiPick(pool);
-      return {...conf,rows:{...conf.rows,horse:row},ride:1,key:`ai:${avatar.fac}:${avatar.sex}:${row}:${Math.random()}`};
+      const mounted={...conf,rows:{...conf.rows,horse:row},ride:1,key:`ai:${avatar.fac}:${avatar.sex}:${row}:${Math.random()}`};
+      typeof Sm==="function"&&Sm(mounted);
+      return mounted;
     }finally{
       I.fac=old.fac; I.sex=old.sex; I.eq=old.eq; I.ride=old.ride;
       j.jx=old.jx; j.jxHorseFallbackFor=old.for; j.jxHorseFallbackRow=old.row;
@@ -129,21 +131,19 @@
     model.hp=model.max;
     return model;
   }
-  function aiWalkPoint(cx=null,cy=null,radius=null,avoid=[]){
+  function aiWalkPoint(cx=N.x,cy=N.y,radius=null,avoid=[]){
     const grid=Ht.g;
     const minX=grid?grid.cw:D.pad+40,maxX=grid?Math.min(D.w-D.pad,grid.gw*grid.cw):D.w-D.pad;
     const minY=grid?grid.ch:D.pad+50,maxY=grid?Math.min(D.h-D.pad,grid.gh*grid.ch):D.h-D.pad;
     for(let attempt=0;attempt<100;attempt++){
-      let x,y;
-      if(radius===null){
-        if(grid){x=(Math.floor(Math.random()*grid.gw)+.5)*grid.cw;y=(Math.floor(Math.random()*grid.gh)+.5)*grid.ch}
-        else{x=aiRand(minX,maxX);y=aiRand(minY,maxY)}
-      }else{x=cx+aiRand(-radius,radius);y=cy+aiRand(-radius*.62,radius*.62)}
+      const spreadX=radius??Math.max(90,Math.min(230,(M&&M.w||400)*.46));
+      const spreadY=radius===null?Math.max(100,Math.min(280,(M&&M.h||520)*.46)):radius*.62;
+      const x=cx+aiRand(-spreadX,spreadX),y=cy+aiRand(-spreadY,spreadY);
       if(x<minX||x>maxX||y<minY||y>maxY||grid&&!Jt(x,y))continue;
-      if(avoid.some(point=>Math.hypot(point.x-x,point.y-y)<150))continue;
+      if(avoid.some(point=>Math.hypot(point.x-x,point.y-y)<52))continue;
       return [x,y];
     }
-    return radius===null?kt(N.x,N.y):[N.x,N.y];
+    return kt(cx,cy);
   }
   function aiEnsurePopulation(){
     const key=`${j.zone??""}|${j.town?1:0}|${j.field&&j.field.id||""}|${j.tk?1:0}|${j.dg?1:0}`;
@@ -151,7 +151,7 @@
     j.aiPlayers||=[];
     let living=j.aiPlayers.filter(ai=>!ai.dead).length;
     while(living<j.aiDesired){
-      const [x,y]=aiWalkPoint(null,null,null,[{x:N.x,y:N.y},...j.aiPlayers]);
+      const [x,y]=aiWalkPoint(N.x,N.y,null,[{x:N.x,y:N.y},...j.aiPlayers]);
       j.aiPlayers.push(aiSpawn(x,y));
       living++;
     }
@@ -235,12 +235,12 @@
       ctx.fillStyle="#0007";ctx.beginPath();ctx.ellipse(ai.x,ai.y,15,5.5,0,0,7);ctx.fill();
       let drawn=0,old=j.jx;
       if(ai.jx&&typeof xm==="function"){
-        try{j.jx=ai.jx;drawn=xm(ai.act,ai.dir,ai.actT,ai.x,ai.y,Jd,ai.dead?.5:1,true,j.clock||0,ai.dir)}catch{}
+        try{j.jx=ai.jx;drawn=xm(ai.act,ai.dir,ai.actT,ai.x,ai.y,Jd,ai.dead?.5:1,ai.animKey,!!ai.jx.ride,j.clock||0,ai.dir)}catch{}
         finally{j.jx=old;}
       }
       if(!drawn&&typeof Ed==="function")Ed(ctx,ai.x,ai.y,ai.act,ai.dir,ai.actT,Jd*ai.scale,ai.dead?.5:1,ai.avatar);
       ctx.restore();
-      dp(ai.x,ai.y-47,ai.name,"#c7e8ff",10,ai.dead?0:ai.hp/ai.max,"#64d889");
+      dp(ai.x,ai.y-47,ai.name,"#c7e8ff",12,ai.dead?0:ai.hp/ai.max,"#64d889");
     }
   };
   try{Object.defineProperty(window,"AI_PLAYERS",{configurable:true,get:()=>j.aiPlayers||[]})}catch{}
