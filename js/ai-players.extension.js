@@ -129,13 +129,21 @@
     model.hp=model.max;
     return model;
   }
-  function aiWalkPoint(cx,cy,radius=300){
-    for(let attempt=0;attempt<30;attempt++){
-      let x=cx+aiRand(-radius,radius),y=cy+aiRand(-radius*.62,radius*.62);
-      if(Ht.g&&!Jt(x,y))continue;
+  function aiWalkPoint(cx=null,cy=null,radius=null,avoid=[]){
+    const grid=Ht.g;
+    const minX=grid?grid.cw:D.pad+40,maxX=grid?Math.min(D.w-D.pad,grid.gw*grid.cw):D.w-D.pad;
+    const minY=grid?grid.ch:D.pad+50,maxY=grid?Math.min(D.h-D.pad,grid.gh*grid.ch):D.h-D.pad;
+    for(let attempt=0;attempt<100;attempt++){
+      let x,y;
+      if(radius===null){
+        if(grid){x=(Math.floor(Math.random()*grid.gw)+.5)*grid.cw;y=(Math.floor(Math.random()*grid.gh)+.5)*grid.ch}
+        else{x=aiRand(minX,maxX);y=aiRand(minY,maxY)}
+      }else{x=cx+aiRand(-radius,radius);y=cy+aiRand(-radius*.62,radius*.62)}
+      if(x<minX||x>maxX||y<minY||y>maxY||grid&&!Jt(x,y))continue;
+      if(avoid.some(point=>Math.hypot(point.x-x,point.y-y)<150))continue;
       return [x,y];
     }
-    return [N.x,N.y];
+    return radius===null?kt(N.x,N.y):[N.x,N.y];
   }
   function aiEnsurePopulation(){
     const key=`${j.zone??""}|${j.town?1:0}|${j.field&&j.field.id||""}|${j.tk?1:0}|${j.dg?1:0}`;
@@ -143,8 +151,7 @@
     j.aiPlayers||=[];
     let living=j.aiPlayers.filter(ai=>!ai.dead).length;
     while(living<j.aiDesired){
-      const spread=Math.max(350,Math.min(520,(M&&M.w||900)*.5));
-      const [x,y]=aiWalkPoint(N.x,N.y,spread);
+      const [x,y]=aiWalkPoint(null,null,null,[{x:N.x,y:N.y},...j.aiPlayers]);
       j.aiPlayers.push(aiSpawn(x,y));
       living++;
     }
@@ -233,7 +240,7 @@
       }
       if(!drawn&&typeof Ed==="function")Ed(ctx,ai.x,ai.y,ai.act,ai.dir,ai.actT,Jd*ai.scale,ai.dead?.5:1,ai.avatar);
       ctx.restore();
-      dp(ai.x,ai.y-47,ai.name,"#c7e8ff",10,ai.dead?0:ai.hp/ai.max,"#64d889",C[ai.fac]?.n||ai.fac,"#9fc5e8");
+      dp(ai.x,ai.y-47,ai.name,"#c7e8ff",10,ai.dead?0:ai.hp/ai.max,"#64d889");
     }
   };
   try{Object.defineProperty(window,"AI_PLAYERS",{configurable:true,get:()=>j.aiPlayers||[]})}catch{}
