@@ -298,7 +298,7 @@
     if(!j.aiPlayers||!j.aiPlayers.length)return;
     for(const ai of [...j.aiPlayers].sort((a,b)=>a.y-b.y)){
       ctx.save();
-      ctx.fillStyle="#0007";ctx.beginPath();ctx.ellipse(ai.x,ai.y,15,5.5,0,0,7);ctx.fill();
+      ctx.fillStyle="#0007";ctx.beginPath();const shadowScale=ai.mounted?2:1.5;ctx.ellipse(ai.x,ai.y,15*shadowScale,5.5*shadowScale,0,0,7);ctx.fill();
       if(!ai.jx&&nm&&I)ai.jx=aiJx(ai.avatar,ai.mounted);
       let drawn=0,old=j.jx,oldP=j.P;
       if(ai.jx&&typeof xm==="function"){
@@ -307,7 +307,7 @@
       }
       if(!drawn&&typeof Ed==="function")Ed(ctx,ai.x,ai.y,ai.act,ai.dir,ai.actT,Jd*ai.scale,ai.dead?.5:1,ai.avatar);
       ctx.restore();
-      dp(ai.x,ai.y-47,`${ai.name} · Lv${ai.lvl}`,"#c7e8ff",12,ai.dead?0:ai.hp/ai.max,"#64d889");
+      dp(ai.x,ai.y-61,`${ai.name} · Lv${ai.lvl}`,"#c7e8ff",12,ai.dead?0:ai.hp/ai.max,"#64d889");
     }
   };
   try{Object.defineProperty(window,"AI_PLAYERS",{configurable:true,get:()=>j.aiPlayers||[]})}catch{}
