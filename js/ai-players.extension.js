@@ -5,8 +5,9 @@
   const aiPick=items=>items&&items.length?items[Math.floor(Math.random()*items.length)]:null;
   const aiNames={m:["Hàn Nhất Kiếm","Lăng Thiên","Mạc Thanh Phong","Dương Hạo Nhiên","Bạch Vân Phi","Tần Tiểu Long","Khúc Lăng","Phương Trực","Lục Thiếu Du","Cổ Nhạn Hành","Ngô Phi Ưng","Đoàn Chính Hạo","Thạch Phá Thiên","Cung Bất Bại","Viên Thừa Chí","Liễu Tàn Dương","Tô Cẩm Bằng","Bùi Văn Khải","Âu Dương Phong Lôi","Triệu Huyền Cơ"],f:["Liễu Như Yên","Tố Tâm","Hạ Băng Nhi","Mộ Dung Tuyết","Lam Nguyệt","Diệp Thanh Thanh","Thu Ngưng","Vân Tịch","Đàm Nguyệt Hoa","Tiểu Điệp","Chu Tử Nhi","Bạch Mai Hương","Lục Y Y","Phượng Linh","Nhược Thủy","Tử Vân Hi","Kiều Diễm Ngọc","Hồ Điệp Lan","Tuyết Lăng Ba","Trúc Thanh Âm"]};
   const aiNoScale=new Set(["series","seriesSkill"]);
+  const aiNeutralOne=new Set(["dmgMul","physStat","spellW","bossDmg","dropMul","speed","aspd","aspdPhys","aspdSpell"]);
   function aiScale(value,factor,key=""){
-    if(typeof value==="number")return aiNoScale.has(key)?value:value*aiRand(.5,1);
+    if(typeof value==="number")return aiNoScale.has(key)?value:aiNeutralOne.has(key)?1+(value-1)*factor:value*factor;
     if(Array.isArray(value))return value.map(item=>aiScale(item,factor,key));
     if(value&&typeof value==="object"){
       const out={};
@@ -21,7 +22,7 @@
     const out={};
     for(const [key,value] of Object.entries(source)){
       if(["A","actives","basic","main"].includes(key))continue;
-      out[key]=typeof value==="number"&&!aiNoScale.has(key)?value*factor:aiScale(value,factor,key);
+      out[key]=aiScale(value,factor,key);
     }
     out.life=Math.max(1,out.life||source.life||1);
     out.mana=Math.max(0,out.mana||0);
@@ -32,20 +33,25 @@
     out.res||={}; out.add||={}; out.enh||={}; out.statusRes||={}; out.resIgnore||={};
     return {stats:out,factor};
   }
-  function aiRecommendedBuild(fac){
-    const faction=C[fac],all=(faction&&faction.skills||[]).map(id=>w[id]).filter(skill=>skill&&skill.req<=I.lvl);
-    const attacks=all.filter(skill=>Qe(skill)&&Al(skill)==="attack").sort((a,b)=>a.req-b.req||a.id-b.id);
-    const main=attacks[attacks.length-1]||null,learned=Object.values(I.sk||{}).reduce((sum,n)=>sum+(Number(n)||0),0);
-    const budget=Math.max(all.length,learned+(Number(I.skPts)||0)),allocation={};
-    for(const skill of all)if(skill!==main&&(Al(skill)==="passive"||Qe(skill)&&Al(skill)==="attack"))allocation[skill.id]=1;
-    if(main)allocation[main.id]=Math.max(1,Math.min(_i(main),budget-Object.keys(allocation).length));
-    return {allocation,main,attacks};
+  function aiRecommendedBuild(fac,level){
+    const old={lvl:I.lvl,skPts:I.skPts};
+    try{
+      I.lvl=level;
+      const faction=C[fac],all=(faction&&faction.skills||[]).map(id=>w[id]).filter(skill=>skill&&skill.req<=level);
+      const attacks=all.filter(skill=>Qe(skill)&&Al(skill)==="attack").sort((a,b)=>a.req-b.req||a.id-b.id);
+      const main=attacks[attacks.length-1]||null,learned=Object.values(I.sk||{}).reduce((sum,n)=>sum+(Number(n)||0),0);
+      const playerBudget=learned+Math.max(0,Number(I.skPts)||0),levelRatio=level/Math.max(1,old.lvl);
+      const budget=Math.max(all.length,Math.floor(playerBudget*levelRatio)),allocation={};
+      for(const skill of all)if(skill!==main&&(Al(skill)==="passive"||Qe(skill)&&Al(skill)==="attack"))allocation[skill.id]=1;
+      if(main)allocation[main.id]=Math.max(1,Math.min(_i(main),budget-Object.keys(allocation).length));
+      return {allocation,main,attacks};
+    }finally{I.lvl=old.lvl;I.skPts=old.skPts}
   }
-  function aiStatsForFaction(fac,build){
-    const old={fac:I.fac,sk:I.sk};
-    try{I.fac=fac;I.sk=build.allocation;return Er(I.eq)}
+  function aiStatsForFaction(fac,build,level){
+    const old={fac:I.fac,sk:I.sk,lvl:I.lvl};
+    try{I.fac=fac;I.sk=build.allocation;I.lvl=level;return Er(I.eq)}
     catch{return j.P||{}}
-    finally{I.fac=old.fac;I.sk=old.sk}
+    finally{I.fac=old.fac;I.sk=old.sk;I.lvl=old.lvl}
   }
   function aiPlayerWalkSpeed(){
     const oldRide=I.ride;
@@ -146,8 +152,14 @@
     const recommended=build.allocation[primary.id]||1;
     const choices=eligible.filter(skill=>skill.req>=primary.req-20);
     const chosen=aiPick(choices)||primary;
-    const chosenLevel=Math.max(1,Math.min(_i(chosen),Math.round((build.allocation[chosen.id]||recommended)*factor)));
-    return Wr(stats,chosen,chosenLevel);
+    const chosenLevel=Math.max(1,Math.min(_i(chosen),build.allocation[chosen.id]||recommended));
+    const attack=Wr(stats,chosen,chosenLevel),playerDps=Number(j.P&&j.P.main&&j.P.main.dps)||0;
+    if(playerDps>0&&attack.dps>0){
+      const targetDps=playerDps*factor,scale=targetDps/attack.dps;
+      attack.parts=Object.fromEntries(Object.entries(attack.parts||{}).map(([type,value])=>[type,value*scale]));
+      attack.tot*=scale;attack.dps=targetDps;
+    }
+    return attack;
   }
   function aiSpawn(x=null,y=null){
     if(!Number.isFinite(x)||!Number.isFinite(y))return null;
@@ -155,12 +167,12 @@
     const fac=aiPick(factions)||I.fac;
     const allowed=fac==="shaolin"||fac==="tianwang"?[0]:["emei","cuiyan"].includes(fac)?[1]:[0,1];
     const sex=aiPick(allowed),name=aiPick(aiNames[sex?"f":"m"])||"Lữ Khách";
-    const wantsMount=Math.random()<.5,avatar=aiEquipment(fac,sex,wantsMount),mounted=wantsMount&&!!avatar.eq.horse,build=aiRecommendedBuild(fac);
-    const scaled=aiSnapshotStats(aiStatsForFaction(fac,build));
+    const lvl=Math.max(1,Math.round(I.lvl*aiRand(.5,1))),wantsMount=Math.random()<.5,avatar=aiEquipment(fac,sex,wantsMount),mounted=wantsMount&&!!avatar.eq.horse,build=aiRecommendedBuild(fac,lvl);
+    const scaled=aiSnapshotStats(aiStatsForFaction(fac,build,lvl));
     const attack=aiSkill(fac,scaled.stats,scaled.factor,build);
     const fallback=x===null||y===null?aiWalkPoint(null,null,null,[{x:N.x,y:N.y},...(j.aiPlayers||[])]):null;
     const spawnX=x??fallback[0],spawnY=y??fallback[1];
-    const model={id:`${Date.now()}-${Math.random().toString(36).slice(2)}`,fac,sex,name,
+    const model={id:`${Date.now()}-${Math.random().toString(36).slice(2)}`,fac,sex,name,lvl,
       x:spawnX,y:spawnY,anchorX:spawnX,anchorY:spawnY,hp:scaled.stats.life,max:scaled.stats.life,
       mana:scaled.stats.mana,maxMana:scaled.stats.mana,P:scaled.stats,attack,avatar,
       jx:aiJx(avatar,mounted),mounted,mountRow:null,act:"st",actT:0,dir:0,atkT:aiRand(.3,2),
@@ -295,7 +307,7 @@
       }
       if(!drawn&&typeof Ed==="function")Ed(ctx,ai.x,ai.y,ai.act,ai.dir,ai.actT,Jd*ai.scale,ai.dead?.5:1,ai.avatar);
       ctx.restore();
-      dp(ai.x,ai.y-47,ai.name,"#c7e8ff",12,ai.dead?0:ai.hp/ai.max,"#64d889");
+      dp(ai.x,ai.y-47,`${ai.name} · Lv${ai.lvl}`,"#c7e8ff",12,ai.dead?0:ai.hp/ai.max,"#64d889");
     }
   };
   try{Object.defineProperty(window,"AI_PLAYERS",{configurable:true,get:()=>j.aiPlayers||[]})}catch{}
