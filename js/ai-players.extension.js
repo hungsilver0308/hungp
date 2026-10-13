@@ -47,6 +47,18 @@
     catch{return j.P||{}}
     finally{I.fac=old.fac;I.sk=old.sk}
   }
+  function aiPlayerWalkSpeed(){
+    const oldRide=I.ride;
+    try{I.ride=false;const stats=Er(I.eq);return Math.max(.25,Number(stats.speedFoot||stats.speed)||Number(j.P&&j.P.speed)||1)}
+    catch{return Math.max(.25,Number(j.P&&j.P.speed)||1)}
+    finally{I.ride=oldRide}
+  }
+  function aiHorseSpeed(avatar,fac,build){
+    const old={fac:I.fac,sk:I.sk,eq:I.eq,ride:I.ride,lvl:I.lvl};
+    try{I.fac=fac;I.sk=build.allocation;I.eq=avatar.eq;I.ride=true;I.lvl=Math.max(I.lvl,Number(((avatar.eq.horse.req||[]).find(([key])=>key===36)||[])[1])||1);const stats=Er({horse:avatar.eq.horse});return Math.max(.25,Number(stats.speed)||1)}
+    catch{return Math.max(.25,Number(j.P&&j.P.speed)||1)}
+    finally{I.fac=old.fac;I.sk=old.sk;I.eq=old.eq;I.ride=old.ride;I.lvl=old.lvl}
+  }
   function aiRandomGoldSet(fac,sex){
     const faction=C[fac],doll=window.JDOLL;
     if(!faction||!doll||!doll.gold||!i.sets||!i.sets.gold)return null;
@@ -69,7 +81,25 @@
     const selected=aiPick(sets);
     return selected?Object.fromEntries(Object.entries(selected).map(([slot,item])=>[slot,{d:item.d,k:item.k,lvl:item.lvl,n:item.n}])):null;
   }
-  function aiEquipment(fac,sex){
+  function aiRandomHorse(sex){
+    const horses=i&&i.items&&i.items[10]&&i.items[10].list||[];
+    const groups=new Map();
+    for(const horse of horses){
+      if(!horse||!Number.isFinite(Number(horse.k))||!Number.isFinite(Number(horse.lvl)))continue;
+      const requiredSex=((horse.req||[]).find(([key])=>key===38)||[])[1]??-1;
+      if(requiredSex>=0&&requiredSex!==sex)continue;
+      const key=`${String(horse.n||"").replace(/\s+\d+$/," ").trim().normalize("NFC").toLowerCase()}|${horse.k}`;
+      const list=groups.get(key)||[];list.push(horse);groups.set(key,list);
+    }
+    const variants=aiPick([...groups.values()]);
+    if(!variants)return null;
+    const template=variants.sort((a,b)=>Number(b.lvl)-Number(a.lvl))[0];
+    const oldSex=I.sex;
+    try{I.sex=sex;return Ki(10,template.k,template.lvl,0)||null}
+    catch{return null}
+    finally{I.sex=oldSex}
+  }
+  function aiEquipment(fac,sex,mounted){
     const base=p_(fac,sex), eq={...(base&&base.eq||{})};
     const randomSet=aiRandomGoldSet(fac,sex);
     if(randomSet)Object.assign(eq,randomSet);
@@ -79,23 +109,26 @@
       const expected=slot==="helm"?7:slot==="armor"?2:null;
       if(own&&(!Number.isFinite(expected)||own.d===expected)&&Math.random()<.35)eq[slot]={...own};
     }
-    const mounts=["Ô Vân Đạp Tuyết","Xích Thố","Tuyệt Ảnh","Đích Lô","Chiếu Dạ Ngọc Sư Tử","Phi Vân","Bôn Tiêu","Xích Long Câu","Du Huy","Tuyệt Địa","Đằng Vụ","Siêu Quang","Phiên Vũ","Hãn Huyết Long Câu","Kim Tinh Bạch Hổ Vương","Hỏa Tinh Kim Hổ Vương","Long Tinh Hắc Hổ Vương","Phong Vân Thần Mã","Sư tử","Lạc đà","Dương Đà","Lưu Tinh","Hươu đốm","Dương Sa","Ngự Phong","Truy điện"];
-    eq.horse={n:aiPick(mounts),k:6+Math.floor(Math.random()*8),lvl:100};
+    if(mounted){const horse=aiRandomHorse(sex);if(horse)eq.horse=horse;else delete eq.horse}
+    else delete eq.horse;
     return {fac,factionKey:fac,sex,__noShadow:true,eq};
   }
-  function aiJx(avatar){
+  function aiJx(avatar,mounted){
     if(!nm||!nm.tabs)return null;
     const old={fac:I.fac,sex:I.sex,eq:I.eq,ride:I.ride,jx:j.jx,for:j.jxHorseFallbackFor,row:j.jxHorseFallbackRow};
     try{
-      I.fac=avatar.fac; I.sex=avatar.sex; I.eq=avatar.eq; I.ride=true;
+      I.fac=avatar.fac; I.sex=avatar.sex; I.eq=avatar.eq; I.ride=!!mounted;
       const conf=gm();
       if(!conf)return null;
-      const pool=JX_HORSE_FALLBACK_ROWS.filter(row=>jxHorseRowReady(conf.sx,row));
+      if(!mounted)return {...conf,rows:{...conf.rows,horse:-1},ride:0,key:`ai:${avatar.fac}:${avatar.sex}:walk`};
+      const tabs=nm.tabs[conf.sx]&&nm.tabs[conf.sx]["马中"]||{};
+      const pool=Object.keys(tabs).map(Number).filter(row=>Number.isInteger(row)&&jxHorseRowReady(conf.sx,row));
       if(!pool.length)return null;
-      const row=aiPick(pool);
-      const mounted={...conf,rows:{...conf.rows,horse:row},ride:1,key:`ai:${avatar.fac}:${avatar.sex}:${row}:${Math.random()}`};
-      typeof Sm==="function"&&Sm(mounted);
-      return mounted;
+      const exact=typeof jxHorseExact==="function"?jxHorseExact(avatar.eq.horse):-1;
+      const row=exact>=0&&pool.includes(exact)?exact:aiPick(pool);
+      const mountedConf={...conf,rows:{...conf.rows,horse:row},ride:1,key:`ai:${avatar.fac}:${avatar.sex}:${row}:${Math.random()}`};
+      typeof Sm==="function"&&Sm(mountedConf);
+      return mountedConf;
     }finally{
       I.fac=old.fac; I.sex=old.sex; I.eq=old.eq; I.ride=old.ride;
       j.jx=old.jx; j.jxHorseFallbackFor=old.for; j.jxHorseFallbackRow=old.row;
@@ -117,33 +150,43 @@
     const fac=aiPick(factions)||I.fac;
     const allowed=fac==="shaolin"||fac==="tianwang"?[0]:["emei","cuiyan"].includes(fac)?[1]:[0,1];
     const sex=aiPick(allowed),name=aiPick(aiNames[sex?"f":"m"])||"Lữ Khách";
-    const avatar=aiEquipment(fac,sex),build=aiRecommendedBuild(fac);
+    const wantsMount=Math.random()<.5,avatar=aiEquipment(fac,sex,wantsMount),mounted=wantsMount&&!!avatar.eq.horse,build=aiRecommendedBuild(fac);
     const scaled=aiSnapshotStats(aiStatsForFaction(fac,build));
     const attack=aiSkill(fac,scaled.stats,scaled.factor,build);
-    const spawnX=x??N.x+aiRand(-280,280),spawnY=y??N.y+aiRand(-170,170);
+    const fallback=x===null||y===null?aiWalkPoint(null,null,null,[{x:N.x,y:N.y},...(j.aiPlayers||[])]):null;
+    const spawnX=x??fallback[0],spawnY=y??fallback[1];
     const model={id:`${Date.now()}-${Math.random().toString(36).slice(2)}`,fac,sex,name,
       x:spawnX,y:spawnY,anchorX:spawnX,anchorY:spawnY,hp:scaled.stats.life,max:scaled.stats.life,
       mana:scaled.stats.mana,maxMana:scaled.stats.mana,P:scaled.stats,attack,avatar,
-      jx:aiJx(avatar),mountRow:null,act:"st",actT:0,dir:0,atkT:aiRand(.3,2),
+      jx:aiJx(avatar,mounted),mounted,mountRow:null,act:"st",actT:0,dir:0,atkT:aiRand(.3,2),
+      walkSpeed:aiPlayerWalkSpeed()*aiRand(.8,1),horseSpeed:mounted?aiHorseSpeed(avatar,fac,build):1,
       incoming:new Map(),dead:false,deadT:0,wanderT:0,wanderX:0,wanderY:0,respawn:true,
       animKey:(a.hero[fac]||{}).anim,scale:aiRand(.92,1.04)};
     model.max=Math.max(1,model.P.life);
     model.hp=model.max;
     return model;
   }
-  function aiWalkPoint(cx=N.x,cy=N.y,radius=null,avoid=[]){
+  function aiWalkPoint(cx=null,cy=null,radius=null,avoid=[]){
     const grid=Ht.g;
     const minX=grid?grid.cw:D.pad+40,maxX=grid?Math.min(D.w-D.pad,grid.gw*grid.cw):D.w-D.pad;
     const minY=grid?grid.ch:D.pad+50,maxY=grid?Math.min(D.h-D.pad,grid.gh*grid.ch):D.h-D.pad;
-    for(let attempt=0;attempt<100;attempt++){
+    const local=Number.isFinite(cx)&&Number.isFinite(cy);
+    for(let attempt=0;attempt<(local?100:400);attempt++){
       const spreadX=radius??Math.max(90,Math.min(230,(M&&M.w||400)*.46));
       const spreadY=radius===null?Math.max(100,Math.min(280,(M&&M.h||520)*.46)):radius*.62;
-      const x=cx+aiRand(-spreadX,spreadX),y=cy+aiRand(-spreadY,spreadY);
+      const x=local?cx+aiRand(-spreadX,spreadX):aiRand(minX+4,maxX-4);
+      const y=local?cy+aiRand(-spreadY,spreadY):aiRand(minY+4,maxY-4);
       if(x<minX||x>maxX||y<minY||y>maxY||grid&&!Jt(x,y))continue;
       if(avoid.some(point=>Math.hypot(point.x-x,point.y-y)<52))continue;
       return [x,y];
     }
-    return kt(cx,cy);
+    if(local)return kt(cx,cy);
+    const candidates=[];
+    const stepX=grid?grid.cw:48,stepY=grid?grid.ch:48;
+    for(let x=minX+stepX/2;x<maxX;x+=stepX)for(let y=minY+stepY/2;y<maxY;y+=stepY){
+      if((!grid||Jt(x,y))&&!avoid.some(point=>Math.hypot(point.x-x,point.y-y)<52))candidates.push([x,y]);
+    }
+    return aiPick(candidates)||kt((minX+maxX)/2,(minY+maxY)/2);
   }
   function aiEnsurePopulation(){
     const key=`${j.zone??""}|${j.town?1:0}|${j.field&&j.field.id||""}|${j.tk?1:0}|${j.dg?1:0}`;
@@ -151,7 +194,7 @@
     j.aiPlayers||=[];
     let living=j.aiPlayers.filter(ai=>!ai.dead).length;
     while(living<j.aiDesired){
-      const [x,y]=aiWalkPoint(N.x,N.y,null,[{x:N.x,y:N.y},...j.aiPlayers]);
+      const [x,y]=aiWalkPoint(null,null,null,[{x:N.x,y:N.y},...j.aiPlayers]);
       j.aiPlayers.push(aiSpawn(x,y));
       living++;
     }
@@ -198,8 +241,8 @@
       if(target){
         const dx=target.x-ai.x,dy=target.y-ai.y,dist=Math.hypot(dx,dy)||1;
         const ranged=!ai.attack.melee,desired=ranged?Math.max(80,Math.min(220,(ai.attack.rad||150)*.72)):Math.max(24,(target.r||12)+28);
-        if(dist>desired+8){ai.dir=qf(dx,dy);on(ai,target.x,target.y,150*(ai.P.speed||1)*dt);moving=true;}
-        else if(ranged&&dist<55){ai.dir=qf(-dx,-dy);on(ai,ai.x-dx/dist*90,ai.y-dy/dist*90,110*(ai.P.speed||1)*dt);moving=true;}
+        if(dist>desired+8){ai.dir=qf(dx,dy);on(ai,target.x,target.y,150*(ai.mounted?ai.horseSpeed:ai.walkSpeed)*dt);moving=true;}
+        else if(ranged&&dist<55){ai.dir=qf(-dx,-dy);on(ai,ai.x-dx/dist*90,ai.y-dy/dist*90,110*(ai.mounted?ai.horseSpeed:ai.walkSpeed)*dt);moving=true;}
         else if(ai.atkT<=0){
           const action=ai.attack.useAR?"at":"mag";
           ai.dir=qf(dx,dy);op(ai,action);ai.actT=0;
@@ -212,7 +255,7 @@
       }else if(ai.wanderT<=0||Math.hypot(ai.wanderX-ai.x,ai.wanderY-ai.y)<14){
         [ai.wanderX,ai.wanderY]=aiWalkPoint(ai.anchorX,ai.anchorY,130);ai.wanderT=aiRand(3,8);
       }
-      if(!target&&Math.hypot(ai.wanderX-ai.x,ai.wanderY-ai.y)>16){ai.dir=qf(ai.wanderX-ai.x,ai.wanderY-ai.y);on(ai,ai.wanderX,ai.wanderY,90*(ai.P.speed||1)*dt);moving=true;}
+      if(!target&&Math.hypot(ai.wanderX-ai.x,ai.wanderY-ai.y)>16){ai.dir=qf(ai.wanderX-ai.x,ai.wanderY-ai.y);on(ai,ai.wanderX,ai.wanderY,90*(ai.mounted?ai.horseSpeed:ai.walkSpeed)*dt);moving=true;}
       sp(ai,dt,moving?"run":"st");
       if(ai.act==="mag"&&ai.actT>=Math.max(.25,Yf(ai.animKey,"mag")))op(ai,moving?"run":"st");
       if(ai.act!=="at"&&ai.act!=="mag"&&ai.act!=="hurt"&&ai.act!=="die")op(ai,moving?"run":"st");
@@ -235,7 +278,7 @@
       ctx.fillStyle="#0007";ctx.beginPath();ctx.ellipse(ai.x,ai.y,15,5.5,0,0,7);ctx.fill();
       let drawn=0,old=j.jx;
       if(ai.jx&&typeof xm==="function"){
-        try{j.jx=ai.jx;drawn=xm(ai.act,ai.dir,ai.actT,ai.x,ai.y,Jd,ai.dead?.5:1,ai.animKey,!!ai.jx.ride,j.clock||0,ai.dir)}catch{}
+        try{j.jx=ai.jx;drawn=xm(ai.act,ai.dir,ai.actT,ai.x,ai.y,Jd,ai.dead?.5:1,ai.animKey,!!ai.mounted,j.clock||0,ai.dir)}catch{}
         finally{j.jx=old;}
       }
       if(!drawn&&typeof Ed==="function")Ed(ctx,ai.x,ai.y,ai.act,ai.dir,ai.actT,Jd*ai.scale,ai.dead?.5:1,ai.avatar);
