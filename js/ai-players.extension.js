@@ -47,8 +47,32 @@
     catch{return j.P||{}}
     finally{I.fac=old.fac;I.sk=old.sk}
   }
+  function aiRandomGoldSet(fac,sex){
+    const faction=C[fac],doll=window.JDOLL;
+    if(!faction||!doll||!doll.gold||!i.sets||!i.sets.gold)return null;
+    const requirement=(item,id)=>((item.req||[]).find(([key])=>key===id)||[])[1]??-1;
+    const groups=new Map();
+    for(const item of i.sets.gold){
+      if(!item.grp||requirement(item,39)!==faction.id||
+        requirement(item,37)>=0&&requirement(item,37)!==faction.series||
+        requirement(item,38)>=0&&requirement(item,38)!==sex)continue;
+      const loaded=doll.gold[item.n];
+      if(!loaded||loaded[0]!==item.d)continue;
+      const group=groups.get(item.grp)||[];
+      group.push(item);groups.set(item.grp,group);
+    }
+    const sets=[...groups.values()].map(items=>{
+      const best=predicate=>items.filter(predicate).sort((a,b)=>requirement(b,36)-requirement(a,36))[0]||null;
+      const helm=best(item=>item.d===7),armor=best(item=>item.d===2),weapon=best(item=>item.d===0||item.d===1);
+      return helm&&armor&&weapon?{helm,armor,weapon}:null;
+    }).filter(Boolean);
+    const selected=aiPick(sets);
+    return selected?Object.fromEntries(Object.entries(selected).map(([slot,item])=>[slot,{d:item.d,k:item.k,lvl:item.lvl,n:item.n}])):null;
+  }
   function aiEquipment(fac,sex){
     const base=p_(fac,sex), eq={...(base&&base.eq||{})};
+    const randomSet=aiRandomGoldSet(fac,sex);
+    if(randomSet)Object.assign(eq,randomSet);
     const playerEq=I.eq||{};
     for(const slot of ["helm","armor","weapon"]){
       const own=playerEq[slot];
