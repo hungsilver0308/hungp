@@ -94,8 +94,9 @@
     const avatar=aiEquipment(fac,sex),build=aiRecommendedBuild(fac);
     const scaled=aiSnapshotStats(aiStatsForFaction(fac,build));
     const attack=aiSkill(fac,scaled.stats,scaled.factor,build);
+    const spawnX=x??N.x+aiRand(-280,280),spawnY=y??N.y+aiRand(-170,170);
     const model={id:`${Date.now()}-${Math.random().toString(36).slice(2)}`,fac,sex,name,
-      x:x??N.x+aiRand(-280,280),y:y??N.y+aiRand(-170,170),hp:scaled.stats.life,max:scaled.stats.life,
+      x:spawnX,y:spawnY,anchorX:spawnX,anchorY:spawnY,hp:scaled.stats.life,max:scaled.stats.life,
       mana:scaled.stats.mana,maxMana:scaled.stats.mana,P:scaled.stats,attack,avatar,
       jx:aiJx(avatar),mountRow:null,act:"st",actT:0,dir:0,atkT:aiRand(.3,2),
       incoming:new Map(),dead:false,deadT:0,wanderT:0,wanderX:0,wanderY:0,respawn:true,
@@ -118,7 +119,8 @@
     j.aiPlayers||=[];
     let living=j.aiPlayers.filter(ai=>!ai.dead).length;
     while(living<j.aiDesired){
-      const [x,y]=aiWalkPoint(N.x,N.y,320);
+      const spread=Math.max(350,Math.min(520,(M&&M.w||900)*.5));
+      const [x,y]=aiWalkPoint(N.x,N.y,spread);
       j.aiPlayers.push(aiSpawn(x,y));
       living++;
     }
@@ -150,14 +152,17 @@
     if(!I||!I.fac||!j||!N||!Number.isFinite(N.x)||!Number.isFinite(N.y))return;
     aiEnsurePopulation();
     const now=[];
+    const targetUse=new Map();
     for(const ai of j.aiPlayers){
       if(ai.dead){ai.deadT-=dt;if(ai.deadT<=0)continue;sp(ai,dt,"st");continue;}
       ai.hp=Math.min(ai.max,ai.hp+(ai.P.regen||0)*dt);
       ai.mana=Math.min(ai.maxMana,ai.mana+(ai.P.manaRegen||0)*dt);
       ai.atkT=Math.max(0,ai.atkT-dt);
       ai.wanderT-=dt;
-      const enemies=(j.enemies||[]).filter(e=>!e.dead&&e.hp>0&&Math.hypot(e.x-ai.x,e.y-ai.y)<480);
-      let target=enemies.sort((a,b)=>Math.hypot(a.x-ai.x,a.y-ai.y)-Math.hypot(b.x-ai.x,b.y-ai.y))[0]||null;
+      const enemies=(j.enemies||[]).filter(e=>!e.dead&&e.hp>0&&Math.hypot(e.x-ai.x,e.y-ai.y)<380)
+        .sort((a,b)=>Math.hypot(a.x-ai.x,a.y-ai.y)-Math.hypot(b.x-ai.x,b.y-ai.y));
+      const target=enemies.find(enemy=>(targetUse.get(enemy)||0)<3)||null;
+      if(target)targetUse.set(target,(targetUse.get(target)||0)+1);
       let moving=false;
       if(target){
         const dx=target.x-ai.x,dy=target.y-ai.y,dist=Math.hypot(dx,dy)||1;
@@ -174,7 +179,7 @@
           ai.atkT=Math.max(.25,1/Math.max(.5,ai.attack.rate||1));
         }
       }else if(ai.wanderT<=0||Math.hypot(ai.wanderX-ai.x,ai.wanderY-ai.y)<14){
-        [ai.wanderX,ai.wanderY]=aiWalkPoint(ai.x,ai.y,220);ai.wanderT=aiRand(3,8);
+        [ai.wanderX,ai.wanderY]=aiWalkPoint(ai.anchorX,ai.anchorY,130);ai.wanderT=aiRand(3,8);
       }
       if(!target&&Math.hypot(ai.wanderX-ai.x,ai.wanderY-ai.y)>16){ai.dir=qf(ai.wanderX-ai.x,ai.wanderY-ai.y);on(ai,ai.wanderX,ai.wanderY,90*(ai.P.speed||1)*dt);moving=true;}
       sp(ai,dt,moving?"run":"st");
