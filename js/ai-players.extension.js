@@ -279,15 +279,18 @@
         .sort((a,b)=>Math.hypot(a.x-ai.x,a.y-ai.y)-Math.hypot(b.x-ai.x,b.y-ai.y));
       const target=enemies.find(enemy=>(targetUse.get(enemy)||0)<3)||null;
       if(target)targetUse.set(target,(targetUse.get(target)||0)+1);
+      const attackDuration=Math.max(.25,Yf(ai.animKey,"at"));
+      const attackLocked=ai.act==="at"&&ai.actT<attackDuration;
+      if(attackLocked&&Number.isFinite(ai.attackDir))ai.dir=ai.attackDir;
       let moving=false;
       if(target){
         const dx=target.x-ai.x,dy=target.y-ai.y,dist=Math.hypot(dx,dy)||1;
         const ranged=!ai.attack.melee,desired=ranged?Math.max(80,Math.min(220,(ai.attack.rad||150)*.72)):Math.max(24,(target.r||12)+28);
-        if(dist>desired+8){ai.dir=qf(dx,dy);on(ai,target.x,target.y,150*(ai.mounted?ai.horseSpeed:ai.walkSpeed)*dt);moving=true;}
-        else if(ranged&&dist<55){ai.dir=qf(-dx,-dy);on(ai,ai.x-dx/dist*90,ai.y-dy/dist*90,110*(ai.mounted?ai.horseSpeed:ai.walkSpeed)*dt);moving=true;}
-        else if(ai.atkT<=0){
+        if(!attackLocked&&dist>desired+8){ai.dir=qf(dx,dy);on(ai,target.x,target.y,150*(ai.mounted?ai.horseSpeed:ai.walkSpeed)*dt);moving=true;}
+        else if(!attackLocked&&ranged&&dist<55){ai.dir=qf(-dx,-dy);on(ai,ai.x-dx/dist*90,ai.y-dy/dist*90,110*(ai.mounted?ai.horseSpeed:ai.walkSpeed)*dt);moving=true;}
+        else if(!attackLocked&&ai.atkT<=0){
           const action="at";
-          ai.dir=qf(dx,dy);op(ai,action);ai.actT=0;
+          ai.dir=qf(dx,dy);ai.attackDir=ai.dir;op(ai,action);ai.actT=0;
           aiCastSkill(ai,target);
           ai.atkT=Math.max(.25,1/Math.max(.5,ai.attack.rate||1));
         }
@@ -298,7 +301,7 @@
       }
       if(!target&&!attackLocked&&Math.hypot(ai.wanderX-ai.x,ai.wanderY-ai.y)>16){ai.dir=qf(ai.wanderX-ai.x,ai.wanderY-ai.y);on(ai,ai.wanderX,ai.wanderY,90*(ai.mounted?ai.horseSpeed:ai.walkSpeed)*dt);moving=true;}
       sp(ai,dt,moving?"run":"st");
-      if(ai.act==="at"&&ai.actT>=Math.max(.25,Yf(ai.animKey,"at")))op(ai,moving?"run":"st");
+      if(ai.act==="at"&&ai.actT>=attackDuration){ai.attackDir=null;op(ai,moving?"run":"st");}
       if(ai.act!=="at"&&ai.act!=="hurt"&&ai.act!=="die")op(ai,moving?"run":"st");
       now.push(ai);
     }

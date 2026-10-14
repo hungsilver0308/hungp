@@ -60,7 +60,7 @@ function onLevelUp() { if (S.autoPts === true) { autoSpendAttrs(); autoSpendSkil
 /* Mo phong buoc co dinh 60 lan / giay + noi suy vi tri khi ve: chuyen dong deu, khong giat theo toc do khung hinh */
 const STEP = 1 / 60, MAX_STEPS = 10, LERP_MAX = 120;
 let simAcc = 0;
-function movers() { return [H, R.petPos].concat(SV.on ? SV.en : R.enemies).filter(Boolean); }
+function movers() { return [H, R.petPos].concat(SV.on ? SV.en : R.enemies, Array.isArray(R.aiPlayers) ? R.aiPlayers : []).filter(Boolean); }
 const gameSpeed = () => typeof S !== 'undefined' && S && S.speed ? +S.speed : 1;
 window.gameSpeed = gameSpeed;
 function simulateFrame(dt) {
