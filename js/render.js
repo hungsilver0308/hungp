@@ -692,6 +692,22 @@ function draw(dt) {
       let drawn = false;
       if (S && S.mounted) {
         // --- KHI CƯỠI NGỰA (MOUNTED) ---
+        // Khi chết trên ngựa, giữ ngựa ở trạng thái đứng và vẽ animation chết
+        // của nhân vật theo bộ animation đi bộ; rider_body chỉ có st/run.
+        if (R.deadT > 0) {
+          const mountedJx = R.jx;
+          try {
+            R.jx = null;
+            if (typeof drawHeroAnim === 'function') {
+              drawn = drawHeroAnim(H.animKey, 'die', H.dir || 0, H.actT || 0, H.x, H.y, HERO_SCALE, 0.55);
+            }
+            if (!drawn && typeof drawAnim === 'function') {
+              drawn = drawAnim(H.animKey, 'die', H.dir || 0, H.actT || 0, H.x, H.y, HERO_SCALE, 0.55);
+            }
+          } finally {
+            R.jx = mountedJx;
+          }
+        } else {
         // 1. Vẽ thân kỵ mã ngồi trên yên ngựa (Rider Body)
         let riderDrawn = false;
         if (typeof drawHorseRiderBody === 'function') {
@@ -708,9 +724,10 @@ function draw(dt) {
         }
         if (!drawn) drawn = 45;
 
-        // 2. Lớp thân trước & đầu & yên ngựa & chân kỵ mã (MA_HT + MA_HH + rider_legs)
+        }
+        // Lớp thân trước của ngựa vẫn được vẽ khi người cưỡi ngã xuống.
         if (typeof drawHorseForeground === 'function') {
-          drawHorseForeground(c, H.x, H.y, H.dir || 0, H.act || 'st', H.actT || 0, curMountData);
+          drawHorseForeground(c, H.x, H.y, H.dir || 0, R.deadT > 0 ? 'st' : H.act || 'st', H.actT || 0, curMountData);
         }
       } else {
         // --- KHI ĐI BỘ (ON FOOT) ---
