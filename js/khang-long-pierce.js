@@ -3,11 +3,11 @@
   'use strict';
   if (window.VLI_KHANG_LONG_PIERCE) return;
 
-  const VERSION = '24.25.0-khang-long-fan-160-forward-spawn';
+  const VERSION = '24.26.0-khang-long-fan-160-forward-spawn100';
   const SKILL_ID = 128;
   const DRAGON_COUNT = 18;
   const FAN_DEGREES = 160;
-  const SPAWN_FORWARD = 36;
+  const SPAWN_FORWARD = 100;
   const SPEED_MULTIPLIER = .5;
   const RAY_HALF_WIDTH = 28;
   const MAX_RANGE = 650;
