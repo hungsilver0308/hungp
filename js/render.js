@@ -444,16 +444,7 @@ if (typeof window !== 'undefined') {
 
 function drawHorseDeathPose(c, x, y, dir, act, actT, drawLayer) {
   if (act !== 'die') { drawLayer(); return; }
-  const progress = clamp((actT || 0) / 0.55, 0, 1);
-  const turn = dir === 2 || dir === 3 || dir === 4 ? 1 : -1;
-  c.save();
-  c.translate(x, y);
-  c.rotate(turn * Math.PI * 0.5 * progress);
-  const scale = 1 - 0.12 * progress;
-  c.scale(scale, scale);
-  c.translate(-x, -y);
   drawLayer();
-  c.restore();
 }
 
 /* Vẽ thân kỵ mã ngồi trên yên ngựa chuẩn Kingsoft JX1 PC (ma_bd_120_rd/hr & fm_bd_120_rd/hr) */
@@ -461,7 +452,7 @@ function drawHorseRiderBody(c, x, y, dir, act, actT, isLady, bob) {
   const isMoving = act === 'run';
   const actKey = isMoving ? 'run' : 'st';
   const fps = isMoving ? 12 : 6;
-  const frameIdx = act === 'die' ? Math.min(7, Math.floor((actT || 0) * 14)) : Math.floor((actT || 0) * fps) % 8;
+  const frameIdx = Math.floor((actT || 0) * fps) % 8;
   const dirIdx = (((dir || 0) % 8) + 8) % 8;
   const sexKey = isLady ? 'lady' : 'man';
   const riderImg = img('img/horse/rider_body_' + sexKey + '_' + actKey + '.png');
@@ -482,7 +473,7 @@ function drawHorseMount(c, x, y, dir, act, actT, mountData) {
   const isMoving = act === 'run';
   const actKey = isMoving ? 'run' : 'st';
   const fps = isMoving ? 12 : 6;
-  const frameIdx = act === 'die' ? Math.min(7, Math.floor((actT || 0) * 14)) : Math.floor((actT || 0) * fps) % 8;
+  const frameIdx = Math.floor((actT || 0) * fps) % 8;
   const dirIdx = (((dir || 0) % 8) + 8) % 8;
   const bob = isMoving ? Math.sin((actT || 0) * 12) * 2.5 : Math.sin((actT || 0) * 3) * 0.8;
 
@@ -541,7 +532,7 @@ function drawHorseForeground(c, x, y, dir, act, actT, mountData) {
   const isMoving = act === 'run';
   const actKey = isMoving ? 'run' : 'st';
   const fps = isMoving ? 12 : 6;
-  const frameIdx = act === 'die' ? Math.min(7, Math.floor((actT || 0) * 14)) : Math.floor((actT || 0) * fps) % 8;
+  const frameIdx = Math.floor((actT || 0) * fps) % 8;
   const dirIdx = (((dir || 0) % 8) + 8) % 8;
   const sx = frameIdx * 128;
   const sy = dirIdx * 128;
