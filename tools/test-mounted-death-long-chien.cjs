@@ -3,7 +3,7 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const bundle = fs.readFileSync(path.join(root, 'assets/game.hungp-v161.js'), 'utf8');
+const bundle = fs.readFileSync(path.join(root, 'assets/game.hungp-v162.js'), 'utf8');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'js/horse-death-assets.json')));
 function fn(name, next) {
   return bundle.slice(bundle.indexOf(`function ${name}(`), bundle.indexOf(`function ${next}(`, bundle.indexOf(`function ${name}(`)));
@@ -101,13 +101,15 @@ async function main() {
         assert.ok(draw.includes(url));
         const detail = drawDetails.find(draw => draw.url === url);
         assert.equal(detail.alpha, 1, 'Corpse must not fade');
+        const sourceDir = direction >= 1 && direction <= 3 ? 2 : 6;
+        assert.equal(detail.coords[1], sourceDir * detail.coords[3], 'Corpse must use a horizontal side-view sprite');
         assert.equal(detail.coords[6], detail.coords[2], 'Width changed');
         assert.equal(detail.coords[7], detail.coords[3], 'Height changed');
       }
       assert.ok(!draw.some(url => url.includes('vli_pc_k')), 'Live mount replaced by unrelated PC sprite');
       assert.equal(config.rows.horse, Number(row));
       assert.equal(rotations.length, 3, 'All mount layers must fall together');
-      const angle = (direction === 2 || direction === 3 || direction === 4 ? 1 : -1) * Math.PI / 2;
+      const angle = Math.PI;
       assert.equal(rotations[0], angle, 'No fall animation: must be on ground from first death frame');
       const horseFrames = drawDetails.filter(frame => frame.url.includes('/ma_hh_') || frame.url.includes('/ma_hb_') || frame.url.includes('/ma_ht_'));
       if (time === 0) heldFrames = JSON.stringify(horseFrames);
