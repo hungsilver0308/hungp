@@ -393,6 +393,19 @@ function pickAttack(P, hard) {
   for (let k = 0; k < n; k++) { const a = pool[(R.rotI + k) % n]; if (R.mana >= a.cost) { R.rotI = (R.rotI + k + 1) % n; return a; } }
   return (P.main && R.mana >= P.main.cost) ? P.main : (P.basic || basicAttack(P));
 }
+/* Áp sát nhẹ đúng lúc xuất chiêu trong tầm đánh; obsMove vẫn tôn trọng vật cản. */
+function lungeHeroToward(target, maxStep = 28) {
+  if (!target || !H) return;
+  const dx = target.x - H.x, dy = target.y - H.y;
+  const dist = Math.hypot(dx, dy);
+  if (dist < 1) return;
+  const step = Math.min(maxStep, Math.max(0, dist - (target.r || 0) - 16));
+  if (step <= 0) return;
+  window.__nativeAttackLunge = true;
+  if (typeof obsMove === 'function') obsMove(H, H.x + dx / dist * step, H.y + dy / dist * step);
+  else { H.x += dx / dist * step; H.y += dy / dist * step; }
+}
+
 function heroAttack() {
   if (S && S.jailUntil && S.jailUntil > Date.now()) {
     R.moveTo = null;
@@ -439,6 +452,7 @@ function heroAttack() {
   const targets = list.filter(e => e !== t && Math.hypot(e.x - c.x, e.y - c.y) < (a.targets > 1 ? splash : 0)).slice(0, a.targets - 1);
   targets.unshift(t);
   for (const e of targets) { heroHit(a, e); }
+  lungeHeroToward(t);
   skillFx(H, t, a);
   H.face = t.x >= H.x ? 1 : -1; H.dir = dirOf(t.x - H.x, t.y - H.y); H.act = 'at'; H.actT = 0;
   if (a.id) skillSfx(a.id); else npcSfx(W.hero[S.fac] && W.hero[S.fac].anim, 'at', 0.4);
