@@ -3,12 +3,16 @@
   'use strict';
   if (window.VLI_LONG_CHIEN_FX) return;
 
-  const VERSION = '24.15.0-long-chien';
+  const VERSION = '24.16.0-long-chien';
   const QUALITY_KEY = 'vli_cb150_pc_v247_quality';
   const SPR = {
+    cast_1073: {
+      native: { f: 'vli-pc-cai-bang-150-v247/assets/cast_1073_native.webp', n: 26, d: 1, w: 150, h: 160, ax: 75, ay: 99, ms: 35, renderScale: 1 },
+      fit: { f: 'vli-pc-cai-bang-150-v247/assets/cast_1073_fit.webp', n: 26, d: 1, w: 105, h: 112, ax: 52.5, ay: 69.3, ms: 35, renderScale: 1 }
+    },
     fly_335: {
-      native: { f: 'vli-pc-cai-bang-150-v247/assets/fly_335_native.webp', n: 1, d: 16, w: 200, h: 200, ax: 100, ay: 108, ms: 55, renderScale: .8 },
-      fit: { f: 'vli-pc-cai-bang-150-v247/assets/fly_335_fit.webp', n: 1, d: 16, w: 140, h: 140, ax: 70, ay: 75.6, ms: 55, renderScale: .8 }
+      native: { f: 'vli-pc-cai-bang-150-v247/assets/fly_335_native.webp', n: 1, d: 16, w: 200, h: 200, ax: 100, ay: 108, ms: 55, renderScale: 1 },
+      fit: { f: 'vli-pc-cai-bang-150-v247/assets/fly_335_fit.webp', n: 1, d: 16, w: 140, h: 140, ax: 70, ay: 75.6, ms: 55, renderScale: 1 }
     }
   };
   let quality = 'fit';
@@ -57,7 +61,7 @@
     events.push({
       k: 'mis', s: sprite, x1: x, y1: y, x2: tx, y2: ty, t: -delay,
       life: Math.max(.21, Math.min(.8, Math.hypot(tx - x, ty - y) / speed)),
-      dir: 12, rotation: -Math.PI / 2, hit, __longChienFx: true
+      dir: 12, rotation: -Math.PI / 2, flipX: true, hit, __longChienFx: true
     });
   }
 
@@ -68,7 +72,8 @@
     const phiLong = fx && fx.m[(fx.f[357] || {}).c || fx.s[357]];
     const hit = phiLong && phiLong.hit;
     const tx = Number(to.x), groundY = Number(to.y);
-    // Impact stays on the monster; the 0.8-size side-view dragon head rises.
+    // The light ring and full-size mirrored head share the target ground point.
+    boom(events, spec('cast_1073'), tx, groundY, 0);
     if (hit) boom(events, hit, tx, groundY - 14, 0);
     missile(events, fly, tx, groundY, tx, groundY - 160, 0, 300);
 
@@ -127,7 +132,7 @@
         assetsTotal: Object.keys(SPR).length, phiLongCasts, procEffects, errors,
         mappedSkill: {
           parent: { h5: 357, name: 'Phi Long Tai Thien', preservedNativeProjectiles: 4 },
-          proc: { name: 'Long Chien Vu Da', visualSource: 'H5 768 / PC 1073 Thoi Thang Luc Long', collisionSprite: 'Phi Long Tai Thien / m166_hit', headDirection: 'ground-to-sky', headScale: .8, headView: 'side-rotated-up', headRotation: -90, spriteDirection: 12, castEffect: false }
+          proc: { name: 'Long Chien Vu Da', visualSource: 'H5 768 / PC 1073 Thoi Thang Luc Long', collisionSprite: 'Phi Long Tai Thien / m166_hit', headDirection: 'ground-to-sky', headScale: 1, headView: 'side-rotated-up', headRotation: -90, spriteDirection: 12, headFlipX: true, castEffect: true, castOrigin: 'target-ground' }
         }
       };
     },
