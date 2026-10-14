@@ -3,12 +3,12 @@
   'use strict';
   if (window.VLI_LONG_CHIEN_FX) return;
 
-  const VERSION = '24.13.0-long-chien';
+  const VERSION = '24.14.0-long-chien';
   const QUALITY_KEY = 'vli_cb150_pc_v247_quality';
   const SPR = {
     fly_335: {
-      native: { f: 'vli-pc-cai-bang-150-v247/assets/fly_335_native.webp', n: 1, d: 16, w: 200, h: 200, ax: 100, ay: 108, ms: 55, renderScale: .5 },
-      fit: { f: 'vli-pc-cai-bang-150-v247/assets/fly_335_fit.webp', n: 1, d: 16, w: 140, h: 140, ax: 70, ay: 75.6, ms: 55, renderScale: .5 }
+      native: { f: 'vli-pc-cai-bang-150-v247/assets/fly_335_native.webp', n: 1, d: 16, w: 200, h: 200, ax: 100, ay: 108, ms: 55, renderScale: .8 },
+      fit: { f: 'vli-pc-cai-bang-150-v247/assets/fly_335_fit.webp', n: 1, d: 16, w: 140, h: 140, ax: 70, ay: 75.6, ms: 55, renderScale: .8 }
     }
   };
   let quality = 'fit';
@@ -57,7 +57,7 @@
     events.push({
       k: 'mis', s: sprite, x1: x, y1: y, x2: tx, y2: ty, t: -delay,
       life: Math.max(.21, Math.min(.8, Math.hypot(tx - x, ty - y) / speed)),
-      dir: direction(tx - x, ty - y), hit, __longChienFx: true
+      dir: 12, hit, __longChienFx: true
     });
   }
 
@@ -68,7 +68,7 @@
     const phiLong = fx && fx.m[(fx.f[357] || {}).c || fx.s[357]];
     const hit = phiLong && phiLong.hit;
     const tx = Number(to.x), groundY = Number(to.y);
-    // Impact stays on the monster; only the half-size dragon head rises.
+    // Impact stays on the monster; the 0.8-size side-view dragon head rises.
     if (hit) boom(events, hit, tx, groundY - 14, 0);
     missile(events, fly, tx, groundY, tx, groundY - 160, 0, 300);
 
@@ -127,7 +127,7 @@
         assetsTotal: Object.keys(SPR).length, phiLongCasts, procEffects, errors,
         mappedSkill: {
           parent: { h5: 357, name: 'Phi Long Tai Thien', preservedNativeProjectiles: 4 },
-          proc: { name: 'Long Chien Vu Da', visualSource: 'H5 768 / PC 1073 Thoi Thang Luc Long', collisionSprite: 'Phi Long Tai Thien / m166_hit', headDirection: 'ground-to-sky', headScale: .5, castEffect: false }
+          proc: { name: 'Long Chien Vu Da', visualSource: 'H5 768 / PC 1073 Thoi Thang Luc Long', collisionSprite: 'Phi Long Tai Thien / m166_hit', headDirection: 'ground-to-sky', headScale: .8, headView: 'side', spriteDirection: 12, castEffect: false }
         }
       };
     },

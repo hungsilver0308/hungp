@@ -165,10 +165,10 @@ async function main() {
     assert.equal(missiles.length, 1, 'Duplicate native player-to-target proc');
     const missile = missiles[0];
     assert.equal(missile.hit, undefined, 'Upward head must not explode in the sky');
-    assert.equal(missile.s.renderScale, .5);
+    assert.equal(missile.s.renderScale, .8);
     assert.equal(missile.x1, target.x); assert.equal(missile.x2, target.x);
     assert.equal(missile.y1, target.y); assert.equal(missile.y2, target.y-160);
-    assert.equal(missile.dir,8);
+    assert.equal(missile.dir,12);
     assert.equal(ctx.window.R.fx.length,2);
     const groundHit=ctx.window.R.fx.find(event=>event.k==='boom');
     assert.equal(groundHit.s,hit); assert.equal(groundHit.x,target.x); assert.equal(groundHit.y,target.y-14);
@@ -176,7 +176,7 @@ async function main() {
 
     drawDetails.length=0; missile.t=0; ctx.wf(missile);
     const firstDraw=drawDetails[0];
-    assert.equal(firstDraw.coords[6],missile.s.w*1.4*.5);
+    assert.equal(firstDraw.coords[6],missile.s.w*1.4*.8);
     missile.t=missile.life/2; ctx.wf(missile);
     assert.ok(Math.abs(drawDetails[1].coords[5]-firstDraw.coords[5]+80)<1e-8);
     ctx.j = ctx.window.R;
@@ -188,11 +188,11 @@ async function main() {
   }
   ctx.window.VLI_LONG_CHIEN_FX.setQuality('native');
   ctx.window.R.fx.length=0; ctx.window.skillEventFx({x:10,y:20},{id:357},null,{x:0,y:0});
-  assert.equal(ctx.window.R.fx.find(event=>event.k==='mis').s.renderScale,.5);
+  assert.equal(ctx.window.R.fx.find(event=>event.k==='mis').s.renderScale,.8);
   assert.equal(parentCalls, 16, 'Phi Long parent renderer replaced');
   assert.equal(originalProcCalls, 0);
   ctx.window.skillEventFx({ x: 1, y: 2 }, { id: 372 });
   assert.equal(originalProcCalls, 1, 'Other skills changed');
-  console.log(`PASS: ${renders} native death renders + ${liveRenders} exact live-mount death renders, 126 PNG dimensions, static full-size ground poses from t=0 with no transition/fade, mounted AI route, 16 caster directions: half-size head rises vertically; impact stays on monster; no cast effect.`);
+  console.log(`PASS: ${renders} native death renders + ${liveRenders} exact live-mount death renders, 126 PNG dimensions, static full-size ground poses from t=0 with no transition/fade, mounted AI route, 16 caster directions: 0.8-size side-view head rises vertically; impact stays on monster; no cast effect.`);
 }
 main().catch(error => { console.error(error.message); process.exitCode = 1; });
