@@ -1,5 +1,5 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
-const root=path.resolve(__dirname,'..'),bundle=fs.readFileSync(path.join(root,'assets/game.hungp-v167.js'),'utf8');
+const root=path.resolve(__dirname,'..'),bundle=fs.readFileSync(path.join(root,'assets/game.hungp-v172.js'),'utf8');
 function fn(name,next){const start=bundle.indexOf(`function ${name}(`);return bundle.slice(start,bundle.indexOf(`function ${next}(`,start));}
 const skill={id:357,nMis:4,form:0,L:20,parts:{fire:400},strikes:1};
 const target={x:340,y:200,hp:100000},H={x:100,y:200};
@@ -16,10 +16,12 @@ for(const [name,symbol]of Object.entries({skillFx:'vf',stepFx:'Cf',strikeTargets
 Object.assign(ctx.window,{R:runtime,H,JFX:ctx.B,queueSkillHit:ctx.Yc,snapshotCombatAttack:ctx.Kc,snapshotCombatOffense:ctx.qc,
  img(src){warmed.push(src);return src.includes('A31B9F04')?nativeImage:{complete:true,naturalWidth:100};},
  setInterval(){throw Error('not installed');}});
+assert.ok(bundle.includes('sf=1.4,cf=Infinity,'));
+assert.equal(/j\.fx\.length(?:<=|>=|<|>)\d+/.test(bundle),false,'No fixed effect-count budgets remain');
 // Reproduce v170: native renderer suppresses missiles once the FX budget is full.
 runtime.fx=Array.from({length:91},()=>({k:'ring',life:1}));ctx.vf(H,target,skill);
 assert.equal(runtime.fx.filter(f=>f.k==='mis').length,0);
-runtime.fx=[];
+runtime.fx=[];ctx.cf=Infinity;
 vm.runInContext(fs.readFileSync(path.join(root,'js/phi-long-return.js'),'utf8'),ctx);
 assert.equal(ctx.window.VLI_PHI_LONG_RETURN.status().installed,true);
 assert.ok(warmed.includes('dragon.webp'));assert.ok(warmed.includes('hit.webp'));
@@ -46,12 +48,12 @@ runtime.hitClock=0;runtime.fx=[];target.hp=100000;ctx.Zc(skill,[target],target);
 target.dead=false;runtime.quiet=true;runtime.hitClock=0;runtime.fx=[];ctx.Zc(skill,[target],target);assert.equal(runtime.fx.length,0);ctx.Xc(10);assert.equal(target.hp,99200);
 assert.equal(skill.parts.fire,400);runtime.quiet=false;
 // Essential dragons must survive the native budget cap and image-loading fallback.
-for(const count of [90,91,150,300]){
+for(const count of [90,91,150,300,3000]){
  runtime.fx=Array.from({length:count},()=>({k:'ring',life:1}));ctx.vf(H,target,skill);
  assert.equal(runtime.fx.filter(f=>f.k==='mis').length,4,`FX load ${count}`);
  const dragon=runtime.fx.find(f=>f.k==='mis');assert.ok(ctx.Cf(dragon,routes[0].finalHit+.01));assert.equal(dragon.k,'boom','Large dt must complete every leg');
 }
-assert.equal(ctx.window.VLI_PHI_LONG_RETURN.status().capRecoveries,3);
+assert.equal(ctx.window.VLI_PHI_LONG_RETURN.status().capRecoveries,0);
 Object.assign(nativeImage,{complete:true,naturalWidth:1485,naturalHeight:2624});
 runtime.fx=[];ctx.vf(H,target,skill);
 assert.equal(runtime.fx[0].s.f,'fx/phi-long/A31B9F04_native.webp');
@@ -61,4 +63,4 @@ assert.equal(ctx.B.m[166].fly.f,'dragon.webp','Other skills using missile 166 ar
 assert.equal(ctx.ec(1,500,0,432),.6);
 const normal={k:'boom',t:0,life:.5};assert.equal(ctx.Cf(normal,.6),false);
 for(let angle=0;angle<16;angle++){const to={x:H.x+Math.cos(angle*Math.PI/8)*250,y:H.y+Math.sin(angle*Math.PI/8)*250};for(const r of ctx.window.VLI_PHI_LONG_RETURN.plan(H,to,skill)){assert.ok(Number.isFinite(r.finalHit));assert.ok(r.finalHit>r.incoming);}}
-console.log('PASS: reproduced native FX cap; four dragons survive 90/91/150/300 events, single-object flight across three legs, eight timed hits, preload fallback/native atlas, dead-target/quiet guards, 16 directions.');
+console.log('PASS: reproduced native FX cap; four dragons survive 90/91/150/300/3000 events without a global effect cap, single-object flight across three legs, eight timed hits, preload fallback/native atlas, dead-target/quiet guards, 16 directions.');

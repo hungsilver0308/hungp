@@ -7,7 +7,7 @@ function img(src) { if (!src) return null; let i = IMG[src]; if (!i) { i = new I
 function addText(x, y, t, color, size = 12) { const max = S.lowFx ? 20 : 60; if (R.quiet || R.txt.length > max) return; R.txt.push({ x, y, t, color, size, life: S.lowFx ? 0.6 : 0.9 }); }
 function burst(x, y, color) { if (R.quiet) return; R.fx.push({ k: 'ring', x, y, color, life: 0.45, max: 0.45 }); }
 function addSparks(x, y, color = '#ffd700', count = 8, spd = 140) {
-  if ((typeof S !== 'undefined' && S && S.lowFx) || R.quiet || R.fx.length > 80) return;
+  if ((typeof S !== 'undefined' && S && S.lowFx) || R.quiet) return;
   for (let i = 0; i < count; i++) {
     const ang = Math.random() * Math.PI * 2;
     const s = spd * (0.5 + Math.random() * 0.9);
@@ -24,13 +24,13 @@ function addSparks(x, y, color = '#ffd700', count = 8, spd = 140) {
   }
 }
 function fxLine(a, b, atk) {
-  if (R.quiet || R.fx.length > 80) return;
+  if (R.quiet) return;
   let el = 'phys', v = 0; for (const e in atk.parts) if (atk.parts[e] > v) { v = atk.parts[e]; el = e; }
   R.fx.push({ k: 'line', x1: a.x, y1: a.y - 20, x2: b.x, y2: b.y - 14, color: ELEM_COL[el], life: 0.18, max: 0.18 });
 }
 /* ---------- hieu ung chieu goc (Missles.txt -> tools/extract_fx.py -> fx.js): dan bay theo huong + no tai muc tieu ----------
    chieu can chien: phat hoat anh tai muc tieu; thieu hinh thi ve tia nhu cu */
-const JFX = window.JFX || { m: {}, s: {}, c: {}, f: {} }, FX_SCALE = 1.4, FX_MAX = 90;
+const JFX = window.JFX || { m: {}, s: {}, c: {}, f: {} }, FX_SCALE = 1.4, FX_MAX = Infinity;
 const dir16 = (vx, vy) => (((Math.round(Math.atan2(-vx, vy) / (Math.PI / 8)) % 16) + 16) % 16);
 const animDur = s => s ? Math.min(3.2, (s.n || 1) * (s.ms || 60) / 1000) : 0.5;
 let lastCastT = 0;

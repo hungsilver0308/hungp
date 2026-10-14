@@ -3,7 +3,7 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const bundle = fs.readFileSync(path.join(root, 'assets/game.hungp-v167.js'), 'utf8');
+const bundle = fs.readFileSync(path.join(root, 'assets/game.hungp-v172.js'), 'utf8');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'js/horse-death-assets.json')));
 function fn(name, next) {
   return bundle.slice(bundle.indexOf(`function ${name}(`), bundle.indexOf(`function ${next}(`, bundle.indexOf(`function ${name}(`)));
