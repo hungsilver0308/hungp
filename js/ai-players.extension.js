@@ -321,7 +321,7 @@
       let drawn=0,old=j.jx,oldP=j.P;
       const jxAction=ai.act==="at"&&!ai.attack.useAR&&ai.jx?.asc?.mg?"mg":ai.act;
       if(ai.jx&&ai.jx.asc?.[jxAction]&&typeof xm==="function"){
-        try{j.jx=ai.jx;j.P={...ai.P,main:ai.attack};drawn=xm(ai.act,ai.dir,ai.actT,ai.x,ai.y,Jd,ai.dead?.5:1,ai.animKey,!!ai.mounted,j.clock||0,ai.dir)}catch{}
+        try{j.jx=ai.jx;j.P={...ai.P,main:ai.attack};drawn=xm(ai.act,ai.dir,ai.actT,ai.x,ai.y,Jd,1,ai.animKey,!!ai.mounted,j.clock||0,ai.dir)}catch{}
         finally{j.jx=old;j.P=oldP;}
       }
       if(ai.dead&&ai.mounted){
@@ -330,11 +330,11 @@
           if(typeof xm==="function")drawn=xm("die",ai.dir,ai.actT,ai.x,ai.y,Jd,1,ai.animKey,true,ai.actT,ai.dir,true);
         }catch{}
         finally{j.jx=old;j.P=oldP;}
-        const deathFrame=typeof Xf==="function"?Xf(ai.animKey,"die",ai.dir,ai.actT,ai.x,ai.y,Jd*ai.scale,.55):0;
+        const deathFrame=typeof Xf==="function"?Xf(ai.animKey,"die",ai.dir,ai.actT,ai.x,ai.y,Jd*ai.scale,1):0;
         if(deathFrame)drawn=deathFrame;
       }
-      if(!drawn&&typeof Ed==="function")drawn=Ed(ctx,ai.x,ai.y,ai.act,ai.dir,ai.actT,Jd*ai.scale,ai.dead?.5:1,ai.avatar);
-      if(!drawn&&typeof Xf==="function")drawn=Xf(ai.animKey,ai.act,ai.dir,ai.actT,ai.x,ai.y,Jd*ai.scale,ai.dead?.5:1);
+      if(!drawn&&typeof Ed==="function")drawn=Ed(ctx,ai.x,ai.y,ai.act,ai.dir,ai.actT,Jd*ai.scale,1,ai.avatar);
+      if(!drawn&&typeof Xf==="function")drawn=Xf(ai.animKey,ai.act,ai.dir,ai.actT,ai.x,ai.y,Jd*ai.scale,1);
       ctx.restore();
       const playerJx=j.jx;let nameY;
       try{j.jx=ai.jx;nameY=Qf(ai.animKey,Jd,drawn,50)+(ai.y-N.y)}finally{j.jx=playerJx}

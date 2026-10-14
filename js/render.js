@@ -445,7 +445,6 @@ if (typeof window !== 'undefined') {
 function drawHorseDeathPose(c, x, y, dir, act, actT, drawLayer) {
   if (act !== 'die') { drawLayer(); return; }
   const progress = clamp((actT || 0) / 0.55, 0, 1);
-  const corpseAlpha = clamp(1 - Math.max(0, (actT || 0) - 0.55) / 4, 0.35, 1);
   const turn = dir === 2 || dir === 3 || dir === 4 ? 1 : -1;
   c.save();
   c.translate(x, y);
@@ -453,7 +452,6 @@ function drawHorseDeathPose(c, x, y, dir, act, actT, drawLayer) {
   const scale = 1 - 0.12 * progress;
   c.scale(scale, scale);
   c.translate(-x, -y);
-  c.globalAlpha *= corpseAlpha;
   drawLayer();
   c.restore();
 }
@@ -712,10 +710,10 @@ function draw(dt) {
         // die của nhân vật; phần ngựa tự ngã bằng các frame ngựa hiện có.
         if (R.deadT > 0) {
           if (typeof drawHeroAnim === 'function') {
-            drawn = drawHeroAnim(H.animKey, 'die', H.dir || 0, H.actT || 0, H.x, H.y, HERO_SCALE, 0.55);
+            drawn = drawHeroAnim(H.animKey, 'die', H.dir || 0, H.actT || 0, H.x, H.y, HERO_SCALE, 1);
           }
           if (!drawn && typeof drawAnim === 'function') {
-            drawn = drawAnim(H.animKey, 'die', H.dir || 0, H.actT || 0, H.x, H.y, HERO_SCALE, 0.55);
+            drawn = drawAnim(H.animKey, 'die', H.dir || 0, H.actT || 0, H.x, H.y, HERO_SCALE, 1);
           }
         } else {
         // 1. Vẽ thân kỵ mã ngồi trên yên ngựa (Rider Body)
@@ -728,7 +726,7 @@ function draw(dt) {
         } else {
           // Dự phòng nếu rider_body sprite chưa kịp nạp: dùng drawHeroAnim seated
           if (typeof drawHeroAnim === 'function') {
-            const jh = drawHeroAnim(H.animKey, H.act || 'st', H.dir || 0, H.actT || 0, H.x, H.y - 18 + mountBob, HERO_SCALE * 0.9, R.deadT > 0 ? 0.45 : 1);
+            const jh = drawHeroAnim(H.animKey, H.act || 'st', H.dir || 0, H.actT || 0, H.x, H.y - 18 + mountBob, HERO_SCALE * 0.9, 1);
             if (jh > 0) drawn = jh;
           }
         }
@@ -743,13 +741,13 @@ function draw(dt) {
         // --- KHI ĐI BỘ (ON FOOT) ---
         // 1. Hoạt ảnh nhân vật môn phái chuẩn JX (đầy đủ màu trang bị & hào quang ngũ hành qua tintedFrame)
         if (typeof drawHeroAnim === 'function') {
-          const jh = drawHeroAnim(H.animKey, H.act || 'st', H.dir || 0, H.actT || 0, H.x, H.y, HERO_SCALE, R.deadT > 0 ? 0.45 : 1);
+          const jh = drawHeroAnim(H.animKey, H.act || 'st', H.dir || 0, H.actT || 0, H.x, H.y, HERO_SCALE, 1);
           if (jh > 0) drawn = jh;
         }
         // 2. Dự phòng Paperdoll nếu drawHeroAnim không khả dụng
         if (!drawn && typeof drawDoll === 'function') {
           const dollScale = (typeof HERO_DOLL_SCALE !== 'undefined') ? HERO_DOLL_SCALE : (1 / 0.6);
-          const dollH = drawDoll(c, H.x, heroY, H.act || 'st', H.dir || 0, H.actT || 0, dollScale, R.deadT > 0 ? 0.45 : 1, S);
+          const dollH = drawDoll(c, H.x, heroY, H.act || 'st', H.dir || 0, H.actT || 0, dollScale, 1, S);
           if (dollH > 0) drawn = dollH;
         }
         // 3. Dự phòng drawAnim
