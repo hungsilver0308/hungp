@@ -3,7 +3,7 @@
   'use strict';
   if (window.VLI_LONG_CHIEN_FX) return;
 
-  const VERSION = '24.14.0-long-chien';
+  const VERSION = '24.15.0-long-chien';
   const QUALITY_KEY = 'vli_cb150_pc_v247_quality';
   const SPR = {
     fly_335: {
@@ -57,7 +57,7 @@
     events.push({
       k: 'mis', s: sprite, x1: x, y1: y, x2: tx, y2: ty, t: -delay,
       life: Math.max(.21, Math.min(.8, Math.hypot(tx - x, ty - y) / speed)),
-      dir: 12, hit, __longChienFx: true
+      dir: 12, rotation: -Math.PI / 2, hit, __longChienFx: true
     });
   }
 
@@ -127,7 +127,7 @@
         assetsTotal: Object.keys(SPR).length, phiLongCasts, procEffects, errors,
         mappedSkill: {
           parent: { h5: 357, name: 'Phi Long Tai Thien', preservedNativeProjectiles: 4 },
-          proc: { name: 'Long Chien Vu Da', visualSource: 'H5 768 / PC 1073 Thoi Thang Luc Long', collisionSprite: 'Phi Long Tai Thien / m166_hit', headDirection: 'ground-to-sky', headScale: .8, headView: 'side', spriteDirection: 12, castEffect: false }
+          proc: { name: 'Long Chien Vu Da', visualSource: 'H5 768 / PC 1073 Thoi Thang Luc Long', collisionSprite: 'Phi Long Tai Thien / m166_hit', headDirection: 'ground-to-sky', headScale: .8, headView: 'side-rotated-up', headRotation: -90, spriteDirection: 12, castEffect: false }
         }
       };
     },

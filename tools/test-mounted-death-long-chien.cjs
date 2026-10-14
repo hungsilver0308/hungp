@@ -3,7 +3,7 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const bundle = fs.readFileSync(path.join(root, 'assets/game.hungp-v162.js'), 'utf8');
+const bundle = fs.readFileSync(path.join(root, 'assets/game.hungp-v166.js'), 'utf8');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'js/horse-death-assets.json')));
 function fn(name, next) {
   return bundle.slice(bundle.indexOf(`function ${name}(`), bundle.indexOf(`function ${next}(`, bundle.indexOf(`function ${name}(`)));
@@ -12,6 +12,7 @@ async function main() {
   const draw = [];
   const drawDetails = [];
   const rotations = [];
+  const translations = [];
   const images = new Map();
   const ctx = { window: {}, location: { origin: 'https://hungp.pages.dev' }, console };
   let pos = bundle.indexOf('window.JXLOOK=');
@@ -26,7 +27,7 @@ async function main() {
     fetch: async () => ({ ok: true, json: async () => manifest }),
     nf: image => image.complete && image.naturalWidth > 0,
     z: getImage, Yf: () => .8, xf: sprite => Math.min(3.2, sprite.n * sprite.ms / 1000), u: (n, a, b) => Math.max(a, Math.min(b, n)),
-    R: { globalAlpha: 1, drawImage(image, ...coords) { draw.push(image.url); drawDetails.push({url:image.url,coords,alpha:this.globalAlpha}); }, save() {}, restore() {}, translate() {}, rotate(angle) { assert.ok(Number.isFinite(angle)); rotations.push(angle); }, scale() { throw Error('Mounted death must not shrink'); }, beginPath() {}, ellipse() {}, fill() {} },
+    R: { globalAlpha: 1, drawImage(image, ...coords) { draw.push(image.url); drawDetails.push({url:image.url,coords,alpha:this.globalAlpha}); }, save() {}, restore() {}, translate(x,y) { translations.push([x,y]); }, rotate(angle) { assert.ok(Number.isFinite(angle)); rotations.push(angle); }, scale() { throw Error('Mounted death must not shrink'); }, beginPath() {}, ellipse() {}, fill() {} },
     HQlayer: () => { throw Error('Live horse overlay used during death'); },
     setTimeout() {},
   });
@@ -169,16 +170,19 @@ async function main() {
     assert.equal(missile.x1, target.x); assert.equal(missile.x2, target.x);
     assert.equal(missile.y1, target.y); assert.equal(missile.y2, target.y-160);
     assert.equal(missile.dir,12);
+    assert.equal(missile.rotation,-Math.PI/2);
     assert.equal(ctx.window.R.fx.length,2);
     const groundHit=ctx.window.R.fx.find(event=>event.k==='boom');
     assert.equal(groundHit.s,hit); assert.equal(groundHit.x,target.x); assert.equal(groundHit.y,target.y-14);
     assert.ok(!ctx.window.R.fx.some(event=>event.s.f.includes('cast_1073')));
 
-    drawDetails.length=0; missile.t=0; ctx.wf(missile);
+    drawDetails.length=0; translations.length=0; missile.t=0; ctx.wf(missile);
     const firstDraw=drawDetails[0];
     assert.equal(firstDraw.coords[6],missile.s.w*1.4*.8);
     missile.t=missile.life/2; ctx.wf(missile);
-    assert.ok(Math.abs(drawDetails[1].coords[5]-firstDraw.coords[5]+80)<1e-8);
+    assert.ok(Math.abs(translations[1][1]-translations[0][1]+80)<1e-8);
+    assert.equal(rotations.at(-1),-Math.PI/2);
+    assert.equal(firstDraw.coords[1],12*missile.s.h);
     ctx.j = ctx.window.R;
     vm.runInNewContext(fn('Cf', 'wf'), ctx);
     missile.t = 0;
@@ -193,6 +197,6 @@ async function main() {
   assert.equal(originalProcCalls, 0);
   ctx.window.skillEventFx({ x: 1, y: 2 }, { id: 372 });
   assert.equal(originalProcCalls, 1, 'Other skills changed');
-  console.log(`PASS: ${renders} native death renders + ${liveRenders} exact live-mount death renders, 126 PNG dimensions, static full-size ground poses from t=0 with no transition/fade, mounted AI route, 16 caster directions: 0.8-size side-view head rises vertically; impact stays on monster; no cast effect.`);
+  console.log(`PASS: ${renders} native death renders + ${liveRenders} exact live-mount death renders, 126 PNG dimensions, static full-size ground poses from t=0 with no transition/fade, mounted AI route, 16 caster directions: same 0.8-size side-view sprite rotated 90 degrees upward; impact stays on monster; no cast effect.`);
 }
 main().catch(error => { console.error(error.message); process.exitCode = 1; });
