@@ -1,12 +1,13 @@
-/* Kháng Long Hữu Hối: 18 Phi Long atlas dragons pierce through in a 180-degree forward fan. */
+/* Kháng Long Hữu Hối: 18 Phi Long atlas dragons pierce through in a forward fan. */
 (function () {
   'use strict';
   if (window.VLI_KHANG_LONG_PIERCE) return;
 
-  const VERSION = '24.24.0-khang-long-fan-144-half-speed';
+  const VERSION = '24.25.0-khang-long-fan-160-forward-spawn';
   const SKILL_ID = 128;
   const DRAGON_COUNT = 18;
-  const FAN_DEGREES = 144;
+  const FAN_DEGREES = 160;
+  const SPAWN_FORWARD = 36;
   const SPEED_MULTIPLIER = .5;
   const RAY_HALF_WIDTH = 28;
   const MAX_RANGE = 650;
@@ -54,16 +55,19 @@
 
   function geometry(primary, enemies, skill) {
     const hero = window.H;
-    const sx = Number(hero && hero.x);
-    const sy = Number(hero && hero.y) - 20;
+    const hx = Number(hero && hero.x);
+    const hy = Number(hero && hero.y) - 20;
     const tx = Number(primary && primary.x);
     const ty = Number(primary && primary.y) - 14;
-    if (![sx, sy, tx, ty].every(Number.isFinite)) return null;
+    if (![hx, hy, tx, ty].every(Number.isFinite)) return null;
 
+    // Aim toward the selected target and move the spawn point forward.
+    const facingAngle = Math.atan2(ty - hy, tx - hx);
+    const sx = hx + Math.cos(facingAngle) * SPAWN_FORWARD;
+    const sy = hy + Math.sin(facingAngle) * SPAWN_FORWARD;
     const dx = tx - sx, dy = ty - sy;
     const distance = Math.hypot(dx, dy);
     if (distance < 1) return null;
-    // The selected target defines where the character is facing for this cast.
     const centerAngle = Math.atan2(dy, dx);
     const range = Math.min(MAX_RANGE, Math.max(220, Number(skill && skill.rad) || 448, distance + 160));
     const hits = new Map();
@@ -179,7 +183,7 @@
   const api = window.VLI_KHANG_LONG_PIERCE = {
     version: VERSION,
     status: () => ({
-      version: VERSION, installed, skillId: SKILL_ID, dragons: DRAGON_COUNT, fanDegrees: FAN_DEGREES,
+      version: VERSION, installed, skillId: SKILL_ID, dragons: DRAGON_COUNT, fanDegrees: FAN_DEGREES, spawnForward: SPAWN_FORWARD,
       atlasReady: !!getAtlas(), atlas: DRAGON.f,
       casts, enemiesHit
     })
