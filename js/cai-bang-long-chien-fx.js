@@ -3,7 +3,7 @@
   'use strict';
   if (window.VLI_LONG_CHIEN_FX) return;
 
-  const VERSION = '24.11.0-long-chien';
+  const VERSION = '24.12.0-long-chien';
   const QUALITY_KEY = 'vli_cb150_pc_v247_quality';
   const SPR = {
     cast_1073: {
@@ -57,11 +57,11 @@
     events.push({ k: 'boom', s: sprite, x, y, t: -(delay || 0), life: duration(sprite), dir: 0, __longChienFx: true });
   }
 
-  function missile(events, sprite, x, y, tx, ty, delay, speed) {
+  function missile(events, sprite, x, y, tx, ty, delay, speed, hit) {
     events.push({
       k: 'mis', s: sprite, x1: x, y1: y, x2: tx, y2: ty, t: -delay,
       life: Math.max(.21, Math.min(.8, Math.hypot(tx - x, ty - y) / speed)),
-      dir: direction(tx - x, ty - y), __longChienFx: true
+      dir: direction(tx - x, ty - y), hit, __longChienFx: true
     });
   }
 
@@ -69,6 +69,9 @@
     const events = [];
     const cast = spec('cast_1073');
     const fly = spec('fly_335');
+    const fx = window.JFX;
+    const phiLong = fx && fx.m[(fx.f[357] || {}).c || fx.s[357]];
+    const hit = phiLong && phiLong.hit;
     const x = Number(from.x), y = Number(from.y) - 20;
     const tx = Number(to.x), ty = Number(to.y) - 14;
     const dx = tx - x, dy = ty - y;
@@ -77,7 +80,7 @@
     // The dragon head enters from beyond the target and flies back into it.
     const startX = tx + (dx / length) * 112;
     const startY = ty + (dy / length) * 112;
-    missile(events, fly, startX, startY, tx, ty, .08, 360);
+    missile(events, fly, startX, startY, tx, ty, .08, 360, hit);
     return events;
   }
 
@@ -103,13 +106,13 @@
     // chance check. Add Long Chien as an independent effect without replacing
     // or consuming Phi Long Tai Thien's four native dragon projectiles.
     window.skillEventFx = function (target, skill) {
-      const result = originalSkillEventFx.apply(this, arguments);
-      if (!enabled || Number(skill && skill.id) !== 357 || !ready()) return result;
+      if (!enabled || Number(skill && skill.id) !== 357 || !ready()) return originalSkillEventFx.apply(this, arguments);
       const runtime = window.R;
       const events = runtime && Array.isArray(runtime.fx) && !runtime.quiet ? runtime.fx : null;
-      const cast = lastPhiLongCast;
-      if (!events || !cast || Date.now() - cast.at > 2500 ||
-          !Number.isFinite(Number(target && target.x)) || !Number.isFinite(Number(target && target.y))) return result;
+      const cast = arguments[3] || (lastPhiLongCast && Date.now() - lastPhiLongCast.at <= 2500 ? lastPhiLongCast : window.H);
+      if (!events || !cast ||
+          !Number.isFinite(Number(target && target.x)) || !Number.isFinite(Number(target && target.y))) return originalSkillEventFx.apply(this, arguments);
+      if (arguments[2] && typeof window.addText === 'function') window.addText(target.x, target.y - (target.r || 0) - 26, arguments[2], '#ffd76a', 11);
       try {
         events.push(...longChien(cast, target));
         procEffects += 1;
@@ -117,7 +120,6 @@
         errors += 1;
         console.warn('[VLI Long Chien FX] Proc effect failed:', error);
       }
-      return result;
     };
     installed = true;
     console.info('[VLI Long Chien FX] Phi Long Tai Thien dragons preserved; Long Chien Vu Da added on stage-two proc.');
@@ -134,7 +136,7 @@
         assetsTotal: Object.keys(SPR).length, phiLongCasts, procEffects, errors,
         mappedSkill: {
           parent: { h5: 357, name: 'Phi Long Tai Thien', preservedNativeProjectiles: 4 },
-          proc: { name: 'Long Chien Vu Da', visualSource: 'H5 768 / PC 1073 Thoi Thang Luc Long', collisionSprite: null, headDirection: 'outside-to-target' }
+          proc: { name: 'Long Chien Vu Da', visualSource: 'H5 768 / PC 1073 Thoi Thang Luc Long', collisionSprite: 'Phi Long Tai Thien / m166_hit', headDirection: 'outside-to-target' }
         }
       };
     },

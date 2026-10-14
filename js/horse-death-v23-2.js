@@ -11,6 +11,36 @@
   let attempts = 0;
   let missingRows = [];
 
+  function resolveRow(config, horse) {
+    if (!merged || !config) return null;
+    // Item kind is not a sprite ID. Match horseNNN.spr, then the rendered
+    // sheet when no item sprite is available (AI and randomized mounts).
+    const itemId = String(horse && horse.spr || '').match(/horse(\d+)\.spr/i);
+    const states = ((window.JXLOOK.tabs[config.sx] || {}).马中 || {})[config.rows.horse] || {};
+    const sheetId = Object.values(states).map(ref => String(ref).match(/ma_hb_(\d+)_/)).find(Boolean);
+    const kind = Number(itemId ? itemId[1] : sheetId ? sheetId[1] : 34);
+    const entry = data.rows[kind] || data.rows[34];
+    return entry && entry.row;
+  }
+
+  function preloadFor(config, horse) {
+    if (!merged || typeof window.img !== 'function') return;
+    const selected = resolveRow(config, horse);
+    for (const entry of Object.values(data.rows)) {
+      if (entry.row !== selected && entry.row !== data.rows[34].row) continue;
+      for (const sheet of Object.values(entry.layers)) window.img(`${location.origin}/${sheet.path}`);
+    }
+  }
+
+  function renderRow(config, horse) {
+    const row = resolveRow(config, horse);
+    preloadFor(config, horse);
+    if (row == null || typeof window.imageReady !== 'function') return row;
+    const entry = Object.values(data.rows).find(entry => entry.row === row);
+    const loaded = entry && Object.values(entry.layers).every(sheet => window.imageReady(window.img(`${location.origin}/${sheet.path}`)));
+    return loaded ? row : data.rows[34].row;
+  }
+
   function mergeSheets() {
     const jxl = window.JXLOOK;
     if (!data || !jxl || !jxl.sheets || !jxl.tabs) return false;
@@ -43,6 +73,7 @@
 
     window.VLI_HORSE_DEATH_ROWS = deathRows;
     merged = true;
+    preloadFor(window.R && window.R.jx, window.S && window.S.eq && window.S.eq.horse);
     return true;
   }
 
@@ -62,11 +93,14 @@
     .catch((error) => console.error('[VLI horse death] Could not load sprite index:', error));
 
   window[READY_KEY] = {
-    version: '23.5.0',
+    version: '23.6.0',
+    resolveRow,
+    renderRow,
+    preloadFor,
     status() {
       const entries = data ? Object.values(data.rows) : [];
       return {
-        version: '23.5.0',
+        version: '23.6.0',
         merged,
         horseKinds: entries.length,
         mountedDeathSheets: entries.reduce((count, entry) => count + Object.keys(entry.layers).length, 0),
