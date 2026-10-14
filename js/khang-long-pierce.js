@@ -3,10 +3,11 @@
   'use strict';
   if (window.VLI_KHANG_LONG_PIERCE) return;
 
-  const VERSION = '24.22.0-khang-long-fan-18';
+  const VERSION = '24.23.0-khang-long-fan-150-slower';
   const SKILL_ID = 128;
   const DRAGON_COUNT = 18;
-  const FAN_DEGREES = 180;
+  const FAN_DEGREES = 150;
+  const SPEED_MULTIPLIER = .75;
   const RAY_HALF_WIDTH = 28;
   const MAX_RANGE = 650;
   const DRAGON = {
@@ -34,6 +35,21 @@
 
   function dir(dx, dy) {
     return (Math.round(Math.atan2(-dx, dy) / (Math.PI / 8)) % 16 + 16) % 16;
+  }
+
+  function originalMissileSpeed(skill) {
+    const fx = window.JFX;
+    const meta = fx && fx.m && fx.m[(fx.f[skill.id] || {}).c || fx.s[skill.id]];
+    return Math.max(1, Number(meta && meta.spd) || 520);
+  }
+
+  function slowedFlightTime(dx, dy, skill) {
+    const speed = originalMissileSpeed(skill);
+    const nativeTime = typeof window.skillMissileTravel === 'function'
+      ? Number(window.skillMissileTravel(SKILL_ID, dx, dy, speed))
+      : Math.hypot(dx, dy) / speed;
+    const fallback = Math.hypot(dx, dy) / speed;
+    return Math.max(.02, (nativeTime > 0 ? nativeTime : fallback) / SPEED_MULTIPLIER);
   }
 
   function geometry(primary, enemies, skill) {
@@ -97,12 +113,10 @@
 
     const shape = geometry(target, runtime.enemies || [], skill);
     if (!shape) return result;
-    const speed = Math.max(180, Number(skill && skill.spd) || 520);
-    const life = Math.max(.08, Math.min(.9, shape.range / speed));
-
     for (const ray of shape.rays) {
       const x2 = shape.sx + ray.ux * shape.range;
       const y2 = shape.sy + ray.uy * shape.range;
+      const life = Math.min(1.2, slowedFlightTime(x2 - shape.sx, y2 - shape.sy, skill));
       runtime.fx.push({
         ...template,
         k: 'mis', s: dragon,
@@ -126,7 +140,7 @@
     attack.strikes = 1;
     const offense = window.snapshotCombatOffense();
     for (const item of shape.line) {
-      const delay = Math.max(.02, Math.min(.9, item.along / Math.max(180, Number(skill.spd) || 520)));
+      const delay = Math.min(1.2, slowedFlightTime(Math.cos(item.angle) * item.along, Math.sin(item.angle) * item.along, skill));
       window.queueSkillHit({ attack, target: item.enemy, P: offense }, delay);
     }
     enemiesHit += shape.line.length;
