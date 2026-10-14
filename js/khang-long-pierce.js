@@ -3,11 +3,11 @@
   'use strict';
   if (window.VLI_KHANG_LONG_PIERCE) return;
 
-  const VERSION = '24.23.0-khang-long-fan-150-slower';
+  const VERSION = '24.24.0-khang-long-fan-144-half-speed';
   const SKILL_ID = 128;
   const DRAGON_COUNT = 18;
-  const FAN_DEGREES = 150;
-  const SPEED_MULTIPLIER = .75;
+  const FAN_DEGREES = 144;
+  const SPEED_MULTIPLIER = .5;
   const RAY_HALF_WIDTH = 28;
   const MAX_RANGE = 650;
   const DRAGON = {
