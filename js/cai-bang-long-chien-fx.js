@@ -3,7 +3,7 @@
   'use strict';
   if (window.VLI_LONG_CHIEN_FX) return;
 
-  const VERSION = '24.19.0-long-chien-gold';
+  const VERSION = '24.20.0-long-chien-reference-gold';
   const QUALITY_KEY = 'vli_cb150_pc_v247_quality';
   const SPR = {
     cast_1073: {
@@ -69,7 +69,7 @@
     }
     ctx.putImageData(frame, 0, 0);
     const result = new Image();
-    result.src = canvas.toDataURL('image/webp', 0.96);
+    result.src = canvas.toDataURL('image/png');
     return result;
   }
 
