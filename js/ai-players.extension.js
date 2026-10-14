@@ -291,12 +291,12 @@
           aiCastSkill(ai,target);
           ai.atkT=Math.max(.25,1/Math.max(.5,ai.attack.rate||1));
         }
-      }else if(ai.wanderT<=0||Math.hypot(ai.wanderX-ai.x,ai.wanderY-ai.y)<14){
+      }else if(!attackLocked&&(ai.wanderT<=0||Math.hypot(ai.wanderX-ai.x,ai.wanderY-ai.y)<14)){
         const point=aiWalkPoint(ai.anchorX,ai.anchorY,130);
         if(point)[ai.wanderX,ai.wanderY]=point;else{ai.wanderX=ai.x;ai.wanderY=ai.y}
         ai.wanderT=aiRand(3,8);
       }
-      if(!target&&Math.hypot(ai.wanderX-ai.x,ai.wanderY-ai.y)>16){ai.dir=qf(ai.wanderX-ai.x,ai.wanderY-ai.y);on(ai,ai.wanderX,ai.wanderY,90*(ai.mounted?ai.horseSpeed:ai.walkSpeed)*dt);moving=true;}
+      if(!target&&!attackLocked&&Math.hypot(ai.wanderX-ai.x,ai.wanderY-ai.y)>16){ai.dir=qf(ai.wanderX-ai.x,ai.wanderY-ai.y);on(ai,ai.wanderX,ai.wanderY,90*(ai.mounted?ai.horseSpeed:ai.walkSpeed)*dt);moving=true;}
       sp(ai,dt,moving?"run":"st");
       if(ai.act==="at"&&ai.actT>=Math.max(.25,Yf(ai.animKey,"at")))op(ai,moving?"run":"st");
       if(ai.act!=="at"&&ai.act!=="hurt"&&ai.act!=="die")op(ai,moving?"run":"st");
