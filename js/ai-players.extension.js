@@ -239,7 +239,8 @@
     if(ai.P.res5&&!re(series,ai.P.series))damage=Math.max(1,damage-ai.P.res5);
     damage=Dc(Math.max(1,damage));
     ai.hp=Math.max(0,ai.hp-damage);
-    ai.act="hurt";ai.actT=0;
+    const hurtDuration=Math.max(.25,Yf(ai.animKey,"hurt"));
+    if(ai.act!=="hurt"||ai.actT>=hurtDuration){ai.act="hurt";ai.actT=0;}
     rf(ai.x,ai.y-28,`-${Math.round(damage)}`,"#ff8c78",10);
     if(ai.hp<=0){ai.dead=true;ai.deadT=6;op(ai,"die");}
   }
