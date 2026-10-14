@@ -442,12 +442,28 @@ if (typeof window !== 'undefined') {
   setTimeout(preloadHorseSprites, 500);
 }
 
+function drawHorseDeathPose(c, x, y, dir, act, actT, drawLayer) {
+  if (act !== 'die') { drawLayer(); return; }
+  const progress = clamp((actT || 0) / 0.55, 0, 1);
+  const corpseAlpha = clamp(1 - Math.max(0, (actT || 0) - 0.55) / 4, 0.35, 1);
+  const turn = dir === 2 || dir === 3 || dir === 4 ? 1 : -1;
+  c.save();
+  c.translate(x, y);
+  c.rotate(turn * Math.PI * 0.5 * progress);
+  const scale = 1 - 0.12 * progress;
+  c.scale(scale, scale);
+  c.translate(-x, -y);
+  c.globalAlpha *= corpseAlpha;
+  drawLayer();
+  c.restore();
+}
+
 /* Vẽ thân kỵ mã ngồi trên yên ngựa chuẩn Kingsoft JX1 PC (ma_bd_120_rd/hr & fm_bd_120_rd/hr) */
 function drawHorseRiderBody(c, x, y, dir, act, actT, isLady, bob) {
   const isMoving = act === 'run';
   const actKey = isMoving ? 'run' : 'st';
   const fps = isMoving ? 12 : 6;
-  const frameIdx = Math.floor((actT || 0) * fps) % 8;
+  const frameIdx = act === 'die' ? Math.min(7, Math.floor((actT || 0) * 14)) : Math.floor((actT || 0) * fps) % 8;
   const dirIdx = (((dir || 0) % 8) + 8) % 8;
   const sexKey = isLady ? 'lady' : 'man';
   const riderImg = img('img/horse/rider_body_' + sexKey + '_' + actKey + '.png');
@@ -468,7 +484,7 @@ function drawHorseMount(c, x, y, dir, act, actT, mountData) {
   const isMoving = act === 'run';
   const actKey = isMoving ? 'run' : 'st';
   const fps = isMoving ? 12 : 6;
-  const frameIdx = Math.floor((actT || 0) * fps) % 8;
+  const frameIdx = act === 'die' ? Math.min(7, Math.floor((actT || 0) * 14)) : Math.floor((actT || 0) * fps) % 8;
   const dirIdx = (((dir || 0) % 8) + 8) % 8;
   const bob = isMoving ? Math.sin((actT || 0) * 12) * 2.5 : Math.sin((actT || 0) * 3) * 0.8;
 
@@ -515,7 +531,7 @@ function drawHorseMount(c, x, y, dir, act, actT, mountData) {
   const dy = y - 74;
 
   if (backImg && backImg.complete && backImg.naturalWidth) {
-    c.drawImage(backImg, sx, sy, sw, sh, dx, dy, sw, sh);
+    drawHorseDeathPose(c, x, y, dir, act, actT, () => c.drawImage(backImg, sx, sy, sw, sh, dx, dy, sw, sh));
   }
 
   return bob;
@@ -527,7 +543,7 @@ function drawHorseForeground(c, x, y, dir, act, actT, mountData) {
   const isMoving = act === 'run';
   const actKey = isMoving ? 'run' : 'st';
   const fps = isMoving ? 12 : 6;
-  const frameIdx = Math.floor((actT || 0) * fps) % 8;
+  const frameIdx = act === 'die' ? Math.min(7, Math.floor((actT || 0) * 14)) : Math.floor((actT || 0) * fps) % 8;
   const dirIdx = (((dir || 0) % 8) + 8) % 8;
   const sx = frameIdx * 128;
   const sy = dirIdx * 128;
@@ -538,7 +554,7 @@ function drawHorseForeground(c, x, y, dir, act, actT, mountData) {
   // 1. Chân kỵ mã (Rider Legs gác trên bàn đạp ngựa) phủ lên che chân đứng của avatar
   const legsImg = img('img/horse/rider_legs_' + actKey + '.png');
   if (legsImg && legsImg.complete && legsImg.naturalWidth) {
-    c.drawImage(legsImg, sx, sy, sw, sh, dx, dy, sw, sh);
+    drawHorseDeathPose(c, x, y, dir, act, actT, () => c.drawImage(legsImg, sx, sy, sw, sh, dx, dy, sw, sh));
   }
 
   // 2. Lớp thân trước & đầu & yên ngựa (MA_HT + MA_HH)
@@ -547,7 +563,7 @@ function drawHorseForeground(c, x, y, dir, act, actT, mountData) {
     frontImg = img('img/horse/horse_009_front_' + actKey + '.png');
   }
   if (frontImg && frontImg.complete && frontImg.naturalWidth) {
-    c.drawImage(frontImg, sx, sy, sw, sh, dx, dy, sw, sh);
+    drawHorseDeathPose(c, x, y, dir, act, actT, () => c.drawImage(frontImg, sx, sy, sw, sh, dx, dy, sw, sh));
   }
 }
 
@@ -692,20 +708,14 @@ function draw(dt) {
       let drawn = false;
       if (S && S.mounted) {
         // --- KHI CƯỠI NGỰA (MOUNTED) ---
-        // Khi chết trên ngựa, giữ ngựa ở trạng thái đứng và vẽ animation chết
-        // của nhân vật theo bộ animation đi bộ; rider_body chỉ có st/run.
+        // Khi chết trên ngựa, rider_body không có state die nên dùng sprite
+        // die của nhân vật; phần ngựa tự ngã bằng các frame ngựa hiện có.
         if (R.deadT > 0) {
-          const mountedJx = R.jx;
-          try {
-            R.jx = null;
-            if (typeof drawHeroAnim === 'function') {
-              drawn = drawHeroAnim(H.animKey, 'die', H.dir || 0, H.actT || 0, H.x, H.y, HERO_SCALE, 0.55);
-            }
-            if (!drawn && typeof drawAnim === 'function') {
-              drawn = drawAnim(H.animKey, 'die', H.dir || 0, H.actT || 0, H.x, H.y, HERO_SCALE, 0.55);
-            }
-          } finally {
-            R.jx = mountedJx;
+          if (typeof drawHeroAnim === 'function') {
+            drawn = drawHeroAnim(H.animKey, 'die', H.dir || 0, H.actT || 0, H.x, H.y, HERO_SCALE, 0.55);
+          }
+          if (!drawn && typeof drawAnim === 'function') {
+            drawn = drawAnim(H.animKey, 'die', H.dir || 0, H.actT || 0, H.x, H.y, HERO_SCALE, 0.55);
           }
         } else {
         // 1. Vẽ thân kỵ mã ngồi trên yên ngựa (Rider Body)
@@ -727,7 +737,7 @@ function draw(dt) {
         }
         // Lớp thân trước của ngựa vẫn được vẽ khi người cưỡi ngã xuống.
         if (typeof drawHorseForeground === 'function') {
-          drawHorseForeground(c, H.x, H.y, H.dir || 0, R.deadT > 0 ? 'st' : H.act || 'st', H.actT || 0, curMountData);
+          drawHorseForeground(c, H.x, H.y, H.dir || 0, R.deadT > 0 ? 'die' : H.act || 'st', H.actT || 0, curMountData);
         }
       } else {
         // --- KHI ĐI BỘ (ON FOOT) ---

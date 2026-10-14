@@ -327,7 +327,7 @@
       if(ai.dead&&ai.mounted){
         try{
           j.jx=ai.jx;j.P={...ai.P,main:ai.attack};
-          if(typeof xm==="function")drawn=xm("st",ai.dir,ai.actT,ai.x,ai.y,Jd,1,ai.animKey,true,ai.actT,ai.dir,true);
+          if(typeof xm==="function")drawn=xm("die",ai.dir,ai.actT,ai.x,ai.y,Jd,1,ai.animKey,true,ai.actT,ai.dir,true);
         }catch{}
         finally{j.jx=old;j.P=oldP;}
         const deathFrame=typeof Xf==="function"?Xf(ai.animKey,"die",ai.dir,ai.actT,ai.x,ai.y,Jd*ai.scale,.55):0;
