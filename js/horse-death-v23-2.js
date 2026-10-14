@@ -10,37 +10,6 @@
   let merged = false;
   let attempts = 0;
   let missingRows = [];
-  const headAnchors = new WeakMap();
-
-  function groundAnchor(image, meta, direction, foot) {
-    let cached = headAnchors.get(image);
-    if (!cached) { cached = new Map(); headAnchors.set(image, cached); }
-    const key = `${direction}:${meta.join(',')}`;
-    if (cached.has(key)) return cached.get(key);
-    let px = meta[0] / 2, py = meta[1] * .25;
-    try {
-      const canvas = document.createElement('canvas');
-      canvas.width = meta[0]; canvas.height = meta[1];
-      const ctx = canvas.getContext('2d', { willReadFrequently: true });
-      ctx.drawImage(image, 0, direction * meta[1], meta[0], meta[1], 0, 0, meta[0], meta[1]);
-      const pixels = ctx.getImageData(0, 0, meta[0], meta[1]).data;
-      const dx = -Math.sin(direction * Math.PI / 4), dy = Math.cos(direction * Math.PI / 4) * .5 - .8;
-      let best = -Infinity, xSum = 0, ySum = 0, count = 0;
-      for (let y = 0; y < meta[1]; y++) for (let x = 0; x < meta[0]; x++) {
-        if (pixels[(y * meta[0] + x) * 4 + 3] < 64) continue;
-        best = Math.max(best, x * dx + y * dy);
-      }
-      for (let y = 0; y < meta[1]; y++) for (let x = 0; x < meta[0]; x++) {
-        if (pixels[(y * meta[0] + x) * 4 + 3] >= 64 && x * dx + y * dy >= best - 1.5) {
-          xSum += x + .5; ySum += y + .5; count++;
-        }
-      }
-      if (count) { px = xSum / count; py = ySum / count; }
-    } catch (_) {}
-    const anchor = { x: meta[2] - foot[0] + px, y: meta[3] - foot[1] + py };
-    cached.set(key, anchor);
-    return anchor;
-  }
 
   function renderState(config) {
     if (!config || !config.rows) return null;
@@ -132,16 +101,15 @@
     .catch((error) => console.error('[VLI horse death] Could not load sprite index:', error));
 
   window[READY_KEY] = {
-    version: '23.11.0',
+    version: '23.10.0',
     resolveRow,
-    groundAnchor,
     renderState,
     renderRow,
     preloadFor,
     status() {
       const entries = data ? Object.values(data.rows) : [];
       return {
-        version: '23.11.0',
+        version: '23.10.0',
         merged,
         horseKinds: entries.length,
         mountedDeathSheets: entries.reduce((count, entry) => count + Object.keys(entry.layers).length, 0),
@@ -149,8 +117,8 @@
         sourceKinds: data ? Object.keys(data.rows).map(Number) : [],
         missingRows: [...missingRows],
         fallbackKind: null,
-        fallback: 'static-death-heading-head-anchored-current-mount',
-        renderer: 'mounted-death branch in game.hungp-v163.js'
+        fallback: 'static-horizontal-side-view-current-mount',
+        renderer: 'mounted-death branch in game.hungp-v162.js'
       };
     }
   };
