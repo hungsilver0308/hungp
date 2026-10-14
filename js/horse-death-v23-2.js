@@ -83,6 +83,7 @@
       if (jx.asc) jx.asc.die = data.action;
       // Draw the native three horse layers here; let the normal death fallback
       // draw the rider over them for both the player and AI renderer.
+      // drawJxHero's final parameter is horseOnly (12th argument).
       args[11] = true;
       try {
         drawJxHero.apply(this, args);

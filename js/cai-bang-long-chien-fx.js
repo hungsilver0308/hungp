@@ -3,20 +3,20 @@
   'use strict';
   if (window.VLI_LONG_CHIEN_FX) return;
 
-  const VERSION = '24.7.1-long-chien';
+  const VERSION = '24.8.0-long-chien';
   const QUALITY_KEY = 'vli_cb150_pc_v247_quality';
   const SPR = {
     cast_1073: {
-      native: { f: 'vli-pc-cai-bang-150-v247/assets/cast_1073_native.webp', n: 26, d: 1, w: 150, h: 160, ax: 75, ay: 99, ms: 35 },
-      fit: { f: 'vli-pc-cai-bang-150-v247/assets/cast_1073_fit.webp', n: 26, d: 1, w: 105, h: 112, ax: 52.5, ay: 69.3, ms: 35 }
+      native: { f: 'vli-pc-cai-bang-150-v247/assets/cast_1073_native.webp', n: 26, d: 1, w: 150, h: 160, ax: 75, ay: 99, ms: 35, renderScale: .8 },
+      fit: { f: 'vli-pc-cai-bang-150-v247/assets/cast_1073_fit.webp', n: 26, d: 1, w: 105, h: 112, ax: 52.5, ay: 69.3, ms: 35, renderScale: .8 }
     },
     fly_335: {
-      native: { f: 'vli-pc-cai-bang-150-v247/assets/fly_335_native.webp', n: 1, d: 16, w: 200, h: 200, ax: 100, ay: 108, ms: 55 },
-      fit: { f: 'vli-pc-cai-bang-150-v247/assets/fly_335_fit.webp', n: 1, d: 16, w: 140, h: 140, ax: 70, ay: 75.6, ms: 55 }
+      native: { f: 'vli-pc-cai-bang-150-v247/assets/fly_335_native.webp', n: 1, d: 16, w: 200, h: 200, ax: 100, ay: 108, ms: 55, renderScale: .8 },
+      fit: { f: 'vli-pc-cai-bang-150-v247/assets/fly_335_fit.webp', n: 1, d: 16, w: 140, h: 140, ax: 70, ay: 75.6, ms: 55, renderScale: .8 }
     },
     hit_344: {
-      native: { f: 'vli-pc-cai-bang-150-v247/assets/hit_344_native.webp', n: 6, d: 1, w: 120, h: 130, ax: 56, ay: 96, ms: 100 },
-      fit: { f: 'vli-pc-cai-bang-150-v247/assets/hit_344_fit.webp', n: 6, d: 1, w: 84, h: 91, ax: 39.2, ay: 67.2, ms: 100 }
+      native: { f: 'vli-pc-cai-bang-150-v247/assets/hit_344_native.webp', n: 6, d: 1, w: 120, h: 130, ax: 56, ay: 96, ms: 100, renderScale: .8 },
+      fit: { f: 'vli-pc-cai-bang-150-v247/assets/hit_344_fit.webp', n: 6, d: 1, w: 84, h: 91, ax: 39.2, ay: 67.2, ms: 100, renderScale: .8 }
     }
   };
   let quality = 'fit';
@@ -100,13 +100,15 @@
       }
       const runtime = window.R;
       const events = runtime && Array.isArray(runtime.fx) && !runtime.quiet ? runtime.fx : null;
-      if (!events || events.length > 49) return original.apply(this, arguments);
+      if (!events) return original.apply(this, arguments);
       const start = events.length;
       const result = original.apply(this, arguments);
       try {
-        if (events !== runtime.fx || events.length === start) return result;
+        if (events !== runtime.fx) return result;
         const replacement = longChien(from, to);
-        if (start + replacement.length > 58) return result;
+        // Replace whatever the base skill emitted. If its FX queue was throttled
+        // or the target is on a dark (but valid) map tile, still enqueue the
+        // skill's own visuals instead of silently dropping the cast.
         events.splice(start, events.length - start, ...replacement);
         castsLongChien += 1;
         replacements += 1;
