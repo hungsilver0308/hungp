@@ -1,13 +1,13 @@
-/* Kháng Long Hữu Hối: 18 Phi Long atlas dragons pierce through the enemy line. */
+/* Kháng Long Hữu Hối: 18 Phi Long atlas dragons pierce through in a 180-degree forward fan. */
 (function () {
   'use strict';
   if (window.VLI_KHANG_LONG_PIERCE) return;
 
-  const VERSION = '24.21.0-khang-long-pierce-18';
+  const VERSION = '24.22.0-khang-long-fan-18';
   const SKILL_ID = 128;
   const DRAGON_COUNT = 18;
-  const LANE_SPACING = 8;
-  const BEAM_HALF_WIDTH = ((DRAGON_COUNT - 1) * LANE_SPACING) / 2;
+  const FAN_DEGREES = 180;
+  const RAY_HALF_WIDTH = 28;
   const MAX_RANGE = 650;
   const DRAGON = {
     f: 'fx/phi-long/A31B9F04_native.webp',
@@ -47,37 +47,40 @@
     const dx = tx - sx, dy = ty - sy;
     const distance = Math.hypot(dx, dy);
     if (distance < 1) return null;
-    const ux = dx / distance, uy = dy / distance;
-    const px = -uy, py = ux;
+    // The selected target defines where the character is facing for this cast.
+    const centerAngle = Math.atan2(dy, dx);
     const range = Math.min(MAX_RANGE, Math.max(220, Number(skill && skill.rad) || 448, distance + 160));
-    const line = [];
+    const hits = new Map();
+    const rays = [];
 
-    for (const enemy of enemies) {
-      if (!enemy || enemy.dead || !(enemy.hp > 0) || enemy.isPlayer) continue;
-      const ex = Number(enemy.x), ey = Number(enemy.y) - 14;
-      if (!Number.isFinite(ex) || !Number.isFinite(ey)) continue;
-      const rx = ex - sx, ry = ey - sy;
-      const along = rx * ux + ry * uy;
-      const across = Math.abs(rx * px + ry * py);
-      const radius = Number(enemy.r) || 18;
-      if (along >= 0 && along <= range && across <= BEAM_HALF_WIDTH + radius) {
-        line.push({ enemy, along });
+    for (let index = 0; index < DRAGON_COUNT; index++) {
+      const ratio = DRAGON_COUNT === 1 ? .5 : index / (DRAGON_COUNT - 1);
+      const angle = centerAngle - FAN_DEGREES * Math.PI / 360 + ratio * FAN_DEGREES * Math.PI / 180;
+      const ux = Math.cos(angle), uy = Math.sin(angle);
+      const px = -uy, py = ux;
+      rays.push({ ux, uy, angle });
+      for (const enemy of enemies) {
+        if (!enemy || enemy.dead || !(enemy.hp > 0) || enemy.isPlayer) continue;
+        const ex = Number(enemy.x), ey = Number(enemy.y) - 14;
+        if (!Number.isFinite(ex) || !Number.isFinite(ey)) continue;
+        const rx = ex - sx, ry = ey - sy;
+        const along = rx * ux + ry * uy;
+        const across = Math.abs(rx * px + ry * py);
+        const radius = Number(enemy.r) || 18;
+        if (along < 0 || along > range || across > RAY_HALF_WIDTH + radius) continue;
+        const previous = hits.get(enemy);
+        if (!previous || along < previous.along) hits.set(enemy, { enemy, along, angle });
       }
     }
 
-    // Include the selected target even if edge rounding puts it just outside a lane.
-    if (!line.some((item) => item.enemy === primary) && primary.hp > 0 && !primary.dead) {
-      const rx = tx - sx, ry = ty - sy;
-      const along = rx * ux + ry * uy;
-      if (along >= 0 && along <= range) line.push({ enemy: primary, along });
+    // Guarantee the selected target is included despite small collision-boundary rounding.
+    if (!hits.has(primary) && primary.hp > 0 && !primary.dead) {
+      const along = distance;
+      if (along <= range) hits.set(primary, { enemy: primary, along, angle: centerAngle });
     }
-    line.sort((a, b) => a.along - b.along);
-
-    const farthest = Math.max(distance, ...line.map((item) => item.along + (Number(item.enemy.r) || 18)));
-    const endDistance = Math.min(range, farthest + 34);
-    return { sx, sy, ux, uy, px, py, distance, endDistance, line };
+    const line = [...hits.values()].sort((a, b) => a.along - b.along);
+    return { sx, sy, centerAngle, distance, range, rays, line };
   }
-
   function emitDragons(from, target, skill) {
     const dragon = getAtlas();
     const runtime = window.R;
@@ -95,21 +98,16 @@
     const shape = geometry(target, runtime.enemies || [], skill);
     if (!shape) return result;
     const speed = Math.max(180, Number(skill && skill.spd) || 520);
-    const life = Math.max(.08, Math.min(.9, shape.endDistance / speed));
+    const life = Math.max(.08, Math.min(.9, shape.range / speed));
 
-    for (let index = 0; index < DRAGON_COUNT; index++) {
-      const lane = (index - (DRAGON_COUNT - 1) / 2) * LANE_SPACING;
-      const offsetX = shape.px * lane;
-      const offsetY = shape.py * lane;
-      const x1 = shape.sx + offsetX;
-      const y1 = shape.sy + offsetY;
-      const x2 = shape.sx + shape.ux * shape.endDistance + offsetX;
-      const y2 = shape.sy + shape.uy * shape.endDistance + offsetY;
+    for (const ray of shape.rays) {
+      const x2 = shape.sx + ray.ux * shape.range;
+      const y2 = shape.sy + ray.uy * shape.range;
       runtime.fx.push({
         ...template,
         k: 'mis', s: dragon,
-        x1, y1, x2, y2, t: 0, life,
-        dir: dir(x2 - x1, y2 - y1),
+        x1: shape.sx, y1: shape.sy, x2, y2, t: 0, life,
+        dir: dir(x2 - shape.sx, y2 - shape.sy),
         hit: undefined,
         __khangLongPierce: true
       });
@@ -117,15 +115,13 @@
     casts += 1;
     return result;
   }
-
-  function strikeLine(skill, targets, primary) {
+  function strikeFan(skill, targets, primary) {
     const runtime = window.R;
     const allEnemies = runtime && Array.isArray(runtime.enemies) ? runtime.enemies : [];
     const shape = geometry(primary, allEnemies, skill);
     if (!shape || !shape.line.length) return originalStrikeTargets.apply(this, arguments);
 
-    // One normal attack's total damage per enemy touched by the beam.
-    // The 18 dragons are visual lanes, so overlapping lanes do not multiply damage.
+    // Each enemy touched by at least one ray takes one normal hit; ray overlaps do not multiply damage.
     const attack = window.snapshotCombatAttack(skill);
     attack.strikes = 1;
     const offense = window.snapshotCombatOffense();
@@ -159,7 +155,7 @@
 
     window.strikeTargets = function (skill, targets, primary = targets && targets[0]) {
       if (Number(skill && skill.id) !== SKILL_ID || !primary) return originalStrikeTargets.apply(this, arguments);
-      return strikeLine.apply(this, arguments);
+      return strikeFan.apply(this, arguments);
     };
 
     installed = true;
@@ -169,7 +165,7 @@
   const api = window.VLI_KHANG_LONG_PIERCE = {
     version: VERSION,
     status: () => ({
-      version: VERSION, installed, skillId: SKILL_ID, dragons: DRAGON_COUNT,
+      version: VERSION, installed, skillId: SKILL_ID, dragons: DRAGON_COUNT, fanDegrees: FAN_DEGREES,
       atlasReady: !!getAtlas(), atlas: DRAGON.f,
       casts, enemiesHit
     })
