@@ -3,7 +3,7 @@
   'use strict';
 
   const ASSET_INDEX = './js/horse-death-assets.json';
-  const READY_KEY = '__vliHorseDeathV234';
+  const READY_KEY = '__vliHorseDeathV235';
   if (window[READY_KEY]) return;
 
   let data = null;
@@ -16,7 +16,9 @@
     if (!data || !jxl || !jxl.sheets || !jxl.tabs) return false;
 
     missingRows = [];
+    const deathRows = {};
     for (const [kind, entry] of Object.entries(data.rows)) {
+      deathRows[Number(kind)] = entry.row;
       let rowReady = true;
       for (const [layer, sheet] of Object.entries(entry.layers)) {
         const key = `m/${sheet.ref}`;
@@ -39,6 +41,7 @@
       if (!rowReady) missingRows.push(Number(kind));
     }
 
+    window.VLI_HORSE_DEATH_ROWS = deathRows;
     merged = true;
     return true;
   }
@@ -59,17 +62,19 @@
     .catch((error) => console.error('[VLI horse death] Could not load sprite index:', error));
 
   window[READY_KEY] = {
-    version: '23.4.0',
+    version: '23.5.0',
     status() {
       const entries = data ? Object.values(data.rows) : [];
       return {
-        version: '23.4.0',
+        version: '23.5.0',
         merged,
         horseKinds: entries.length,
         mountedDeathSheets: entries.reduce((count, entry) => count + Object.keys(entry.layers).length, 0),
         action: data && data.action,
+        sourceKinds: data ? Object.keys(data.rows).map(Number) : [],
         missingRows: [...missingRows],
-        renderer: 'drawJxHero mounted death branch in game.hungp-v152.js'
+        fallbackKind: data && data.rows[34] ? 34 : null,
+        renderer: 'mounted-death branch in game.hungp-v154.js'
       };
     }
   };
