@@ -650,9 +650,8 @@ function tick(dt) {
     }
     return;
   }
-  const attackLocked = H.act === 'at'; // Khóa di chuyển trong toàn bộ hoạt ảnh xuất chiêu
-  if (!attackLocked && manual()) moveManual(dt);             // tu dieu khien: joystick / phim / diem cham
-  if (!looting && !attackLocked) {
+  if (manual()) moveManual(dt);                             // tu dieu khien: joystick / phim / diem cham
+  if (!looting) {
     if (manual()) { /* dung yen hoac di theo tay, khong tu chay toi quai */ }
     else if (R.moveTo && R.moveTo.hp > 0 && !R.moveTo.dead) {
       const chaseSpeed = (S && S.mounted ? 260 : 185) * (P ? P.speed : 1);
