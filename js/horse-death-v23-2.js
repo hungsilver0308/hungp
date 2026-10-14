@@ -11,34 +11,41 @@
   let attempts = 0;
   let missingRows = [];
 
-  function resolveRow(config, horse) {
-    if (!merged || !config) return null;
-    // Item kind is not a sprite ID. Match horseNNN.spr, then the rendered
-    // sheet when no item sprite is available (AI and randomized mounts).
-    const itemId = String(horse && horse.spr || '').match(/horse(\d+)\.spr/i);
-    const states = ((window.JXLOOK.tabs[config.sx] || {}).马中 || {})[config.rows.horse] || {};
-    const sheetId = Object.values(states).map(ref => String(ref).match(/ma_hb_(\d+)_/)).find(Boolean);
-    const kind = Number(itemId ? itemId[1] : sheetId ? sheetId[1] : 34);
-    const entry = data.rows[kind] || data.rows[34];
-    return entry && entry.row;
+  function renderState(config) {
+    if (!config || !config.rows) return null;
+    const row = config.rows.horse;
+    const tabs = window.JXLOOK && window.JXLOOK.tabs[config.sx] || {};
+    const action = data && data.action || '骑马死亡';
+    // The displayed layer row is the source of truth. Inventory icon IDs and
+    // the PC manifest's kNN IDs belong to different sprite catalogs.
+    const native = ['马前', '马中', '马后'].every(layer => {
+      const ref = ((tabs[layer] || {})[row] || {})[action];
+      const key = ref && (ref.startsWith('m:') ? 'm/' + ref.slice(2) : config.sx + '/' + ref);
+      return key && window.JXLOOK.sheets[key];
+    });
+    return { row, action: native ? action : config.asc.st, native };
   }
 
-  function preloadFor(config, horse) {
-    if (!merged || typeof window.img !== 'function') return;
-    const selected = resolveRow(config, horse);
-    for (const entry of Object.values(data.rows)) {
-      if (entry.row !== selected && entry.row !== data.rows[34].row) continue;
-      for (const sheet of Object.values(entry.layers)) window.img(`${location.origin}/${sheet.path}`);
+  function resolveRow(config) {
+    const state = renderState(config);
+    return state ? state.row : null;
+  }
+
+  function preloadFor(config) {
+    const state = renderState(config);
+    if (!state || typeof window.img !== 'function') return;
+    const tabs = window.JXLOOK.tabs[config.sx] || {};
+    for (const layer of ['马前', '马中', '马后']) {
+      const ref = ((tabs[layer] || {})[state.row] || {})[state.action];
+      if (!ref) continue;
+      const key = ref.startsWith('m:') ? 'm/' + ref.slice(2) : config.sx + '/' + ref;
+      window.img(key.startsWith('m/vli_pc_k') ? `${location.origin}/img/jx/${key}.png` : `https://volamidle.pages.dev/img/jx/${key}.webp`);
     }
   }
 
-  function renderRow(config, horse) {
-    const row = resolveRow(config, horse);
-    preloadFor(config, horse);
-    if (row == null || typeof window.imageReady !== 'function') return row;
-    const entry = Object.values(data.rows).find(entry => entry.row === row);
-    const loaded = entry && Object.values(entry.layers).every(sheet => window.imageReady(window.img(`${location.origin}/${sheet.path}`)));
-    return loaded ? row : data.rows[34].row;
+  function renderRow(config) {
+    preloadFor(config);
+    return resolveRow(config);
   }
 
   function mergeSheets() {
@@ -93,22 +100,24 @@
     .catch((error) => console.error('[VLI horse death] Could not load sprite index:', error));
 
   window[READY_KEY] = {
-    version: '23.6.0',
+    version: '23.7.0',
     resolveRow,
+    renderState,
     renderRow,
     preloadFor,
     status() {
       const entries = data ? Object.values(data.rows) : [];
       return {
-        version: '23.6.0',
+        version: '23.7.0',
         merged,
         horseKinds: entries.length,
         mountedDeathSheets: entries.reduce((count, entry) => count + Object.keys(entry.layers).length, 0),
         action: data && data.action,
         sourceKinds: data ? Object.keys(data.rows).map(Number) : [],
         missingRows: [...missingRows],
-        fallbackKind: data && data.rows[34] ? 34 : null,
-        renderer: 'mounted-death branch in game.hungp-v154.js'
+        fallbackKind: null,
+        fallback: 'animate-current-mounted-layers',
+        renderer: 'mounted-death branch in game.hungp-v159.js'
       };
     }
   };

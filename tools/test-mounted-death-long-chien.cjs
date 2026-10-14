@@ -3,7 +3,7 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const bundle = fs.readFileSync(path.join(root, 'assets/game.hungp-v158.js'), 'utf8');
+const bundle = fs.readFileSync(path.join(root, 'assets/game.hungp-v159.js'), 'utf8');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'js/horse-death-assets.json')));
 function fn(name, next) {
   return bundle.slice(bundle.indexOf(`function ${name}(`), bundle.indexOf(`function ${next}(`, bundle.indexOf(`function ${name}(`)));
@@ -24,12 +24,18 @@ async function main() {
     fetch: async () => ({ ok: true, json: async () => manifest }),
     nf: image => image.complete && image.naturalWidth > 0,
     z: getImage, Yf: () => .8, xf: sprite => Math.min(3.2, sprite.n * sprite.ms / 1000), u: (n, a, b) => Math.max(a, Math.min(b, n)),
-    R: { drawImage: image => draw.push(image.url) },
+    R: { drawImage: image => draw.push(image.url), save() {}, restore() {}, translate() {}, rotate(angle) { assert.ok(Math.abs(angle) > 0); }, scale() {} },
     HQlayer: () => { throw Error('Live horse overlay used during death'); },
     setTimeout() {},
   });
   Object.assign(ctx.window, { img: getImage, imageReady: ctx.nf, setInterval: callback => setImmediate(callback), clearInterval: clearImmediate });
+  pos = bundle.indexOf('window.JX_HORSE_ASSETS=');
+  vm.runInNewContext(bundle.slice(pos, bundle.indexOf(';', pos) + 1), ctx);
+  Object.assign(ctx.window.JXLOOK.sheets, ctx.window.JX_HORSE_ASSETS.sheets);
+  for (const sex of ['m', 'f']) for (const layer of ['马前', '马中', '马后']) Object.assign(ctx.window.JXLOOK.tabs[sex][layer], ctx.window.JX_HORSE_ASSETS.tabs[sex][layer]);
   ctx.nm = ctx.window.JXLOOK;
+  const extraStart = bundle.indexOf('const JX_HORSE_EXTRA_ROWS=');
+  vm.runInNewContext(bundle.slice(extraStart, bundle.indexOf('if(im(),jxMergeExtraHorseRows()', extraStart)) + ';jxMergeExtraHorseRows();', ctx);
   ctx.am = { 头部: 0, 发型: 1, 肩膀: 4, 躯体: 5, 左手: 6, 右手: 7, 左手武器: 8, 右手武器: 9, 马前: 12, 马中: 13, 马后: 14 };
   ctx.om = Object.fromEntries(Object.entries(ctx.am).map(([key, value]) => [value, key]));
   ctx.sm = { 头部: 'helm', 发型: 'helm', 肩膀: 'armor', 躯体: 'armor', 左手: 'armor', 右手: 'armor', 左手武器: 'weapon', 右手武器: 'weapon', 马前: 'horse', 马中: 'horse', 马后: 'horse' };
@@ -51,7 +57,7 @@ async function main() {
       assert.equal(png.readUInt32BE(16), sheet.meta[0] * sheet.meta[4]);
       assert.equal(png.readUInt32BE(20), sheet.meta[1] * sheet.meta[5]);
     }
-    const config = { sx: sex, ride: 1, key: 'hero', rows: { horse: 8, helm: 1, armor: 1, weapon: 0 }, asc: ctx.nm.assoc[sex]['空手'][1] };
+    const config = { sx: sex, ride: 1, key: 'hero', rows: { horse: entry.row, helm: 1, armor: 1, weapon: 0 }, asc: ctx.nm.assoc[sex]['空手'][1] };
     ctx.j = { jx: config };
     ctx.I = { eq: { horse: { k: 7, spr: `horse${kind.padStart(3, '0')}.spr` } } };
     assert.equal(api.resolveRow(config, ctx.I.eq.horse), entry.row);
@@ -65,15 +71,37 @@ async function main() {
       renders++;
     }
   }
+  // Every live sprite must retain its actual row, regardless of inventory icon,
+  // PC kNN ID, sex, direction, or whether death sheets have loaded.
+  let liveRenders = 0;
+  for (const sex of ['m', 'f']) for (const [row, states] of Object.entries(ctx.nm.tabs[sex].马中)) {
+    if (!states['骑马站立']) continue;
+    const config = { sx: sex, ride: 1, key: 'hero', rows: { horse: Number(row), helm: 1, armor: 1, weapon: 0 }, asc: ctx.nm.assoc[sex]['空手'][1] };
+    ctx.j = { jx: config };
+    ctx.I = { eq: { horse: { k: 34, spr: 'horse034.spr' } } };
+    assert.equal(api.resolveRow(config, ctx.I.eq.horse), Number(row));
+    assert.equal(api.renderState(config).native, false);
+    for (let direction = 0; direction < 8; direction++) {
+      draw.length = 0;
+      assert.ok(ctx.xm('die', direction, .4, 100, 100, 1, 1, 'hero', true));
+      for (const layer of ['马前', '马中', '马后']) {
+        const ref = ctx.nm.tabs[sex][layer][row]['骑马站立'];
+        assert.ok(draw.includes('https://volamidle.pages.dev/img/jx/' + ctx.cm(sex, ref) + '.webp'));
+      }
+      assert.ok(!draw.some(url => url.includes('vli_pc_k')), 'Live mount replaced by unrelated PC sprite');
+      assert.equal(config.rows.horse, Number(row));
+      liveRenders++;
+    }
+  }
+  // An icon numbered 036 does not identify the displayed camel/horse sprite.
   const config = ctx.j.jx;
-  assert.equal(api.resolveRow(config, { k: 35, spr: 'horse009.spr' }), 334, 'Item kind incorrectly treated as sprite ID');
-  const fallbackImage = getImage('https://hungp.pages.dev/img/jx/m/vli_pc_k75_hb_die.png');
-  fallbackImage.complete = false;
-  assert.equal(api.renderRow(config, { spr: 'horse075.spr' }), 334, 'Loading sprite must use preloaded fallback');
-  fallbackImage.complete = true;
-  config.rows.horse = 23;
-  ctx.nm.tabs[config.sx].马中[23] = { 骑马站立: 'm:ma_hb_035_rd01' };
-  assert.equal(api.resolveRow(config, null), 335, 'AI rendered mount row not resolved');
+  assert.equal(api.renderRow(config, { spr: 'horse036.spr' }), config.rows.horse);
+  const nativeHorseApi = ctx.window.__vliHorseDeathV235;
+  delete ctx.window.__vliHorseDeathV235;
+  draw.length = 0;
+  assert.ok(ctx.xm('die', 6, .4, 100, 100, 1, 1, 'hero', true));
+  assert.ok(!draw.some(url => url.includes('vli_pc_k')), 'Manifest startup changed horse type');
+  ctx.window.__vliHorseDeathV235 = nativeHorseApi;
 
   let originalProcCalls = 0, parentCalls = 0;
   ctx.window.R = { fx: [], quiet: false };
@@ -106,6 +134,6 @@ async function main() {
   assert.equal(originalProcCalls, 0);
   ctx.window.skillEventFx({ x: 1, y: 2 }, { id: 372 });
   assert.equal(originalProcCalls, 1, 'Other skills changed');
-  console.log(`PASS: ${renders} mounted death renders, 126 PNG dimensions, sprite/fallback/AI mapping, 16 dragon directions and native collision transitions.`);
+  console.log(`PASS: ${renders} native death renders + ${liveRenders} exact live-mount death renders, 126 PNG dimensions, no icon/fallback species substitution, 16 dragon directions and native collision transitions.`);
 }
 main().catch(error => { console.error(error.message); process.exitCode = 1; });
