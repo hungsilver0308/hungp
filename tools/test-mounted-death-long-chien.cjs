@@ -152,6 +152,9 @@ async function main() {
   ctx.Image = class { set src(url) { this.naturalWidth = 100; this.naturalHeight = 100; this.onload(); } };
   vm.runInNewContext(fs.readFileSync(path.join(root, 'js/cai-bang-long-chien-fx.js'), 'utf8'), ctx);
   const hit = ctx.window.JFX.m[166].hit;
+  ctx.sf=1.4;
+  vm.runInNewContext(fn('Sf','Cf'),ctx);
+  vm.runInNewContext(fn('wf','kf').split('var Tf=')[0],ctx);
   for (let direction = 0; direction < 16; direction++) {
     const origin = { x: 0, y: 0 };
     const target = { x: Math.cos(direction * Math.PI / 8) * 200, y: Math.sin(direction * Math.PI / 8) * 200 };
@@ -161,19 +164,35 @@ async function main() {
     const missiles = ctx.window.R.fx.filter(event => event.k === 'mis');
     assert.equal(missiles.length, 1, 'Duplicate native player-to-target proc');
     const missile = missiles[0];
-    assert.equal(missile.hit, hit, 'Must share Phi Long collision sprite');
-    assert.ok((missile.x1 - missile.x2) * (target.x - origin.x) + (missile.y1 - missile.y2) * (target.y - 14 - (origin.y - 20)) > 0, 'Dragon spawned on player side');
+    assert.equal(missile.hit, undefined, 'Upward head must not explode in the sky');
+    assert.equal(missile.s.renderScale, .5);
+    assert.equal(missile.x1, target.x); assert.equal(missile.x2, target.x);
+    assert.equal(missile.y1, target.y); assert.equal(missile.y2, target.y-160);
+    assert.equal(missile.dir,8);
+    assert.equal(ctx.window.R.fx.length,2);
+    const groundHit=ctx.window.R.fx.find(event=>event.k==='boom');
+    assert.equal(groundHit.s,hit); assert.equal(groundHit.x,target.x); assert.equal(groundHit.y,target.y-14);
+    assert.ok(!ctx.window.R.fx.some(event=>event.s.f.includes('cast_1073')));
+
+    drawDetails.length=0; missile.t=0; ctx.wf(missile);
+    const firstDraw=drawDetails[0];
+    assert.equal(firstDraw.coords[6],missile.s.w*1.4*.5);
+    missile.t=missile.life/2; ctx.wf(missile);
+    assert.ok(Math.abs(drawDetails[1].coords[5]-firstDraw.coords[5]+80)<1e-8);
     ctx.j = ctx.window.R;
     vm.runInNewContext(fn('Cf', 'wf'), ctx);
     missile.t = 0;
-    assert.equal(ctx.Cf(missile, missile.life), true);
-    assert.equal(missile.k, 'boom');
-    assert.equal(missile.s, hit);
+    assert.equal(ctx.Cf(missile, missile.life), false);
+    assert.equal(missile.k, 'mis');
+
   }
+  ctx.window.VLI_LONG_CHIEN_FX.setQuality('native');
+  ctx.window.R.fx.length=0; ctx.window.skillEventFx({x:10,y:20},{id:357},null,{x:0,y:0});
+  assert.equal(ctx.window.R.fx.find(event=>event.k==='mis').s.renderScale,.5);
   assert.equal(parentCalls, 16, 'Phi Long parent renderer replaced');
   assert.equal(originalProcCalls, 0);
   ctx.window.skillEventFx({ x: 1, y: 2 }, { id: 372 });
   assert.equal(originalProcCalls, 1, 'Other skills changed');
-  console.log(`PASS: ${renders} native death renders + ${liveRenders} exact live-mount death renders, 126 PNG dimensions, static full-size ground poses from t=0 with no transition/fade, mounted AI route, 16 dragon directions and native collision transitions.`);
+  console.log(`PASS: ${renders} native death renders + ${liveRenders} exact live-mount death renders, 126 PNG dimensions, static full-size ground poses from t=0 with no transition/fade, mounted AI route, 16 caster directions: half-size head rises vertically; impact stays on monster; no cast effect.`);
 }
 main().catch(error => { console.error(error.message); process.exitCode = 1; });
