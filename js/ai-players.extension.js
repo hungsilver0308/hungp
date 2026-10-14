@@ -177,7 +177,7 @@
       mana:scaled.stats.mana,maxMana:scaled.stats.mana,P:scaled.stats,attack,sk:build.allocation,avatar,
       jx:aiJx(avatar,mounted),mounted,mountRow:null,act:"st",actT:0,dir:0,atkT:aiRand(.3,2),
       walkSpeed:aiPlayerWalkSpeed()*aiRand(.8,1),horseSpeed:mounted?aiHorseSpeed(avatar,fac,build):1,
-      incoming:new Map(),targetEnemy:null,chasingTarget:null,retreatingTarget:null,dead:false,deadT:0,wanderT:0,wanderX:0,wanderY:0,respawn:true,
+      incoming:new Map(),targetEnemy:null,chasingTarget:null,retreatingTarget:null,attackLockT:0,dead:false,deadT:0,wanderT:0,wanderX:0,wanderY:0,respawn:true,
       animKey:(a.hero[fac]||{}).anim,scale:aiRand(.92,1.04)};
     model.max=Math.max(1,model.P.life);
     model.hp=model.max;
@@ -264,6 +264,10 @@
       Object.assign(N,{x:old.x,y:old.y,dir:old.dir,face:old.face,act:old.act,actT:old.actT,animKey:old.animKey});
     }
   }
+  function aiMoveThroughMobs(ai,x,y,step){
+    // Share the player's map/path collision only; enemy bodies do not block AI.
+    return on(ai,x,y,step);
+  }
   function aiStep(dt){
     if(!I||!I.fac||!j||!N||!Number.isFinite(N.x)||!Number.isFinite(N.y))return;
     aiEnsurePopulation();
@@ -281,8 +285,9 @@
       const target=lockedTarget||enemies.find(enemy=>(targetUse.get(enemy)||0)<3)||null;
       ai.targetEnemy=target;
       if(target)targetUse.set(target,(targetUse.get(target)||0)+1);
+      ai.attackLockT=Math.max(0,(ai.attackLockT||0)-dt);
       const attackDuration=Math.max(.25,Yf(ai.animKey,"at"));
-      const attackLocked=ai.act==="at"&&ai.actT<attackDuration;
+      const attackLocked=ai.attackLockT>0||ai.act==="at";
       if(attackLocked&&Number.isFinite(ai.attackDir))ai.dir=ai.attackDir;
       let moving=false;
       if(target){
@@ -294,19 +299,19 @@
         if(!attackLocked&&shouldApproach){
           ai.chasingTarget=target;ai.retreatingTarget=null;ai.dir=qf(dx,dy);
           const beforeX=ai.x,beforeY=ai.y;
-          on(ai,target.x,target.y,150*(ai.mounted?ai.horseSpeed:ai.walkSpeed)*dt);
+          aiMoveThroughMobs(ai,target.x,target.y,150*(ai.mounted?ai.horseSpeed:ai.walkSpeed)*dt);
           moving=Math.hypot(ai.x-beforeX,ai.y-beforeY)>.05;
         }
         else if(!attackLocked&&ranged&&dist<retreatThreshold){
           ai.chasingTarget=null;ai.retreatingTarget=target;ai.dir=qf(-dx,-dy);
           const beforeX=ai.x,beforeY=ai.y;
-          on(ai,ai.x-dx/dist*90,ai.y-dy/dist*90,110*(ai.mounted?ai.horseSpeed:ai.walkSpeed)*dt);
+          aiMoveThroughMobs(ai,ai.x-dx/dist*90,ai.y-dy/dist*90,110*(ai.mounted?ai.horseSpeed:ai.walkSpeed)*dt);
           moving=Math.hypot(ai.x-beforeX,ai.y-beforeY)>.05;
         }
         else if(!attackLocked&&ai.atkT<=0){
           ai.chasingTarget=null;ai.retreatingTarget=null;
           const action="at";
-          ai.dir=qf(dx,dy);ai.attackDir=ai.dir;op(ai,action);ai.actT=0;
+          ai.dir=qf(dx,dy);ai.attackDir=ai.dir;ai.attackLockT=attackDuration;op(ai,action);ai.actT=0;
           aiCastSkill(ai,target);
           ai.atkT=Math.max(.25,1/Math.max(.5,ai.attack.rate||1));
         }
@@ -315,7 +320,7 @@
         if(point)[ai.wanderX,ai.wanderY]=point;else{ai.wanderX=ai.x;ai.wanderY=ai.y}
         ai.wanderT=aiRand(3,8);
       }
-      if(!target&&!attackLocked&&Math.hypot(ai.wanderX-ai.x,ai.wanderY-ai.y)>16){ai.dir=qf(ai.wanderX-ai.x,ai.wanderY-ai.y);on(ai,ai.wanderX,ai.wanderY,90*(ai.mounted?ai.horseSpeed:ai.walkSpeed)*dt);moving=true;}
+      if(!target&&!attackLocked&&Math.hypot(ai.wanderX-ai.x,ai.wanderY-ai.y)>16){ai.dir=qf(ai.wanderX-ai.x,ai.wanderY-ai.y);aiMoveThroughMobs(ai,ai.wanderX,ai.wanderY,90*(ai.mounted?ai.horseSpeed:ai.walkSpeed)*dt);moving=true;}
       sp(ai,dt,moving?"run":"st");
       if(ai.act==="at"&&ai.actT>=attackDuration){ai.attackDir=null;op(ai,moving?"run":"st");}
       if(ai.act!=="at"&&ai.act!=="hurt"&&ai.act!=="die")op(ai,moving?"run":"st");
