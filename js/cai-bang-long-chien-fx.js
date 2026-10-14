@@ -98,8 +98,8 @@
   }
   function duration(sprite) { return Math.min(1.2, sprite.ms * sprite.n / 1000); }
 
-  function boom(events, sprite, x, y, delay) {
-    events.push({ k: 'boom', s: sprite, x, y, t: -(delay || 0), life: duration(sprite), dir: 0, __longChienFx: true });
+  function boom(events, sprite, x, y, delay, background = false) {
+    events.push({ k: 'boom', s: sprite, x, y, t: -(delay || 0), life: duration(sprite), dir: 0, __longChienFx: true, ...(background ? { __longChienBackground: true } : {}) });
   }
 
   function missile(events, sprite, x, y, tx, ty, delay, speed, hit, flipX = true) {
@@ -120,7 +120,7 @@
     const hit = phiLong && phiLong.hit;
     const tx = Number(to.x), groundY = Number(to.y);
     // The light ring and full-size mirrored head share the target ground point.
-    boom(events, spec('cast_1073'), tx, groundY, 0);
+    boom(events, spec('cast_1073'), tx, groundY, 0, true);
     if (hit) boom(events, hit, tx, groundY - 14, 0);
     const casterX = Number(from.x);
     const flipX = !Number.isFinite(casterX) || tx <= casterX;

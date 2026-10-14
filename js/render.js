@@ -577,6 +577,15 @@ function draw(dt) {
     if (match || sel || d.it.r >= 2) { c.font = '9px "IBM Plex Mono", monospace'; c.fillStyle = '#000'; c.fillText(d.it.n, d.x + 1, d.y - 27); c.fillStyle = RAR_COL[d.it.r]; c.fillText(d.it.n, d.x, d.y - 28); }
     c.globalAlpha = 1;
   }
+  // Background proc rings go under AI corpses, monsters, and foreground skill FX.
+  R.fx = R.fx.filter(f => {
+    if (!f.__longChienBackground) return true;
+    const alive = stepFx(f, dt);
+    if (alive) drawFx(f);
+    return alive;
+  });
+  if (typeof window.__drawAIPlayers === 'function') window.__drawAIPlayers(c, true);
+
   // xac quai: phat hoat anh chet roi mo dan (xu ly nguoc de splice khong sinh rac GC)
   for (let i = R.corpses.length - 1; i >= 0; i--) {
     const e = R.corpses[i];
@@ -830,6 +839,7 @@ function draw(dt) {
   }
   // hieu ung
   R.fx = R.fx.filter(f => {
+    if (f.__longChienBackground) return true;
     if (f.k === 'spark') {
       f.life -= dt;
       f.x += f.vx * dt;

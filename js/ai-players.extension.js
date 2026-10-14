@@ -312,9 +312,10 @@
   }
   const aiBaseSim=Gk;
   Gk=function(dt){aiBaseSim(dt);try{aiStep(Math.min(.25,Math.max(0,dt*(Wk()||1))))}catch(error){if(!j.aiErrorLogged){j.aiErrorLogged=true;console.warn("AI NPC tick failed",error)}}};
-  window.__drawAIPlayers=(ctx)=>{
+  window.__drawAIPlayers=(ctx,deadOnly=false)=>{
     if(!j.aiPlayers||!j.aiPlayers.length)return;
     for(const ai of [...j.aiPlayers].sort((a,b)=>a.y-b.y)){
+      if(!!ai.dead!==deadOnly)continue;
       ctx.save();
       ctx.fillStyle="#0007";ctx.beginPath();const shadowScale=ai.mounted?1.8:1.4;ctx.ellipse(ai.x,ai.y,15*shadowScale,5.5*shadowScale,0,0,7);ctx.fill();
       if(!ai.jx&&nm&&I)ai.jx=aiJx(ai.avatar,ai.mounted);
