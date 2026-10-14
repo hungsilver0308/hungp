@@ -3,7 +3,7 @@
   'use strict';
   if (window.VLI_LONG_CHIEN_FX) return;
 
-  const VERSION = '24.18.0-long-chien';
+  const VERSION = '24.19.0-long-chien-gold';
   const QUALITY_KEY = 'vli_cb150_pc_v247_quality';
   const SPR = {
     cast_1073: {
@@ -26,6 +26,10 @@
   let errors = 0;
   let lastPhiLongCast = null;
   const cache = { fit: {}, native: {} };
+  const GOLD_PALETTE = [
+    [0.00, 91, 35, 15], [0.24, 151, 60, 15], [0.50, 220, 112, 24],
+    [0.76, 255, 184, 53], [1.00, 255, 239, 172]
+  ];
 
   try {
     if (localStorage.getItem(QUALITY_KEY) === 'native') quality = 'native';
@@ -37,10 +41,51 @@
       const image = new Image();
       const entry = { image, ready: false };
       cache[mode][role] = entry;
-      image.onload = () => { entry.ready = image.naturalWidth > 0 && image.naturalHeight > 0; };
+      image.onload = () => {
+        entry.ready = image.naturalWidth > 0 && image.naturalHeight > 0;
+        if (entry.ready) entry.gold = makeGoldSprite(image);
+      };
       image.onerror = () => { entry.ready = false; };
       image.src = variants[mode].f;
     }
+  }
+
+  function makeGoldSprite(source) {
+    const canvas = document.createElement('canvas');
+    canvas.width = source.naturalWidth; canvas.height = source.naturalHeight;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(source, 0, 0);
+    const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const p = frame.data;
+    for (let i = 0; i < p.length; i += 4) {
+      if (!p[i + 3]) continue;
+      const lum = (0.2126 * p[i] + 0.7152 * p[i + 1] + 0.0722 * p[i + 2]) / 255;
+      let k = 1;
+      while (k < GOLD_PALETTE.length - 1 && lum > GOLD_PALETTE[k][0]) k++;
+      const a = GOLD_PALETTE[k - 1], b = GOLD_PALETTE[k], t = Math.max(0, Math.min(1, (lum - a[0]) / (b[0] - a[0])));
+      p[i] = Math.round(a[1] + (b[1] - a[1]) * t);
+      p[i + 1] = Math.round(a[2] + (b[2] - a[2]) * t);
+      p[i + 2] = Math.round(a[3] + (b[3] - a[3]) * t);
+    }
+    ctx.putImageData(frame, 0, 0);
+    const result = new Image();
+    result.src = canvas.toDataURL('image/webp', 0.96);
+    return result;
+  }
+
+  function installGoldPalette() {
+    if (window.__VLI_LONG_CHIEN_GOLD_LOOKUP || typeof window.img !== 'function') return;
+    const originalImg = window.img;
+    window.img = function (path) {
+      const name = String(path || '').replace(/^\.\//, '').split('?')[0];
+      for (const mode of ['fit', 'native']) for (const role of Object.keys(SPR)) {
+        if (SPR[role][mode].f !== name) continue;
+        const gold = cache[mode][role] && cache[mode][role].gold;
+        if (gold && gold.complete && gold.naturalWidth) return gold;
+      }
+      return originalImg.apply(this, arguments);
+    };
+    window.__VLI_LONG_CHIEN_GOLD_LOOKUP = true;
   }
 
   function ready() {
@@ -126,6 +171,7 @@
     return true;
   }
 
+  installGoldPalette();
   preload(quality);
   const api = window.VLI_LONG_CHIEN_FX = {
     version: VERSION,
@@ -136,6 +182,7 @@
         assetsTotal: Object.keys(SPR).length, phiLongCasts, procEffects, errors,
         mappedSkill: {
           parent: { h5: 357, name: 'Phi Long Tai Thien', preservedNativeProjectiles: 4 },
+          palette: 'Phi Long Tai Thien gold',
           proc: { name: 'Long Chien Vu Da', visualSource: 'H5 768 / PC 1073 Thoi Thang Luc Long', collisionSprite: 'Phi Long Tai Thien / m166_hit', headDirection: 'ground-to-sky', headScale: .9, headView: 'side-rotated-up', headRotation: -90, spriteDirection: 12, headFlipX: 'target-left-of-caster', castEffect: true, castOrigin: 'target-ground', headAnchor: 'visible-frame-center' }
         }
       };
