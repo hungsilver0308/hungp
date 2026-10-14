@@ -94,7 +94,7 @@ async function main() {
     let heldFrames;
     for (let direction = 0; direction < 8; direction++) for (const time of [0, .2, .45, .8, 1.6, 5]) {
       draw.length = 0; drawDetails.length = 0; rotations.length = 0; groundTransforms.length = 0;
-      assert.ok(ctx.xm('die', direction, time, 100, 100, 1, .05, 'hero', true));
+      assert.ok(ctx.xm('die', direction, time, 100, 100, 1, .05, 'hero', true, 0, (direction+4)%8));
       const action = config.asc.st;
       for (const layer of ['马前', '马中', '马后']) {
         const ref = ctx.nm.tabs[sex][layer][row][action];
