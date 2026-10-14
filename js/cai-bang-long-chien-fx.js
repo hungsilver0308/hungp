@@ -132,6 +132,7 @@
   function install() {
     if (installed) return true;
     if (typeof window.skillFx !== 'function' || typeof window.skillEventFx !== 'function') return false;
+    installGoldPalette();
     originalSkillFx = window.skillFx;
     originalSkillEventFx = window.skillEventFx;
 
@@ -171,7 +172,6 @@
     return true;
   }
 
-  installGoldPalette();
   preload(quality);
   const api = window.VLI_LONG_CHIEN_FX = {
     version: VERSION,
