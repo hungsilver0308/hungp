@@ -21,9 +21,10 @@
     const native = ['马前', '马中', '马后'].every(layer => {
       const ref = ((tabs[layer] || {})[row] || {})[action];
       const key = ref && (ref.startsWith('m:') ? 'm/' + ref.slice(2) : config.sx + '/' + ref);
-      return key && window.JXLOOK.sheets[key];
+      const meta = key && window.JXLOOK.sheets[key];
+      return Array.isArray(meta) && meta[4] > 1 && meta[5] >= 8;
     });
-    return { row, action: native ? action : config.asc.hurt || config.asc.st, native };
+    return { row, action: native ? action : config.asc.st, native };
   }
 
   function resolveRow(config) {
@@ -100,7 +101,7 @@
     .catch((error) => console.error('[VLI horse death] Could not load sprite index:', error));
 
   window[READY_KEY] = {
-    version: '23.8.0',
+    version: '23.9.0',
     resolveRow,
     renderState,
     renderRow,
@@ -108,7 +109,7 @@
     status() {
       const entries = data ? Object.values(data.rows) : [];
       return {
-        version: '23.8.0',
+        version: '23.9.0',
         merged,
         horseKinds: entries.length,
         mountedDeathSheets: entries.reduce((count, entry) => count + Object.keys(entry.layers).length, 0),
@@ -116,8 +117,8 @@
         sourceKinds: data ? Object.keys(data.rows).map(Number) : [],
         missingRows: [...missingRows],
         fallbackKind: null,
-        fallback: 'hurt-frames-fall-and-hold-current-mount',
-        renderer: 'mounted-death branch in game.hungp-v160.js'
+        fallback: 'static-ground-pose-current-mount',
+        renderer: 'mounted-death branch in game.hungp-v161.js'
       };
     }
   };

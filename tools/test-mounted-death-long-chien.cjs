@@ -3,7 +3,7 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const bundle = fs.readFileSync(path.join(root, 'assets/game.hungp-v160.js'), 'utf8');
+const bundle = fs.readFileSync(path.join(root, 'assets/game.hungp-v161.js'), 'utf8');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'js/horse-death-assets.json')));
 function fn(name, next) {
   return bundle.slice(bundle.indexOf(`function ${name}(`), bundle.indexOf(`function ${next}(`, bundle.indexOf(`function ${name}(`)));
@@ -64,10 +64,17 @@ async function main() {
     ctx.I = { eq: { horse: { k: 7, spr: `horse${kind.padStart(3, '0')}.spr` } } };
     assert.equal(api.resolveRow(config, ctx.I.eq.horse), entry.row);
     const before = JSON.stringify(config);
-    for (let direction = 0; direction < 8; direction++) {
-      draw.length = 0;
-      assert.ok(ctx.xm('die', direction, .4, 100, 100, 1, 1, 'hero', true));
-      for (const sheet of Object.values(entry.layers)) assert.ok(draw.includes(`https://hungp.pages.dev/${sheet.path}`), `${sex}/${kind}/${direction} missing ${sheet.ref}`);
+    for (let direction = 0; direction < 8; direction++) for (const deathTime of [0, .4, .8, 2]) {
+      draw.length = 0; drawDetails.length = 0; rotations.length = 0;
+      assert.ok(ctx.xm('die', direction, deathTime, 100, 100, 1, 1, 'hero', true));
+      for (const sheet of Object.values(entry.layers)) {
+        const url = `https://hungp.pages.dev/${sheet.path}`;
+        assert.ok(draw.includes(url), `${sex}/${kind}/${direction} missing ${sheet.ref}`);
+        const detail = drawDetails.find(frame => frame.url === url);
+        if (deathTime === 0) assert.equal(detail.coords[0], 0, 'Native death must start on first frame');
+        if (deathTime >= .8) assert.equal(detail.coords[0], (sheet.meta[4] - 1) * sheet.meta[0], 'Native death must reach and hold last frame');
+      }
+      assert.equal(rotations.length, 0, 'Native death must never be simulated by rotating a still');
       assert.ok(draw.some(url => url.includes('_bd_002_de01')), 'Equipped rider death layer missing');
       assert.equal(JSON.stringify(config), before, 'Death mutated live mount config');
       renders++;
@@ -87,7 +94,7 @@ async function main() {
     for (let direction = 0; direction < 8; direction++) for (const time of [0, .2, .45, .8, 1.6, 5]) {
       draw.length = 0; drawDetails.length = 0; rotations.length = 0;
       assert.ok(ctx.xm('die', direction, time, 100, 100, 1, .05, 'hero', true));
-      const action = config.asc.hurt || config.asc.st;
+      const action = config.asc.st;
       for (const layer of ['马前', '马中', '马后']) {
         const ref = ctx.nm.tabs[sex][layer][row][action];
         const url = 'https://volamidle.pages.dev/img/jx/' + ctx.cm(sex, ref) + '.webp';
@@ -101,9 +108,11 @@ async function main() {
       assert.equal(config.rows.horse, Number(row));
       assert.equal(rotations.length, 3, 'All mount layers must fall together');
       const angle = (direction === 2 || direction === 3 || direction === 4 ? 1 : -1) * Math.PI / 2;
-      if (time >= .8) assert.equal(rotations[0], angle, 'Must complete fall on its side');
-      if (time === 1.6) heldFrames = JSON.stringify(drawDetails);
-      if (time === 5) assert.equal(JSON.stringify(drawDetails), heldFrames, 'Final corpse frame must be held');
+      assert.equal(rotations[0], angle, 'No fall animation: must be on ground from first death frame');
+      const horseFrames = drawDetails.filter(frame => frame.url.includes('/ma_hh_') || frame.url.includes('/ma_hb_') || frame.url.includes('/ma_ht_'));
+      if (time === 0) heldFrames = JSON.stringify(horseFrames);
+      assert.equal(JSON.stringify(horseFrames), heldFrames, 'Fallback horse must stay completely static');
+
       liveRenders++;
     }
   }
@@ -163,6 +172,6 @@ async function main() {
   assert.equal(originalProcCalls, 0);
   ctx.window.skillEventFx({ x: 1, y: 2 }, { id: 372 });
   assert.equal(originalProcCalls, 1, 'Other skills changed');
-  console.log(`PASS: ${renders} native death renders + ${liveRenders} exact live-mount death renders, 126 PNG dimensions, full-size opaque fall/held corpse frames, mounted AI route, 16 dragon directions and native collision transitions.`);
+  console.log(`PASS: ${renders} native death renders + ${liveRenders} exact live-mount death renders, 126 PNG dimensions, static full-size ground poses from t=0 with no transition/fade, mounted AI route, 16 dragon directions and native collision transitions.`);
 }
 main().catch(error => { console.error(error.message); process.exitCode = 1; });
