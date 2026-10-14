@@ -320,7 +320,7 @@
       if(!ai.jx&&nm&&I)ai.jx=aiJx(ai.avatar,ai.mounted);
       let drawn=0,old=j.jx,oldP=j.P;
       const jxAction=ai.act==="at"&&!ai.attack.useAR&&ai.jx?.asc?.mg?"mg":ai.act;
-      if(ai.jx&&ai.jx.asc?.[jxAction]&&typeof xm==="function"){
+      if(ai.jx&&(ai.jx.asc?.[jxAction]||ai.mounted&&ai.act==="die")&&typeof xm==="function"){
         try{j.jx=ai.jx;j.P={...ai.P,main:ai.attack};drawn=xm(ai.act,ai.dir,ai.actT,ai.x,ai.y,Jd,1,ai.animKey,!!ai.mounted,j.clock||0,ai.dir)}catch{}
         finally{j.jx=old;j.P=oldP;}
       }

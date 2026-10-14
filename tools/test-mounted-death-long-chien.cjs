@@ -3,13 +3,15 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const bundle = fs.readFileSync(path.join(root, 'assets/game.hungp-v159.js'), 'utf8');
+const bundle = fs.readFileSync(path.join(root, 'assets/game.hungp-v160.js'), 'utf8');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'js/horse-death-assets.json')));
 function fn(name, next) {
   return bundle.slice(bundle.indexOf(`function ${name}(`), bundle.indexOf(`function ${next}(`, bundle.indexOf(`function ${name}(`)));
 }
 async function main() {
   const draw = [];
+  const drawDetails = [];
+  const rotations = [];
   const images = new Map();
   const ctx = { window: {}, location: { origin: 'https://hungp.pages.dev' }, console };
   let pos = bundle.indexOf('window.JXLOOK=');
@@ -24,7 +26,7 @@ async function main() {
     fetch: async () => ({ ok: true, json: async () => manifest }),
     nf: image => image.complete && image.naturalWidth > 0,
     z: getImage, Yf: () => .8, xf: sprite => Math.min(3.2, sprite.n * sprite.ms / 1000), u: (n, a, b) => Math.max(a, Math.min(b, n)),
-    R: { drawImage: image => draw.push(image.url), save() {}, restore() {}, translate() {}, rotate(angle) { assert.ok(Math.abs(angle) > 0); }, scale() {} },
+    R: { globalAlpha: 1, drawImage(image, ...coords) { draw.push(image.url); drawDetails.push({url:image.url,coords,alpha:this.globalAlpha}); }, save() {}, restore() {}, translate() {}, rotate(angle) { assert.ok(Number.isFinite(angle)); rotations.push(angle); }, scale() { throw Error('Mounted death must not shrink'); }, beginPath() {}, ellipse() {}, fill() {} },
     HQlayer: () => { throw Error('Live horse overlay used during death'); },
     setTimeout() {},
   });
@@ -81,18 +83,31 @@ async function main() {
     ctx.I = { eq: { horse: { k: 34, spr: 'horse034.spr' } } };
     assert.equal(api.resolveRow(config, ctx.I.eq.horse), Number(row));
     assert.equal(api.renderState(config).native, false);
-    for (let direction = 0; direction < 8; direction++) {
-      draw.length = 0;
-      assert.ok(ctx.xm('die', direction, .4, 100, 100, 1, 1, 'hero', true));
+    let heldFrames;
+    for (let direction = 0; direction < 8; direction++) for (const time of [0, .2, .45, .8, 1.6, 5]) {
+      draw.length = 0; drawDetails.length = 0; rotations.length = 0;
+      assert.ok(ctx.xm('die', direction, time, 100, 100, 1, .05, 'hero', true));
+      const action = config.asc.hurt || config.asc.st;
       for (const layer of ['马前', '马中', '马后']) {
-        const ref = ctx.nm.tabs[sex][layer][row]['骑马站立'];
-        assert.ok(draw.includes('https://volamidle.pages.dev/img/jx/' + ctx.cm(sex, ref) + '.webp'));
+        const ref = ctx.nm.tabs[sex][layer][row][action];
+        const url = 'https://volamidle.pages.dev/img/jx/' + ctx.cm(sex, ref) + '.webp';
+        assert.ok(draw.includes(url));
+        const detail = drawDetails.find(draw => draw.url === url);
+        assert.equal(detail.alpha, 1, 'Corpse must not fade');
+        assert.equal(detail.coords[6], detail.coords[2], 'Width changed');
+        assert.equal(detail.coords[7], detail.coords[3], 'Height changed');
       }
       assert.ok(!draw.some(url => url.includes('vli_pc_k')), 'Live mount replaced by unrelated PC sprite');
       assert.equal(config.rows.horse, Number(row));
+      assert.equal(rotations.length, 3, 'All mount layers must fall together');
+      const angle = (direction === 2 || direction === 3 || direction === 4 ? 1 : -1) * Math.PI / 2;
+      if (time >= .8) assert.equal(rotations[0], angle, 'Must complete fall on its side');
+      if (time === 1.6) heldFrames = JSON.stringify(drawDetails);
+      if (time === 5) assert.equal(JSON.stringify(drawDetails), heldFrames, 'Final corpse frame must be held');
       liveRenders++;
     }
   }
+
   // An icon numbered 036 does not identify the displayed camel/horse sprite.
   const config = ctx.j.jx;
   assert.equal(api.renderRow(config, { spr: 'horse036.spr' }), config.rows.horse);
@@ -102,6 +117,20 @@ async function main() {
   assert.ok(ctx.xm('die', 6, .4, 100, 100, 1, 1, 'hero', true));
   assert.ok(!draw.some(url => url.includes('vli_pc_k')), 'Manifest startup changed horse type');
   ctx.window.__vliHorseDeathV235 = nativeHorseApi;
+
+  // Mounted AI associations omit asc.die: verify the actual AI draw branch
+  // still calls xm instead of falling through to the unmounted renderer.
+  let aiMountedDeathDraws = 0;
+  const realXm = ctx.xm;
+  ctx.xm = (...args) => { aiMountedDeathDraws++; return realXm(...args); };
+  ctx.Jd = 1; ctx.N = { x: 0, y: 0 }; ctx.Qf = () => 0; ctx.dp = () => {};
+  ctx.Ed = () => { throw Error('Mounted AI fell back to unmounted avatar'); };
+  ctx.j.aiPlayers = [{ x:100,y:100,act:'die',dir:2,actT:5,dead:true,mounted:true,jx:config,attack:{},P:{},hp:0,max:1,lvl:1,name:'Test',animKey:'hero',scale:1 }];
+  const aiStart = bundle.indexOf('window.__drawAIPlayers=(ctx)=>');
+  vm.runInNewContext(bundle.slice(aiStart, bundle.indexOf('try{Object.defineProperty(window,"AI_PLAYERS"',aiStart)),ctx);
+  ctx.window.__drawAIPlayers(ctx.R);
+  assert.equal(aiMountedDeathDraws,1);
+  ctx.xm = realXm;
 
   let originalProcCalls = 0, parentCalls = 0;
   ctx.window.R = { fx: [], quiet: false };
@@ -134,6 +163,6 @@ async function main() {
   assert.equal(originalProcCalls, 0);
   ctx.window.skillEventFx({ x: 1, y: 2 }, { id: 372 });
   assert.equal(originalProcCalls, 1, 'Other skills changed');
-  console.log(`PASS: ${renders} native death renders + ${liveRenders} exact live-mount death renders, 126 PNG dimensions, no icon/fallback species substitution, 16 dragon directions and native collision transitions.`);
+  console.log(`PASS: ${renders} native death renders + ${liveRenders} exact live-mount death renders, 126 PNG dimensions, full-size opaque fall/held corpse frames, mounted AI route, 16 dragon directions and native collision transitions.`);
 }
 main().catch(error => { console.error(error.message); process.exitCode = 1; });
