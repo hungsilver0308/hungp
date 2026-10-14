@@ -1,9 +1,9 @@
-/* VLI: reuse the Cai Bang 150 Thoi Thang Luc Long PC FX for proc skill 357. */
+/* VLI: keep Phi Long Tai Thien's four dragons and add Long Chien FX on proc. */
 (function () {
   'use strict';
   if (window.VLI_LONG_CHIEN_FX) return;
 
-  const VERSION = '24.8.0-long-chien';
+  const VERSION = '24.9.0-long-chien';
   const QUALITY_KEY = 'vli_cb150_pc_v247_quality';
   const SPR = {
     cast_1073: {
@@ -21,12 +21,14 @@
   };
   let quality = 'fit';
   let enabled = true;
-  let original = null;
+  let originalSkillFx = null;
+  let originalSkillEventFx = null;
   let installed = false;
   let attempts = 0;
-  let castsLongChien = 0;
-  let replacements = 0;
+  let phiLongCasts = 0;
+  let procEffects = 0;
   let errors = 0;
+  let lastPhiLongCast = null;
   const cache = { fit: {}, native: {} };
 
   try {
@@ -90,36 +92,44 @@
 
   function install() {
     if (installed) return true;
-    if (typeof window.skillFx !== 'function' || typeof window.stepFx !== 'function') return false;
-    original = window.skillFx;
+    if (typeof window.skillFx !== 'function' || typeof window.skillEventFx !== 'function') return false;
+    originalSkillFx = window.skillFx;
+    originalSkillEventFx = window.skillEventFx;
+
+    // Skill 357 is Phi Long Tai Thien itself. Its native renderer emits the
+    // four flying dragons, so preserve that event stream and only remember the
+    // cast origin for a possible stage-two proc.
     window.skillFx = function (from, to, skill) {
-      if (!enabled || Number(skill && skill.id) !== 357 || !ready() ||
-          !Number.isFinite(Number(from && from.x)) || !Number.isFinite(Number(from && from.y)) ||
-          !Number.isFinite(Number(to && to.x)) || !Number.isFinite(Number(to && to.y))) {
-        return original.apply(this, arguments);
+      if (Number(skill && skill.id) === 357 &&
+          Number.isFinite(Number(from && from.x)) && Number.isFinite(Number(from && from.y))) {
+        lastPhiLongCast = { x: Number(from.x), y: Number(from.y), at: Date.now() };
+        phiLongCasts += 1;
       }
+      return originalSkillFx.apply(this, arguments);
+    };
+
+    // skillEventFx is called only after the stage-two support has passed its
+    // chance check. Add Long Chien as an independent effect without replacing
+    // or consuming Phi Long Tai Thien's four native dragon projectiles.
+    window.skillEventFx = function (target, skill) {
+      const result = originalSkillEventFx.apply(this, arguments);
+      if (!enabled || Number(skill && skill.id) !== 357 || !ready()) return result;
       const runtime = window.R;
       const events = runtime && Array.isArray(runtime.fx) && !runtime.quiet ? runtime.fx : null;
-      if (!events) return original.apply(this, arguments);
-      const start = events.length;
-      const result = original.apply(this, arguments);
+      const cast = lastPhiLongCast;
+      if (!events || !cast || Date.now() - cast.at > 2500 ||
+          !Number.isFinite(Number(target && target.x)) || !Number.isFinite(Number(target && target.y))) return result;
       try {
-        if (events !== runtime.fx) return result;
-        const replacement = longChien(from, to);
-        // Replace whatever the base skill emitted. If its FX queue was throttled
-        // or the target is on a dark (but valid) map tile, still enqueue the
-        // skill's own visuals instead of silently dropping the cast.
-        events.splice(start, events.length - start, ...replacement);
-        castsLongChien += 1;
-        replacements += 1;
+        events.push(...longChien(cast, target));
+        procEffects += 1;
       } catch (error) {
         errors += 1;
-        console.warn('[VLI Long Chien FX] Replacement failed:', error);
+        console.warn('[VLI Long Chien FX] Proc effect failed:', error);
       }
       return result;
     };
     installed = true;
-    console.info('[VLI Long Chien FX] Thoi Thang Luc Long PC effects wired to Long Chien Vu Da (357).');
+    console.info('[VLI Long Chien FX] Phi Long Tai Thien dragons preserved; Long Chien Vu Da added on stage-two proc.');
     return true;
   }
 
@@ -130,8 +140,11 @@
       return {
         version: VERSION, installed, enabled, quality,
         assetsReady: Object.values(cache[quality]).filter((entry) => entry.ready).length,
-        assetsTotal: Object.keys(SPR).length, castsLongChien, replacements, errors,
-        mappedSkill: { h5: 357, name: 'Long Chien Vu Da', visualSource: 'H5 768 / PC 1073 Thoi Thang Luc Long' }
+        assetsTotal: Object.keys(SPR).length, phiLongCasts, procEffects, errors,
+        mappedSkill: {
+          parent: { h5: 357, name: 'Phi Long Tai Thien', preservedNativeProjectiles: 4 },
+          proc: { name: 'Long Chien Vu Da', visualSource: 'H5 768 / PC 1073 Thoi Thang Luc Long' }
+        }
       };
     },
     setEnabled(value) { enabled = !!value; return enabled; },

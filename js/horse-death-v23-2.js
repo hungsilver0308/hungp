@@ -3,7 +3,7 @@
   'use strict';
 
   const ASSET_INDEX = './js/horse-death-assets.json';
-  const READY_KEY = '__vliHorseDeathV232';
+  const READY_KEY = '__vliHorseDeathV233';
   if (window[READY_KEY]) return;
 
   let data = null;
@@ -120,10 +120,10 @@
     .catch((error) => console.error('[VLI horse death V23.2] Could not load sprite index:', error));
 
   window[READY_KEY] = {
-    version: '23.2.0',
+    version: '23.3.0',
     status() {
       return {
-        version: '23.2.0',
+        version: '23.3.0',
         merged,
         rendererHooked: wrapped,
         horseKinds: data ? Object.keys(data.rows).length : 0,
