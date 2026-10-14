@@ -174,7 +174,7 @@
     const spawnX=x??fallback[0],spawnY=y??fallback[1];
     const model={id:`${Date.now()}-${Math.random().toString(36).slice(2)}`,fac,sex,name,lvl,
       x:spawnX,y:spawnY,anchorX:spawnX,anchorY:spawnY,hp:scaled.stats.life,max:scaled.stats.life,
-      mana:scaled.stats.mana,maxMana:scaled.stats.mana,P:scaled.stats,attack,avatar,
+      mana:scaled.stats.mana,maxMana:scaled.stats.mana,P:scaled.stats,attack,sk:build.allocation,avatar,
       jx:aiJx(avatar,mounted),mounted,mountRow:null,act:"st",actT:0,dir:0,atkT:aiRand(.3,2),
       walkSpeed:aiPlayerWalkSpeed()*aiRand(.8,1),horseSpeed:mounted?aiHorseSpeed(avatar,fac,build):1,
       incoming:new Map(),dead:false,deadT:0,wanderT:0,wanderX:0,wanderY:0,respawn:true,
@@ -243,6 +243,27 @@
     rf(ai.x,ai.y-28,`-${Math.round(damage)}`,"#ff8c78",10);
     if(ai.hp<=0){ai.dead=true;ai.deadT=6;op(ai,"die");}
   }
+  function aiCastSkill(ai,target){
+    const old={P:j.P,jx:j.jx,fac:I.fac,sex:I.sex,eq:I.eq,ride:I.ride,lvl:I.lvl,sk:I.sk,
+      x:N.x,y:N.y,dir:N.dir,face:N.face,act:N.act,actT:N.actT,animKey:N.animKey};
+    try{
+      j.P={...ai.P,main:ai.attack};j.jx=ai.jx;
+      I.fac=ai.fac;I.sex=ai.sex;I.eq=ai.avatar.eq;I.ride=!!ai.mounted;I.lvl=ai.lvl;I.sk=ai.sk;
+      Object.assign(N,{x:ai.x,y:ai.y,dir:ai.dir,face:target.x>=ai.x?1:-1,act:"at",actT:0,animKey:ai.animKey});
+      if(typeof Zc==="function")Zc(ai.attack,[target],target);
+      else{
+        const strikes=Math.max(1,Math.min(8,ai.attack.strikes||1));
+        const one={...ai.attack,parts:Object.fromEntries(Object.entries(ai.attack.parts||{}).map(([k,v])=>[k,v/strikes])),strikes:1,leech:0,manaLeech:0};
+        for(let hit=0;hit<strikes;hit++)Yc({attack:one,target,P:ai.P,source:ai},hit*.08);
+        typeof vf==="function"&&vf(ai,target,ai.attack);
+      }
+      typeof Qc==="function"&&Qc(ai.attack,target,j.enemies||[]);
+      typeof gf==="function"&&gf(ai.attack.id||0);
+    }finally{
+      j.P=old.P;j.jx=old.jx;I.fac=old.fac;I.sex=old.sex;I.eq=old.eq;I.ride=old.ride;I.lvl=old.lvl;I.sk=old.sk;
+      Object.assign(N,{x:old.x,y:old.y,dir:old.dir,face:old.face,act:old.act,actT:old.actT,animKey:old.animKey});
+    }
+  }
   function aiStep(dt){
     if(!I||!I.fac||!j||!N||!Number.isFinite(N.x)||!Number.isFinite(N.y))return;
     aiEnsurePopulation();
@@ -265,12 +286,9 @@
         if(dist>desired+8){ai.dir=qf(dx,dy);on(ai,target.x,target.y,150*(ai.mounted?ai.horseSpeed:ai.walkSpeed)*dt);moving=true;}
         else if(ranged&&dist<55){ai.dir=qf(-dx,-dy);on(ai,ai.x-dx/dist*90,ai.y-dy/dist*90,110*(ai.mounted?ai.horseSpeed:ai.walkSpeed)*dt);moving=true;}
         else if(ai.atkT<=0){
-          const action=ai.attack.useAR?"at":"mag";
+          const action="at";
           ai.dir=qf(dx,dy);op(ai,action);ai.actT=0;
-          const strikes=Math.max(1,Math.min(8,ai.attack.strikes||1));
-          const one={...ai.attack,parts:Object.fromEntries(Object.entries(ai.attack.parts||{}).map(([k,v])=>[k,v/strikes])),strikes:1,leech:0,manaLeech:0};
-          for(let hit=0;hit<strikes;hit++)Yc({attack:one,target,P:ai.P,source:ai},hit*.08);
-          vf(ai,target,ai.attack);
+          aiCastSkill(ai,target);
           ai.atkT=Math.max(.25,1/Math.max(.5,ai.attack.rate||1));
         }
       }else if(ai.wanderT<=0||Math.hypot(ai.wanderX-ai.x,ai.wanderY-ai.y)<14){
@@ -280,8 +298,8 @@
       }
       if(!target&&Math.hypot(ai.wanderX-ai.x,ai.wanderY-ai.y)>16){ai.dir=qf(ai.wanderX-ai.x,ai.wanderY-ai.y);on(ai,ai.wanderX,ai.wanderY,90*(ai.mounted?ai.horseSpeed:ai.walkSpeed)*dt);moving=true;}
       sp(ai,dt,moving?"run":"st");
-      if(ai.act==="mag"&&ai.actT>=Math.max(.25,Yf(ai.animKey,"mag")))op(ai,moving?"run":"st");
-      if(ai.act!=="at"&&ai.act!=="mag"&&ai.act!=="hurt"&&ai.act!=="die")op(ai,moving?"run":"st");
+      if(ai.act==="at"&&ai.actT>=Math.max(.25,Yf(ai.animKey,"at")))op(ai,moving?"run":"st");
+      if(ai.act!=="at"&&ai.act!=="hurt"&&ai.act!=="die")op(ai,moving?"run":"st");
       now.push(ai);
     }
     for(const enemy of j.enemies||[])if(!enemy.dead&&enemy.hp>0){
@@ -301,11 +319,13 @@
       ctx.fillStyle="#0007";ctx.beginPath();const shadowScale=ai.mounted?1.8:1.4;ctx.ellipse(ai.x,ai.y,15*shadowScale,5.5*shadowScale,0,0,7);ctx.fill();
       if(!ai.jx&&nm&&I)ai.jx=aiJx(ai.avatar,ai.mounted);
       let drawn=0,old=j.jx,oldP=j.P;
-      if(ai.jx&&typeof xm==="function"){
-        try{j.jx=ai.jx;j.P=ai.P;drawn=xm(ai.act,ai.dir,ai.actT,ai.x,ai.y,Jd,ai.dead?.5:1,ai.animKey,!!ai.mounted,j.clock||0,ai.dir)}catch{}
+      const jxAction=ai.act==="at"&&!ai.attack.useAR&&ai.jx?.asc?.mg?"mg":ai.act;
+      if(ai.jx&&ai.jx.asc?.[jxAction]&&typeof xm==="function"){
+        try{j.jx=ai.jx;j.P={...ai.P,main:ai.attack};drawn=xm(ai.act,ai.dir,ai.actT,ai.x,ai.y,Jd,ai.dead?.5:1,ai.animKey,!!ai.mounted,j.clock||0,ai.dir)}catch{}
         finally{j.jx=old;j.P=oldP;}
       }
-      if(!drawn&&typeof Ed==="function")Ed(ctx,ai.x,ai.y,ai.act,ai.dir,ai.actT,Jd*ai.scale,ai.dead?.5:1,ai.avatar);
+      if(!drawn&&typeof Ed==="function")drawn=Ed(ctx,ai.x,ai.y,ai.act,ai.dir,ai.actT,Jd*ai.scale,ai.dead?.5:1,ai.avatar);
+      if(!drawn&&typeof Xf==="function")drawn=Xf(ai.animKey,ai.act,ai.dir,ai.actT,ai.x,ai.y,Jd*ai.scale,ai.dead?.5:1);
       ctx.restore();
       const playerJx=j.jx;let nameY;
       try{j.jx=ai.jx;nameY=Qf(ai.animKey,Jd,drawn,50)+(ai.y-N.y)}finally{j.jx=playerJx}
