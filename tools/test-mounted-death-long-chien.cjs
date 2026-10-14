@@ -167,7 +167,7 @@ async function main() {
     assert.equal(missiles.length, 1, 'Duplicate native player-to-target proc');
     const missile = missiles[0];
     assert.equal(missile.hit, undefined, 'Upward head must not explode in the sky');
-    assert.equal(missile.s.renderScale, 1);
+    assert.equal(missile.s.renderScale, .9);
     assert.equal(missile.x1, target.x); assert.equal(missile.x2, target.x);
     assert.equal(missile.y1, target.y); assert.equal(missile.y2, target.y-160);
     assert.equal(missile.dir,12);
@@ -181,12 +181,15 @@ async function main() {
 
     drawDetails.length=0; translations.length=0; flips.length=0; missile.t=0; ctx.wf(missile);
     const firstDraw=drawDetails[0];
-    assert.equal(firstDraw.coords[6],missile.s.w*1.4);
+    assert.equal(firstDraw.coords[6],missile.s.w*1.4*.9);
     missile.t=missile.life/2; ctx.wf(missile);
     assert.ok(Math.abs(translations[1][1]-translations[0][1]+80)<1e-8);
     assert.equal(rotations.at(-1),-Math.PI/2);
     assert.equal(flips.length,missile.flipX?2:0);
     assert.equal(firstDraw.coords[1],12*missile.s.h);
+    const headCenter=missile.s.w===140?[58,62]:[82.5,88];
+    assert.ok(Math.abs(firstDraw.coords[4]+headCenter[0]*1.4*.9)<1e-8,'Visible head center must align with projectile anchor X');
+    assert.ok(Math.abs(firstDraw.coords[5]+headCenter[1]*1.4*.9)<1e-8,'Visible head center must align with projectile anchor Y');
     ctx.j = ctx.window.R;
     vm.runInNewContext(fn('Cf', 'wf'), ctx);
     missile.t = 0;
@@ -201,11 +204,11 @@ async function main() {
   }
   ctx.window.VLI_LONG_CHIEN_FX.setQuality('native');
   ctx.window.R.fx.length=0; ctx.window.skillEventFx({x:10,y:20},{id:357},null,{x:0,y:0});
-  assert.equal(ctx.window.R.fx.find(event=>event.k==='mis').s.renderScale,1);
+  assert.equal(ctx.window.R.fx.find(event=>event.k==='mis').s.renderScale,.9);
   assert.equal(parentCalls, 16, 'Phi Long parent renderer replaced');
   assert.equal(originalProcCalls, 0);
   ctx.window.skillEventFx({ x: 1, y: 2 }, { id: 372 });
   assert.equal(originalProcCalls, 1, 'Other skills changed');
-  console.log(`PASS: ${renders} native death renders + ${liveRenders} exact live-mount death renders, 126 PNG dimensions, static full-size ground poses from t=0 with no transition/fade, mounted AI route, 16 caster directions: x1 upward head mirrors according to target left/right of caster; light ring at head spawn point.`);
+  console.log(`PASS: ${renders} native death renders + ${liveRenders} exact live-mount death renders, 126 PNG dimensions, static full-size ground poses from t=0 with no transition/fade, mounted AI route, 16 caster directions: x0.9 head centered on ring, upward head mirrors according to target left/right of caster; light ring at head spawn point.`);
 }
 main().catch(error => { console.error(error.message); process.exitCode = 1; });

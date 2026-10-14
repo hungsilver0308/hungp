@@ -3,7 +3,7 @@
   'use strict';
   if (window.VLI_LONG_CHIEN_FX) return;
 
-  const VERSION = '24.17.0-long-chien';
+  const VERSION = '24.18.0-long-chien';
   const QUALITY_KEY = 'vli_cb150_pc_v247_quality';
   const SPR = {
     cast_1073: {
@@ -11,8 +11,8 @@
       fit: { f: 'vli-pc-cai-bang-150-v247/assets/cast_1073_fit.webp', n: 26, d: 1, w: 105, h: 112, ax: 52.5, ay: 69.3, ms: 35, renderScale: 1 }
     },
     fly_335: {
-      native: { f: 'vli-pc-cai-bang-150-v247/assets/fly_335_native.webp', n: 1, d: 16, w: 200, h: 200, ax: 100, ay: 108, ms: 55, renderScale: 1 },
-      fit: { f: 'vli-pc-cai-bang-150-v247/assets/fly_335_fit.webp', n: 1, d: 16, w: 140, h: 140, ax: 70, ay: 75.6, ms: 55, renderScale: 1 }
+      native: { f: 'vli-pc-cai-bang-150-v247/assets/fly_335_native.webp', n: 1, d: 16, w: 200, h: 200, ax: 82.5, ay: 88, ms: 55, renderScale: .9 },
+      fit: { f: 'vli-pc-cai-bang-150-v247/assets/fly_335_fit.webp', n: 1, d: 16, w: 140, h: 140, ax: 58, ay: 62, ms: 55, renderScale: .9 }
     }
   };
   let quality = 'fit';
@@ -67,6 +67,8 @@
 
   function longChien(from, to) {
     const events = [];
+    // Frame 12's visible head is off-center within the atlas cell. Its
+    // anchor uses the visible bounds center so rotation/flip cannot shift it.
     const fly = spec('fly_335');
     const fx = window.JFX;
     const phiLong = fx && fx.m[(fx.f[357] || {}).c || fx.s[357]];
@@ -134,7 +136,7 @@
         assetsTotal: Object.keys(SPR).length, phiLongCasts, procEffects, errors,
         mappedSkill: {
           parent: { h5: 357, name: 'Phi Long Tai Thien', preservedNativeProjectiles: 4 },
-          proc: { name: 'Long Chien Vu Da', visualSource: 'H5 768 / PC 1073 Thoi Thang Luc Long', collisionSprite: 'Phi Long Tai Thien / m166_hit', headDirection: 'ground-to-sky', headScale: 1, headView: 'side-rotated-up', headRotation: -90, spriteDirection: 12, headFlipX: 'target-left-of-caster', castEffect: true, castOrigin: 'target-ground' }
+          proc: { name: 'Long Chien Vu Da', visualSource: 'H5 768 / PC 1073 Thoi Thang Luc Long', collisionSprite: 'Phi Long Tai Thien / m166_hit', headDirection: 'ground-to-sky', headScale: .9, headView: 'side-rotated-up', headRotation: -90, spriteDirection: 12, headFlipX: 'target-left-of-caster', castEffect: true, castOrigin: 'target-ground', headAnchor: 'visible-frame-center' }
         }
       };
     },
