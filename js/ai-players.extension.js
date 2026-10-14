@@ -298,7 +298,7 @@
     if(!j.aiPlayers||!j.aiPlayers.length)return;
     for(const ai of [...j.aiPlayers].sort((a,b)=>a.y-b.y)){
       ctx.save();
-      ctx.fillStyle="#0007";ctx.beginPath();const shadowScale=ai.mounted?1.8:1.3;ctx.ellipse(ai.x,ai.y,15*shadowScale,5.5*shadowScale,0,0,7);ctx.fill();
+      ctx.fillStyle="#0007";ctx.beginPath();const shadowScale=ai.mounted?1.8:1.4;ctx.ellipse(ai.x,ai.y,15*shadowScale,5.5*shadowScale,0,0,7);ctx.fill();
       if(!ai.jx&&nm&&I)ai.jx=aiJx(ai.avatar,ai.mounted);
       let drawn=0,old=j.jx,oldP=j.P;
       if(ai.jx&&typeof xm==="function"){
