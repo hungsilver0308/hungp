@@ -3,7 +3,7 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const bundle = fs.readFileSync(path.join(root, 'assets/game.hungp-v162.js'), 'utf8');
+const bundle = fs.readFileSync(path.join(root, 'assets/game.hungp-v163.js'), 'utf8');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'js/horse-death-assets.json')));
 function fn(name, next) {
   return bundle.slice(bundle.indexOf(`function ${name}(`), bundle.indexOf(`function ${next}(`, bundle.indexOf(`function ${name}(`)));
@@ -12,6 +12,7 @@ async function main() {
   const draw = [];
   const drawDetails = [];
   const rotations = [];
+  const groundTransforms = [];
   const images = new Map();
   const ctx = { window: {}, location: { origin: 'https://hungp.pages.dev' }, console };
   let pos = bundle.indexOf('window.JXLOOK=');
@@ -26,7 +27,7 @@ async function main() {
     fetch: async () => ({ ok: true, json: async () => manifest }),
     nf: image => image.complete && image.naturalWidth > 0,
     z: getImage, Yf: () => .8, xf: sprite => Math.min(3.2, sprite.n * sprite.ms / 1000), u: (n, a, b) => Math.max(a, Math.min(b, n)),
-    R: { globalAlpha: 1, drawImage(image, ...coords) { draw.push(image.url); drawDetails.push({url:image.url,coords,alpha:this.globalAlpha}); }, save() {}, restore() {}, translate() {}, rotate(angle) { assert.ok(Number.isFinite(angle)); rotations.push(angle); }, scale() { throw Error('Mounted death must not shrink'); }, beginPath() {}, ellipse() {}, fill() {} },
+    R: { globalAlpha: 1, drawImage(image, ...coords) { draw.push(image.url); drawDetails.push({url:image.url,coords,alpha:this.globalAlpha}); }, save() {}, restore() {}, translate() {}, rotate(angle) { assert.ok(Number.isFinite(angle)); rotations.push(angle); }, transform(a,b,c,d) { groundTransforms.push([a,b,c,d]); assert.ok(Math.abs(a*d-b*c+1)<1e-8); assert.ok(Math.abs(a*a+b*b-1)<1e-8); }, scale() { throw Error('Mounted death must not shrink'); }, beginPath() {}, ellipse() {}, fill() {} },
     HQlayer: () => { throw Error('Live horse overlay used during death'); },
     setTimeout() {},
   });
@@ -65,7 +66,7 @@ async function main() {
     assert.equal(api.resolveRow(config, ctx.I.eq.horse), entry.row);
     const before = JSON.stringify(config);
     for (let direction = 0; direction < 8; direction++) for (const deathTime of [0, .4, .8, 2]) {
-      draw.length = 0; drawDetails.length = 0; rotations.length = 0;
+      draw.length = 0; drawDetails.length = 0; rotations.length = 0; groundTransforms.length = 0; groundTransforms.length = 0;
       assert.ok(ctx.xm('die', direction, deathTime, 100, 100, 1, 1, 'hero', true));
       for (const sheet of Object.values(entry.layers)) {
         const url = `https://hungp.pages.dev/${sheet.path}`;
@@ -92,7 +93,7 @@ async function main() {
     assert.equal(api.renderState(config).native, false);
     let heldFrames;
     for (let direction = 0; direction < 8; direction++) for (const time of [0, .2, .45, .8, 1.6, 5]) {
-      draw.length = 0; drawDetails.length = 0; rotations.length = 0;
+      draw.length = 0; drawDetails.length = 0; rotations.length = 0; groundTransforms.length = 0;
       assert.ok(ctx.xm('die', direction, time, 100, 100, 1, .05, 'hero', true));
       const action = config.asc.st;
       for (const layer of ['马前', '马中', '马后']) {
@@ -101,16 +102,19 @@ async function main() {
         assert.ok(draw.includes(url));
         const detail = drawDetails.find(draw => draw.url === url);
         assert.equal(detail.alpha, 1, 'Corpse must not fade');
-        const sourceDir = direction >= 1 && direction <= 3 ? 2 : 6;
-        assert.equal(detail.coords[1], sourceDir * detail.coords[3], 'Corpse must use a horizontal side-view sprite');
+        const sourceDir = direction;
+        assert.equal(detail.coords[1], sourceDir * detail.coords[3], 'Corpse must keep its exact pre-death heading');
         assert.equal(detail.coords[6], detail.coords[2], 'Width changed');
         assert.equal(detail.coords[7], detail.coords[3], 'Height changed');
       }
       assert.ok(!draw.some(url => url.includes('vli_pc_k')), 'Live mount replaced by unrelated PC sprite');
       assert.equal(config.rows.horse, Number(row));
-      assert.equal(rotations.length, 3, 'All mount layers must fall together');
-      const angle = Math.PI;
-      assert.equal(rotations[0], angle, 'No fall animation: must be on ground from first death frame');
+      assert.equal(rotations.length, 0, 'Corpse must not rotate and reverse its heading');
+      assert.equal(groundTransforms.length, 3);
+      const axisX=-Math.sin(direction*Math.PI/4),axisY=Math.cos(direction*Math.PI/4)*.5;
+      const [ta,tb,tc,td]=groundTransforms[0];
+      assert.ok(Math.abs(ta*axisX+tc*axisY-axisX)<1e-8);
+      assert.ok(Math.abs(tb*axisX+td*axisY-axisY)<1e-8);
       const horseFrames = drawDetails.filter(frame => frame.url.includes('/ma_hh_') || frame.url.includes('/ma_hb_') || frame.url.includes('/ma_ht_'));
       if (time === 0) heldFrames = JSON.stringify(horseFrames);
       assert.equal(JSON.stringify(horseFrames), heldFrames, 'Fallback horse must stay completely static');
@@ -128,6 +132,16 @@ async function main() {
   assert.ok(ctx.xm('die', 6, .4, 100, 100, 1, 1, 'hero', true));
   assert.ok(!draw.some(url => url.includes('vli_pc_k')), 'Manifest startup changed horse type');
   ctx.window.__vliHorseDeathV235 = nativeHorseApi;
+
+  const headPixels = new Uint8ClampedArray(8*8*4);
+  headPixels[(1*8+6)*4+3]=255; headPixels[(7*8+7)*4+3]=255;
+  let headReads=0;
+  ctx.document={createElement:()=>({getContext:()=>({drawImage(){},getImageData(){headReads++;return {data:headPixels};}})})};
+  const headImage={};
+  const anchor=api.groundAnchor(headImage,[8,8,97,123.2,1,8],6,[96,121.2]);
+  assert.equal(anchor.x,7.5); assert.ok(Math.abs(anchor.y-3.5)<1e-8);
+  assert.equal(api.groundAnchor(headImage,[8,8,97,123.2,1,8],6,[96,121.2]),anchor);
+  assert.equal(headReads,1); delete ctx.document;
 
   // Mounted AI associations omit asc.die: verify the actual AI draw branch
   // still calls xm instead of falling through to the unmounted renderer.
