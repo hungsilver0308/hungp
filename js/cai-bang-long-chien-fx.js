@@ -3,20 +3,20 @@
   'use strict';
   if (window.VLI_LONG_CHIEN_FX) return;
 
-  const VERSION = '24.9.0-long-chien';
+  const VERSION = '24.10.0-long-chien';
   const QUALITY_KEY = 'vli_cb150_pc_v247_quality';
   const SPR = {
     cast_1073: {
-      native: { f: 'vli-pc-cai-bang-150-v247/assets/cast_1073_native.webp', n: 26, d: 1, w: 150, h: 160, ax: 75, ay: 99, ms: 35, renderScale: .8 },
-      fit: { f: 'vli-pc-cai-bang-150-v247/assets/cast_1073_fit.webp', n: 26, d: 1, w: 105, h: 112, ax: 52.5, ay: 69.3, ms: 35, renderScale: .8 }
+      native: { f: 'vli-pc-cai-bang-150-v247/assets/cast_1073_native.webp', n: 26, d: 1, w: 150, h: 160, ax: 75, ay: 99, ms: 35, renderScale: 1 },
+      fit: { f: 'vli-pc-cai-bang-150-v247/assets/cast_1073_fit.webp', n: 26, d: 1, w: 105, h: 112, ax: 52.5, ay: 69.3, ms: 35, renderScale: 1 }
     },
     fly_335: {
-      native: { f: 'vli-pc-cai-bang-150-v247/assets/fly_335_native.webp', n: 1, d: 16, w: 200, h: 200, ax: 100, ay: 108, ms: 55, renderScale: .8 },
-      fit: { f: 'vli-pc-cai-bang-150-v247/assets/fly_335_fit.webp', n: 1, d: 16, w: 140, h: 140, ax: 70, ay: 75.6, ms: 55, renderScale: .8 }
+      native: { f: 'vli-pc-cai-bang-150-v247/assets/fly_335_native.webp', n: 1, d: 16, w: 200, h: 200, ax: 100, ay: 108, ms: 55, renderScale: 1 },
+      fit: { f: 'vli-pc-cai-bang-150-v247/assets/fly_335_fit.webp', n: 1, d: 16, w: 140, h: 140, ax: 70, ay: 75.6, ms: 55, renderScale: 1 }
     },
     hit_344: {
-      native: { f: 'vli-pc-cai-bang-150-v247/assets/hit_344_native.webp', n: 6, d: 1, w: 120, h: 130, ax: 56, ay: 96, ms: 100, renderScale: .8 },
-      fit: { f: 'vli-pc-cai-bang-150-v247/assets/hit_344_fit.webp', n: 6, d: 1, w: 84, h: 91, ax: 39.2, ay: 67.2, ms: 100, renderScale: .8 }
+      native: { f: 'vli-pc-cai-bang-150-v247/assets/hit_344_native.webp', n: 6, d: 1, w: 120, h: 130, ax: 56, ay: 96, ms: 100, renderScale: 1 },
+      fit: { f: 'vli-pc-cai-bang-150-v247/assets/hit_344_fit.webp', n: 6, d: 1, w: 84, h: 91, ax: 39.2, ay: 67.2, ms: 100, renderScale: 1 }
     }
   };
   let quality = 'fit';
