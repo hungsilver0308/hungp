@@ -177,7 +177,7 @@ async function main() {
     assert.equal(groundHit.s,hit); assert.equal(groundHit.x,target.x); assert.equal(groundHit.y,target.y-14);
     const ring=ctx.window.R.fx.find(event=>event.s.f.includes('cast_1073'));
     assert.ok(ring); assert.equal(ring.x,missile.x1); assert.equal(ring.y,missile.y1);
-    assert.equal(ring.t,missile.t); assert.equal(missile.flipX,true);
+    assert.equal(ring.t,missile.t); assert.equal(missile.flipX,target.x<=origin.x);
 
     drawDetails.length=0; translations.length=0; flips.length=0; missile.t=0; ctx.wf(missile);
     const firstDraw=drawDetails[0];
@@ -185,7 +185,7 @@ async function main() {
     missile.t=missile.life/2; ctx.wf(missile);
     assert.ok(Math.abs(translations[1][1]-translations[0][1]+80)<1e-8);
     assert.equal(rotations.at(-1),-Math.PI/2);
-    assert.equal(flips.length,2);
+    assert.equal(flips.length,missile.flipX?2:0);
     assert.equal(firstDraw.coords[1],12*missile.s.h);
     ctx.j = ctx.window.R;
     vm.runInNewContext(fn('Cf', 'wf'), ctx);
@@ -194,6 +194,11 @@ async function main() {
     assert.equal(missile.k, 'mis');
 
   }
+  for (const [casterX,targetX,expected] of [[200,100,true],[0,100,false],[100,100,true]]) {
+    ctx.window.R.fx.length=0;
+    ctx.window.skillEventFx({x:targetX,y:50},{id:357},null,{x:casterX,y:50});
+    assert.equal(ctx.window.R.fx.find(event=>event.k==='mis').flipX,expected,'Flip must use actual attack origin');
+  }
   ctx.window.VLI_LONG_CHIEN_FX.setQuality('native');
   ctx.window.R.fx.length=0; ctx.window.skillEventFx({x:10,y:20},{id:357},null,{x:0,y:0});
   assert.equal(ctx.window.R.fx.find(event=>event.k==='mis').s.renderScale,1);
@@ -201,6 +206,6 @@ async function main() {
   assert.equal(originalProcCalls, 0);
   ctx.window.skillEventFx({ x: 1, y: 2 }, { id: 372 });
   assert.equal(originalProcCalls, 1, 'Other skills changed');
-  console.log(`PASS: ${renders} native death renders + ${liveRenders} exact live-mount death renders, 126 PNG dimensions, static full-size ground poses from t=0 with no transition/fade, mounted AI route, 16 caster directions: same x1 sprite rotated upward and mirrored horizontally; light ring at head spawn point.`);
+  console.log(`PASS: ${renders} native death renders + ${liveRenders} exact live-mount death renders, 126 PNG dimensions, static full-size ground poses from t=0 with no transition/fade, mounted AI route, 16 caster directions: x1 upward head mirrors according to target left/right of caster; light ring at head spawn point.`);
 }
 main().catch(error => { console.error(error.message); process.exitCode = 1; });

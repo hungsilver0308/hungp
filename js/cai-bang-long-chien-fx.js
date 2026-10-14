@@ -3,7 +3,7 @@
   'use strict';
   if (window.VLI_LONG_CHIEN_FX) return;
 
-  const VERSION = '24.16.0-long-chien';
+  const VERSION = '24.17.0-long-chien';
   const QUALITY_KEY = 'vli_cb150_pc_v247_quality';
   const SPR = {
     cast_1073: {
@@ -57,11 +57,11 @@
     events.push({ k: 'boom', s: sprite, x, y, t: -(delay || 0), life: duration(sprite), dir: 0, __longChienFx: true });
   }
 
-  function missile(events, sprite, x, y, tx, ty, delay, speed, hit) {
+  function missile(events, sprite, x, y, tx, ty, delay, speed, hit, flipX = true) {
     events.push({
       k: 'mis', s: sprite, x1: x, y1: y, x2: tx, y2: ty, t: -delay,
       life: Math.max(.21, Math.min(.8, Math.hypot(tx - x, ty - y) / speed)),
-      dir: 12, rotation: -Math.PI / 2, flipX: true, hit, __longChienFx: true
+      dir: 12, rotation: -Math.PI / 2, flipX, hit, __longChienFx: true
     });
   }
 
@@ -75,7 +75,9 @@
     // The light ring and full-size mirrored head share the target ground point.
     boom(events, spec('cast_1073'), tx, groundY, 0);
     if (hit) boom(events, hit, tx, groundY - 14, 0);
-    missile(events, fly, tx, groundY, tx, groundY - 160, 0, 300);
+    const casterX = Number(from.x);
+    const flipX = !Number.isFinite(casterX) || tx <= casterX;
+    missile(events, fly, tx, groundY, tx, groundY - 160, 0, 300, undefined, flipX);
 
     return events;
   }
@@ -132,7 +134,7 @@
         assetsTotal: Object.keys(SPR).length, phiLongCasts, procEffects, errors,
         mappedSkill: {
           parent: { h5: 357, name: 'Phi Long Tai Thien', preservedNativeProjectiles: 4 },
-          proc: { name: 'Long Chien Vu Da', visualSource: 'H5 768 / PC 1073 Thoi Thang Luc Long', collisionSprite: 'Phi Long Tai Thien / m166_hit', headDirection: 'ground-to-sky', headScale: 1, headView: 'side-rotated-up', headRotation: -90, spriteDirection: 12, headFlipX: true, castEffect: true, castOrigin: 'target-ground' }
+          proc: { name: 'Long Chien Vu Da', visualSource: 'H5 768 / PC 1073 Thoi Thang Luc Long', collisionSprite: 'Phi Long Tai Thien / m166_hit', headDirection: 'ground-to-sky', headScale: 1, headView: 'side-rotated-up', headRotation: -90, spriteDirection: 12, headFlipX: 'target-left-of-caster', castEffect: true, castOrigin: 'target-ground' }
         }
       };
     },
