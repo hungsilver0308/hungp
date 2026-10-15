@@ -3,7 +3,7 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-const bundle = fs.readFileSync(path.join(root, 'assets/game.hungp-v172.js'), 'utf8');
+const bundle = fs.readFileSync(path.join(root,fs.readFileSync(path.join(root,'index.html'),'utf8').match(/src="\.\/(assets\/game\.hungp-[^"?]+)/)[1]), 'utf8');
 const manifest = JSON.parse(fs.readFileSync(path.join(root, 'js/horse-death-assets.json')));
 function fn(name, next) {
   return bundle.slice(bundle.indexOf(`function ${name}(`), bundle.indexOf(`function ${next}(`, bundle.indexOf(`function ${name}(`)));
@@ -139,9 +139,9 @@ async function main() {
   ctx.Jd = 1; ctx.N = { x: 0, y: 0 }; ctx.Qf = () => 0; ctx.dp = () => {};
   ctx.Ed = () => { throw Error('Mounted AI fell back to unmounted avatar'); };
   ctx.j.aiPlayers = [{ x:100,y:100,act:'die',dir:2,actT:5,dead:true,mounted:true,jx:config,attack:{},P:{},hp:0,max:1,lvl:1,name:'Test',animKey:'hero',scale:1 }];
-  const aiStart = bundle.indexOf('window.__drawAIPlayers=(ctx)=>');
+  const aiStart = bundle.indexOf('window.__drawAIPlayers=');
   vm.runInNewContext(bundle.slice(aiStart, bundle.indexOf('try{Object.defineProperty(window,"AI_PLAYERS"',aiStart)),ctx);
-  ctx.window.__drawAIPlayers(ctx.R);
+  ctx.window.__drawAIPlayers(ctx.R,true);
   assert.equal(aiMountedDeathDraws,1);
   ctx.xm = realXm;
 
@@ -151,7 +151,8 @@ async function main() {
   ctx.window.skillFx = () => parentCalls++;
   ctx.window.skillEventFx = () => originalProcCalls++;
   ctx.localStorage = { getItem: () => null };
-  ctx.Image = class { set src(url) { this.naturalWidth = 100; this.naturalHeight = 100; this.onload(); } };
+  ctx.document = { createElement() { return { getContext() { return { drawImage() {}, getImageData() { return { data: new Uint8ClampedArray([255,180,80,255]) }; }, putImageData() {} }; }, toDataURL() { return 'data:image/png;base64,'; } }; } };
+  ctx.Image = class { set src(url) { this.naturalWidth = 100; this.naturalHeight = 100; this.onload?.(); } };
   vm.runInNewContext(fs.readFileSync(path.join(root, 'js/cai-bang-long-chien-fx.js'), 'utf8'), ctx);
   const hit = ctx.window.JFX.m[166].hit;
   ctx.sf=1.4;

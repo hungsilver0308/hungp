@@ -1,5 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const src=fs.readFileSync('repo/js/ai-players.extension.js','utf8');
+const path=require('node:path'),root=path.resolve(__dirname,'..');
+const src=fs.readFileSync(path.join(root,'js/ai-players.extension.js'),'utf8');
 const helpers=src.slice(src.indexOf('  function aiMoveDuration'),src.indexOf('  const aiBaseSim'));
 function scenario(mounted){
  let casts=0;const ai={x:0,y:0,act:'st',actT:0,animKey:'hero',mounted,horseSpeed:1,walkSpeed:1,hp:100,max:100,mana:0,maxMana:0,P:{},attack:{melee:true,rate:1},atkT:0,wanderT:5,jx:{sx:'m',rows:{armor:0,horse:0},asc:{run:'run'}}};
@@ -16,5 +17,5 @@ function scenario(mounted){
 }
 scenario(false);scenario(true);
 assert.ok(src.includes('!!ai.mounted,ai.actT,ai.dir'),'horse and rider share animation clock');
-const bundle=fs.readFileSync('repo/assets/game.hungp-v178.js','utf8');assert.ok(bundle.includes(src.trimEnd()));
+const bundle=fs.readFileSync(path.join(root,fs.readFileSync(path.join(root,'index.html'),'utf8').match(/src="\.\/(assets\/game\.hungp-[^"?]+)/)[1]),'utf8');assert.ok(bundle.includes(src.trimEnd()));
 console.log('AI movement: foot, mounted, full cycles, attack lock, blocked paths, bundle parity passed');

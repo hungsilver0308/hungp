@@ -1,0 +1,238 @@
+{
+  "sourceFiles": 15542,
+  "sourceGraphics": 15122,
+  "identical": 2116,
+  "different": 82,
+  "sourceOnly": 12924,
+  "scope": "Compared all raster/vector/SPR graphics by content; only matching monster and ten-faction skill graphics are eligible for replacement.",
+  "protectedSkill": "Long Chien Vu Da",
+  "upgradedAtlases": 161,
+  "pixelDensity": 2,
+  "factions": [
+    {
+      "name": "Thiếu Lâm phái",
+      "key": "shaolin",
+      "skills": [
+        10,
+        14,
+        15,
+        16,
+        20,
+        11,
+        19,
+        271,
+        319
+      ]
+    },
+    {
+      "name": "Thiên Vương Bang",
+      "key": "tianwang",
+      "skills": [
+        29,
+        30,
+        31,
+        35,
+        37,
+        40,
+        41,
+        324
+      ]
+    },
+    {
+      "name": "Đường Môn",
+      "key": "tangmen",
+      "skills": [
+        45,
+        347,
+        47,
+        50,
+        54,
+        343,
+        345,
+        349,
+        249,
+        302,
+        339,
+        351
+      ]
+    },
+    {
+      "name": "Ngũ Độc Giáo",
+      "key": "wudu",
+      "skills": [
+        63,
+        65,
+        67,
+        70,
+        64,
+        68,
+        384,
+        73,
+        356,
+        72,
+        71,
+        74,
+        353,
+        355,
+        390
+      ]
+    },
+    {
+      "name": "Nga My phái",
+      "key": "emei",
+      "skills": [
+        80,
+        85,
+        93,
+        82,
+        89,
+        385,
+        86,
+        92,
+        88,
+        91,
+        328,
+        380
+      ]
+    },
+    {
+      "name": "Thúy Yên môn",
+      "key": "cuiyan",
+      "skills": [
+        99,
+        102,
+        105,
+        113,
+        100,
+        109,
+        108,
+        111,
+        336,
+        337
+      ]
+    },
+    {
+      "name": "Cái Bang",
+      "key": "gaibang",
+      "skills": [
+        119,
+        122,
+        129,
+        277,
+        125,
+        128,
+        130,
+        360,
+        357,
+        359
+      ]
+    },
+    {
+      "name": "Thiên Nhẫn Giáo",
+      "key": "tianren",
+      "skills": [
+        135,
+        136,
+        145,
+        137,
+        138,
+        140,
+        141,
+        364,
+        143,
+        148,
+        150,
+        362,
+        391
+      ]
+    },
+    {
+      "name": "Võ Đang phái",
+      "key": "wudang",
+      "skills": [
+        153,
+        155,
+        158,
+        164,
+        157,
+        165,
+        267,
+        365,
+        368
+      ]
+    },
+    {
+      "name": "Côn Lôn phái",
+      "key": "kunlun",
+      "skills": [
+        169,
+        171,
+        179,
+        392,
+        174,
+        172,
+        173,
+        178,
+        181,
+        90,
+        176,
+        182,
+        630,
+        372,
+        375
+      ]
+    }
+  ],
+  "monsterAnimations": {
+    "models": 111,
+    "distinctAnimations": 97,
+    "sheets": 485,
+    "upgraded": 0,
+    "reason": "No superior compatible source monster artwork was found; keep existing sheets."
+  },
+  "phiLong": {
+    "primaryAtlas": "fx/phi-long/A31B9F04_native.webp",
+    "decision": "Current primary atlas already uses the supplied native SPR. Keep it; improve eligible fallback atlas only."
+  },
+  "protectedFiles": [
+    {
+      "path": "fx/m166_hit.webp",
+      "sha256": "05c6cd3e5b7fd98cf7246c9501238da071038d09d8fab0653e792515ea31a7ff"
+    },
+    {
+      "path": "js/cai-bang-long-chien-fx.js",
+      "sha256": "d25164211e59b4ea9ec11b5942c8eb07207229e61e25e32b529cd1a2b4879eb9"
+    },
+    {
+      "path": "vli-pc-cai-bang-150-v247/assets/cast_1073_fit.webp",
+      "sha256": "5b1a5cd11e440e1b29f4fdf6df0153f17d2e98a5128584240e2e619caecd5b3b"
+    },
+    {
+      "path": "vli-pc-cai-bang-150-v247/assets/cast_1073_native.webp",
+      "sha256": "8047ca6b1264b917066a81d2076359d3e815e48c79226229aab4636bd87f77fd"
+    },
+    {
+      "path": "vli-pc-cai-bang-150-v247/assets/fly_335_fit.webp",
+      "sha256": "24b36f94ea1177bd7c53116dbf67f6f1ffc2218362ccc56ef7e1fb080312291a"
+    },
+    {
+      "path": "vli-pc-cai-bang-150-v247/assets/fly_335_native.webp",
+      "sha256": "cc5aa083f00bf66e1924904463f7b060d6d1372811b513f601886d26e6860d5f"
+    },
+    {
+      "path": "vli-pc-cai-bang-150-v247/assets/hit_344_fit.webp",
+      "sha256": "e72683b92fd1a3c69f9667e7db98e2760a71299f2695cbe19bf3d704512a56e9"
+    },
+    {
+      "path": "vli-pc-cai-bang-150-v247/assets/hit_344_native.webp",
+      "sha256": "15cef6c3f78030a522ad249b3607b9660d7f8b8a7e7e05a2a662ccf935b91090"
+    }
+  ],
+  "sourceAnimationAtlases": {
+    "examined": 594,
+    "identical": 579,
+    "differentLayout": 15,
+    "upgraded": 0,
+    "reason": "No superior matching monster artwork exists in the supplied folder; retain current animation layouts and higher-detail web variants."
+  }
+}

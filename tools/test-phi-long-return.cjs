@@ -1,5 +1,5 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
-const root=path.resolve(__dirname,'..'),bundle=fs.readFileSync(path.join(root,'assets/game.hungp-v172.js'),'utf8');
+const root=path.resolve(__dirname,'..'),bundle=fs.readFileSync(path.join(root,fs.readFileSync(path.join(root,'index.html'),'utf8').match(/src="\.\/(assets\/game\.hungp-[^"?]+)/)[1]),'utf8');
 function fn(name,next){const start=bundle.indexOf(`function ${name}(`);return bundle.slice(start,bundle.indexOf(`function ${next}(`,start));}
 const skill={id:357,nMis:4,form:0,L:20,parts:{fire:400},strikes:1};
 const target={x:340,y:200,hp:100000},H={x:100,y:200};
