@@ -73,7 +73,7 @@
   function firstContact(events,target,attack){
     const tx=target.x,ty=target.y-14,contacts=[],fallback=[],castSprites=new Set(Object.values(B.c||{}));
     for(const event of events){
-      if(protectedFx(event)||castSprites.has(event.s))continue;
+      if(protectedFx(event)||event.__sharedCastFx||castSprites.has(event.s))continue;
       const delay=Math.max(0,-(Number(event.t)||0));
       if(event.k==='mis'){
         const dx=event.x2-event.x1,dy=event.y2-event.y1,length2=dx*dx+dy*dy;
