@@ -4,6 +4,7 @@
   if (window.VLI_THIEN_HA_VO_CAU) return;
   const ID = 359, SPACING = 30, OVERSHOOT = 96, COUNT = 3, SPEED_FACTOR = .8, PARALLEL_DISTANCE = 60;
   let installed = false, casts = 0;
+  const CAST_FRAME_MS = 56, CAST_ATLAS = 'fx/pc-hq-v194/3CAE8F47_c5.webp';
   function effect() {
     const fx = window.JFX;
     return fx && fx.m[(fx.f[ID] || {}).c || fx.s[ID]];
@@ -46,6 +47,19 @@
       const start = runtime.fx.length;
       const result = originalFx.apply(this, arguments);
       if (runtime.quiet) return result;
+      // c5's inherited 2778 ms frame delay freezes this five-frame cast.
+      // Use its verified 2x atlas and play one complete cycle from launch time.
+      const castSprite = window.JFX.c?.[window.JFX.f?.[ID]?.pre];
+      for (const event of runtime.fx.slice(start)) {
+        if (event.k !== 'boom' || event.s !== castSprite) continue;
+        event.s = { ...castSprite, f: CAST_ATLAS, n: 5, d: 1, cols: 5,
+          w: 118, h: 112, ax: 62, ay: 82, ms: CAST_FRAME_MS, renderScale: .5 };
+        event.t = 0;
+        event.life = event.s.n * CAST_FRAME_MS / 1000;
+        event.sp = 1;
+        event.loop = false;
+        event.__thienHaCast = true;
+      }
       // Preserve the cast ring and unrelated events; replace this cast's staffs.
       const emitted = runtime.fx.slice(start).filter(event => event.k !== 'mis');
       runtime.fx.splice(start, runtime.fx.length - start, ...emitted);
@@ -94,7 +108,7 @@
     installed = true;
     return true;
   }
-  window.VLI_THIEN_HA_VO_CAU = { plan, status: () => ({ version: '197', installed, staffs: COUNT,
+  window.VLI_THIEN_HA_VO_CAU = { plan, status: () => ({ version: '199', installed, staffs: COUNT,
     spacing: SPACING, speedFactor: SPEED_FACTOR, parallelDistance: PARALLEL_DISTANCE,
     convergesOnPrimary: true, overshoot: OVERSHOOT, passes: 2, casts }) };
   if (!install()) {
