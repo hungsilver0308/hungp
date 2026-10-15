@@ -1,6 +1,6 @@
 /* Bong Da Ac Cau: 30 radial staffs at Khang Long flight range. */
 (()=>{
- const COUNT=30,emit=vf,strike=Zc;let volley=null;
+ const COUNT=30,emit=vf,strike=Zc;let volley=null,damageHits=0;
  function plan(from,target,skill){
   const x=from.x,y=from.y-20,dx=target.x-x,dy=target.y-14-y,distance=Math.hypot(dx,dy);
   const radius=Number(Xe(w[128],'skill_attackradius',skill.L||1)?.[0])||448;
@@ -15,12 +15,14 @@
   mf(skill,from,target);
   if(j.quiet)return;
   const p=plan(from,volley?.primary||target,skill),fx=B.m[B.f[125].c||B.s[125]];
-  for(const route of p.routes)j.fx.push({...route,k:'mis',s:fx.fly,t:0,life:p.life,__bongDaVolley:true});
+  for(const route of p.routes)j.fx.push({...route,k:'mis',s:fx.fly,t:0,life:p.life,__bongDaVolley:true,__bongDaAttack:volley?.attack,__bongDaOffense:volley?.offense,__bongDaSource:volley?.source});
  };
  Zc=function(skill,targets,primary=targets[0]){
   if(Number(skill?.id)!==125)return strike.apply(this,arguments);
-  const previous=volley;volley={primary,emitted:false};
-  try{return strike.apply(this,arguments)}finally{volley=previous}
+  if(j.quiet||!primary)return strike.apply(this,arguments);
+  const previous=volley;volley={primary,emitted:false,attack:Kc(skill),offense:qc(),source:j.aiCastSource};
+  volley.attack.strikes=1;
+  try{return vf(N,primary,skill)}finally{volley=previous}
  };
 
  const step=Cf;
@@ -42,9 +44,10 @@
   if(event.t<0)return alive;
   const end=point(event.t),hit=collision(start.x,start.y,end.x,end.y);
   if(!hit)return alive;
+  if(event.__bongDaAttack){Jc({attack:event.__bongDaAttack,target:hit.enemy,P:event.__bongDaOffense,source:event.__bongDaSource});damageHits++;}
   const sprite=B.m[B.f[125].c||B.s[125]].hit,travelStart=Math.max(0,before),travelEnd=Math.min(life,event.t),hitTime=travelStart+(travelEnd-travelStart)*hit.at,remainder=Math.max(0,event.t-hitTime);
   Object.assign(event,{k:'boom',s:sprite,hit:null,x:hit.enemy.x,y:hit.enemy.y-14,t:remainder,life:xf(sprite),sp:1,dir:0,__bongDaImpact:true});
   return event.t<event.life;
  };
- window.VLI_BONG_DA_VOLLEY={version:'217',count:COUNT,plan};
+ window.VLI_BONG_DA_VOLLEY={version:'222',count:COUNT,plan,status:()=>({version:'222',collisionDamage:true,damageHits})};
 })();
