@@ -1,0 +1,654 @@
+{
+  "factions": 10,
+  "attackSkills": 91,
+  "missing": [],
+  "failures": [],
+  "rows": [
+    {
+      "faction": "shaolin",
+      "id": 10,
+      "name": "Kim Cang Phục Ma",
+      "damageToLateEntrant": 94.44630098342896,
+      "managedEffects": 1
+    },
+    {
+      "faction": "shaolin",
+      "id": 14,
+      "name": "Hàng Long Bất Vũ",
+      "damageToLateEntrant": 93.50106656551361,
+      "managedEffects": 1
+    },
+    {
+      "faction": "shaolin",
+      "id": 20,
+      "name": "Sư Tử Hống",
+      "damageToLateEntrant": 103.317063331604,
+      "managedEffects": 33
+    },
+    {
+      "faction": "shaolin",
+      "id": 11,
+      "name": "Hoành Tảo Lục Hợp",
+      "damageToLateEntrant": 89.36148464679718,
+      "managedEffects": 1
+    },
+    {
+      "faction": "shaolin",
+      "id": 19,
+      "name": "Ma Ha Vô Lượng",
+      "damageToLateEntrant": 90.42602896690369,
+      "managedEffects": 2
+    },
+    {
+      "faction": "shaolin",
+      "id": 271,
+      "name": "Long Trảo Hổ Trảo",
+      "damageToLateEntrant": 89.66390454769135,
+      "managedEffects": 1
+    },
+    {
+      "faction": "shaolin",
+      "id": 318,
+      "name": "Đạt Ma Độ Giang",
+      "damageToLateEntrant": 106.90558421611786,
+      "managedEffects": 4
+    },
+    {
+      "faction": "shaolin",
+      "id": 319,
+      "name": "Hoành Tảo Thiên Quân",
+      "damageToLateEntrant": 86.32799470424652,
+      "managedEffects": 1
+    },
+    {
+      "faction": "shaolin",
+      "id": 321,
+      "name": "Vô Tướng Trảm",
+      "damageToLateEntrant": 113.90874648094177,
+      "managedEffects": 3
+    },
+    {
+      "faction": "tianwang",
+      "id": 29,
+      "name": "Trảm Long quyết",
+      "damageToLateEntrant": 92.08932399749756,
+      "managedEffects": 1
+    },
+    {
+      "faction": "tianwang",
+      "id": 30,
+      "name": "Hồi Phong Lạc Nhạn",
+      "damageToLateEntrant": 90.04833340644836,
+      "managedEffects": 1
+    },
+    {
+      "faction": "tianwang",
+      "id": 34,
+      "name": "Kinh Lôi Trảm",
+      "damageToLateEntrant": 109.18919825553894,
+      "managedEffects": 1
+    },
+    {
+      "faction": "tianwang",
+      "id": 31,
+      "name": "Hàng Vân Quyết",
+      "damageToLateEntrant": 86.6326447725296,
+      "managedEffects": 1
+    },
+    {
+      "faction": "tianwang",
+      "id": 35,
+      "name": "Dương Quan Tam Điệp",
+      "damageToLateEntrant": 90.45907974243164,
+      "managedEffects": 1
+    },
+    {
+      "faction": "tianwang",
+      "id": 37,
+      "name": "Bát Phong Trảm",
+      "damageToLateEntrant": 85.3788731098175,
+      "managedEffects": 1
+    },
+    {
+      "faction": "tianwang",
+      "id": 40,
+      "name": "Đoạn Hồn Thích",
+      "damageToLateEntrant": 88.14219963550568,
+      "managedEffects": 1
+    },
+    {
+      "faction": "tianwang",
+      "id": 32,
+      "name": "Vô Tâm Trảm",
+      "damageToLateEntrant": 104.23926937580109,
+      "managedEffects": 1
+    },
+    {
+      "faction": "tianwang",
+      "id": 41,
+      "name": "Huyết Chiến Bát Phương",
+      "damageToLateEntrant": 93.45929551124573,
+      "managedEffects": 1
+    },
+    {
+      "faction": "tianwang",
+      "id": 324,
+      "name": "Thừa Long Quyết",
+      "damageToLateEntrant": 106.07963931560516,
+      "managedEffects": 1
+    },
+    {
+      "faction": "tianwang",
+      "id": 322,
+      "name": "Phá Thiên Trảm",
+      "damageToLateEntrant": 103.96972239017487,
+      "managedEffects": 1
+    },
+    {
+      "faction": "tianwang",
+      "id": 323,
+      "name": "Truy Tinh Trục Nguyệt",
+      "damageToLateEntrant": 97.2178646326065,
+      "managedEffects": 1
+    },
+    {
+      "faction": "tianwang",
+      "id": 325,
+      "name": "Truy Phong Quyết",
+      "damageToLateEntrant": 102.34271085262299,
+      "managedEffects": 1
+    },
+    {
+      "faction": "tangmen",
+      "id": 45,
+      "name": "Phích Lịch đơn",
+      "damageToLateEntrant": 107.90557074546814,
+      "managedEffects": 2
+    },
+    {
+      "faction": "tangmen",
+      "id": 347,
+      "name": "Địa Diệm Hỏa",
+      "damageToLateEntrant": 98.56530439853668,
+      "managedEffects": 5
+    },
+    {
+      "faction": "tangmen",
+      "id": 303,
+      "name": "Độc Thích Cốt",
+      "damageToLateEntrant": 111.77339386940002,
+      "managedEffects": 5
+    },
+    {
+      "faction": "tangmen",
+      "id": 47,
+      "name": "Đoạt Hồn Tiêu",
+      "damageToLateEntrant": 93.77184784412384,
+      "managedEffects": 1
+    },
+    {
+      "faction": "tangmen",
+      "id": 50,
+      "name": "Truy Tâm Tiễn",
+      "damageToLateEntrant": 95.38203024864197,
+      "managedEffects": 2
+    },
+    {
+      "faction": "tangmen",
+      "id": 54,
+      "name": "Mạn Thiên Hoa Vũ",
+      "damageToLateEntrant": 96.56768941879272,
+      "managedEffects": 1
+    },
+    {
+      "faction": "tangmen",
+      "id": 343,
+      "name": "Xuyên Tâm Thích",
+      "damageToLateEntrant": 107.36345028877258,
+      "managedEffects": 5
+    },
+    {
+      "faction": "tangmen",
+      "id": 345,
+      "name": "Hàn Băng Thích",
+      "damageToLateEntrant": 94.62867152690887,
+      "managedEffects": 5
+    },
+    {
+      "faction": "tangmen",
+      "id": 349,
+      "name": "Lôi Kích Thuật",
+      "damageToLateEntrant": 104.80628204345703,
+      "managedEffects": 5
+    },
+    {
+      "faction": "tangmen",
+      "id": 58,
+      "name": "Thiên La Địa Võng",
+      "damageToLateEntrant": 99.34581339359283,
+      "managedEffects": 4
+    },
+    {
+      "faction": "tangmen",
+      "id": 249,
+      "name": "Tiểu Lý Phi Đao",
+      "damageToLateEntrant": 95.09672677516937,
+      "managedEffects": 1
+    },
+    {
+      "faction": "tangmen",
+      "id": 341,
+      "name": "Tán Hoa Tiêu",
+      "damageToLateEntrant": 496.0243856906891,
+      "managedEffects": 10
+    },
+    {
+      "faction": "tangmen",
+      "id": 302,
+      "name": "Bạo Vũ Lê Hoa",
+      "damageToLateEntrant": 103.13180029392242,
+      "managedEffects": 5
+    },
+    {
+      "faction": "tangmen",
+      "id": 339,
+      "name": "Nhiếp Hồn Nguyệt ảnh",
+      "damageToLateEntrant": 97.32762157917023,
+      "managedEffects": 1
+    },
+    {
+      "faction": "tangmen",
+      "id": 342,
+      "name": "Cửu Cung Phi Tinh",
+      "damageToLateEntrant": 479.92356312274933,
+      "managedEffects": 10
+    },
+    {
+      "faction": "tangmen",
+      "id": 351,
+      "name": "Loạn Hoàn Kích",
+      "damageToLateEntrant": 85.28716194629669,
+      "managedEffects": 5
+    },
+    {
+      "faction": "wudu",
+      "id": 63,
+      "name": "Độc Sa chưởng",
+      "damageToLateEntrant": 111.55910301208496,
+      "managedEffects": 2
+    },
+    {
+      "faction": "wudu",
+      "id": 65,
+      "name": "Huyết Đao Độc Sát",
+      "damageToLateEntrant": 106.5276290178299,
+      "managedEffects": 2
+    },
+    {
+      "faction": "wudu",
+      "id": 68,
+      "name": "U Minh Khô Lâu",
+      "damageToLateEntrant": 94.9314661026001,
+      "managedEffects": 2
+    },
+    {
+      "faction": "wudu",
+      "id": 384,
+      "name": "Bách Độc Xuyên Tâm",
+      "damageToLateEntrant": 113.78832030296326,
+      "managedEffects": 1
+    },
+    {
+      "faction": "wudu",
+      "id": 71,
+      "name": "Thiên Cương Địa Sát",
+      "damageToLateEntrant": 101.3598301410675,
+      "managedEffects": 1
+    },
+    {
+      "faction": "wudu",
+      "id": 74,
+      "name": "Chu Cáp Thanh Minh",
+      "damageToLateEntrant": 90.8942928314209,
+      "managedEffects": 3
+    },
+    {
+      "faction": "wudu",
+      "id": 353,
+      "name": "Âm Phong Thực Cốt",
+      "damageToLateEntrant": 88.99652898311615,
+      "managedEffects": 2
+    },
+    {
+      "faction": "wudu",
+      "id": 355,
+      "name": "Huyền Âm Trảm",
+      "damageToLateEntrant": 104.27531480789185,
+      "managedEffects": 5
+    },
+    {
+      "faction": "emei",
+      "id": 80,
+      "name": "Phiêu Tuyết Xuyên Vân",
+      "damageToLateEntrant": 91.8882542848587,
+      "managedEffects": 2
+    },
+    {
+      "faction": "emei",
+      "id": 85,
+      "name": "Nhất Diệp Tri Thu",
+      "damageToLateEntrant": 90.92942094802856,
+      "managedEffects": 2
+    },
+    {
+      "faction": "emei",
+      "id": 82,
+      "name": "Tứ Tượng Đồng Quy",
+      "damageToLateEntrant": 418.7618168592453,
+      "managedEffects": 9
+    },
+    {
+      "faction": "emei",
+      "id": 385,
+      "name": "Thôi Song Vọng Nguyệt",
+      "damageToLateEntrant": 88.75563871860504,
+      "managedEffects": 2
+    },
+    {
+      "faction": "emei",
+      "id": 88,
+      "name": "Bất Diệt Bất Tuyệt",
+      "damageToLateEntrant": 204.03772819042206,
+      "managedEffects": 5
+    },
+    {
+      "faction": "emei",
+      "id": 91,
+      "name": "Phật Quang Phổ Chiếu",
+      "damageToLateEntrant": 95.56066358089447,
+      "managedEffects": 1
+    },
+    {
+      "faction": "emei",
+      "id": 328,
+      "name": "Tam Nga Tề Tuyết",
+      "damageToLateEntrant": 103.79352152347565,
+      "managedEffects": 4
+    },
+    {
+      "faction": "emei",
+      "id": 380,
+      "name": "Phong Sương Toái ảnh",
+      "damageToLateEntrant": 87.64610707759857,
+      "managedEffects": 2
+    },
+    {
+      "faction": "cuiyan",
+      "id": 99,
+      "name": "Phong Hoa Tuyết Nguyệt",
+      "damageToLateEntrant": 99.71007311344147,
+      "managedEffects": 2
+    },
+    {
+      "faction": "cuiyan",
+      "id": 102,
+      "name": "Phong Quyển Tàn Tuyết",
+      "damageToLateEntrant": 188.05863046646118,
+      "managedEffects": 9
+    },
+    {
+      "faction": "cuiyan",
+      "id": 105,
+      "name": "Vũ Đả Lê Hoa",
+      "damageToLateEntrant": 92.21455252170563,
+      "managedEffects": 16
+    },
+    {
+      "faction": "cuiyan",
+      "id": 113,
+      "name": "Phù Vân Tán Tuyết",
+      "damageToLateEntrant": 112.29870247840881,
+      "managedEffects": 1
+    },
+    {
+      "faction": "cuiyan",
+      "id": 108,
+      "name": "Mục Dã Lưu Tinh",
+      "damageToLateEntrant": 96.4284896850586,
+      "managedEffects": 1
+    },
+    {
+      "faction": "cuiyan",
+      "id": 111,
+      "name": "Bích Hải Triều Sinh",
+      "damageToLateEntrant": 108.39763915538788,
+      "managedEffects": 9
+    },
+    {
+      "faction": "cuiyan",
+      "id": 336,
+      "name": "Băng Tung Vô ảnh",
+      "damageToLateEntrant": 490.61013984680176,
+      "managedEffects": 10
+    },
+    {
+      "faction": "cuiyan",
+      "id": 337,
+      "name": "Băng Tâm Tiên Tử",
+      "damageToLateEntrant": 110.31726396083832,
+      "managedEffects": 3
+    },
+    {
+      "faction": "gaibang",
+      "id": 119,
+      "name": "Diên Môn Thác Bát",
+      "damageToLateEntrant": 106.95050084590912,
+      "managedEffects": 2
+    },
+    {
+      "faction": "gaibang",
+      "id": 122,
+      "name": "Kiến Nhân Thần Thủ",
+      "damageToLateEntrant": 112.76512932777405,
+      "managedEffects": 2
+    },
+    {
+      "faction": "gaibang",
+      "id": 125,
+      "name": "Bổng Đả ác Cẩu",
+      "damageToLateEntrant": 521.4665338993073,
+      "managedEffects": 35
+    },
+    {
+      "faction": "gaibang",
+      "id": 128,
+      "name": "Kháng Long Hữu Hối",
+      "damageToLateEntrant": 1819.4906768798828,
+      "managedEffects": 36
+    },
+    {
+      "faction": "gaibang",
+      "id": 357,
+      "name": "Phi Long Tại Thiên",
+      "damageToLateEntrant": 54.20917785167694,
+      "managedEffects": 10
+    },
+    {
+      "faction": "gaibang",
+      "id": 359,
+      "name": "Thiên Hạ Vô Cẩu",
+      "damageToLateEntrant": 67.47704088687897,
+      "managedEffects": 8
+    },
+    {
+      "faction": "tianren",
+      "id": 135,
+      "name": "Tàn Dương Như Huyết",
+      "damageToLateEntrant": 114.6385269165039,
+      "managedEffects": 2
+    },
+    {
+      "faction": "tianren",
+      "id": 145,
+      "name": "Đơn Chỉ Liệt Diệm",
+      "damageToLateEntrant": 86.27200973033905,
+      "managedEffects": 2
+    },
+    {
+      "faction": "tianren",
+      "id": 138,
+      "name": "Thôi sơn Điền Hải",
+      "damageToLateEntrant": 994.3589652776718,
+      "managedEffects": 20
+    },
+    {
+      "faction": "tianren",
+      "id": 141,
+      "name": "Liệt Hỏa Tình Thiên",
+      "damageToLateEntrant": 819.017578125,
+      "managedEffects": 16
+    },
+    {
+      "faction": "tianren",
+      "id": 142,
+      "name": "Thâu Thiên Hoán Nhật",
+      "damageToLateEntrant": 106.86376285552979,
+      "managedEffects": 1
+    },
+    {
+      "faction": "tianren",
+      "id": 148,
+      "name": "Ma Diệm Thất Sát",
+      "damageToLateEntrant": 97.9534500837326,
+      "managedEffects": 9
+    },
+    {
+      "faction": "tianren",
+      "id": 361,
+      "name": "Vân Long Kích",
+      "damageToLateEntrant": 86.78766393661499,
+      "managedEffects": 2
+    },
+    {
+      "faction": "tianren",
+      "id": 362,
+      "name": "Thiên Ngoại Lưu Tinh",
+      "damageToLateEntrant": 97.95848107337952,
+      "managedEffects": 1
+    },
+    {
+      "faction": "wudang",
+      "id": 153,
+      "name": "Nộ Lôi Chỉ",
+      "damageToLateEntrant": 103.48739397525787,
+      "managedEffects": 2
+    },
+    {
+      "faction": "wudang",
+      "id": 155,
+      "name": "Thương Hải Minh Nguyệt",
+      "damageToLateEntrant": 112.41723728179932,
+      "managedEffects": 2
+    },
+    {
+      "faction": "wudang",
+      "id": 158,
+      "name": "Kiếm Phi Kinh Thiên",
+      "damageToLateEntrant": 105.11982011795044,
+      "managedEffects": 1
+    },
+    {
+      "faction": "wudang",
+      "id": 164,
+      "name": "Bác Cấp Nhi Phục",
+      "damageToLateEntrant": 102.6871942281723,
+      "managedEffects": 1
+    },
+    {
+      "faction": "wudang",
+      "id": 165,
+      "name": "Vô Ngã Vô Kiếm",
+      "damageToLateEntrant": 1656.090002655983,
+      "managedEffects": 16
+    },
+    {
+      "faction": "wudang",
+      "id": 267,
+      "name": "Tam Hoàn Thao Nguyệt",
+      "damageToLateEntrant": 108.1918351650238,
+      "managedEffects": 4
+    },
+    {
+      "faction": "wudang",
+      "id": 365,
+      "name": "Thiên Địa Vô Cực",
+      "damageToLateEntrant": 87.27927005290985,
+      "managedEffects": 1
+    },
+    {
+      "faction": "wudang",
+      "id": 368,
+      "name": "Nhân Kiếm Hợp Nhất",
+      "damageToLateEntrant": 109.81009984016418,
+      "managedEffects": 3
+    },
+    {
+      "faction": "kunlun",
+      "id": 169,
+      "name": "Hô Phong Pháp",
+      "damageToLateEntrant": 108.44341123104095,
+      "managedEffects": 2
+    },
+    {
+      "faction": "kunlun",
+      "id": 179,
+      "name": "Cuồng Lôi Chấn Địa",
+      "damageToLateEntrant": 89.44596493244171,
+      "managedEffects": 1
+    },
+    {
+      "faction": "kunlun",
+      "id": 172,
+      "name": "Thiên Tế Tấn Lôi",
+      "damageToLateEntrant": 95.60031843185425,
+      "managedEffects": 7
+    },
+    {
+      "faction": "kunlun",
+      "id": 176,
+      "name": "Cuồng Phong Sậu Điện",
+      "damageToLateEntrant": 106.72233593463898,
+      "managedEffects": 2
+    },
+    {
+      "faction": "kunlun",
+      "id": 182,
+      "name": "Ngũ Lôi Chánh Pháp",
+      "damageToLateEntrant": 111.00628614425659,
+      "managedEffects": 16
+    },
+    {
+      "faction": "kunlun",
+      "id": 372,
+      "name": "Ngạo Tuyết Tiêu Phong",
+      "damageToLateEntrant": 96.23754918575287,
+      "managedEffects": 2
+    },
+    {
+      "faction": "kunlun",
+      "id": 375,
+      "name": "Lôi động Cửu Thiên",
+      "damageToLateEntrant": 104.45789980888367,
+      "managedEffects": 16
+    }
+  ],
+  "status": {
+    "installed": true,
+    "mode": "contact-entry",
+    "hits": 162,
+    "suppressed": 103,
+    "active": 16,
+    "maskErrors": 0
+  },
+  "pageErrors": []
+}

@@ -1,7 +1,7 @@
-/* All-faction visual collision combat. Fixed-step pulses, alpha-aware FX masks. */
+/* All-faction visual collision combat. Contact-entry damage, alpha-aware FX masks. */
 (()=>{
  'use strict';
- const INTERVAL=.25,eligible=new Set(Object.values(C).flatMap(f=>f.skills||[]).filter(id=>Qe(w[id])));
+ const eligible=new Set(Object.values(C).flatMap(f=>f.skills||[]).filter(id=>Qe(w[id])));
  const records=new WeakMap(),active=new Set(),maskCache=new WeakMap();
  let context=null,installed=false,stepping=false,clock=0,hits=0,suppressed=0,serial=0,maskErrors=0,smallestRadius=8;
  const canvas=document.createElement('canvas');canvas.width=canvas.height=2;
@@ -20,10 +20,10 @@
  function isAttack(attack){return attack&&eligible.has(Number(attack.id))}
  function cloneAttack(attack){return {...Kc(attack),__visualCollision:true}}
  function decorative(event){return event.__visualCastOnly||event.__sharedCastFx||event.__kunlunCast||event.__aiCastOverlay||event.__longChienBackground}
- function register(event,attack,offense,lineage=null,child=false){
+ function register(event,attack,offense,child=false,initialContact=null){
   if(!event||records.has(event)||decorative(event)||!['mis','boom','drop','orbit','line'].includes(event.k))return;
   const record={event,attack:cloneAttack(attack),offense:{...offense},last:now(),alive:true,
-   lineage:lineage||{next:new WeakMap()},impact:new WeakMap(),child,serial:++serial};
+   touching:new Set(initialContact?[initialContact]:[]),child,serial:++serial};
   if(event.k==='line'&&event.t==null)event.t=0;
   records.set(event,record);active.add(record);event.__visualCombat=true;
  }
@@ -93,30 +93,27 @@
  }
  let resolveNative,stepNative;
  function impact(record,enemy,event){
-  if(record.child||event.k!=='mis'||clock-(record.impact.get(enemy)??-Infinity)<INTERVAL-1e-8)return;
+  if(record.child||event.k!=='mis')return;
   const rule=B.f[record.attack.id]||{},fx=B.m[rule.c||B.s[record.attack.id]],sprite=event.hit||fx?.hit;
   if(!sprite)return;
-  record.impact.set(enemy,clock);
   const child={k:'boom',s:sprite,x:enemy.x,y:enemy.y-14,t:0,life:xf(sprite),dir:0,__visualImpactChild:true};
-  j.fx.push(child);register(child,record.attack,record.offense,record.lineage,true);
+  j.fx.push(child);register(child,record.attack,record.offense,true,enemy);
  }
  function damage(record,enemy,event){
   if(!enemy||enemy.dead||!(enemy.hp>0)||!j.enemies.includes(enemy))return;
-  const next=record.lineage.next.get(enemy)??-Infinity;if(clock+1e-8<next)return;
-  record.lineage.next.set(enemy,clock+INTERVAL);
   impact(record,enemy,event);
   resolveNative({attack:record.attack,target:enemy,P:record.offense,__fromVisualCollision:true});hits++;
  }
  function grid(){const result=new Map();smallestRadius=8;for(const enemy of j.enemies||[]){if(enemy.dead||!(enemy.hp>0))continue;const r=enemy.r||16;smallestRadius=Math.min(smallestRadius,r);for(let x=Math.floor((enemy.x-r)/128);x<=Math.floor((enemy.x+r)/128);x++)for(let y=Math.floor((enemy.y-14-r)/128);y<=Math.floor((enemy.y-14+r)/128);y++){const k=x+','+y;if(!result.has(k))result.set(k,[]);result.get(k).push(enemy)}}return result}
  function candidates(box,index){const set=new Set();for(let x=Math.floor(box.left/128);x<=Math.floor(box.right/128);x++)for(let y=Math.floor(box.top/128);y<=Math.floor(box.bottom/128);y++)for(const enemy of index.get(x+','+y)||[])set.add(enemy);return set}
- function collide(record,event,index){
+ function collide(record,event,index,contacts){
   if(event.t<0)return;
   if(event.k==='line'){
    const box={left:Math.min(event.x1,event.x2)-3,right:Math.max(event.x1,event.x2)+3,top:Math.min(event.y1,event.y2)-3,bottom:Math.max(event.y1,event.y2)+3};
-   for(const enemy of candidates(box,index))if(distance2(enemy.x,enemy.y-14,{x:event.x1,y:event.y1},{x:event.x2,y:event.y2})<=((enemy.r||16)+2)**2)damage(record,enemy,event);
+   for(const enemy of candidates(box,index))if(distance2(enemy.x,enemy.y-14,{x:event.x1,y:event.y1},{x:event.x2,y:event.y2})<=((enemy.r||16)+2)**2)contacts.add(enemy);
    return;
   }
-  for(const piece of drawings(event))for(const enemy of candidates(bounds(piece),index))if(overlaps(piece,enemy))damage(record,enemy,event);
+  for(const piece of drawings(event))for(const enemy of candidates(bounds(piece),index))if(overlaps(piece,enemy))contacts.add(enemy);
  }
  function step(dt){
   if(!installed||stepping)return;stepping=true;clock=now();
@@ -128,7 +125,10 @@
     const elapsed=Math.max(0,clock-record.last),before={...event};record.last=clock;
     if(event.k==='line'){event.life-=elapsed;record.alive=event.life>0}
     else record.alive=stepNative(event,elapsed);
-    for(const pose of poses(before,event))collide(record,pose,index);
+    const contacts=new Set();
+    for(const pose of poses(before,event))collide(record,pose,index,contacts);
+    for(const enemy of contacts)if(!record.touching.has(enemy))damage(record,enemy,event);
+    record.touching=contacts;
     if(!record.alive)active.delete(record);
    }
   }finally{stepping=false}
@@ -148,6 +148,6 @@
   Cf=function(event,dt){const record=records.get(event);return record?record.alive:stepNative.apply(this,arguments)};
   installed=true;return true;
  }
- window.VLI_VISUAL_COMBAT={version:'218',step,register,status:()=>({installed,interval:INTERVAL,hits,suppressed,active:active.size,maskErrors}),overlaps,drawings};
+ window.VLI_VISUAL_COMBAT={version:'219',step,register,status:()=>({installed,mode:"contact-entry",hits,suppressed,active:active.size,maskErrors}),overlaps,drawings};
  if(!install()){const timer=setInterval(()=>{if(install())clearInterval(timer)},50)}
 })();
