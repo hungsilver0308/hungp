@@ -244,6 +244,8 @@
     if(ai.hp<=0){ai.dead=true;ai.deadT=6;op(ai,"die");}
   }
   function aiCastSkill(ai,target){
+    const previousCaster=j.aiCastSource;
+    j.aiCastSource=ai;
     const old={P:j.P,jx:j.jx,fac:I.fac,sex:I.sex,eq:I.eq,ride:I.ride,lvl:I.lvl,sk:I.sk,
       x:N.x,y:N.y,dir:N.dir,face:N.face,act:N.act,actT:N.actT,animKey:N.animKey};
     try{
@@ -260,6 +262,7 @@
       typeof Qc==="function"&&Qc(ai.attack,target,j.enemies||[]);
       typeof gf==="function"&&gf(ai.attack.id||0);
     }finally{
+      j.aiCastSource=previousCaster;
       j.P=old.P;j.jx=old.jx;I.fac=old.fac;I.sex=old.sex;I.eq=old.eq;I.ride=old.ride;I.lvl=old.lvl;I.sk=old.sk;
       Object.assign(N,{x:old.x,y:old.y,dir:old.dir,face:old.face,act:old.act,actT:old.actT,animKey:old.animKey});
     }
