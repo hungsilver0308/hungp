@@ -34,7 +34,7 @@ const missiles=runtime.fx.filter(f=>f.k==='mis');
 for(let i=0;i<4;i++){
  const dragon=missiles[i],r=routes[i];
  assert.equal(dragon.hit,undefined);assert.equal(dragon.__phiLongLegs.length,2);
- assert.ok(Math.abs(r.incoming-Math.max(.08,Math.hypot(r.hit.x-r.start.x,r.hit.y-r.start.y)/(432*.65)))<1e-8);assert.ok(r.start.x>H.x);assert.ok(r.exit.x>target.x+90);
+ assert.ok(Math.abs(r.incoming-Math.max(.08,Math.hypot(r.hit.x-r.start.x,r.hit.y-r.start.y)/(432*.65)))<1e-8);assert.ok(Math.abs((r.start.x-H.x)*(target.x-H.x)+(r.start.y-(H.y-20))*(target.y-14-(H.y-20)))<1e-7);assert.ok(r.exit.x>target.x+90);
  assert.ok(ctx.Cf(dragon,r.incoming+.001));assert.equal(dragon.x1,r.hit.x);assert.equal(dragon.x2,r.exit.x);assert.equal(dragon.k,'mis');
  assert.ok(ctx.Cf(dragon,r.outgoing));assert.equal(dragon.x1,r.exit.x);assert.equal(dragon.x2,r.hit.x);assert.ok(dragon.hit);assert.equal(dragon.k,'mis');
  assert.ok(ctx.Cf(dragon,r.outgoing));assert.equal(dragon.k,'boom');
