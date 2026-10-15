@@ -1,6 +1,6 @@
-/* Bong Da Ac Cau: 28 radial staffs at Khang Long flight range. */
+/* Bong Da Ac Cau: 29 radial staffs at Khang Long flight range. */
 (()=>{
- const COUNT=28,emit=vf,strike=Zc;let volley=null,damageHits=0;
+ const COUNT=29,emit=vf,strike=Zc;let volley=null,damageHits=0;
  function plan(from,target,skill){
   const x=from.x,y=from.y-20,dx=target.x-x,dy=target.y-14-y,distance=Math.hypot(dx,dy);
   const radius=Number(Xe(w[128],'skill_attackradius',skill.L||1)?.[0])||448;
@@ -49,5 +49,5 @@
   Object.assign(event,{k:'boom',s:sprite,hit:null,x:hit.enemy.x,y:hit.enemy.y-14,t:remainder,life:xf(sprite),sp:1,dir:0,__bongDaImpact:true});
   return event.t<event.life;
  };
- window.VLI_BONG_DA_VOLLEY={version:'223',count:COUNT,plan,status:()=>({version:'223',collisionDamage:true,damageHits})};
+ window.VLI_BONG_DA_VOLLEY={version:'224',count:COUNT,plan,status:()=>({version:'224',collisionDamage:true,damageHits})};
 })();
