@@ -7,7 +7,7 @@
   const SKILL_ID = 128;
   const DRAGON_COUNT = 18;
   const FAN_DEGREES = 160;
-  const SPAWN_FORWARD = 0;
+  const SPAWN_FORWARD = 50;
   const SPEED_MULTIPLIER = .5;
   const RAY_HALF_WIDTH = 28;
   const MAX_RANGE = 650;
