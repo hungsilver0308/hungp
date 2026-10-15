@@ -7,7 +7,7 @@
   const SKILL_ID = 128;
   const DRAGON_COUNT = 18;
   const FAN_DEGREES = 160;
-  const SPAWN_FORWARD = 0;
+  const SPAWN_FORWARD = 160;
   const SPEED_MULTIPLIER = .5;
   const RAY_HALF_WIDTH = 28;
   const MAX_RANGE = 650;
@@ -63,8 +63,9 @@
 
     // Aim toward the selected target and move the spawn point forward.
     const facingAngle = Math.atan2(ty - hy, tx - hx);
-    const sx = hx + Math.cos(facingAngle) * SPAWN_FORWARD;
-    const sy = hy + Math.sin(facingAngle) * SPAWN_FORWARD;
+    const forward = Math.min(SPAWN_FORWARD, Math.hypot(tx-hx,ty-hy)*.75);
+    const sx = hx + Math.cos(facingAngle) * forward;
+    const sy = hy + Math.sin(facingAngle) * forward;
     const dx = tx - sx, dy = ty - sy;
     const distance = Math.hypot(dx, dy);
     if (distance < 1) return null;

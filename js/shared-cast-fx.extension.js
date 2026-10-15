@@ -13,14 +13,13 @@
       const event={k:'boom',s:B.c[5],x:from.x,y:from.y-6,t:0,dir:0};
       j.fx.push(event);events=[event];
     }
-    // Keep the previous caster footprint when replacing a larger effect.
-    const size=gaibang&&pre?Math.max(1,pre.w*(pre.renderScale||1)/59,pre.h*(pre.renderScale||1)/56):1;
     for(const event of events){
-      event.s={...B.c[5],f:atlas,n:5,d:1,cols:5,w:118,h:112,ax:62,ay:82,ms:56,renderScale:.5*size};
+      event.s={...B.c[5],f:atlas,n:5,d:1,cols:5,w:118,h:112,ax:62,ay:82,ms:56,renderScale:.5};
+      event.x=from.x;event.y=from.y-6;event.scale=undefined;event.scaleX=1;event.scaleY=1;
       event.life=.28;event.sp=1;event.loop=false;event.__sharedCastFx=true;
       if(id===359)event.__thienHaCast=true;
     }
     return result;
   };
-  window.VLI_SHARED_CAST_FX={version:'202',skills:[...new Set([...Object.keys(B.f).filter(id=>B.f[id].pre===5).map(Number),...gaibangIds])],gaibangSkills:[...gaibangIds]};
+  window.VLI_SHARED_CAST_FX={version:'203',skills:[...new Set([...Object.keys(B.f).filter(id=>B.f[id].pre===5).map(Number),...gaibangIds])],gaibangSkills:[...gaibangIds]};
 })();
