@@ -61,7 +61,9 @@
  function viewport(){if(!viewReady){left=Math.round(V.x);top=Math.round(V.y);right=left+M.w;bottom=top+M.h;viewReady=true}}
  function outside(x,y,rx,ry=rx){viewport();return x+rx<left||x-rx>right||y+ry<top||y-ry>bottom}
  function hiddenFX(event){
-  if(!rendering||!event.s||event.__longChienFx||event.__longChienBackground)return false;
+  if(!rendering)return false;
+  if(window.VLI_VIEWPORT_BUDGET)return window.VLI_VIEWPORT_BUDGET.hideFX(event);
+  if(!event.s||event.__longChienFx||event.__longChienBackground)return false;
   const sprite=event.s,scale=event.scale??sf;
   let x=event.x,y=event.y;
   if(event.k==='mis'){const t=u(event.t/event.life,0,1);x=event.x1+(event.x2-event.x1)*t;y=event.y1+(event.y2-event.y1)*t}
@@ -75,7 +77,7 @@
  }
  function renderOrder(dt){
   order.length=0;
-  for(const enemy of j.enemies){if(enemy.dead)continue;if(Uf(enemy.x,enemy.y))order.push(enemy);else enemy.hitT=Math.max(0,(enemy.hitT||0)-dt)}
+  for(const enemy of j.enemies){if(enemy.dead)continue;if(window.VLI_VIEWPORT_BUDGET?window.VLI_VIEWPORT_BUDGET.inCamera(enemy.x,enemy.y):Uf(enemy.x,enemy.y))order.push(enemy);else enemy.hitT=Math.max(0,(enemy.hitT||0)-dt)}
   hero.y=N.y;order.push(hero);order.sort((a,b)=>a.y-b.y);return order;
  }
  function actorList(){
@@ -101,14 +103,14 @@
   vp=function(dt){const start=performance.now(),previous=rendering;rendering=true;viewReady=false;try{return oldDraw.apply(this,arguments)}finally{rendering=previous;renderTimes[renderCount++%240]=performance.now()-start}};
   if(oldAI)window.__drawAIPlayers=function(ctx,deadOnly=false){
    const original=j.aiPlayers;if(!rendering||!original?.length)return oldAI.apply(this,arguments);
-   visibleAI.length=0;for(const ai of original){if(outside(ai.x,ai.y,512)){stats.culledAI++;continue}visibleAI.push(ai)}
+   visibleAI.length=0;for(const ai of original){if(window.VLI_VIEWPORT_BUDGET?!window.VLI_VIEWPORT_BUDGET.inCamera(ai.x,ai.y):outside(ai.x,ai.y,512)){stats.culledAI++;continue}visibleAI.push(ai)}
    j.aiPlayers=visibleAI;try{return oldAI.apply(this,arguments)}finally{j.aiPlayers=original}
   };
   Uk=actorList;installed=true;return true;
  }
- window.VLI_RUNTIME_PERF={version:'226',compact,renderOrder,textWidth,collisionCandidates,
+ window.VLI_RUNTIME_PERF={version:'227',compact,renderOrder,textWidth,collisionCandidates,
   afterTick(){const start=performance.now();try{stepBong()}finally{tickTimes[tickCount++%240]=performance.now()-start}},
-  status:()=>({version:'226',installed,...stats,activeProjectiles:active.size,textCache:widths.size,render:samples(renderTimes,renderCount),projectileSimulation:samples(tickTimes,tickCount)})};
+  status:()=>({version:'227',installed,...stats,activeProjectiles:active.size,textCache:widths.size,render:samples(renderTimes,renderCount),projectileSimulation:samples(tickTimes,tickCount)})};
  document.fonts?.addEventListener('loadingdone',()=>widths.clear());
  if(!install()){const timer=setInterval(()=>{if(install())clearInterval(timer)},50)}
 })();

@@ -1,0 +1,82 @@
+{
+  "mixed": false,
+  "crowded": true,
+  "fullscreen": true,
+  "tinted": true,
+  "moving": true,
+  "monsters": 80,
+  "ai": 20,
+  "maxFX": 370,
+  "frames": 50,
+  "totalMs": {
+    "mean": 5.075999999865889,
+    "p95": 11.199999999254942,
+    "max": 16.59999999962747
+  },
+  "simulationMs": {
+    "mean": 0.2199999998509884,
+    "p95": 0.30000000074505806,
+    "max": 3.099999999627471
+  },
+  "renderMs": {
+    "mean": 4.856000000014901,
+    "p95": 10.200000001117587,
+    "max": 16.5
+  },
+  "displayFrameMs": {
+    "mean": 22.99999999999999,
+    "p95": 49.900000000000546,
+    "max": 83.39999999999964
+  },
+  "perf": {
+    "version": "227",
+    "installed": true,
+    "gridBuilds": 2,
+    "candidateChecks": 9576,
+    "fullScanChecks": 38400,
+    "culledFX": 0,
+    "culledAI": 876,
+    "textHits": 4500,
+    "textMisses": 26,
+    "physicsSteps": 7440,
+    "activeProjectiles": 240,
+    "textCache": 26,
+    "render": {
+      "count": 70,
+      "meanMs": 3.677142857148179,
+      "p95Ms": 10.199999999254942
+    },
+    "projectileSimulation": {
+      "count": 60,
+      "meanMs": 0.16833333314086,
+      "p95Ms": 0.2999999988824129
+    }
+  },
+  "budget": {
+    "version": "227",
+    "installed": true,
+    "imageBudgetBytes": 268435456,
+    "hiddenFX": 370,
+    "discardedFX": 370,
+    "sleepingEnemySteps": 0,
+    "imageEvictions": 0,
+    "imageBytes": 0,
+    "imageEntries": 0,
+    "protectedBytes": 0,
+    "saveValidationReuses": 0
+  },
+  "tint": {
+    "installed": true,
+    "enabled": true,
+    "physicalPixelSnap": true,
+    "parityError": null,
+    "bytes": 1709956,
+    "entries": 13,
+    "budget": 33554432,
+    "hits": 3468,
+    "misses": 13,
+    "fallbacks": 18325,
+    "evictions": 0
+  },
+  "pageErrors": []
+}

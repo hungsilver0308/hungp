@@ -175,7 +175,7 @@
     const model={id:`${Date.now()}-${Math.random().toString(36).slice(2)}`,fac,sex,name,lvl,
       x:spawnX,y:spawnY,anchorX:spawnX,anchorY:spawnY,hp:scaled.stats.life,max:scaled.stats.life,
       mana:scaled.stats.mana,maxMana:scaled.stats.mana,P:scaled.stats,attack,sk:build.allocation,avatar,
-      jx:aiJx(avatar,mounted),mounted,mountRow:null,act:"st",actT:0,dir:0,atkT:aiRand(.3,2),
+      jx:typeof window!=="undefined"&&window.VLI_VIEWPORT_BUDGET&&!window.VLI_VIEWPORT_BUDGET.inCamera(spawnX,spawnY)?null:aiJx(avatar,mounted),mounted,mountRow:null,act:"st",actT:0,dir:0,atkT:aiRand(.3,2),
       walkSpeed:aiPlayerWalkSpeed()*aiRand(.8,1),horseSpeed:mounted?aiHorseSpeed(avatar,fac,build):1,
       incoming:new Map(),targetEnemy:null,chasingTarget:null,retreatingTarget:null,attackLockT:0,dead:false,deadT:0,wanderT:0,wanderX:0,wanderY:0,respawn:true,
       animKey:(a.hero[fac]||{}).anim,scale:aiRand(.92,1.04)};
@@ -308,6 +308,9 @@
     const targetUse=new Map();
     for(const ai of j.aiPlayers){
       if(ai.dead){ai.deadT-=dt;if(ai.deadT<=0)continue;sp(ai,dt,"st");continue;}
+      if(typeof window!=="undefined"&&window.VLI_VIEWPORT_BUDGET&&!window.VLI_VIEWPORT_BUDGET.inCamera(ai.x,ai.y)){ai.__viewSleep=true;now.push(ai);continue;}
+      ai.__viewSleep=false;
+      if(typeof window!=="undefined"&&window.VLI_VIEWPORT_BUDGET&&ai.avatar&&!ai.jx&&typeof nm!=="undefined"&&nm)ai.jx=aiJx(ai.avatar,ai.mounted);
       ai.hp=Math.min(ai.max,ai.hp+(ai.P.regen||0)*dt);
       ai.mana=Math.min(ai.maxMana,ai.mana+(ai.P.manaRegen||0)*dt);
       ai.atkT=Math.max(0,ai.atkT-dt);
@@ -354,10 +357,11 @@
       now.push(ai);
     }
     for(const enemy of j.enemies||[])if(!enemy.dead&&enemy.hp>0){
+      if(typeof window!=="undefined"&&window.VLI_VIEWPORT_BUDGET&&!window.VLI_VIEWPORT_BUDGET.inCamera(enemy.x,enemy.y))continue;
       enemy.aiNpcCd=Math.max(0,(enemy.aiNpcCd||0)-dt);
       const reach=enemy.ranged?Math.min(220,Number(enemy.range)||190):Math.max(22,(enemy.r||12)+24);
       let target=null,nearestDistance=Infinity;
-      for(const ai of j.aiPlayers){if(ai.dead)continue;const distance=(enemy.x-ai.x)**2+(enemy.y-ai.y)**2;if(distance<=(reach+6)**2&&distance<nearestDistance){target=ai;nearestDistance=distance;}}
+      for(const ai of j.aiPlayers){if(ai.dead||ai.__viewSleep)continue;const distance=(enemy.x-ai.x)**2+(enemy.y-ai.y)**2;if(distance<=(reach+6)**2&&distance<nearestDistance){target=ai;nearestDistance=distance;}}
       target&&aiTakeDamage(target,enemy,dt);
     }
     j.aiPlayers=now.concat(j.aiPlayers.filter(ai=>ai.dead&&ai.deadT>0));
