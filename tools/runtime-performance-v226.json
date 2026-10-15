@@ -1,0 +1,235 @@
+{
+  "baseline": "game.hungp-v204",
+  "optimized": "game.hungp-v205",
+  "measurement": "Main-thread tick + Canvas command submission time; not end-to-end GPU frame time or a device FPS guarantee.",
+  "rows": [
+    {
+      "scenario": "wide",
+      "before": {
+        "mixed": false,
+        "crowded": false,
+        "monsters": 400,
+        "ai": 40,
+        "maxFX": 1550,
+        "frames": 120,
+        "totalMs": {
+          "mean": 3.230833333350408,
+          "p95": 4.900000000372529,
+          "max": 5.900000000372529
+        },
+        "simulationMs": {
+          "mean": 0.015000000006208818,
+          "p95": 0.10000000055879354,
+          "max": 0.10000000055879354
+        },
+        "renderMs": {
+          "mean": 3.215833333344199,
+          "p95": 4.800000000745058,
+          "max": 5.900000000372529
+        },
+        "pageErrors": []
+      },
+      "after": {
+        "mixed": false,
+        "crowded": false,
+        "monsters": 400,
+        "ai": 40,
+        "maxFX": 1550,
+        "frames": 120,
+        "totalMs": {
+          "mean": 1.48916666667598,
+          "p95": 2.3999999994412065,
+          "max": 5
+        },
+        "simulationMs": {
+          "mean": 0.31666666673651583,
+          "p95": 0.900000000372529,
+          "max": 1.3999999994412065
+        },
+        "renderMs": {
+          "mean": 1.172499999939464,
+          "p95": 1.800000000745058,
+          "max": 3.6000000005587935
+        },
+        "perf": {
+          "version": "226",
+          "installed": true,
+          "gridBuilds": 150,
+          "candidateChecks": 71100,
+          "fullScanChecks": 15594000,
+          "culledFX": 209382,
+          "culledAI": 9852,
+          "textHits": 7118,
+          "textMisses": 16,
+          "physicsSteps": 108000,
+          "activeProjectiles": 720,
+          "textCache": 16,
+          "render": {
+            "count": 160,
+            "meanMs": 1.200624999939464,
+            "p95Ms": 1.8999999994412065
+          },
+          "projectileSimulation": {
+            "count": 150,
+            "meanMs": 0.3726666667064031,
+            "p95Ms": 1.2999999998137355
+          }
+        },
+        "pageErrors": []
+      },
+      "cpuTimeReductionPercent": 53.907660562245766
+    },
+    {
+      "scenario": "mixed",
+      "before": {
+        "mixed": true,
+        "crowded": false,
+        "monsters": 400,
+        "ai": 40,
+        "maxFX": 875,
+        "frames": 120,
+        "totalMs": {
+          "mean": 1.9225000000015522,
+          "p95": 2.8999999994412065,
+          "max": 6.5
+        },
+        "simulationMs": {
+          "mean": 0.011666666654249033,
+          "p95": 0.09999999962747097,
+          "max": 0.10000000055879354
+        },
+        "renderMs": {
+          "mean": 1.910833333347303,
+          "p95": 2.8999999994412065,
+          "max": 6.400000000372529
+        },
+        "pageErrors": []
+      },
+      "after": {
+        "mixed": true,
+        "crowded": false,
+        "monsters": 400,
+        "ai": 40,
+        "maxFX": 875,
+        "frames": 120,
+        "totalMs": {
+          "mean": 0.8974999999937912,
+          "p95": 1.400000000372529,
+          "max": 2.2000000001862645
+        },
+        "simulationMs": {
+          "mean": 0.11000000002483527,
+          "p95": 0.2999999998137355,
+          "max": 0.40000000037252903
+        },
+        "renderMs": {
+          "mean": 0.7874999999689559,
+          "p95": 1.2999999998137355,
+          "max": 1.7999999998137355
+        },
+        "perf": {
+          "version": "226",
+          "installed": true,
+          "gridBuilds": 150,
+          "candidateChecks": 7905,
+          "fullScanChecks": 1478000,
+          "culledFX": 131040,
+          "culledAI": 9852,
+          "textHits": 7118,
+          "textMisses": 16,
+          "physicsSteps": 10800,
+          "activeProjectiles": 72,
+          "textCache": 16,
+          "render": {
+            "count": 160,
+            "meanMs": 0.8449999999662395,
+            "p95Ms": 1.6000000005587935
+          },
+          "projectileSimulation": {
+            "count": 150,
+            "meanMs": 0.14066666670143604,
+            "p95Ms": 0.39999999944120646
+          }
+        },
+        "pageErrors": []
+      },
+      "cpuTimeReductionPercent": 53.31599479880018
+    },
+    {
+      "scenario": "crowded",
+      "before": {
+        "mixed": false,
+        "crowded": true,
+        "monsters": 400,
+        "ai": 40,
+        "maxFX": 1550,
+        "frames": 120,
+        "totalMs": {
+          "mean": 6.398333333316259,
+          "p95": 9.300000000745058,
+          "max": 12.099999999627471
+        },
+        "simulationMs": {
+          "mean": 0.0191666666418314,
+          "p95": 0.10000000055879354,
+          "max": 0.10000000055879354
+        },
+        "renderMs": {
+          "mean": 6.379166666674427,
+          "p95": 9.300000000745058,
+          "max": 12
+        },
+        "pageErrors": []
+      },
+      "after": {
+        "mixed": false,
+        "crowded": true,
+        "monsters": 400,
+        "ai": 40,
+        "maxFX": 1550,
+        "frames": 120,
+        "totalMs": {
+          "mean": 6.424166666669771,
+          "p95": 9.600000000558794,
+          "max": 13
+        },
+        "simulationMs": {
+          "mean": 0.17666666666821887,
+          "p95": 0.2999999998137355,
+          "max": 4.7999999998137355
+        },
+        "renderMs": {
+          "mean": 6.247500000001552,
+          "p95": 9.099999999627471,
+          "max": 12.700000000186265
+        },
+        "perf": {
+          "version": "226",
+          "installed": true,
+          "gridBuilds": 5,
+          "candidateChecks": 157050,
+          "fullScanChecks": 1440000,
+          "culledFX": 8954,
+          "culledAI": 992,
+          "textHits": 62412,
+          "textMisses": 46,
+          "physicsSteps": 108000,
+          "activeProjectiles": 720,
+          "textCache": 46,
+          "render": {
+            "count": 160,
+            "meanMs": 5.798749999998836,
+            "p95Ms": 8.5
+          },
+          "projectileSimulation": {
+            "count": 150,
+            "meanMs": 0.18266666666915019,
+            "p95Ms": 0.2999999998137355
+          }
+        },
+        "pageErrors": []
+      },
+      "cpuTimeReductionPercent": -0.4037509771333436
+    }
+  ]
+}

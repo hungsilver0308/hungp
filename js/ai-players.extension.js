@@ -312,10 +312,15 @@
       ai.mana=Math.min(ai.maxMana,ai.mana+(ai.P.manaRegen||0)*dt);
       ai.atkT=Math.max(0,ai.atkT-dt);
       ai.wanderT-=dt;
-      const enemies=(j.enemies||[]).filter(e=>!e.dead&&e.hp>0&&Math.hypot(e.x-ai.x,e.y-ai.y)<380)
-        .sort((a,b)=>Math.hypot(a.x-ai.x,a.y-ai.y)-Math.hypot(b.x-ai.x,b.y-ai.y));
-      const lockedTarget=enemies.find(enemy=>enemy===ai.targetEnemy)||null;
-      const target=lockedTarget||enemies.find(enemy=>(targetUse.get(enemy)||0)<3)||null;
+      let lockedTarget=null,nearest=null,nearestDistance=Infinity;
+      for(const enemy of j.enemies||[]){
+        if(enemy.dead||!(enemy.hp>0))continue;
+        const distance=(enemy.x-ai.x)**2+(enemy.y-ai.y)**2;
+        if(!(distance<380*380))continue;
+        if(enemy===ai.targetEnemy)lockedTarget=enemy;
+        if((targetUse.get(enemy)||0)<3&&distance<nearestDistance){nearest=enemy;nearestDistance=distance;}
+      }
+      const target=lockedTarget||nearest;
       ai.targetEnemy=target;
       if(target)targetUse.set(target,(targetUse.get(target)||0)+1);
       ai.attackLockT=Math.max(0,(ai.attackLockT||0)-dt);
@@ -351,16 +356,19 @@
     for(const enemy of j.enemies||[])if(!enemy.dead&&enemy.hp>0){
       enemy.aiNpcCd=Math.max(0,(enemy.aiNpcCd||0)-dt);
       const reach=enemy.ranged?Math.min(220,Number(enemy.range)||190):Math.max(22,(enemy.r||12)+24);
-      const target=j.aiPlayers.filter(ai=>!ai.dead&&Math.hypot(enemy.x-ai.x,enemy.y-ai.y)<=reach+6).sort((a,b)=>Math.hypot(enemy.x-a.x,enemy.y-a.y)-Math.hypot(enemy.x-b.x,enemy.y-b.y))[0];
+      let target=null,nearestDistance=Infinity;
+      for(const ai of j.aiPlayers){if(ai.dead)continue;const distance=(enemy.x-ai.x)**2+(enemy.y-ai.y)**2;if(distance<=(reach+6)**2&&distance<nearestDistance){target=ai;nearestDistance=distance;}}
       target&&aiTakeDamage(target,enemy,dt);
     }
     j.aiPlayers=now.concat(j.aiPlayers.filter(ai=>ai.dead&&ai.deadT>0));
   }
   const aiBaseSim=Gk;
   Gk=function(dt){aiBaseSim(dt);try{aiStep(Math.min(.25,Math.max(0,dt*(Wk()||1))))}catch(error){if(!j.aiErrorLogged){j.aiErrorLogged=true;console.warn("AI NPC tick failed",error)}}};
+  const aiDrawOrder=[];
   window.__drawAIPlayers=(ctx,deadOnly=false)=>{
     if(!j.aiPlayers||!j.aiPlayers.length)return;
-    for(const ai of [...j.aiPlayers].sort((a,b)=>a.y-b.y)){
+    aiDrawOrder.length=0;for(const ai of j.aiPlayers)if(!!ai.dead===deadOnly)aiDrawOrder.push(ai);aiDrawOrder.sort((a,b)=>a.y-b.y);
+    for(const ai of aiDrawOrder){
       if(!!ai.dead!==deadOnly)continue;
       ctx.save();
       ctx.fillStyle="#0007";ctx.beginPath();const shadowScale=ai.mounted?1.8:1.4;ctx.ellipse(ai.x,ai.y,15*shadowScale,5.5*shadowScale,0,0,7);ctx.fill();

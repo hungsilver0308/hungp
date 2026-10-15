@@ -28,12 +28,12 @@
  const step=Cf;
  function collision(x1,y1,x2,y2){
   const dx=x2-x1,dy=y2-y1,a=dx*dx+dy*dy;let first=null;
-  for(const enemy of j.enemies||[]){
+  for(const enemy of window.VLI_RUNTIME_PERF?.collisionCandidates(x1,y1,x2,y2)||j.enemies||[]){
    if(!enemy||enemy.dead||!(enemy.hp>0)||enemy.isPlayer)continue;
    const ox=x1-enemy.x,oy=y1-(enemy.y-14),radius=(enemy.r||16)+12,c=ox*ox+oy*oy-radius*radius;
    let at=0;
    if(c>0){if(a<1e-12)continue;const b=2*(ox*dx+oy*dy),d=b*b-4*a*c;if(d<0)continue;at=(-b-Math.sqrt(d))/(2*a);if(at<0||at>1)continue;}
-   if(!first||at<first.at)first={enemy,at};
+   if(!first||at<first.at||at===first.at&&enemy.__vliGridOrder<first.enemy.__vliGridOrder)first={enemy,at};
   }
   return first;
  }

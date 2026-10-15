@@ -1,0 +1,10 @@
+{
+  "monsters": 400,
+  "ai": 40,
+  "frames": 90,
+  "targetSelectionIdentical": true,
+  "enemyTargetSelectionIdentical": true,
+  "beforeMs": 17.149071249999995,
+  "afterMs": 1.0312812500000121,
+  "reductionPercent": 93.98637258562901
+}
