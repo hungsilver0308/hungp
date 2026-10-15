@@ -255,7 +255,7 @@
       if(typeof Zc==="function")Zc(ai.attack,[target],target);
       else{
         const strikes=Math.max(1,Math.min(8,ai.attack.strikes||1));
-        const one={...ai.attack,parts:Object.fromEntries(Object.entries(ai.attack.parts||{}).map(([k,v])=>[k,v/strikes])),strikes:1,leech:0,manaLeech:0};
+        const one={...ai.attack,parts:{...ai.attack.parts},strikes:1,leech:0,manaLeech:0};
         for(let hit=0;hit<strikes;hit++)Yc({attack:one,target,P:ai.P,source:ai},hit*.08);
         typeof vf==="function"&&vf(ai,target,ai.attack);
       }

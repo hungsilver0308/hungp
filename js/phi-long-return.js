@@ -108,9 +108,7 @@
       const from = { x: window.H.x, y: window.H.y };
       const routes = plan(from, primary, skill);
       const attack = window.snapshotCombatAttack(skill);
-      // Split the original cast damage across its dragons. Each return deals
-      // the same per-dragon damage, through the normal combat queue/resolver.
-      attack.parts = Object.fromEntries(Object.entries(attack.parts).map(([key, value]) => [key, value / routes.length]));
+      // Each dragon and its return use the full skill damage.
       attack.strikes = 1;
       const offense = window.snapshotCombatOffense();
       for (const route of routes) for (const target of targets) {

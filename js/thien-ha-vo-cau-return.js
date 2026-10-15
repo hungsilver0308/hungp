@@ -96,8 +96,7 @@
       const from = { x: window.H.x, y: window.H.y }, routes = plan(from, primary);
       if (!routes.length) return originalStrike.apply(this, arguments);
       const attack = window.snapshotCombatAttack(skill);
-      // Preserve the original total damage on pass one; repeat it on return.
-      attack.parts = Object.fromEntries(Object.entries(attack.parts || {}).map(([key, value]) => [key, value / COUNT]));
+      // Each staff and its return use the full skill damage.
       attack.strikes = 1;
       const offense = window.snapshotCombatOffense();
       for (const route of routes) {
