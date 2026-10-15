@@ -1,0 +1,3002 @@
+[
+  {
+    "faction": "shaolin",
+    "id": 10,
+    "name": "Kim Cang Phục Ma",
+    "damage": [
+      0
+    ],
+    "contact": 0,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0,
+        "life": 0.224,
+        "file": "fx/frame-fix-v195/m63_hit.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "shaolin",
+    "id": 14,
+    "name": "Hàng Long Bất Vũ",
+    "damage": [
+      0
+    ],
+    "contact": 0,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0,
+        "life": 0.888,
+        "file": "fx/pc-hq-v194/E03B4814_m66_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "shaolin",
+    "id": 20,
+    "name": "Sư Tử Hống",
+    "damage": [
+      0.18
+    ],
+    "contact": 0.18,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.20083966478557425,
+        "file": "fx/frame-fix-v195/m59_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.21607709239198097,
+        "file": "fx/frame-fix-v195/m59_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.23647190624042433,
+        "file": "fx/frame-fix-v195/m59_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.25810927485357205,
+        "file": "fx/frame-fix-v195/m59_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.2777848435580084,
+        "file": "fx/frame-fix-v195/m59_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.2931651332915659,
+        "file": "fx/frame-fix-v195/m59_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.3027005798879539,
+        "file": "fx/frame-fix-v195/m59_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.30552405285139383,
+        "file": "fx/frame-fix-v195/m59_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.301390558171604,
+        "file": "fx/frame-fix-v195/m59_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.29066050583042774,
+        "file": "fx/frame-fix-v195/m59_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.27432440114797085,
+        "file": "fx/frame-fix-v195/m59_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.2540717255830252,
+        "file": "fx/frame-fix-v195/m59_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.23239711744259148,
+        "file": "fx/frame-fix-v195/m59_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.21266650918353652,
+        "file": "fx/frame-fix-v195/m59_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.19885974565424067,
+        "file": "fx/frame-fix-v195/m59_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.19449393984243196,
+        "file": "fx/frame-fix-v195/m59_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.20083966478557425,
+        "file": "fx/frame-fix-v195/m59_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.21607709239198106,
+        "file": "fx/frame-fix-v195/m59_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.23647190624042433,
+        "file": "fx/frame-fix-v195/m59_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.25810927485357205,
+        "file": "fx/frame-fix-v195/m59_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.2777848435580083,
+        "file": "fx/frame-fix-v195/m59_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.29316513329156585,
+        "file": "fx/frame-fix-v195/m59_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.3027005798879539,
+        "file": "fx/frame-fix-v195/m59_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.30552405285139383,
+        "file": "fx/frame-fix-v195/m59_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.30139055817160404,
+        "file": "fx/frame-fix-v195/m59_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.29066050583042774,
+        "file": "fx/frame-fix-v195/m59_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.2743244011479708,
+        "file": "fx/frame-fix-v195/m59_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.25407172558302527,
+        "file": "fx/frame-fix-v195/m59_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.2323971174425915,
+        "file": "fx/frame-fix-v195/m59_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.21266650918353652,
+        "file": "fx/frame-fix-v195/m59_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.1988597456542407,
+        "file": "fx/frame-fix-v195/m59_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.19449393984243193,
+        "file": "fx/frame-fix-v195/m59_fly.webp",
+        "next": false
+      },
+      {
+        "type": "boom",
+        "delay": 0,
+        "life": 0.56,
+        "file": "fx/frame-fix-v195/m59_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "shaolin",
+    "id": 11,
+    "name": "Hoành Tảo Lục Hợp",
+    "damage": [
+      0
+    ],
+    "contact": 0,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0,
+        "life": 0.224,
+        "file": "fx/pc-hq-v194/27401765_m86_hit.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "shaolin",
+    "id": 19,
+    "name": "Ma Ha Vô Lượng",
+    "damage": [
+      0.43024191448908733
+    ],
+    "contact": 0.43024191448908733,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.43024191448908733,
+        "file": "fx/pc-hq-v194/9F2BE064_m61_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.1111111111111111,
+        "life": 0.43024191448908733,
+        "file": "fx/pc-hq-v194/9F2BE064_m61_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "shaolin",
+    "id": 271,
+    "name": "Long Trảo Hổ Trảo",
+    "damage": [
+      0
+    ],
+    "contact": 0,
+    "visual": [],
+    "firstVisual": null
+  },
+  {
+    "faction": "shaolin",
+    "id": 318,
+    "name": "Đạt Ma Độ Giang",
+    "damage": [
+      0.6255796760550751
+    ],
+    "contact": 0.6255796760550751,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.5594939491012685,
+        "file": "fx/pc-hq-v194/C7429DA3_m134_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.07,
+        "life": 0.5556761057480465,
+        "file": "fx/pc-hq-v194/C7429DA3_m134_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.14,
+        "life": 0.5520896905449655,
+        "file": "fx/pc-hq-v194/C7429DA3_m134_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "shaolin",
+    "id": 319,
+    "name": "Hoành Tảo Thiên Quân",
+    "damage": [
+      0.448
+    ],
+    "contact": 0.448,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0,
+        "life": 0.448,
+        "file": "fx/pc-hq-v194/59E700C6_m135_fly.webp",
+        "next": true
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "shaolin",
+    "id": 321,
+    "name": "Vô Tướng Trảm",
+    "damage": [
+      0.41679685466130334
+    ],
+    "contact": 0.41679685466130334,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.41679685466130334,
+        "file": "fx/frame-fix-v195/m136_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.1111111111111111,
+        "life": 0.41679685466130334,
+        "file": "fx/frame-fix-v195/m136_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "tianwang",
+    "id": 29,
+    "name": "Trảm Long quyết",
+    "damage": [
+      0.5420690734397925
+    ],
+    "contact": 0.5420690734397925,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0.9340485048425142,
+        "life": 0.224,
+        "file": "fx/frame-fix-v195/m63_hit.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0.9340485048425142
+  },
+  {
+    "faction": "tianwang",
+    "id": 30,
+    "name": "Hồi Phong Lạc Nhạn",
+    "damage": [
+      0
+    ],
+    "contact": 0,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0,
+        "life": 0.224,
+        "file": "fx/frame-fix-v195/m63_hit.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "tianwang",
+    "id": 34,
+    "name": "Kinh Lôi Trảm",
+    "damage": [
+      0
+    ],
+    "contact": 0,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0,
+        "life": 0.224,
+        "file": "fx/frame-fix-v195/m63_hit.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "tianwang",
+    "id": 31,
+    "name": "Hàng Vân Quyết",
+    "damage": [
+      0.5068658004155113
+    ],
+    "contact": 0.5068658004155113,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0.9565718496889452,
+        "life": 0.224,
+        "file": "fx/frame-fix-v195/m63_hit.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0.9565718496889452
+  },
+  {
+    "faction": "tianwang",
+    "id": 35,
+    "name": "Dương Quan Tam Điệp",
+    "damage": [
+      0
+    ],
+    "contact": 0,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0,
+        "life": 0.224,
+        "file": "fx/frame-fix-v195/m63_hit.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "tianwang",
+    "id": 37,
+    "name": "Bát Phong Trảm",
+    "damage": [
+      0
+    ],
+    "contact": 0,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0,
+        "life": 0.224,
+        "file": "fx/frame-fix-v195/m63_hit.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "tianwang",
+    "id": 40,
+    "name": "Đoạn Hồn Thích",
+    "damage": [
+      0
+    ],
+    "contact": 0,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0,
+        "life": 0.224,
+        "file": "fx/frame-fix-v195/m284_hit.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "tianwang",
+    "id": 32,
+    "name": "Vô Tâm Trảm",
+    "damage": [
+      0
+    ],
+    "contact": 0,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0,
+        "life": 0.224,
+        "file": "fx/frame-fix-v195/m63_hit.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "tianwang",
+    "id": 41,
+    "name": "Huyết Chiến Bát Phương",
+    "damage": [
+      0
+    ],
+    "contact": 0,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0,
+        "life": 0.224,
+        "file": "fx/frame-fix-v195/m63_hit.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "tianwang",
+    "id": 324,
+    "name": "Thừa Long Quyết",
+    "damage": [
+      0.6081263463118356
+    ],
+    "contact": 0.6081263463118356,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0.022242910158417815,
+        "life": 0.6005457336474526,
+        "file": "fx/frame-fix-v195/m140_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.08382673834215315,
+        "life": 0.5498217864623016,
+        "file": "fx/frame-fix-v195/m140_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.14817937216511534,
+        "life": 0.4628017711443165,
+        "file": "fx/frame-fix-v195/m140_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.22328639714157128,
+        "life": 0.4425693845974066,
+        "file": "fx/frame-fix-v195/m140_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.2962330173877754,
+        "life": 0.5698353865418243,
+        "file": "fx/frame-fix-v195/m140_fly.webp",
+        "next": false
+      },
+      {
+        "type": "boom",
+        "delay": 0.8660684039295997,
+        "life": 0.336,
+        "file": "fx/pc-hq-v194/8EB872C3_m140_hit.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0.022242910158417815
+  },
+  {
+    "faction": "tianwang",
+    "id": 322,
+    "name": "Phá Thiên Trảm",
+    "damage": [
+      0
+    ],
+    "contact": 0,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0,
+        "life": 0.448,
+        "file": "fx/pc-hq-v194/7DE81357_m138_hit.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "tianwang",
+    "id": 323,
+    "name": "Truy Tinh Trục Nguyệt",
+    "damage": [
+      0
+    ],
+    "contact": 0,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0,
+        "life": 0.336,
+        "file": "fx/frame-fix-v195/m139_hit.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "tianwang",
+    "id": 325,
+    "name": "Truy Phong Quyết",
+    "damage": [
+      0.6041877198555381
+    ],
+    "contact": 0.6041877198555381,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0.9956063073347106,
+        "life": 0.336,
+        "file": "fx/pc-hq-v194/8EB872C3_m141_hit.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0.9956063073347106
+  },
+  {
+    "faction": "tangmen",
+    "id": 45,
+    "name": "Phích Lịch đơn",
+    "damage": [
+      0.6
+    ],
+    "contact": 0.6,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.6,
+        "file": "fx/frame-fix-v195/m35_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "tangmen",
+    "id": 347,
+    "name": "Địa Diệm Hỏa",
+    "damage": [
+      0.18
+    ],
+    "contact": 0.18,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0,
+        "life": 1.776,
+        "file": "fx/m157_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "tangmen",
+    "id": 303,
+    "name": "Độc Thích Cốt",
+    "damage": [
+      0.18
+    ],
+    "contact": 0.18,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0,
+        "life": 1.776,
+        "file": "fx/frame-fix-v195/m127_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "tangmen",
+    "id": 47,
+    "name": "Đoạt Hồn Tiêu",
+    "damage": [
+      0.6
+    ],
+    "contact": 0.6,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.6,
+        "file": "fx/m116_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "tangmen",
+    "id": 50,
+    "name": "Truy Tâm Tiễn",
+    "damage": [
+      0.44458331163872356
+    ],
+    "contact": 0.44458331163872356,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.44458331163872356,
+        "file": "fx/m37_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.1111111111111111,
+        "life": 0.44458331163872356,
+        "file": "fx/m37_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "tangmen",
+    "id": 54,
+    "name": "Mạn Thiên Hoa Vũ",
+    "damage": [
+      0
+    ],
+    "contact": 0,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0,
+        "life": 3.2,
+        "file": "fx/m38_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "tangmen",
+    "id": 343,
+    "name": "Xuyên Tâm Thích",
+    "damage": [
+      0.18
+    ],
+    "contact": 0.18,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0,
+        "life": 1.776,
+        "file": "fx/m153_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "tangmen",
+    "id": 345,
+    "name": "Hàn Băng Thích",
+    "damage": [
+      0.18
+    ],
+    "contact": 0.18,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0,
+        "life": 1.776,
+        "file": "fx/m155_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "tangmen",
+    "id": 349,
+    "name": "Lôi Kích Thuật",
+    "damage": [
+      0.18
+    ],
+    "contact": 0.18,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0,
+        "life": 1.776,
+        "file": "fx/m159_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "tangmen",
+    "id": 58,
+    "name": "Thiên La Địa Võng",
+    "damage": [
+      0.6
+    ],
+    "contact": 0.18,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.6,
+        "file": "fx/frame-fix-v195/m67_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "tangmen",
+    "id": 249,
+    "name": "Tiểu Lý Phi Đao",
+    "damage": [
+      0
+    ],
+    "contact": 0,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0,
+        "life": 0.224,
+        "file": "fx/m106_hit.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "tangmen",
+    "id": 341,
+    "name": "Tán Hoa Tiêu",
+    "damage": [
+      0.44458331163872356
+    ],
+    "contact": 0.44458331163872356,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.44458331163872356,
+        "file": "fx/frame-fix-v195/m151_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.44458331163872356,
+        "file": "fx/frame-fix-v195/m151_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.44458331163872367,
+        "file": "fx/frame-fix-v195/m151_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.44458331163872356,
+        "file": "fx/frame-fix-v195/m151_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.4445833116387235,
+        "file": "fx/frame-fix-v195/m151_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "tangmen",
+    "id": 302,
+    "name": "Bạo Vũ Lê Hoa",
+    "damage": [
+      0
+    ],
+    "contact": 0,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0,
+        "life": 2,
+        "file": "fx/m96_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "tangmen",
+    "id": 339,
+    "name": "Nhiếp Hồn Nguyệt ảnh",
+    "damage": [
+      0.6949649526632109
+    ],
+    "contact": 0.6949649526632109,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0.2777777777777778,
+        "life": 0.8888888888888888,
+        "file": "fx/m149_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0.2777777777777778
+  },
+  {
+    "faction": "tangmen",
+    "id": 342,
+    "name": "Cửu Cung Phi Tinh",
+    "damage": [
+      0.41679685466130334
+    ],
+    "contact": 0.41679685466130334,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.41679685466130334,
+        "file": "fx/frame-fix-v195/m152_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.41679685466130334,
+        "file": "fx/frame-fix-v195/m152_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.41679685466130345,
+        "file": "fx/frame-fix-v195/m152_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.41679685466130334,
+        "file": "fx/frame-fix-v195/m152_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.4167968546613033,
+        "file": "fx/frame-fix-v195/m152_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "tangmen",
+    "id": 351,
+    "name": "Loạn Hoàn Kích",
+    "damage": [
+      0.18
+    ],
+    "contact": 0.18,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0,
+        "life": 1.776,
+        "file": "fx/m161_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "wudu",
+    "id": 63,
+    "name": "Độc Sa chưởng",
+    "damage": [
+      0.8777777777777778
+    ],
+    "contact": 0.8777777777777778,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0.2777777777777778,
+        "life": 0.6,
+        "file": "fx/m30_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0.2777777777777778
+  },
+  {
+    "faction": "wudu",
+    "id": 65,
+    "name": "Huyết Đao Độc Sát",
+    "damage": [
+      0.7080196922668651
+    ],
+    "contact": 0.7080196922668651,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0.2777777777777778,
+        "life": 0.43024191448908733,
+        "file": "fx/m31_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0.2777777777777778
+  },
+  {
+    "faction": "wudu",
+    "id": 68,
+    "name": "U Minh Khô Lâu",
+    "damage": [
+      0.7080196922668651
+    ],
+    "contact": 0.7080196922668651,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0.2777777777777778,
+        "life": 0.43024191448908733,
+        "file": "fx/m32_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0.2777777777777778
+  },
+  {
+    "faction": "wudu",
+    "id": 384,
+    "name": "Bách Độc Xuyên Tâm",
+    "damage": [
+      0
+    ],
+    "contact": 0,
+    "visual": [
+      {
+        "type": "orbit",
+        "delay": 0,
+        "life": 1.3333333333333333,
+        "file": "fx/m190_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "wudu",
+    "id": 71,
+    "name": "Thiên Cương Địa Sát",
+    "damage": [
+      0.3333333333333333
+    ],
+    "contact": 0.3333333333333333,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0,
+        "life": 0.3333333333333333,
+        "file": "fx/m33_fly.webp",
+        "next": true
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "wudu",
+    "id": 74,
+    "name": "Chu Cáp Thanh Minh",
+    "damage": [
+      0.7080196922668651
+    ],
+    "contact": 0.7080196922668651,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0.2777777777777778,
+        "life": 0.43024191448908733,
+        "file": "fx/frame-fix-v195/m34_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.7777777777777778,
+        "life": 0.43024191448908733,
+        "file": "fx/frame-fix-v195/m34_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0.2777777777777778
+  },
+  {
+    "faction": "wudu",
+    "id": 353,
+    "name": "Âm Phong Thực Cốt",
+    "damage": [
+      0
+    ],
+    "contact": 0,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0,
+        "life": 0.7222222222222222,
+        "file": "fx/m163_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "wudu",
+    "id": 355,
+    "name": "Huyền Âm Trảm",
+    "damage": [
+      0.33343748372904264
+    ],
+    "contact": 0.33343748372904264,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.33343748372904264,
+        "file": "fx/m165_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.3333333333333333,
+        "life": 0.33343748372904264,
+        "file": "fx/m165_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "emei",
+    "id": 80,
+    "name": "Phiêu Tuyết Xuyên Vân",
+    "damage": [
+      0.8340273442916886
+    ],
+    "contact": 0.8340273442916886,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0.2777777777777778,
+        "life": 0.5562495665139108,
+        "file": "fx/m68_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0.2777777777777778
+  },
+  {
+    "faction": "emei",
+    "id": 85,
+    "name": "Nhất Diệp Tri Thu",
+    "damage": [
+      0.9452772575944707
+    ],
+    "contact": 0.9452772575944707,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0.2777777777777778,
+        "life": 0.6674994798166929,
+        "file": "fx/m2_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0.2777777777777778
+  },
+  {
+    "faction": "emei",
+    "id": 82,
+    "name": "Tứ Tượng Đồng Quy",
+    "damage": [
+      0.2777777777777778
+    ],
+    "contact": 0.2777777777777778,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0.2777777777777778,
+        "life": 1.998,
+        "file": "fx/frame-fix-v195/m101_hit.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0.2777777777777778
+  },
+  {
+    "faction": "emei",
+    "id": 385,
+    "name": "Thôi Song Vọng Nguyệt",
+    "damage": [
+      0.41718717488543305
+    ],
+    "contact": 0.41718717488543305,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.41718717488543305,
+        "file": "fx/frame-fix-v195/m191_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "emei",
+    "id": 88,
+    "name": "Bất Diệt Bất Tuyệt",
+    "damage": [
+      0.6674994798166929
+    ],
+    "contact": 0.11194392426113726,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.6674994798166929,
+        "file": "fx/m3_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.3897217020389151,
+        "file": "fx/m3_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.11194392426113726,
+        "file": "fx/m3_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "emei",
+    "id": 91,
+    "name": "Phật Quang Phổ Chiếu",
+    "damage": [
+      0.9444444444444444
+    ],
+    "contact": 0.9444444444444444,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0.2777777777777778,
+        "life": 0.6666666666666666,
+        "file": "fx/m4_fly.webp",
+        "next": true
+      }
+    ],
+    "firstVisual": 0.2777777777777778
+  },
+  {
+    "faction": "emei",
+    "id": 328,
+    "name": "Tam Nga Tề Tuyết",
+    "damage": [
+      0.41718717488543305
+    ],
+    "contact": 0.41718717488543305,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0.05555555555555555,
+        "life": 0.41718717488543305,
+        "file": "fx/m142_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.41718717488543305,
+        "file": "fx/m142_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.05555555555555555,
+        "life": 0.41718717488543305,
+        "file": "fx/m142_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "emei",
+    "id": 380,
+    "name": "Phong Sương Toái ảnh",
+    "damage": [
+      0
+    ],
+    "contact": 0,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0,
+        "life": 0.6666666666666666,
+        "file": "fx/m186_fly.webp",
+        "next": false
+      },
+      {
+        "type": "boom",
+        "delay": 0.6666666666666666,
+        "life": 0.777,
+        "file": "fx/m186_hit.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "cuiyan",
+    "id": 99,
+    "name": "Phong Hoa Tuyết Nguyệt",
+    "damage": [
+      1.0194438664629921
+    ],
+    "contact": 1.0194438664629921,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0.2777777777777778,
+        "life": 0.7416660886852143,
+        "file": "fx/m6_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0.2777777777777778
+  },
+  {
+    "faction": "cuiyan",
+    "id": 102,
+    "name": "Phong Quyển Tàn Tuyết",
+    "damage": [
+      0.7912389160983108
+    ],
+    "contact": 0.25,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0.2777777777777778,
+        "life": 0.513461138320533,
+        "file": "fx/m196_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.25,
+        "life": 1.1111111111111112,
+        "file": "fx/m196_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.25,
+        "life": 1.1111111111111112,
+        "file": "fx/m196_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.25,
+        "life": 1.1111111111111112,
+        "file": "fx/m196_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.25,
+        "life": 1.1111111111111112,
+        "file": "fx/m196_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.25,
+        "life": 1.1111111111111112,
+        "file": "fx/m196_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.25,
+        "life": 1.1111111111111112,
+        "file": "fx/m196_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.25,
+        "life": 1.1111111111111112,
+        "file": "fx/m196_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.25,
+        "life": 1.1111111111111112,
+        "file": "fx/m196_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0.25
+  },
+  {
+    "faction": "cuiyan",
+    "id": 105,
+    "name": "Vũ Đả Lê Hoa",
+    "damage": [
+      1.816523135872051
+    ],
+    "contact": 1.816523135872051,
+    "visual": [
+      {
+        "type": "drop",
+        "delay": 0.1498564692053842,
+        "life": 1.6666666666666667,
+        "file": "fx/frame-fix-v195/m8_fly.webp",
+        "next": false
+      },
+      {
+        "type": "drop",
+        "delay": 1.1614848172997232,
+        "life": 1.6666666666666667,
+        "file": "fx/frame-fix-v195/m8_fly.webp",
+        "next": false
+      },
+      {
+        "type": "drop",
+        "delay": 1.5684182760999545,
+        "life": 1.6666666666666667,
+        "file": "fx/frame-fix-v195/m8_fly.webp",
+        "next": false
+      },
+      {
+        "type": "drop",
+        "delay": 2.2670855748556007,
+        "life": 1.6666666666666667,
+        "file": "fx/frame-fix-v195/m8_fly.webp",
+        "next": false
+      },
+      {
+        "type": "drop",
+        "delay": 2.604093943651565,
+        "life": 1.6666666666666667,
+        "file": "fx/frame-fix-v195/m8_fly.webp",
+        "next": false
+      },
+      {
+        "type": "drop",
+        "delay": 3.6033744608025824,
+        "life": 1.6666666666666667,
+        "file": "fx/frame-fix-v195/m8_fly.webp",
+        "next": false
+      },
+      {
+        "type": "drop",
+        "delay": 3.5725639691280424,
+        "life": 1.6666666666666667,
+        "file": "fx/frame-fix-v195/m8_fly.webp",
+        "next": false
+      },
+      {
+        "type": "drop",
+        "delay": 3.937182556079863,
+        "life": 1.6666666666666667,
+        "file": "fx/frame-fix-v195/m8_fly.webp",
+        "next": false
+      },
+      {
+        "type": "drop",
+        "delay": 5.195158179625161,
+        "life": 1.6666666666666667,
+        "file": "fx/frame-fix-v195/m8_fly.webp",
+        "next": false
+      },
+      {
+        "type": "drop",
+        "delay": 5.51452842197575,
+        "life": 1.6666666666666667,
+        "file": "fx/frame-fix-v195/m8_fly.webp",
+        "next": false
+      },
+      {
+        "type": "drop",
+        "delay": 5.705709215332896,
+        "life": 1.6666666666666667,
+        "file": "fx/frame-fix-v195/m8_fly.webp",
+        "next": false
+      },
+      {
+        "type": "drop",
+        "delay": 6.547202283006824,
+        "life": 1.6666666666666667,
+        "file": "fx/frame-fix-v195/m8_fly.webp",
+        "next": false
+      },
+      {
+        "type": "drop",
+        "delay": 6.8636193761983755,
+        "life": 1.6666666666666667,
+        "file": "fx/frame-fix-v195/m8_fly.webp",
+        "next": false
+      },
+      {
+        "type": "drop",
+        "delay": 7.5289569451010685,
+        "life": 1.6666666666666667,
+        "file": "fx/frame-fix-v195/m8_fly.webp",
+        "next": false
+      },
+      {
+        "type": "drop",
+        "delay": 7.79568609398156,
+        "life": 1.6666666666666667,
+        "file": "fx/frame-fix-v195/m8_fly.webp",
+        "next": false
+      },
+      {
+        "type": "drop",
+        "delay": 9.009543732823447,
+        "life": 1.6666666666666667,
+        "file": "fx/frame-fix-v195/m8_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0.1498564692053842
+  },
+  {
+    "faction": "cuiyan",
+    "id": 113,
+    "name": "Phù Vân Tán Tuyết",
+    "damage": [
+      0.2777777777777778
+    ],
+    "contact": 0.2777777777777778,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0.2777777777777778,
+        "life": 0.8333333333333334,
+        "file": "fx/m12_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0.2777777777777778
+  },
+  {
+    "faction": "cuiyan",
+    "id": 108,
+    "name": "Mục Dã Lưu Tinh",
+    "damage": [
+      1.3333333333333333
+    ],
+    "contact": 1.3333333333333333,
+    "visual": [
+      {
+        "type": "drop",
+        "delay": 0,
+        "life": 1.3333333333333333,
+        "file": "fx/m9_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "cuiyan",
+    "id": 111,
+    "name": "Bích Hải Triều Sinh",
+    "damage": [
+      0.25
+    ],
+    "contact": 0.25,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0,
+        "life": 0.2777777777777778,
+        "file": "fx/m10_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "cuiyan",
+    "id": 336,
+    "name": "Băng Tung Vô ảnh",
+    "damage": [
+      0.41679685466130334
+    ],
+    "contact": 0.41679685466130334,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.41679685466130334,
+        "file": "fx/pc-hq-v194/C0C3CCDA_m146_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.41679685466130334,
+        "file": "fx/pc-hq-v194/C0C3CCDA_m146_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.41679685466130345,
+        "file": "fx/pc-hq-v194/C0C3CCDA_m146_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.41679685466130334,
+        "file": "fx/pc-hq-v194/C0C3CCDA_m146_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.4167968546613033,
+        "file": "fx/pc-hq-v194/C0C3CCDA_m146_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "cuiyan",
+    "id": 337,
+    "name": "Băng Tâm Tiên Tử",
+    "damage": [
+      0.44458331163872356
+    ],
+    "contact": 0.44458331163872356,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.44458331163872356,
+        "file": "fx/pc-hq-v194/390B84CC_m147_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "gaibang",
+    "id": 119,
+    "name": "Diên Môn Thác Bát",
+    "damage": [
+      0.43024191448908733
+    ],
+    "contact": 0.43024191448908733,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.43024191448908733,
+        "file": "fx/m45_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "gaibang",
+    "id": 122,
+    "name": "Kiến Nhân Thần Thủ",
+    "damage": [
+      0.43024191448908733
+    ],
+    "contact": 0.43024191448908733,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.43024191448908733,
+        "file": "fx/m46_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "gaibang",
+    "id": 125,
+    "name": "Bổng Đả ác Cẩu",
+    "damage": [
+      0.43024191448908733
+    ],
+    "contact": null,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.2329749103942653,
+        "file": "fx/frame-fix-v195/m47_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.2329749103942653,
+        "file": "fx/frame-fix-v195/m47_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.2329749103942653,
+        "file": "fx/frame-fix-v195/m47_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.23297491039426524,
+        "file": "fx/frame-fix-v195/m47_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.2329749103942653,
+        "file": "fx/frame-fix-v195/m47_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.23297491039426524,
+        "file": "fx/frame-fix-v195/m47_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.2329749103942653,
+        "file": "fx/frame-fix-v195/m47_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.23297491039426524,
+        "file": "fx/frame-fix-v195/m47_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "gaibang",
+    "id": 128,
+    "name": "Kháng Long Hữu Hối",
+    "damage": [
+      1.2
+    ],
+    "contact": 0.5949371362288727,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.6,
+        "file": "fx/m48_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.6,
+        "file": "fx/m48_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.6,
+        "file": "fx/m48_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.6,
+        "file": "fx/m48_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.6,
+        "file": "fx/m48_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.6,
+        "file": "fx/m48_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.6,
+        "file": "fx/m48_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.6,
+        "file": "fx/m48_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "gaibang",
+    "id": 357,
+    "name": "Phi Long Tại Thiên",
+    "damage": [
+      0.6975113081402792,
+      1.309085455832529,
+      0.6854916361919353,
+      1.2400454851080123,
+      0.6854916361919354,
+      1.2400454851080125,
+      0.6975113081402791,
+      1.309085455832529
+    ],
+    "contact": 0.6854916361919353,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.6975113081402792,
+        "file": "fx/m166_fly.webp",
+        "next": false
+      },
+      {
+        "type": "boom",
+        "delay": 0.6975113081402792,
+        "life": 0.666,
+        "file": "fx/m166_hit.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.6854916361919353,
+        "file": "fx/m166_fly.webp",
+        "next": false
+      },
+      {
+        "type": "boom",
+        "delay": 0.6854916361919353,
+        "life": 0.666,
+        "file": "fx/m166_hit.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.6854916361919354,
+        "file": "fx/m166_fly.webp",
+        "next": false
+      },
+      {
+        "type": "boom",
+        "delay": 0.6854916361919354,
+        "life": 0.666,
+        "file": "fx/m166_hit.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.6975113081402791,
+        "file": "fx/m166_fly.webp",
+        "next": false
+      },
+      {
+        "type": "boom",
+        "delay": 0.6975113081402791,
+        "life": 0.666,
+        "file": "fx/m166_hit.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "gaibang",
+    "id": 359,
+    "name": "Thiên Hạ Vô Cẩu",
+    "damage": [
+      0.7018427208153752,
+      1.2573982763709308,
+      0.6946614244355056,
+      1.2502169799910612,
+      0.7018427208153752,
+      1.2573982763709308
+    ],
+    "contact": 0.6946614244355056,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.1736111111111111,
+        "file": "fx/frame-fix-v195/m168_fly.webp",
+        "next": false
+      },
+      {
+        "type": "boom",
+        "delay": 0.7018427208153752,
+        "life": 0.666,
+        "file": "fx/m168_hit.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.1736111111111111,
+        "file": "fx/frame-fix-v195/m168_fly.webp",
+        "next": false
+      },
+      {
+        "type": "boom",
+        "delay": 0.6946614244355056,
+        "life": 0.666,
+        "file": "fx/m168_hit.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.1736111111111111,
+        "file": "fx/frame-fix-v195/m168_fly.webp",
+        "next": false
+      },
+      {
+        "type": "boom",
+        "delay": 0.7018427208153752,
+        "life": 0.666,
+        "file": "fx/m168_hit.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "tianren",
+    "id": 135,
+    "name": "Tàn Dương Như Huyết",
+    "damage": [
+      0.6
+    ],
+    "contact": 0.6,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.6,
+        "file": "fx/m54_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "tianren",
+    "id": 145,
+    "name": "Đơn Chỉ Liệt Diệm",
+    "damage": [
+      0.5334999739664683
+    ],
+    "contact": 0.5334999739664683,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.5334999739664683,
+        "file": "fx/m57_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "tianren",
+    "id": 138,
+    "name": "Thôi sơn Điền Hải",
+    "damage": [
+      0.016666666666666666
+    ],
+    "contact": 0.016666666666666666,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0.016666666666666666,
+        "life": 0.1,
+        "file": "fx/m55_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.016666666666666666,
+        "life": 0.1,
+        "file": "fx/m55_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.016666666666666666,
+        "life": 0.1,
+        "file": "fx/m55_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.016666666666666666,
+        "life": 0.1,
+        "file": "fx/m55_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.016666666666666666,
+        "life": 0.1,
+        "file": "fx/m55_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.016666666666666666,
+        "life": 0.1,
+        "file": "fx/m55_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.016666666666666666,
+        "life": 0.1,
+        "file": "fx/m55_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.016666666666666666,
+        "life": 0.1,
+        "file": "fx/m55_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.016666666666666666,
+        "life": 0.1,
+        "file": "fx/m55_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.016666666666666666,
+        "life": 0.1,
+        "file": "fx/m55_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0.016666666666666666
+  },
+  {
+    "faction": "tianren",
+    "id": 141,
+    "name": "Liệt Hỏa Tình Thiên",
+    "damage": [
+      0.6
+    ],
+    "contact": 0,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.40123456790123463,
+        "file": "fx/m56_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.40123456790123463,
+        "file": "fx/m56_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.40123456790123463,
+        "file": "fx/m56_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.4012345679012346,
+        "file": "fx/m56_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.40123456790123463,
+        "file": "fx/m56_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.4012345679012346,
+        "file": "fx/m56_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.40123456790123463,
+        "file": "fx/m56_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.4012345679012346,
+        "file": "fx/m56_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "tianren",
+    "id": 142,
+    "name": "Thâu Thiên Hoán Nhật",
+    "damage": [
+      0
+    ],
+    "contact": 0,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0,
+        "life": 0.555,
+        "file": "fx/m69_hit.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "tianren",
+    "id": 148,
+    "name": "Ma Diệm Thất Sát",
+    "damage": [
+      0
+    ],
+    "contact": 0,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0,
+        "life": 0.336,
+        "file": "fx/m82_hit.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.55,
+        "file": "fx/m82_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.55,
+        "file": "fx/m82_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.55,
+        "file": "fx/m82_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.55,
+        "file": "fx/m82_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.55,
+        "file": "fx/m82_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.55,
+        "file": "fx/m82_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.55,
+        "file": "fx/m82_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.18,
+        "life": 0.55,
+        "file": "fx/m82_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "tianren",
+    "id": 361,
+    "name": "Vân Long Kích",
+    "damage": [
+      0.41679685466130334
+    ],
+    "contact": 0.41679685466130334,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.41679685466130334,
+        "file": "fx/frame-fix-v195/m169_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "tianren",
+    "id": 362,
+    "name": "Thiên Ngoại Lưu Tinh",
+    "damage": [
+      0.7777777777777778
+    ],
+    "contact": 0.7777777777777778,
+    "visual": [
+      {
+        "type": "drop",
+        "delay": 0,
+        "life": 0.7777777777777778,
+        "file": "fx/m171_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "wudang",
+    "id": 153,
+    "name": "Nộ Lôi Chỉ",
+    "damage": [
+      0.9446527452358631
+    ],
+    "contact": 0.9446527452358631,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0.2777777777777778,
+        "life": 0.6668749674580853,
+        "file": "fx/m24_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0.2777777777777778
+  },
+  {
+    "faction": "wudang",
+    "id": 155,
+    "name": "Thương Hải Minh Nguyệt",
+    "damage": [
+      0.9446527452358631
+    ],
+    "contact": 0.9446527452358631,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0.2777777777777778,
+        "life": 0.6668749674580853,
+        "file": "fx/frame-fix-v195/m25_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0.2777777777777778
+  },
+  {
+    "faction": "wudang",
+    "id": 158,
+    "name": "Kiếm Phi Kinh Thiên",
+    "damage": [
+      1.1666666666666665
+    ],
+    "contact": 1.1666666666666665,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0.2777777777777778,
+        "life": 0.8888888888888888,
+        "file": "fx/m26_fly.webp",
+        "next": true
+      }
+    ],
+    "firstVisual": 0.2777777777777778
+  },
+  {
+    "faction": "wudang",
+    "id": 164,
+    "name": "Bác Cấp Nhi Phục",
+    "damage": [
+      0.2777777777777778
+    ],
+    "contact": 0.2777777777777778,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0.2777777777777778,
+        "life": 0.6666666666666666,
+        "file": "fx/m28_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0.2777777777777778
+  },
+  {
+    "faction": "wudang",
+    "id": 165,
+    "name": "Vô Ngã Vô Kiếm",
+    "damage": [
+      0.9446527452358631
+    ],
+    "contact": 0.9414415599920823,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0.2777777777777778,
+        "life": 0.6668749674580854,
+        "file": "fx/frame-fix-v195/m29_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.2777777777777778,
+        "life": 0.6668749674580852,
+        "file": "fx/frame-fix-v195/m29_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.2777777777777778,
+        "life": 0.6668749674580854,
+        "file": "fx/frame-fix-v195/m29_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.2777777777777778,
+        "life": 0.6668749674580853,
+        "file": "fx/frame-fix-v195/m29_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.2777777777777778,
+        "life": 0.6668749674580853,
+        "file": "fx/frame-fix-v195/m29_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.2777777777777778,
+        "life": 0.6668749674580855,
+        "file": "fx/frame-fix-v195/m29_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.2777777777777778,
+        "life": 0.6668749674580853,
+        "file": "fx/frame-fix-v195/m29_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.2777777777777778,
+        "life": 0.6668749674580853,
+        "file": "fx/frame-fix-v195/m29_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.2777777777777778,
+        "life": 0.6668749674580855,
+        "file": "fx/frame-fix-v195/m29_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.2777777777777778,
+        "life": 0.666874967458085,
+        "file": "fx/frame-fix-v195/m29_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.2777777777777778,
+        "life": 0.6668749674580853,
+        "file": "fx/frame-fix-v195/m29_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.2777777777777778,
+        "life": 0.6668749674580853,
+        "file": "fx/frame-fix-v195/m29_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.2777777777777778,
+        "life": 0.6668749674580854,
+        "file": "fx/frame-fix-v195/m29_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.2777777777777778,
+        "life": 0.6668749674580853,
+        "file": "fx/frame-fix-v195/m29_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.2777777777777778,
+        "life": 0.6668749674580853,
+        "file": "fx/frame-fix-v195/m29_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.2777777777777778,
+        "life": 0.6668749674580853,
+        "file": "fx/frame-fix-v195/m29_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0.2777777777777778
+  },
+  {
+    "faction": "wudang",
+    "id": 267,
+    "name": "Tam Hoàn Thao Nguyệt",
+    "damage": [
+      0
+    ],
+    "contact": 0,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0,
+        "life": 0.448,
+        "file": "fx/m110_hit.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "wudang",
+    "id": 365,
+    "name": "Thiên Địa Vô Cực",
+    "damage": [
+      0.2777777777777778
+    ],
+    "contact": 0.2777777777777778,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0.2777777777777778,
+        "life": 1.1111111111111112,
+        "file": "fx/m173_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0.2777777777777778
+  },
+  {
+    "faction": "wudang",
+    "id": 368,
+    "name": "Nhân Kiếm Hợp Nhất",
+    "damage": [
+      0.3333333333333333
+    ],
+    "contact": 0.3333333333333333,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.3333333333333333,
+        "file": "fx/m175_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.3333333333333333,
+        "life": 0.3333333333333333,
+        "file": "fx/m175_fly.webp",
+        "next": false
+      },
+      {
+        "type": "mis",
+        "delay": 0.6666666666666666,
+        "life": 0.3333333333333333,
+        "file": "fx/m175_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "kunlun",
+    "id": 169,
+    "name": "Hô Phong Pháp",
+    "damage": [
+      0.6
+    ],
+    "contact": 0.6,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.6,
+        "file": "fx/frame-fix-v195/m14_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "kunlun",
+    "id": 179,
+    "name": "Cuồng Lôi Chấn Địa",
+    "damage": [
+      0.5
+    ],
+    "contact": 0.5,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0.2777777777777778,
+        "life": 0.2222222222222222,
+        "file": "fx/m17_fly.webp",
+        "next": true
+      }
+    ],
+    "firstVisual": 0.2777777777777778
+  },
+  {
+    "faction": "kunlun",
+    "id": 172,
+    "name": "Thiên Tế Tấn Lôi",
+    "damage": [
+      0
+    ],
+    "contact": 0,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0,
+        "life": 0.448,
+        "file": "fx/m15_hit.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "kunlun",
+    "id": 176,
+    "name": "Cuồng Phong Sậu Điện",
+    "damage": [
+      0.43024191448908733
+    ],
+    "contact": 0.43024191448908733,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.43024191448908733,
+        "file": "fx/m16_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "kunlun",
+    "id": 182,
+    "name": "Ngũ Lôi Chánh Pháp",
+    "damage": [
+      0.2222222222222222
+    ],
+    "contact": 0.2222222222222222,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0,
+        "life": 0.2222222222222222,
+        "file": "fx/m18_fly.webp",
+        "next": true
+      },
+      {
+        "type": "boom",
+        "delay": 0.1682331469794437,
+        "life": 0.2222222222222222,
+        "file": "fx/m18_fly.webp",
+        "next": true
+      },
+      {
+        "type": "boom",
+        "delay": 0.43050025392040975,
+        "life": 0.2222222222222222,
+        "file": "fx/m18_fly.webp",
+        "next": true
+      },
+      {
+        "type": "boom",
+        "delay": 0.7383429381162304,
+        "life": 0.2222222222222222,
+        "file": "fx/m18_fly.webp",
+        "next": true
+      },
+      {
+        "type": "boom",
+        "delay": 1.1923791308311793,
+        "life": 0.2222222222222222,
+        "file": "fx/m18_fly.webp",
+        "next": true
+      },
+      {
+        "type": "boom",
+        "delay": 1.481339351716988,
+        "life": 0.2222222222222222,
+        "file": "fx/m18_fly.webp",
+        "next": true
+      },
+      {
+        "type": "boom",
+        "delay": 1.5305686985106435,
+        "life": 0.2222222222222222,
+        "file": "fx/m18_fly.webp",
+        "next": true
+      },
+      {
+        "type": "boom",
+        "delay": 1.8094075840059882,
+        "life": 0.2222222222222222,
+        "file": "fx/m18_fly.webp",
+        "next": true
+      },
+      {
+        "type": "boom",
+        "delay": 2.2192686839121354,
+        "life": 0.2222222222222222,
+        "file": "fx/m18_fly.webp",
+        "next": true
+      },
+      {
+        "type": "boom",
+        "delay": 2.7300531648103807,
+        "life": 0.2222222222222222,
+        "file": "fx/m18_fly.webp",
+        "next": true
+      },
+      {
+        "type": "boom",
+        "delay": 2.891008355638709,
+        "life": 0.2222222222222222,
+        "file": "fx/m18_fly.webp",
+        "next": true
+      },
+      {
+        "type": "boom",
+        "delay": 3.140501777242681,
+        "life": 0.2222222222222222,
+        "file": "fx/m18_fly.webp",
+        "next": true
+      },
+      {
+        "type": "boom",
+        "delay": 3.407238263229203,
+        "life": 0.2222222222222222,
+        "file": "fx/m18_fly.webp",
+        "next": true
+      },
+      {
+        "type": "boom",
+        "delay": 3.5261950925963492,
+        "life": 0.2222222222222222,
+        "file": "fx/m18_fly.webp",
+        "next": true
+      },
+      {
+        "type": "boom",
+        "delay": 3.8805823028128392,
+        "life": 0.2222222222222222,
+        "file": "fx/m18_fly.webp",
+        "next": true
+      },
+      {
+        "type": "boom",
+        "delay": 4.12722516360347,
+        "life": 0.2222222222222222,
+        "file": "fx/m18_fly.webp",
+        "next": true
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "kunlun",
+    "id": 372,
+    "name": "Ngạo Tuyết Tiêu Phong",
+    "damage": [
+      0.43024191448908733
+    ],
+    "contact": 0.43024191448908733,
+    "visual": [
+      {
+        "type": "mis",
+        "delay": 0,
+        "life": 0.43024191448908733,
+        "file": "fx/m178_fly.webp",
+        "next": false
+      }
+    ],
+    "firstVisual": 0
+  },
+  {
+    "faction": "kunlun",
+    "id": 375,
+    "name": "Lôi động Cửu Thiên",
+    "damage": [
+      0.7655444382736314
+    ],
+    "contact": 0.7655444382736314,
+    "visual": [
+      {
+        "type": "boom",
+        "delay": 0.0988777716069647,
+        "life": 0.6666666666666666,
+        "file": "fx/frame-fix-v195/m181_fly.webp",
+        "next": true
+      },
+      {
+        "type": "boom",
+        "delay": 0.34921352984489556,
+        "life": 0.6666666666666666,
+        "file": "fx/frame-fix-v195/m181_fly.webp",
+        "next": true
+      },
+      {
+        "type": "boom",
+        "delay": 0.6530960520930938,
+        "life": 0.6666666666666666,
+        "file": "fx/frame-fix-v195/m181_fly.webp",
+        "next": true
+      },
+      {
+        "type": "boom",
+        "delay": 1.027484817435094,
+        "life": 0.6666666666666666,
+        "file": "fx/frame-fix-v195/m181_fly.webp",
+        "next": true
+      },
+      {
+        "type": "boom",
+        "delay": 1.18851579165044,
+        "life": 0.6666666666666666,
+        "file": "fx/frame-fix-v195/m181_fly.webp",
+        "next": true
+      },
+      {
+        "type": "boom",
+        "delay": 1.6659540613567678,
+        "life": 0.6666666666666666,
+        "file": "fx/frame-fix-v195/m181_fly.webp",
+        "next": true
+      },
+      {
+        "type": "boom",
+        "delay": 1.6694160285768043,
+        "life": 0.6666666666666666,
+        "file": "fx/frame-fix-v195/m181_fly.webp",
+        "next": true
+      },
+      {
+        "type": "boom",
+        "delay": 1.9318553306445334,
+        "life": 0.6666666666666666,
+        "file": "fx/frame-fix-v195/m181_fly.webp",
+        "next": true
+      },
+      {
+        "type": "boom",
+        "delay": 2.211765567194092,
+        "life": 0.6666666666666666,
+        "file": "fx/frame-fix-v195/m181_fly.webp",
+        "next": true
+      },
+      {
+        "type": "boom",
+        "delay": 2.8118565641173023,
+        "life": 0.6666666666666666,
+        "file": "fx/frame-fix-v195/m181_fly.webp",
+        "next": true
+      },
+      {
+        "type": "boom",
+        "delay": 2.865885090205137,
+        "life": 0.6666666666666666,
+        "file": "fx/frame-fix-v195/m181_fly.webp",
+        "next": true
+      },
+      {
+        "type": "boom",
+        "delay": 3.191324379098893,
+        "life": 0.6666666666666666,
+        "file": "fx/frame-fix-v195/m181_fly.webp",
+        "next": true
+      },
+      {
+        "type": "boom",
+        "delay": 3.3256760601523134,
+        "life": 0.6666666666666666,
+        "file": "fx/frame-fix-v195/m181_fly.webp",
+        "next": true
+      },
+      {
+        "type": "boom",
+        "delay": 3.89068675549002,
+        "life": 0.6666666666666666,
+        "file": "fx/frame-fix-v195/m181_fly.webp",
+        "next": true
+      },
+      {
+        "type": "boom",
+        "delay": 4.270686578675926,
+        "life": 0.6666666666666666,
+        "file": "fx/frame-fix-v195/m181_fly.webp",
+        "next": true
+      },
+      {
+        "type": "boom",
+        "delay": 4.22898979012676,
+        "life": 0.6666666666666666,
+        "file": "fx/frame-fix-v195/m181_fly.webp",
+        "next": true
+      }
+    ],
+    "firstVisual": 0.0988777716069647
+  }
+]
