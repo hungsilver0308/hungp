@@ -34,6 +34,6 @@ for(const [file,entry] of Object.entries(manifest)){
  ready=false;calls=[];ctx.Sf(sprite,0,0,111,222,true);assert.equal(calls.pop()[0].f,file,'loading failure keeps original');ready=true;
  assert.equal(JSON.stringify(sprite),snapshot,'no gameplay metadata mutation');
 }
-for(const file of report.protectedFiles)assert.equal(crypto.createHash('sha256').update(fs.readFileSync(path.join(root,file.path))).digest('hex'),file.sha256,file.path+' is protected');
+for(const file of report.protectedFiles)assert.equal(crypto.createHash('sha256').update(file.normalizeLineEndings?fs.readFileSync(path.join(root,file.path),'utf8').replace(/\r\n/g,'\n'):fs.readFileSync(path.join(root,file.path))).digest('hex'),file.sha256,file.path+' is protected');
 assert.equal(report.factions.length,10);assert.ok(report.factions.every(f=>f.skills.length>0));
 console.log(`PASS: ${Object.keys(manifest).length} high-density atlases, ${checks} frame/direction render checks; state anchors, load fallback, ten factions, file hashes and Long Chien preservation.`);

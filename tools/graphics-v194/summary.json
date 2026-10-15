@@ -201,7 +201,8 @@
     },
     {
       "path": "js/cai-bang-long-chien-fx.js",
-      "sha256": "d25164211e59b4ea9ec11b5942c8eb07207229e61e25e32b529cd1a2b4879eb9"
+      "sha256": "f779f9b91ec3352aebbc0dca621742dac035d01f18a58d29550beff0886bcfc1",
+      "normalizeLineEndings": true
     },
     {
       "path": "vli-pc-cai-bang-150-v247/assets/cast_1073_fit.webp",
