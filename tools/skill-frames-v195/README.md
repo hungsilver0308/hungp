@@ -1,0 +1,11 @@
+# Skill frame audit v195
+
+The runtime audit covers all 170 faction skill entries (91 direct attacks), 311 effect sprite definitions, 7,223 directional frame cells, all ten fallback hero cast animations and 2,910 original layered actor attack/magic sheets. Passive/state sprites are included even when a skill emits no projectile.
+
+53 runtime definitions disagreed substantially with the image actually deployed: obsolete cell size, obsolete frame count or a lower-resolution sheet paired with native-resolution metadata. 49 more sheets had fractional frame boundaries from whole-atlas resizing. The fix explicitly packs each frame into an integer cell, uses verified PC artwork where available and corrects runtime references. It also packs nine fallback hero attack sheets. Thirteen repairs reuse existing high-density atlases and one seven-frame native sheet is corrected in place through metadata; 88 replacement effect sheets and nine fallback actor sheets are supplied.
+
+Every repaired effect keeps n * ms unchanged, including changes in frame count. Damage, target selection, cooldowns, projectile flight time and saved characters are unchanged. No Long Chien Vu Da artwork, ring, impact, palette, geometry or animation logic is modified. The protected-file regression remains enabled.
+
+`test-skill-frames.cjs` executes the production renderers against actual image header dimensions at every frame/direction boundary, including loop wrap, last-frame clamping and state sprites. `audit-skill-frames-browser.cjs` uses an isolated Edge headless context with the candidate module routed locally, loads/decodes all 459 referenced original/high-density atlases and runs 5,824 visual casts (two levels, sixteen directions, two distances) with real game code. It checks actual Canvas drawImage source rectangles. Run with `--live` after deployment to repeat against production.
+
+The recorded browser run made 34,248 draw calls with no missing images, out-of-bounds cells, cast failures or page errors. `ten-factions-frames.png` shows four representative frames per faction. `browser-audit.json` records coverage. The JSON fixtures preserve the pre-fix configuration and exact corrections, making the defects reproducible without modifying a save or needing account access.

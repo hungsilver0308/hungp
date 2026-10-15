@@ -1,0 +1,173 @@
+[
+  {
+    "faction": "shaolin",
+    "animation": "pl_shaolin",
+    "original": {
+      "f": "pl_shaolin_at.webp",
+      "n": 7,
+      "d": 8,
+      "w": 118,
+      "h": 66,
+      "ax": 59,
+      "ay": 64,
+      "ms": 62,
+      "fixed": 1,
+      "s": 1
+    },
+    "fixed": {
+      "f": "frame-fix-v195/pl_shaolin_at.webp"
+    }
+  },
+  {
+    "faction": "tianwang",
+    "animation": "pl_tianwang",
+    "original": {
+      "f": "pl_tianwang_at.webp",
+      "n": 6,
+      "d": 8,
+      "w": 113,
+      "h": 74,
+      "ax": 56,
+      "ay": 67,
+      "ms": 62,
+      "fixed": 1,
+      "s": 1
+    },
+    "fixed": {
+      "f": "frame-fix-v195/pl_tianwang_at.webp"
+    }
+  },
+  {
+    "faction": "wudu",
+    "animation": "pl_wudu",
+    "original": {
+      "f": "pl_wudu_at.webp",
+      "n": 8,
+      "d": 8,
+      "w": 90,
+      "h": 79,
+      "ax": 45,
+      "ay": 76,
+      "ms": 62,
+      "fixed": 1,
+      "s": 1
+    },
+    "fixed": {
+      "f": "frame-fix-v195/pl_wudu_at.webp"
+    }
+  },
+  {
+    "faction": "emei",
+    "animation": "pl_emei",
+    "original": {
+      "f": "pl_emei_at.webp",
+      "n": 7,
+      "d": 8,
+      "w": 98,
+      "h": 67,
+      "ax": 49,
+      "ay": 61,
+      "ms": 62,
+      "fixed": 1,
+      "s": 1
+    },
+    "fixed": {
+      "f": "frame-fix-v195/pl_emei_at.webp"
+    }
+  },
+  {
+    "faction": "cuiyan",
+    "animation": "pl_cuiyan",
+    "original": {
+      "f": "pl_cuiyan_at.webp",
+      "n": 8,
+      "d": 8,
+      "w": 80,
+      "h": 71,
+      "ax": 40,
+      "ay": 68,
+      "ms": 62,
+      "fixed": 1,
+      "s": 1
+    },
+    "fixed": {
+      "f": "frame-fix-v195/pl_cuiyan_at.webp"
+    }
+  },
+  {
+    "faction": "gaibang",
+    "animation": "pl_gaibang",
+    "original": {
+      "f": "pl_gaibang_at.webp",
+      "n": 6,
+      "d": 8,
+      "w": 82,
+      "h": 79,
+      "ax": 41,
+      "ay": 68,
+      "ms": 62,
+      "fixed": 1,
+      "s": 1
+    },
+    "fixed": {
+      "f": "frame-fix-v195/pl_gaibang_at.webp"
+    }
+  },
+  {
+    "faction": "tianren",
+    "animation": "pl_tianren",
+    "original": {
+      "f": "pl_tianren_at.webp",
+      "n": 7,
+      "d": 8,
+      "w": 118,
+      "h": 66,
+      "ax": 59,
+      "ay": 64,
+      "ms": 62,
+      "fixed": 1,
+      "s": 1
+    },
+    "fixed": {
+      "f": "frame-fix-v195/pl_tianren_at.webp"
+    }
+  },
+  {
+    "faction": "wudang",
+    "animation": "pl_wudang",
+    "original": {
+      "f": "pl_wudang_at.webp",
+      "n": 8,
+      "d": 8,
+      "w": 97,
+      "h": 79,
+      "ax": 49,
+      "ay": 77,
+      "ms": 62,
+      "fixed": 1,
+      "s": 1
+    },
+    "fixed": {
+      "f": "frame-fix-v195/pl_wudang_at.webp"
+    }
+  },
+  {
+    "faction": "kunlun",
+    "animation": "pl_kunlun",
+    "original": {
+      "f": "pl_kunlun_at.webp",
+      "n": 8,
+      "d": 8,
+      "w": 97,
+      "h": 79,
+      "ax": 49,
+      "ay": 77,
+      "ms": 62,
+      "fixed": 1,
+      "s": 1
+    },
+    "fixed": {
+      "f": "frame-fix-v195/pl_kunlun_at.webp"
+    }
+  }
+]

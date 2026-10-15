@@ -1,0 +1,69 @@
+{
+  "version": {
+    "version": "195",
+    "repaired": 102,
+    "heroCastSheets": 9,
+    "protectedSkill": "Long Chien Vu Da"
+  },
+  "totalSkills": 170,
+  "attackSkills": 91,
+  "casts": 5824,
+  "drawCalls": 34248,
+  "loadedAtlases": 459,
+  "missing": [],
+  "badRects": [],
+  "failures": [],
+  "rows": [
+    {
+      "faction": "shaolin",
+      "skills": 16,
+      "attacks": 9
+    },
+    {
+      "faction": "tianwang",
+      "skills": 19,
+      "attacks": 13
+    },
+    {
+      "faction": "tangmen",
+      "skills": 18,
+      "attacks": 16
+    },
+    {
+      "faction": "wudu",
+      "skills": 20,
+      "attacks": 8
+    },
+    {
+      "faction": "emei",
+      "skills": 17,
+      "attacks": 8
+    },
+    {
+      "faction": "cuiyan",
+      "skills": 14,
+      "attacks": 8
+    },
+    {
+      "faction": "gaibang",
+      "skills": 14,
+      "attacks": 6
+    },
+    {
+      "faction": "tianren",
+      "skills": 17,
+      "attacks": 8
+    },
+    {
+      "faction": "wudang",
+      "skills": 14,
+      "attacks": 8
+    },
+    {
+      "faction": "kunlun",
+      "skills": 21,
+      "attacks": 7
+    }
+  ],
+  "pageErrors": []
+}

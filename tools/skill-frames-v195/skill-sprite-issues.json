@@ -1,0 +1,1170 @@
+[
+  {
+    "sprite": {
+      "owner": "JFX.m.1.fly",
+      "f": "fx/m1_fly.webp",
+      "n": 4,
+      "d": 16,
+      "w": 152,
+      "h": 91,
+      "ax": 76,
+      "ay": 66,
+      "ms": 56
+    },
+    "actual": [
+      1132,
+      2864
+    ],
+    "expected": [
+      608,
+      1456
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.1.hit",
+      "f": "fx/m1_hit.webp",
+      "n": 6,
+      "d": 1,
+      "w": 54,
+      "h": 50,
+      "ax": 27,
+      "ay": 47,
+      "ms": 112
+    },
+    "actual": [
+      606,
+      92
+    ],
+    "expected": [
+      324,
+      50
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.11.fly",
+      "f": "fx/m11_fly.webp",
+      "n": 3,
+      "d": 16,
+      "w": 74,
+      "h": 42,
+      "ax": 37,
+      "ay": 38,
+      "ms": 56
+    },
+    "actual": [
+      420,
+      1376
+    ],
+    "expected": [
+      222,
+      672
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.11.hit",
+      "f": "fx/m11_hit.webp",
+      "n": 7,
+      "d": 1,
+      "w": 49,
+      "h": 49,
+      "ax": -73,
+      "ay": -68,
+      "ms": 56
+    },
+    "actual": [
+      833,
+      117
+    ],
+    "expected": [
+      343,
+      49
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.36.fly",
+      "f": "fx/m36_fly.webp",
+      "n": 8,
+      "d": 16,
+      "w": 26,
+      "h": 16,
+      "ax": 13,
+      "ay": 31,
+      "ms": 56
+    },
+    "actual": [
+      424,
+      560
+    ],
+    "expected": [
+      208,
+      256
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.59.fly",
+      "f": "fx/m59_fly.webp",
+      "n": 10,
+      "d": 16,
+      "w": 82,
+      "h": 42,
+      "ax": 40,
+      "ay": 18,
+      "ms": 56
+    },
+    "actual": [
+      225,
+      374
+    ],
+    "expected": [
+      820,
+      672
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.61.fly",
+      "f": "fx/m61_fly.webp",
+      "n": 3,
+      "d": 16,
+      "w": 320,
+      "h": 221,
+      "ax": 160,
+      "ay": 159,
+      "ms": 111
+    },
+    "actual": [
+      960,
+      2122
+    ],
+    "expected": [
+      960,
+      3536
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.63.hit",
+      "f": "fx/m63_hit.webp",
+      "n": 4,
+      "d": 1,
+      "w": 55,
+      "h": 57,
+      "ax": 25,
+      "ay": 52,
+      "ms": 56
+    },
+    "actual": [
+      132,
+      34
+    ],
+    "expected": [
+      220,
+      57
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.66.fly",
+      "f": "fx/m66_fly.webp",
+      "n": 8,
+      "d": 1,
+      "w": 254,
+      "h": 246,
+      "ax": 124,
+      "ay": 170,
+      "ms": 111
+    },
+    "actual": [
+      1219,
+      148
+    ],
+    "expected": [
+      2032,
+      246
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.78.fly",
+      "f": "fx/m78_fly.webp",
+      "n": 10,
+      "d": 32,
+      "w": 47,
+      "h": 23,
+      "ax": 23,
+      "ay": 12,
+      "ms": 56
+    },
+    "actual": [
+      370,
+      592
+    ],
+    "expected": [
+      470,
+      736
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.79.fly",
+      "f": "fx/m79_fly.webp",
+      "n": 5,
+      "d": 16,
+      "w": 76,
+      "h": 39,
+      "ax": 37,
+      "ay": 6,
+      "ms": 111
+    },
+    "actual": [
+      228,
+      374
+    ],
+    "expected": [
+      380,
+      624
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.86.hit",
+      "f": "fx/m86_hit.webp",
+      "n": 4,
+      "d": 1,
+      "w": 65,
+      "h": 62,
+      "ax": 29,
+      "ay": 63,
+      "ms": 56
+    },
+    "actual": [
+      156,
+      37
+    ],
+    "expected": [
+      260,
+      62
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.126.fly",
+      "f": "fx/m126_fly.webp",
+      "n": 1,
+      "d": 16,
+      "w": 33,
+      "h": 17,
+      "ax": 16,
+      "ay": 30,
+      "ms": 56
+    },
+    "actual": [
+      57,
+      464
+    ],
+    "expected": [
+      33,
+      272
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.126.hit",
+      "f": "fx/m126_hit.webp",
+      "n": 13,
+      "d": 1,
+      "w": 34,
+      "h": 40,
+      "ax": 17,
+      "ay": 37,
+      "ms": 56
+    },
+    "actual": [
+      793,
+      71
+    ],
+    "expected": [
+      442,
+      40
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.128.fly",
+      "f": "fx/m128_fly.webp",
+      "n": 16,
+      "d": 1,
+      "w": 147,
+      "h": 117,
+      "ax": 79,
+      "ay": 61,
+      "ms": 56
+    },
+    "actual": [
+      4064,
+      197
+    ],
+    "expected": [
+      2352,
+      117
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.134.fly",
+      "f": "fx/m134_fly.webp",
+      "n": 5,
+      "d": 16,
+      "w": 249,
+      "h": 188,
+      "ax": 126,
+      "ay": 88,
+      "ms": 111
+    },
+    "actual": [
+      747,
+      1805
+    ],
+    "expected": [
+      1245,
+      3008
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.134.hit",
+      "f": "fx/m134_hit.webp",
+      "n": 6,
+      "d": 1,
+      "w": 68,
+      "h": 65,
+      "ax": 38,
+      "ay": 65,
+      "ms": 56
+    },
+    "actual": [
+      245,
+      39
+    ],
+    "expected": [
+      408,
+      65
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.135.fly",
+      "f": "fx/m135_fly.webp",
+      "n": 8,
+      "d": 1,
+      "w": 327,
+      "h": 197,
+      "ax": 161,
+      "ay": 90,
+      "ms": 56
+    },
+    "actual": [
+      1570,
+      118
+    ],
+    "expected": [
+      2616,
+      197
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.135.hit",
+      "f": "fx/m135_hit.webp",
+      "n": 6,
+      "d": 1,
+      "w": 68,
+      "h": 65,
+      "ax": 38,
+      "ay": 65,
+      "ms": 56
+    },
+    "actual": [
+      245,
+      39
+    ],
+    "expected": [
+      408,
+      65
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.136.fly",
+      "f": "fx/m136_fly.webp",
+      "n": 8,
+      "d": 16,
+      "w": 128,
+      "h": 83,
+      "ax": 63,
+      "ay": 82,
+      "ms": 56
+    },
+    "actual": [
+      614,
+      797
+    ],
+    "expected": [
+      1024,
+      1328
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.136.hit",
+      "f": "fx/m136_hit.webp",
+      "n": 20,
+      "d": 1,
+      "w": 108,
+      "h": 108,
+      "ax": 55,
+      "ay": 82,
+      "ms": 56
+    },
+    "actual": [
+      437,
+      62
+    ],
+    "expected": [
+      2160,
+      108
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.138.hit",
+      "f": "fx/m138_hit.webp",
+      "n": 8,
+      "d": 1,
+      "w": 35,
+      "h": 57,
+      "ax": 18,
+      "ay": 56,
+      "ms": 56
+    },
+    "actual": [
+      168,
+      34
+    ],
+    "expected": [
+      280,
+      57
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.139.hit",
+      "f": "fx/m139_hit.webp",
+      "n": 6,
+      "d": 1,
+      "w": 68,
+      "h": 65,
+      "ax": 38,
+      "ay": 65,
+      "ms": 56
+    },
+    "actual": [
+      245,
+      39
+    ],
+    "expected": [
+      408,
+      65
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.140.fly",
+      "f": "fx/m140_fly.webp",
+      "n": 10,
+      "d": 16,
+      "w": 82,
+      "h": 42,
+      "ax": 40,
+      "ay": 18,
+      "ms": 56
+    },
+    "actual": [
+      225,
+      374
+    ],
+    "expected": [
+      820,
+      672
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.140.hit",
+      "f": "fx/m140_hit.webp",
+      "n": 6,
+      "d": 1,
+      "w": 133,
+      "h": 116,
+      "ax": 63,
+      "ay": 64,
+      "ms": 56
+    },
+    "actual": [
+      479,
+      70
+    ],
+    "expected": [
+      798,
+      116
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.141.fly",
+      "f": "fx/m141_fly.webp",
+      "n": 10,
+      "d": 16,
+      "w": 82,
+      "h": 42,
+      "ax": 40,
+      "ay": 18,
+      "ms": 56
+    },
+    "actual": [
+      225,
+      374
+    ],
+    "expected": [
+      820,
+      672
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.141.hit",
+      "f": "fx/m141_hit.webp",
+      "n": 6,
+      "d": 1,
+      "w": 133,
+      "h": 116,
+      "ax": 63,
+      "ay": 64,
+      "ms": 56
+    },
+    "actual": [
+      479,
+      70
+    ],
+    "expected": [
+      798,
+      116
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.143.fly",
+      "f": "fx/m143_fly.webp",
+      "n": 8,
+      "d": 1,
+      "w": 210,
+      "h": 176,
+      "ax": 103,
+      "ay": 115,
+      "ms": 112
+    },
+    "actual": [
+      3160,
+      333
+    ],
+    "expected": [
+      1680,
+      176
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.143.hit",
+      "f": "fx/m143_hit.webp",
+      "n": 7,
+      "d": 1,
+      "w": 49,
+      "h": 49,
+      "ax": -73,
+      "ay": -68,
+      "ms": 112
+    },
+    "actual": [
+      833,
+      117
+    ],
+    "expected": [
+      343,
+      49
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.144.fly",
+      "f": "fx/m144_fly.webp",
+      "n": 4,
+      "d": 16,
+      "w": 100,
+      "h": 61,
+      "ax": 50,
+      "ay": 47,
+      "ms": 56
+    },
+    "actual": [
+      848,
+      2352
+    ],
+    "expected": [
+      400,
+      976
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.144.hit",
+      "f": "fx/m144_hit.webp",
+      "n": 7,
+      "d": 1,
+      "w": 49,
+      "h": 49,
+      "ax": -73,
+      "ay": -68,
+      "ms": 56
+    },
+    "actual": [
+      833,
+      117
+    ],
+    "expected": [
+      343,
+      49
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.146.fly",
+      "f": "fx/m146_fly.webp",
+      "n": 3,
+      "d": 16,
+      "w": 176,
+      "h": 118,
+      "ax": 90,
+      "ay": 96,
+      "ms": 56
+    },
+    "actual": [
+      317,
+      1133
+    ],
+    "expected": [
+      528,
+      1888
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.146.hit",
+      "f": "fx/m146_hit.webp",
+      "n": 6,
+      "d": 1,
+      "w": 101,
+      "h": 92,
+      "ax": 51,
+      "ay": 85,
+      "ms": 111
+    },
+    "actual": [
+      364,
+      55
+    ],
+    "expected": [
+      606,
+      92
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.147.fly",
+      "f": "fx/m147_fly.webp",
+      "n": 8,
+      "d": 16,
+      "w": 208,
+      "h": 150,
+      "ax": 106,
+      "ay": 127,
+      "ms": 56
+    },
+    "actual": [
+      998,
+      1440
+    ],
+    "expected": [
+      1664,
+      2400
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.147.hit",
+      "f": "fx/m147_hit.webp",
+      "n": 7,
+      "d": 1,
+      "w": 119,
+      "h": 117,
+      "ax": 56,
+      "ay": 65,
+      "ms": 56
+    },
+    "actual": [
+      500,
+      70
+    ],
+    "expected": [
+      833,
+      117
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.150.fly",
+      "f": "fx/m150_fly.webp",
+      "n": 16,
+      "d": 1,
+      "w": 211,
+      "h": 197,
+      "ax": 113,
+      "ay": 170,
+      "ms": 56
+    },
+    "actual": [
+      5824,
+      340
+    ],
+    "expected": [
+      3376,
+      197
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.154.fly",
+      "f": "fx/m154_fly.webp",
+      "n": 27,
+      "d": 1,
+      "w": 166,
+      "h": 143,
+      "ax": 85,
+      "ay": 95,
+      "ms": 56
+    },
+    "actual": [
+      7668,
+      276
+    ],
+    "expected": [
+      4482,
+      143
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.156.fly",
+      "f": "fx/m156_fly.webp",
+      "n": 27,
+      "d": 1,
+      "w": 167,
+      "h": 143,
+      "ax": 86,
+      "ay": 94,
+      "ms": 56
+    },
+    "actual": [
+      7695,
+      294
+    ],
+    "expected": [
+      4509,
+      143
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.158.fly",
+      "f": "fx/m158_fly.webp",
+      "n": 27,
+      "d": 1,
+      "w": 175,
+      "h": 145,
+      "ax": 86,
+      "ay": 96,
+      "ms": 56
+    },
+    "actual": [
+      2044,
+      261
+    ],
+    "expected": [
+      4725,
+      145
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.162.fly",
+      "f": "fx/m162_fly.webp",
+      "n": 27,
+      "d": 1,
+      "w": 167,
+      "h": 133,
+      "ax": 86,
+      "ay": 83,
+      "ms": 56
+    },
+    "actual": [
+      7695,
+      274
+    ],
+    "expected": [
+      4509,
+      133
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.164.fly",
+      "f": "fx/m164_fly.webp",
+      "n": 8,
+      "d": 1,
+      "w": 131,
+      "h": 200,
+      "ax": 67,
+      "ay": 167,
+      "ms": 56
+    },
+    "actual": [
+      2320,
+      370
+    ],
+    "expected": [
+      1048,
+      200
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.164.hit",
+      "f": "fx/m164_hit.webp",
+      "n": 13,
+      "d": 1,
+      "w": 54,
+      "h": 72,
+      "ax": 26,
+      "ay": 52,
+      "ms": 224
+    },
+    "actual": [
+      3718,
+      400
+    ],
+    "expected": [
+      702,
+      72
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.169.fly",
+      "f": "fx/m169_fly.webp",
+      "n": 10,
+      "d": 16,
+      "w": 85,
+      "h": 56,
+      "ax": 41,
+      "ay": 37,
+      "ms": 56
+    },
+    "actual": [
+      1950,
+      2192
+    ],
+    "expected": [
+      850,
+      896
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.170.fly",
+      "f": "fx/m170_fly.webp",
+      "n": 35,
+      "d": 1,
+      "w": 202,
+      "h": 225,
+      "ax": 103,
+      "ay": 182,
+      "ms": 56
+    },
+    "actual": [
+      12180,
+      386
+    ],
+    "expected": [
+      7070,
+      225
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.176.fly",
+      "f": "fx/m176_fly.webp",
+      "n": 11,
+      "d": 1,
+      "w": 130,
+      "h": 261,
+      "ax": 63,
+      "ay": 230,
+      "ms": 56
+    },
+    "actual": [
+      3245,
+      450
+    ],
+    "expected": [
+      1430,
+      261
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.176.hit",
+      "f": "fx/m176_hit.webp",
+      "n": 8,
+      "d": 1,
+      "w": 55,
+      "h": 50,
+      "ax": 26,
+      "ay": 47,
+      "ms": 56
+    },
+    "actual": [
+      1064,
+      128
+    ],
+    "expected": [
+      440,
+      50
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.193.fly",
+      "f": "fx/m193_fly.webp",
+      "n": 27,
+      "d": 1,
+      "w": 168,
+      "h": 144,
+      "ax": 85,
+      "ay": 96,
+      "ms": 56
+    },
+    "actual": [
+      7830,
+      280
+    ],
+    "expected": [
+      4536,
+      144
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.193.hit",
+      "f": "fx/m193_hit.webp",
+      "n": 8,
+      "d": 1,
+      "w": 55,
+      "h": 50,
+      "ax": 26,
+      "ay": 47,
+      "ms": 56
+    },
+    "actual": [
+      1064,
+      128
+    ],
+    "expected": [
+      440,
+      50
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.197.fly",
+      "f": "fx/m197_fly.webp",
+      "n": 10,
+      "d": 16,
+      "w": 85,
+      "h": 56,
+      "ax": 41,
+      "ay": 37,
+      "ms": 56
+    },
+    "actual": [
+      1950,
+      2192
+    ],
+    "expected": [
+      850,
+      896
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.197.hit",
+      "f": "fx/m197_hit.webp",
+      "n": 8,
+      "d": 1,
+      "w": 55,
+      "h": 50,
+      "ax": 26,
+      "ay": 47,
+      "ms": 56
+    },
+    "actual": [
+      1064,
+      128
+    ],
+    "expected": [
+      440,
+      50
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.m.284.hit",
+      "f": "fx/m284_hit.webp",
+      "n": 4,
+      "d": 1,
+      "w": 55,
+      "h": 57,
+      "ax": 25,
+      "ay": 52,
+      "ms": 56
+    },
+    "actual": [
+      132,
+      34
+    ],
+    "expected": [
+      220,
+      57
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.c.1",
+      "f": "fx/c1.webp",
+      "n": 5,
+      "d": 1,
+      "w": 155,
+      "h": 186,
+      "ax": 77,
+      "ay": 128,
+      "ms": 111,
+      "p": "\\spr\\skill\\少林\\sl_06_狮子吼.spr"
+    },
+    "actual": [
+      465,
+      112
+    ],
+    "expected": [
+      775,
+      186
+    ],
+    "issue": "layout-mismatch"
+  },
+  {
+    "sprite": {
+      "owner": "JFX.c.3",
+      "f": "fx/c3.webp",
+      "n": 5,
+      "d": 1,
+      "w": 105,
+      "h": 101,
+      "ax": 53,
+      "ay": 82,
+      "ms": 67,
+      "p": "\\spr\\skill\\峨嵋\\mag_em_13_施魔法.spr"
+    },
+    "actual": [
+      315,
+      61
+    ],
+    "expected": [
+      525,
+      101
+    ],
+    "issue": "layout-mismatch"
+  }
+]
