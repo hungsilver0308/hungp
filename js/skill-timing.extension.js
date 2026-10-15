@@ -50,6 +50,7 @@
     function visit(value){if(!value||typeof value!=='object'||seen.has(value))return;seen.add(value);if(value.f){files.add(value.f);if(highAtlases[value.f])files.add(highAtlases[value.f])}Object.values(value).forEach(v=>{if(v&&typeof v==='object')visit(v)})}
     visit(B.m[rule.c||B.s[attack.id]]);visit(B.c[rule.pre]);visit(B.m[rule.sub?.c]);visit(B.m[rule.ev2c]);for(const event of rule.ev||[])visit(B.m[event.m]);
     if(attack.id===128||attack.id===357)files.add('fx/phi-long/A31B9F04_native.webp');
+    if(window.VLI_KUNLUN_LEGACY?.skills.includes(Number(attack.id)))window.VLI_KUNLUN_LEGACY.files.forEach(file=>files.add(file));
     return [...files];
   }
   function readyForCast(){
@@ -73,7 +74,7 @@
   function firstContact(events,target,attack){
     const tx=target.x,ty=target.y-14,contacts=[],fallback=[],castSprites=new Set(Object.values(B.c||{}));
     for(const event of events){
-      if(protectedFx(event)||event.__sharedCastFx||castSprites.has(event.s))continue;
+      if(protectedFx(event)||event.__sharedCastFx||event.__kunlunCast||castSprites.has(event.s))continue;
       const delay=Math.max(0,-(Number(event.t)||0));
       if(event.k==='mis'){
         const dx=event.x2-event.x1,dy=event.y2-event.y1,length2=dx*dx+dy*dy;
