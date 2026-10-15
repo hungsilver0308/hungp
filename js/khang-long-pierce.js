@@ -3,7 +3,7 @@
   'use strict';
   if (window.VLI_KHANG_LONG_PIERCE) return;
 
-  const VERSION = '24.28.0-khang-long-fan-160-center-spawn';
+  const VERSION = '24.29.0-khang-long-impact';
   const SKILL_ID = 128;
   const DRAGON_COUNT = 18;
   const FAN_DEGREES = 160;
@@ -145,8 +145,9 @@
     attack.strikes = 1;
     const offense = window.snapshotCombatOffense();
     for (const item of shape.line) {
-      const delay = Math.min(1.2, slowedFlightTime(Math.cos(item.angle) * item.along, Math.sin(item.angle) * item.along, skill));
-      window.queueSkillHit({ attack, target: item.enemy, P: offense }, delay);
+      const flight = Math.min(1.2, slowedFlightTime(Math.cos(item.angle) * shape.range, Math.sin(item.angle) * shape.range, skill));
+      const delay = flight * Math.max(0, Math.min(1, item.along / shape.range));
+      window.queueSkillHit({ attack, target: item.enemy, P: offense, __khangLongImpact: true }, delay);
     }
     enemiesHit += shape.line.length;
     window.skillFx(window.H, primary, skill);
@@ -159,11 +160,24 @@
   function install() {
     if (installed) return true;
     const required = ['skillFx', 'strikeTargets', 'snapshotCombatAttack',
-      'snapshotCombatOffense', 'queueSkillHit'];
+      'snapshotCombatOffense', 'queueSkillHit', 'resolveSkillHit'];
     if (required.some((name) => typeof window[name] !== 'function') ||
         typeof window.img !== 'function') return false;
 
     atlas = window.img(DRAGON.f);
+    const impactSprite=window.JFX.m[(window.JFX.f[SKILL_ID]||{}).c||window.JFX.s[SKILL_ID]]?.hit;
+    if(impactSprite)window.img(impactSprite.f);
+    const nativeResolve=window.resolveSkillHit;
+    window.resolveSkillHit=function(hit){
+      const target=hit&&hit.target,runtime=window.R;
+      const impact=hit&&hit.__khangLongImpact&&target&&!target.dead&&target.hp>0&&runtime?.enemies?.includes(target);
+      const result=nativeResolve.apply(this,arguments);
+      if(impact&&!runtime.quiet){
+        const sprite=window.JFX.m[(window.JFX.f[SKILL_ID]||{}).c||window.JFX.s[SKILL_ID]]?.hit;
+        if(sprite)runtime.fx.push({k:'boom',s:sprite,x:target.x,y:target.y-14,t:0,life:sprite.n*sprite.ms/1000,dir:0,__khangLongImpactFx:true});
+      }
+      return result;
+    };
     originalSkillFx = window.skillFx;
     originalStrikeTargets = window.strikeTargets;
 
