@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),assert=require('assert/strict'),{chromium}=require(path.resolve(path.dirname(process.execPath),'../node_modules/playwright')),root=path.resolve(__dirname,'..');
 (async()=>{const browser=await chromium.launch({channel:'msedge',headless:true});try{
  const pictures=[];
- for(const module of ['205','206']){
+ for(const module of ['205','207']){
   const page=await browser.newPage({viewport:{width:1100,height:800}});
   await page.route('https://hungp.pages.dev/**',route=>{const u=new URL(route.request().url()).pathname;
    if(u==='/')return route.fulfill({contentType:'text/html',body:fs.readFileSync(path.join(root,'index.html'),'utf8').replace(/game.hungp-v\d+\.js\?v=[^"]+/,`game.hungp-v${module}.js?v=parity`)});
@@ -9,7 +9,7 @@ const fs=require('fs'),path=require('path'),assert=require('assert/strict'),{chr
    return route.continue();
   });
   await page.goto('https://hungp.pages.dev/');await page.waitForFunction(()=>window.VLI_SKILL_TIMING?.status().installed&&window.VLI_THIEN_HA_VO_CAU?.status().installed);
-  if(module==='206')await page.waitForFunction(()=>window.VLI_STATUS_TINT_CACHE?.status().installed);
+  if(module==='207')await page.waitForFunction(()=>window.VLI_STATUS_TINT_CACHE?.status().installed);
   pictures.push(await page.evaluate(async()=>{
    stopGameLoop();Math.random=()=>.5;S=newSave();S.fac='gaibang';S.lvl=150;R.P=calc();R.life=R.P.life;R.mana=R.P.mana;R.town=true;R.deadT=0;R.dirty=false;R.field=null;R.enemies=[];R.aiPlayers=[];R.ground=[];R.corpses=[];R.txt=[];R.fx=[];R.bgImg=null;R.banner=null;R.petPos=null;R.clock=1;H.x=-2000;H.y=-2000;H.act='st';H.actT=0;AR.w=500;AR.h=400;DPR=2;CX.canvas.width=1000;CX.canvas.height=800;CAM.x=0;CAM.y=0;
    const tid=Object.keys(MON)[0];R.enemies=Array.from({length:10},(_,i)=>{const e=makeEnemy(tid,1,'normal',100+(i%5)*60,200+Math.floor(i/5)*80);e.hp=e.max=1000;e.act='st';e.actT=0;e.moving=false;e.burnT=10;e.hitT=.12;return e});

@@ -339,7 +339,7 @@
         const ranged=!ai.attack.melee,desired=ranged?Math.max(80,Math.min(220,(ai.attack.rad||150)*.72)):Math.max(24,(target.r||12)+28);
         if(dist>(ai.chasingTarget===target?desired-12:desired+12)){ai.chasingTarget=target;ai.retreatingTarget=null;moving=aiMove(ai,target.x,target.y,150*(ai.mounted?ai.horseSpeed:ai.walkSpeed),dt,ranged?55:Math.max(12,target.r||12));}
         else if(ranged&&dist<(ai.retreatingTarget===target?65:45)){ai.chasingTarget=null;ai.retreatingTarget=target;moving=aiMove(ai,ai.x-dx/dist*90,ai.y-dy/dist*90,110*(ai.mounted?ai.horseSpeed:ai.walkSpeed),dt);}
-        else if(ai.atkT<=0){ai.chasingTarget=null;ai.retreatingTarget=null;
+        else if(ai.atkT<=0&&!(typeof window!=="undefined"&&window.VLI_VIEWPORT_BUDGET&&!window.VLI_VIEWPORT_BUDGET.attackReady(ai.attack))){ai.chasingTarget=null;ai.retreatingTarget=null;
           const action="at";
           ai.dir=qf(dx,dy);ai.attackDir=ai.dir;ai.attackLockT=attackDuration;op(ai,action);ai.actT=0;
           aiCastSkill(ai,target);

@@ -123,6 +123,6 @@
     };
     installed=true;return true;
   }
-  window.VLI_SKILL_TIMING={status:()=>({version:'198',installed,simulationTime,correctedHits,warmWaits}),firstContact};
+  window.VLI_SKILL_TIMING={prepareAttack:attack=>{let ready=true;for(const file of assets(attack))if(!nf(z(file)))ready=false;return ready},status:()=>({version:'198',installed,simulationTime,correctedHits,warmWaits}),firstContact};
   if(!install()){const timer=window.setInterval(()=>{if(install())window.clearInterval(timer)},50)}
 })();

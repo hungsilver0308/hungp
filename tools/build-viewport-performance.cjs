@@ -2,6 +2,7 @@ const fs=require('fs'),path=require('path'),root=path.resolve(__dirname,'..');le
 function extension(marker,file){const start=source.indexOf(marker),end=source.indexOf('\n})();',start)+6;if(start<0||end<start)throw Error('Missing '+marker);source=source.slice(0,start)+fs.readFileSync(path.join(root,file),'utf8')+source.slice(end)}
 function replace(old,next){if(!source.includes(old))throw Error('Missing patch '+old);source=source.replace(old,next)}
 extension('/* Ephemeral NPC players,','js/ai-players.extension.js');extension('/* Preserve native graphics and combat;','js/runtime-performance.extension.js');
+replace('window.VLI_SKILL_TIMING={status:','window.VLI_SKILL_TIMING={prepareAttack:attack=>{let ready=true;for(const file of assets(attack))if(!nf(z(file)))ready=false;return ready},status:');
 replace('Gd=o(`#arena`),R=Gd.getContext(`2d`)','Gd=o(`#arena`),R=Gd.getContext(`2d`,{alpha:true,desynchronized:true})');
 replace('function ll(e,t){let n=Kl(e);','function ll(e,t){if(window.VLI_VIEWPORT_BUDGET?.skipIdleEnemy(e,t))return;let n=Kl(e);');
 replace('if(e.hp<=0)return;if(e.dummy)','if(e.hp<=0)return;if(window.VLI_VIEWPORT_BUDGET?.sleepEnemy(e,t))return;if(e.dummy)');
@@ -15,4 +16,4 @@ if(!save.includes('_u(t).ok&&')||!save.includes('localStorage.setItem(e,gu(I))')
 save=save.replace('_u(t).ok&&','(window.VLI_VIEWPORT_BUDGET?.knownSave(t)||_u(t).ok)&&').replace('localStorage.setItem(e,gu(I))','(window.VLI_VIEWPORT_BUDGET?window.VLI_VIEWPORT_BUDGET.writeSave(e,gu(I)):localStorage.setItem(e,gu(I)))');
 source=source.slice(0,saveStart)+save+source.slice(saveEnd);
 source+='\n'+fs.readFileSync(path.join(root,'js/viewport-budget.extension.js'),'utf8')+'\n'+fs.readFileSync(path.join(root,'js/status-tint-cache.extension.js'),'utf8');
-fs.writeFileSync(path.join(root,'assets/game.hungp-v206.js'),source);
+fs.writeFileSync(path.join(root,'assets/game.hungp-v207.js'),source);

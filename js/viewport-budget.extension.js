@@ -1,7 +1,7 @@
 /* Strict camera visibility, dormant map actors and bounded decoded-image cache. */
 (()=>{
  'use strict';
- const lastImageUse=new WeakMap(),scratch=[],point=new Float64Array(2);
+ const lastImageUse=new WeakMap(),warming=new WeakMap(),scratch=[],point=new Float64Array(2);
  const IMAGE_BUDGET=(navigator.deviceMemory&&navigator.deviceMemory<=4?128:256)*1024*1024;
  let frameTime=performance.now(),lastSweep=frameTime,sweepPending=false,installed=false,lastWrittenSave=null;
  const stats={hiddenFX:0,discardedFX:0,sleepingEnemySteps:0,imageEvictions:0,imageBytes:0,imageEntries:0,protectedBytes:0,saveValidationReuses:0};
@@ -22,6 +22,13 @@
   if(!mapSleep(enemy))return false;
   if(enemy.poison>0||enemy.petBleedT>0||enemy.burnT>0||enemy.coldT>0||enemy.stun>0||enemy.stunImm>0||enemy.petSlowT>0||enemy.petExposeT>0||enemy.curse||enemy.regen>0)return false;
   return sleepEnemy(enemy,dt);
+ }
+ function attackReady(attack){
+  if(!attack||!window.VLI_SKILL_TIMING?.prepareAttack)return true;
+  if(window.VLI_SKILL_TIMING.prepareAttack(attack)){warming.delete(attack);return true}
+  const started=warming.get(attack)??performance.now();warming.set(attack,started);
+  // Keep the native fallback if a remote image cannot be fetched.
+  return performance.now()-started>=1500;
  }
  function trimImages(options={}){
   const now=options.now??performance.now(),budget=options.budgetBytes??IMAGE_BUDGET,grace=options.graceMs??10000;
@@ -54,7 +61,7 @@
   const original=z;z=function(){const image=original.apply(this,arguments);if(image&&typeof image==='object')lastImageUse.set(image,frameTime);return image};
   installed=true;return true;
  }
- window.VLI_VIEWPORT_BUDGET={version:'227',inCamera,hideFX,sleepEnemy,skipIdleEnemy,afterCamera,trimImages,
+ window.VLI_VIEWPORT_BUDGET={version:'227',inCamera,hideFX,sleepEnemy,skipIdleEnemy,attackReady,afterCamera,trimImages,
   knownSave(raw){if(raw!==lastWrittenSave)return false;stats.saveValidationReuses++;return true},
   writeSave(key,raw){localStorage.setItem(key,raw);lastWrittenSave=raw},
   status:()=>({version:'227',installed,imageBudgetBytes:IMAGE_BUDGET,...stats})};
