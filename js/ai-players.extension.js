@@ -239,7 +239,7 @@
     if(ai.P.res5&&!re(series,ai.P.series))damage=Math.max(1,damage-ai.P.res5);
     damage=Dc(Math.max(1,damage));
     ai.hp=Math.max(0,ai.hp-damage);
-    ai.act="hurt";ai.actT=0;
+    if(!ai.move&&ai.act!=="at"){ai.act="hurt";ai.actT=0;}
     rf(ai.x,ai.y-28,`-${Math.round(damage)}`,"#ff8c78",10);
     if(ai.hp<=0){ai.dead=true;ai.deadT=6;op(ai,"die");}
   }
@@ -264,9 +264,39 @@
       Object.assign(N,{x:old.x,y:old.y,dir:old.dir,face:old.face,act:old.act,actT:old.actT,animKey:old.animKey});
     }
   }
-  function aiMoveThroughMobs(ai,x,y,step){
-    // Share the player's map/path collision only; enemy bodies do not block AI.
-    return on(ai,x,y,step);
+  // Match the frame clock used by xm, including the independently animated horse.
+  function aiMoveDuration(ai){
+    const conf=ai.jx,counts=[];
+    if(conf&&nm){
+      const action=conf.asc?.run,tabs=nm.tabs[conf.sx]||{};
+      for(const [layer,row] of [["躯体",conf.rows.armor],...(ai.mounted?[["马中",conf.rows.horse]]:[])]){
+        const ref=tabs[layer]?.[row]?.[action];
+        const frames=ref&&nm.sheets[cm(conf.sx,ref)]?.[4];
+        if(frames>0)counts.push(frames);
+      }
+    }
+    if(counts.length){
+      const gcd=(a,b)=>b?gcd(b,a%b):a;
+      const frames=counts.reduce((a,b)=>a*b/gcd(a,b),1);
+      return frames*(typeof ym!=="undefined"?ym.run||85:85)/1000;
+    }
+    return Math.max(.25,Yf(ai.animKey,"run")||.68);
+  }
+  function aiMove(ai,x,y,speed,dt,stop=0){
+    if(!ai.move){
+      const dx=x-ai.x,dy=y-ai.y,dist=Math.hypot(dx,dy);
+      if(dist<=stop+.01)return false;
+      const duration=aiMoveDuration(ai),length=Math.min(dist-stop,Math.max(ai.mounted?48:24,speed*duration));
+      ai.move={x:ai.x+dx/dist*length,y:ai.y+dy/dist*length,speed:length/duration,left:duration};
+      op(ai,"run");ai.actT=0;
+    }
+    const move=ai.move,step=Math.min(dt,move.left),x0=ai.x,y0=ai.y;
+    ai.dir=qf(move.x-ai.x,move.y-ai.y);
+    on(ai,move.x,move.y,move.speed*step);
+    move.left-=step;
+    // A blocked path must not leave the NPC permanently committed to movement.
+    if(Math.hypot(ai.x-x0,ai.y-y0)<.001||move.left<=1e-6)ai.move=null;
+    return Math.hypot(ai.x-x0,ai.y-y0)>.001;
   }
   function aiStep(dt){
     if(!I||!I.fac||!j||!N||!Number.isFinite(N.x)||!Number.isFinite(N.y))return;
@@ -290,26 +320,15 @@
       const attackLocked=ai.attackLockT>0||ai.act==="at";
       if(attackLocked&&Number.isFinite(ai.attackDir))ai.dir=ai.attackDir;
       let moving=false;
-      if(target){
+      const actionLocked=attackLocked||ai.act==="hurt";
+      if(ai.move&&!actionLocked){
+        moving=aiMove(ai,0,0,0,dt);
+      }else if(target&&!actionLocked){
         const dx=target.x-ai.x,dy=target.y-ai.y,dist=Math.hypot(dx,dy)||1;
         const ranged=!ai.attack.melee,desired=ranged?Math.max(80,Math.min(220,(ai.attack.rad||150)*.72)):Math.max(24,(target.r||12)+28);
-        const sameChaseTarget=ai.chasingTarget===target;
-        const shouldApproach=sameChaseTarget?dist>desired-12:dist>desired+12;
-        const retreatThreshold=ai.retreatingTarget===target?65:45;
-        if(!attackLocked&&shouldApproach){
-          ai.chasingTarget=target;ai.retreatingTarget=null;ai.dir=qf(dx,dy);
-          const beforeX=ai.x,beforeY=ai.y;
-          aiMoveThroughMobs(ai,target.x,target.y,150*(ai.mounted?ai.horseSpeed:ai.walkSpeed)*dt);
-          moving=Math.hypot(ai.x-beforeX,ai.y-beforeY)>.05;
-        }
-        else if(!attackLocked&&ranged&&dist<retreatThreshold){
-          ai.chasingTarget=null;ai.retreatingTarget=target;ai.dir=qf(-dx,-dy);
-          const beforeX=ai.x,beforeY=ai.y;
-          aiMoveThroughMobs(ai,ai.x-dx/dist*90,ai.y-dy/dist*90,110*(ai.mounted?ai.horseSpeed:ai.walkSpeed)*dt);
-          moving=Math.hypot(ai.x-beforeX,ai.y-beforeY)>.05;
-        }
-        else if(!attackLocked&&ai.atkT<=0){
-          ai.chasingTarget=null;ai.retreatingTarget=null;
+        if(dist>(ai.chasingTarget===target?desired-12:desired+12)){ai.chasingTarget=target;ai.retreatingTarget=null;moving=aiMove(ai,target.x,target.y,150*(ai.mounted?ai.horseSpeed:ai.walkSpeed),dt,ranged?55:Math.max(12,target.r||12));}
+        else if(ranged&&dist<(ai.retreatingTarget===target?65:45)){ai.chasingTarget=null;ai.retreatingTarget=target;moving=aiMove(ai,ai.x-dx/dist*90,ai.y-dy/dist*90,110*(ai.mounted?ai.horseSpeed:ai.walkSpeed),dt);}
+        else if(ai.atkT<=0){ai.chasingTarget=null;ai.retreatingTarget=null;
           const action="at";
           ai.dir=qf(dx,dy);ai.attackDir=ai.dir;ai.attackLockT=attackDuration;op(ai,action);ai.actT=0;
           aiCastSkill(ai,target);
@@ -320,7 +339,7 @@
         if(point)[ai.wanderX,ai.wanderY]=point;else{ai.wanderX=ai.x;ai.wanderY=ai.y}
         ai.wanderT=aiRand(3,8);
       }
-      if(!target&&!attackLocked&&Math.hypot(ai.wanderX-ai.x,ai.wanderY-ai.y)>16){ai.dir=qf(ai.wanderX-ai.x,ai.wanderY-ai.y);aiMoveThroughMobs(ai,ai.wanderX,ai.wanderY,90*(ai.mounted?ai.horseSpeed:ai.walkSpeed)*dt);moving=true;}
+      if(!target&&!moving&&!actionLocked&&Math.hypot(ai.wanderX-ai.x,ai.wanderY-ai.y)>16){moving=aiMove(ai,ai.wanderX,ai.wanderY,90*(ai.mounted?ai.horseSpeed:ai.walkSpeed),dt);}
       sp(ai,dt,moving?"run":"st");
       if(ai.act==="at"&&ai.actT>=attackDuration){ai.attackDir=null;op(ai,moving?"run":"st");}
       if(ai.act!=="at"&&ai.act!=="hurt"&&ai.act!=="die")op(ai,moving?"run":"st");
@@ -346,7 +365,7 @@
       let drawn=0,old=j.jx,oldP=j.P;
       const jxAction=ai.act==="at"&&!ai.attack.useAR&&ai.jx?.asc?.mg?"mg":ai.act;
       if(ai.jx&&(ai.jx.asc?.[jxAction]||ai.mounted&&ai.act==="die")&&typeof xm==="function"){
-        try{j.jx=ai.jx;j.P={...ai.P,main:ai.attack};drawn=xm(ai.act,ai.dir,ai.actT,ai.x,ai.y,Jd,1,ai.animKey,!!ai.mounted,j.clock||0,ai.dir)}catch{}
+        try{j.jx=ai.jx;j.P={...ai.P,main:ai.attack};drawn=xm(ai.act,ai.dir,ai.actT,ai.x,ai.y,Jd,1,ai.animKey,!!ai.mounted,ai.actT,ai.dir)}catch{}
         finally{j.jx=old;j.P=oldP;}
       }
       if(!drawn&&typeof Ed==="function")drawn=Ed(ctx,ai.x,ai.y,ai.act,ai.dir,ai.actT,Jd*ai.scale,1,ai.avatar);
