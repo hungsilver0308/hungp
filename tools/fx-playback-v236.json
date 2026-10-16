@@ -1,0 +1,46 @@
+{
+  "kunlun": {
+    "legacyOverride": false,
+    "castFrames": 5,
+    "frameMs": 56,
+    "heroSheet": "frame-fix-v195/pl_kunlun_at.webp"
+  },
+  "version": "206",
+  "factions": 10,
+  "casts": 5440,
+  "phases": 24352,
+  "frames": 182288,
+  "attachedFrames": 788,
+  "draws": 183076,
+  "missing": [],
+  "bad": [],
+  "failures": [],
+  "repaired": [
+    {
+      "id": 2,
+      "oldMs": 2778,
+      "n": 8
+    },
+    {
+      "id": 4,
+      "oldMs": 5556,
+      "n": 5
+    },
+    {
+      "id": 5,
+      "oldMs": 2778,
+      "n": 5
+    },
+    {
+      "id": 6,
+      "oldMs": 5556,
+      "n": 6
+    },
+    {
+      "id": 7,
+      "oldMs": 1667,
+      "n": 5
+    }
+  ],
+  "pageErrors": []
+}

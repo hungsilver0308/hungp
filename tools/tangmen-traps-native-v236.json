@@ -1,0 +1,232 @@
+[
+  {
+    "hash": "1C55E179",
+    "sourceSha256": "fc475c9cd2b3bc8a160b51138bd9efeef045042eff511da146405f8e18e33c5d",
+    "sprite": {
+      "f": "fx/tangmen-traps-v236/303-ring.webp",
+      "n": 30,
+      "d": 1,
+      "w": 109,
+      "h": 95,
+      "ax": 52,
+      "ay": 49,
+      "cols": 6,
+      "ms": 50,
+      "renderScale": 0.6
+    },
+    "sourceInterval": 50,
+    "pixelIdentical": true,
+    "frames": 30,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 240
+    }
+  },
+  {
+    "hash": "A5FB2719",
+    "sourceSha256": "0f5f05dd4c76fc2a6ff046ef07c42a106d5e9daba1e99f193164927eaa10dc61",
+    "sprite": {
+      "f": "fx/tangmen-traps-v236/303-burst.webp",
+      "n": 16,
+      "d": 1,
+      "w": 254,
+      "h": 197,
+      "ax": 133,
+      "ay": 103,
+      "cols": 8,
+      "ms": 56,
+      "renderScale": 0.85
+    },
+    "sourceInterval": 1,
+    "pixelIdentical": true,
+    "frames": 16,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 320
+    }
+  },
+  {
+    "hash": "0CD1A262",
+    "sourceSha256": "b2bd043febf065abd3ae422696889bc7eee5e7315caf8e43e304d6497899e4ba",
+    "sprite": {
+      "f": "fx/tangmen-traps-v236/343-ring.webp",
+      "n": 30,
+      "d": 1,
+      "w": 122,
+      "h": 104,
+      "ax": 58,
+      "ay": 54,
+      "cols": 6,
+      "ms": 50,
+      "renderScale": 0.6
+    },
+    "sourceInterval": 50,
+    "pixelIdentical": true,
+    "frames": 30,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 240
+    }
+  },
+  {
+    "hash": "622E88A7",
+    "sourceSha256": "f25cf42780a6394d439bbb83f8b9112a3f9801a58ee132c95c3241447484cf2d",
+    "sprite": {
+      "f": "fx/tangmen-traps-v236/343-burst.webp",
+      "n": 27,
+      "d": 1,
+      "w": 284,
+      "h": 276,
+      "ax": 144,
+      "ay": 193,
+      "cols": 9,
+      "ms": 50,
+      "renderScale": 0.7
+    },
+    "sourceInterval": 50,
+    "pixelIdentical": true,
+    "frames": 27,
+    "sourceCanvas": {
+      "w": 400,
+      "h": 400
+    }
+  },
+  {
+    "hash": "CEF079E5",
+    "sourceSha256": "0a869714bc8eb0cdf8fe3fa914ce7426861bb857f7243e1a7549f26541faffdc",
+    "sprite": {
+      "f": "fx/tangmen-traps-v236/345-ring.webp",
+      "n": 30,
+      "d": 1,
+      "w": 122,
+      "h": 104,
+      "ax": 59,
+      "ay": 54,
+      "cols": 6,
+      "ms": 50,
+      "renderScale": 0.6
+    },
+    "sourceInterval": 50,
+    "pixelIdentical": true,
+    "frames": 30,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 240
+    }
+  },
+  {
+    "hash": "C4822EB4",
+    "sourceSha256": "2d734db760f0cc0f35bb4f30a3cb76addfabfc6e28554b3f8e829b86e1cf1635",
+    "sprite": {
+      "f": "fx/tangmen-traps-v236/345-burst.webp",
+      "n": 27,
+      "d": 1,
+      "w": 285,
+      "h": 294,
+      "ax": 146,
+      "ay": 208,
+      "cols": 9,
+      "ms": 50,
+      "renderScale": 0.7
+    },
+    "sourceInterval": 50,
+    "pixelIdentical": true,
+    "frames": 27,
+    "sourceCanvas": {
+      "w": 400,
+      "h": 400
+    }
+  },
+  {
+    "hash": "C654D1B7",
+    "sourceSha256": "1ee14ee7c1d8e1c7cad5a5eca745de652cf36af2c61ec06ea22213ac1b889622",
+    "sprite": {
+      "f": "fx/tangmen-traps-v236/349-ring.webp",
+      "n": 30,
+      "d": 1,
+      "w": 126,
+      "h": 108,
+      "ax": 61,
+      "ay": 57,
+      "cols": 6,
+      "ms": 50,
+      "renderScale": 0.6
+    },
+    "sourceInterval": 50,
+    "pixelIdentical": true,
+    "frames": 30,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 240
+    }
+  },
+  {
+    "hash": "2381F7B9",
+    "sourceSha256": "3c50f6181811c9b12f1d1527ea5aced942637646fa71c620aa3f6306d7303243",
+    "sprite": {
+      "f": "fx/tangmen-traps-v236/349-burst.webp",
+      "n": 27,
+      "d": 1,
+      "w": 290,
+      "h": 280,
+      "ax": 148,
+      "ay": 194,
+      "cols": 9,
+      "ms": 50,
+      "renderScale": 0.7
+    },
+    "sourceInterval": 50,
+    "pixelIdentical": true,
+    "frames": 27,
+    "sourceCanvas": {
+      "w": 400,
+      "h": 400
+    }
+  },
+  {
+    "hash": "B6C54992",
+    "sourceSha256": "c6d84d6a947d2932aaedc6d10b6b1690263621529f41f7db041d0c32b90fa556",
+    "sprite": {
+      "f": "fx/tangmen-traps-v236/351-ring.webp",
+      "n": 30,
+      "d": 1,
+      "w": 122,
+      "h": 104,
+      "ax": 58,
+      "ay": 54,
+      "cols": 6,
+      "ms": 50,
+      "renderScale": 0.6
+    },
+    "sourceInterval": 50,
+    "pixelIdentical": true,
+    "frames": 30,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 240
+    }
+  },
+  {
+    "hash": "5D52B0B6",
+    "sourceSha256": "b345f8b81f11637b6bd350e34368ca087dc215b6044731e7ac1b4b8688cf5913",
+    "sprite": {
+      "f": "fx/tangmen-traps-v236/351-burst.webp",
+      "n": 27,
+      "d": 1,
+      "w": 285,
+      "h": 274,
+      "ax": 145,
+      "ay": 187,
+      "cols": 9,
+      "ms": 50,
+      "renderScale": 0.7
+    },
+    "sourceInterval": 50,
+    "pixelIdentical": true,
+    "frames": 27,
+    "sourceCanvas": {
+      "w": 400,
+      "h": 400
+    }
+  }
+]
