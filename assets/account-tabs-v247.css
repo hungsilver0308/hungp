@@ -1,0 +1,22 @@
+/* Three equal account tabs across the available card width. */
+.account-nav-row .account-segment {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  flex: 1 1 100%;
+  width: 100%;
+  min-width: 0;
+  gap: 6px;
+}
+.account-nav-row .account-segment > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 8px 4px;
+  font-size: 12px;
+  text-align: center;
+}
