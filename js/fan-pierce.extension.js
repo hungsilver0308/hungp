@@ -72,6 +72,21 @@
    // Isolated generation prevents a visual FX budget from deleting gameplay rays.
    j.fx=[];j.quiet=false;
    try{result=emit.apply(this,arguments);added=j.fx.slice()}finally{j.fx=saved;j.quiet=quiet}
+   // Insert one ray between each adjacent native ray; keep both fan edges exact.
+   if(Number(skill.id)===342){
+    const rays=added.filter(event=>event.k==='mis');
+    const center=Math.atan2(target.y-14-(from.y-20),target.x-from.x);
+    const angle=event=>Math.atan2(Math.sin(Math.atan2(event.y2-event.y1,event.x2-event.x1)-center),Math.cos(Math.atan2(event.y2-event.y1,event.x2-event.x1)-center));
+    rays.sort((a,b)=>angle(a)-angle(b));
+    if(rays.length===5)for(let i=0;i<4;i++){
+     const a=rays[i],b=rays[i+1],heading=center+(angle(a)+angle(b))/2;
+     const length=(Math.hypot(a.x2-a.x1,a.y2-a.y1)+Math.hypot(b.x2-b.x1,b.y2-b.y1))/2;
+     const event={...a,x1:(a.x1+b.x1)/2,y1:(a.y1+b.y1)/2,t:(a.t+b.t)/2,life:(a.life+b.life)/2,__fanAdded:true};
+     event.x2=event.x1+Math.cos(heading)*length;event.y2=event.y1+Math.sin(heading)*length;event.dir=ff(Math.cos(heading),Math.sin(heading));
+     if(Number.isFinite(event.rotation))event.rotation+=heading-Math.atan2(a.y2-a.y1,a.x2-a.x1);
+     added.push(event);
+    }
+   }
    const cast=context?.id===Number(skill.id)?context:{id:Number(skill.id),attack:null,quiet,seen:new WeakSet(),returnSeen:new WeakSet()};
    const meta=B.m[B.f[skill.id]?.c||B.s[skill.id]],hit=meta?.hit||(Number(skill.id)===165?wudangImpact:null);
    const targetDistance=Math.hypot(target.x-from.x,target.y-14-(from.y-20));
@@ -80,7 +95,7 @@
     const dx=event.x2-event.x1,dy=event.y2-event.y1,length=Math.hypot(dx,dy);if(!(length>0)||!(event.life>0)){if(!quiet)j.fx.push(event);continue}
     const range=Math.max(length,Math.min(MAX_RANGE,Math.max(220,Number(skill.rad)||448,targetDistance+160))),ratio=range/length;
     event.x2=event.x1+dx*ratio;event.y2=event.y1+dy*ratio;event.life*=ratio;
-    event.hit=undefined;event.__fanPierce={cast,impact:hit,last:event.t,caster:cast.source||from,speed:range/event.life,heading:Math.atan2(dy,dx)};event.__fanQuiet=hidden;active.add(event);j.fx.push(event);stats.rays++;
+    event.hit=undefined;event.__fanPierce={cast,impact:hit,last:event.t,caster:cast.source||from,speed:range/event.life,heading:Math.atan2(dy,dx),born:window.VLI_SKILL_TIMING.status().simulationTime};event.__fanQuiet=hidden;active.add(event);j.fx.push(event);stats.rays++;
    }
    return result;
   };
@@ -103,8 +118,8 @@
     sweep(event,0,0,[a,[record.x,record.y]]);
     alive=Number.isFinite(distance)&&distance>travel+.01&&record.age<5;
    }else{
-    const before=record.last;alive=step.apply(this,arguments);sweep(event,before,event.t);
-    if(!alive&&record.cast.id===341){
+    const before=record.last;alive=event.__fanAdded?step.call(this,event,Math.max(0,clock-(record.clock??record.born))):step.apply(this,arguments);sweep(event,before,event.t);
+    if(!alive&&[341,342].includes(record.cast.id)){
      record.phase='return';record.x=event.x2;record.y=event.y2;record.returnClock=clock;record.age=0;alive=true;
     }
    }
@@ -132,6 +147,6 @@
   };
   installed=true;return true;
  }
- window.VLI_FAN_PIERCE={version:'252',skills:[...IDS],resetGrid,status:()=>({installed,skills:[...IDS],halfWidth:HALF_WIDTH,maxRange:MAX_RANGE,perEnemy:'once-per-cast',returnSkills:[341],returnPerEnemy:'once-per-return',...stats})};
+ window.VLI_FAN_PIERCE={version:'253',skills:[...IDS],resetGrid,status:()=>({installed,skills:[...IDS],halfWidth:HALF_WIDTH,maxRange:MAX_RANGE,perEnemy:'once-per-cast',returnSkills:[341,342],returnPerEnemy:'once-per-return',...stats})};
  if(!install()){const timer=setInterval(()=>{if(install())clearInterval(timer)},50)}
 })();
