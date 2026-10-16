@@ -78,6 +78,7 @@
  function renderOrder(dt){
   order.length=0;
   for(const enemy of j.enemies){if(enemy.dead)continue;if(window.VLI_VIEWPORT_BUDGET?window.VLI_VIEWPORT_BUDGET.inCamera(enemy.x,enemy.y):Uf(enemy.x,enemy.y))order.push(enemy);else enemy.hitT=Math.max(0,(enemy.hitT||0)-dt)}
+  for(const ai of j.aiPlayers||[]){if(ai.dead)continue;if(window.VLI_VIEWPORT_BUDGET?window.VLI_VIEWPORT_BUDGET.inCamera(ai.x,ai.y):Uf(ai.x,ai.y))order.push({ai,y:ai.y})}
   hero.y=N.y;order.push(hero);order.sort((a,b)=>a.y-b.y);return order;
  }
  function actorList(){
@@ -102,7 +103,7 @@
   wf=function(event){if(hiddenFX(event)){stats.culledFX++;return true}return oldFx.apply(this,arguments)};
   vp=function(dt){const start=performance.now(),previous=rendering;rendering=true;viewReady=false;try{return oldDraw.apply(this,arguments)}finally{rendering=previous;renderTimes[renderCount++%240]=performance.now()-start}};
   if(oldAI)window.__drawAIPlayers=function(ctx,deadOnly=false){
-   const original=j.aiPlayers;if(!rendering||!original?.length)return oldAI.apply(this,arguments);
+   const original=j.aiPlayers;if(arguments[2]||!rendering||!original?.length)return oldAI.apply(this,arguments);
    visibleAI.length=0;for(const ai of original){if(window.VLI_VIEWPORT_BUDGET?!window.VLI_VIEWPORT_BUDGET.inCamera(ai.x,ai.y):outside(ai.x,ai.y,512)){stats.culledAI++;continue}visibleAI.push(ai)}
    j.aiPlayers=visibleAI;try{return oldAI.apply(this,arguments)}finally{j.aiPlayers=original}
   };

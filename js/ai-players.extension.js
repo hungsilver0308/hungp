@@ -369,9 +369,9 @@
   const aiBaseSim=Gk;
   Gk=function(dt){aiBaseSim(dt);try{aiStep(Math.min(.25,Math.max(0,dt*(Wk()||1))))}catch(error){if(!j.aiErrorLogged){j.aiErrorLogged=true;console.warn("AI NPC tick failed",error)}}};
   const aiDrawOrder=[];
-  window.__drawAIPlayers=(ctx,deadOnly=false)=>{
+  window.__drawAIPlayers=(ctx,deadOnly=false,onlyAI=null)=>{
     if(!j.aiPlayers||!j.aiPlayers.length)return;
-    aiDrawOrder.length=0;for(const ai of j.aiPlayers)if(!!ai.dead===deadOnly)aiDrawOrder.push(ai);aiDrawOrder.sort((a,b)=>a.y-b.y);
+    aiDrawOrder.length=0;if(onlyAI){if(!!onlyAI.dead===deadOnly)aiDrawOrder.push(onlyAI)}else{for(const ai of j.aiPlayers)if(!!ai.dead===deadOnly)aiDrawOrder.push(ai);aiDrawOrder.sort((a,b)=>a.y-b.y)}
     for(const ai of aiDrawOrder){
       if(!!ai.dead!==deadOnly)continue;
       ctx.save();
