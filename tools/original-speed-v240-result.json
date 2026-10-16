@@ -1,0 +1,8 @@
+{
+  "factions": 10,
+  "skills": 170,
+  "boomPhases": 221,
+  "allNativeBoomRates": 1,
+  "thienDiaSpeed": 1,
+  "pass": true
+}

@@ -1,12 +1,7 @@
-/* Complete Wudang attack FX and speed up Thien Dia Vo Cuc. */
+/* Complete Wudang attack FX at original animation speed. */
 (()=>{
  B.f[267].meleeFly=true;
- const emit=vf,stage=bf,SPEED=2;
- vf=function(from,target,skill){
-  const start=j.fx.length,result=emit.apply(this,arguments);
-  if(Number(skill?.id)===365)for(const event of j.fx.slice(start))if(event.s===B.m[173]?.fly){event.life/=SPEED;event.sp=(event.sp||1)*SPEED;event.__thienDiaFaster=true}
-  return result;
- };
+ const stage=bf,SPEED=1;
  bf=function(target,skill){
   const start=j.fx.length,result=stage.apply(this,arguments);
   if(Number(skill?.id)===368&&Number(skill.L)>=16&&!j.quiet){
@@ -15,5 +10,5 @@
   }
   return result;
  };
- window.VLI_WUDANG_ATTACK_FX={version:'214',thienDiaSpeed:SPEED};
+ window.VLI_WUDANG_ATTACK_FX={version:'240',thienDiaSpeed:SPEED};
 })();

@@ -18,7 +18,7 @@
   if(!nativeSprites.has(event.s))return event;
   const cycle=event.s.n*event.s.ms/1000;
   if(event.k==='boom'){
-   const rate=event.__thienDiaFaster?2:1;
+   const rate=1;
    if(!event.loop){event.life=cycle/rate;event.sp=rate}else event.sp=1;
   }else if(event.k==='drop')event.sp=Math.max(1,cycle/Math.max(.001,event.life));
   return event;
@@ -54,6 +54,6 @@
   };
   installed=true;return true;
  }
- window.VLI_TEN_FACTIONS_NATIVE={version:'239',repair,normalize,status:()=>({installed,skills:170,factions:10,definitions:definitions.length,nativeAtlases:Object.keys(bounds).length,sourceFrames:3090,castCaiBangMs:280,thienDiaSpeed:2})};
+ window.VLI_TEN_FACTIONS_NATIVE={version:'240',repair,normalize,status:()=>({installed,skills:170,factions:10,definitions:definitions.length,nativeAtlases:Object.keys(bounds).length,sourceFrames:3090,castCaiBangMs:280,thienDiaSpeed:1})};
  if(!install()){const timer=setInterval(()=>{if(install())clearInterval(timer)},50)}
 })();
