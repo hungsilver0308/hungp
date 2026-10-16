@@ -1,0 +1,46 @@
+[
+  {
+    "hash": "3A162626",
+    "sourceSha256": "7194a83cc3b243a4227a1a575e89540fa0439c0b0531fb9d9f3a5728710e38fa",
+    "sprite": {
+      "f": "fx/dia-diem-v235/ring.webp",
+      "n": 30,
+      "d": 1,
+      "w": 120,
+      "h": 102,
+      "ax": 58,
+      "ay": 53,
+      "cols": 6,
+      "ms": 50,
+      "renderScale": 0.6
+    },
+    "pixelIdentical": true,
+    "frames": 30,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 240
+    }
+  },
+  {
+    "hash": "6BAD474E",
+    "sourceSha256": "ae9d6b9e26b612ebc313f7e85a18ef9d01649124de6e6b68da424a55b9626ee9",
+    "sprite": {
+      "f": "fx/dia-diem-v235/fire.webp",
+      "n": 27,
+      "d": 1,
+      "w": 295,
+      "h": 277,
+      "ax": 147,
+      "ay": 191,
+      "cols": 9,
+      "ms": 50,
+      "renderScale": 0.7
+    },
+    "pixelIdentical": true,
+    "frames": 27,
+    "sourceCanvas": {
+      "w": 400,
+      "h": 400
+    }
+  }
+]
