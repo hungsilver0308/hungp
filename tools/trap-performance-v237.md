@@ -1,0 +1,9 @@
+# Full-frame Tang Men trap rendering
+
+All six traps retain their native frame counts, source atlases, simulation timing and damage. A 2-pixel transparent guard is retained around each frame's visible pixels. A software raster cache shares the scaled frame between instances; it is bounded at 16 MiB on devices reporting <= 4 GiB memory and 32 MiB otherwise, with at most 512 entries. LRU eviction releases canvas backing stores. Oversized frames, rotated contexts and shadow/filter passes use the existing renderer. There are no timers, repeating per-hit allocations or image readbacks in the game render loop.
+
+Only the rendered cell origin is snapped, by at most half a physical pixel; simulation coordinates remain unchanged. Rasterization introduces small edge-rounding differences: the 1,324-case comparison across all 331 frames, DPR 1/2 and opacity 1/0.55 measured a mean absolute channel difference of 0.0204/255, with a worst individual channel difference of 10/255 against the reference at the snapped origin. No frame, color palette or original asset was removed or resized to a lower detail level.
+
+The Edge headless stress scenario renders 48 casters / 240 simultaneous trap effects at 1920 x 1080 and DPR 2, with 75 measured frames after warmup. The recorded baseline display interval averaged 98.67 ms; the optimized run averaged 18.22 ms, p95 33.4 ms. CPU time increased from 2.51 to 7.74 ms because raster work replaces repeated GPU atlas work. The cache reused 95.13% of draws and reduced processed frame area by 67.24%. Cache usage remained below 32 MiB with repeated evictions. These are synthetic measurements on this host, not a universal FPS guarantee.
+
+Reproduce with node tools/benchmark-tangmen-traps-browser.cjs (or --live after deployment), node tools/test-trap-render-parity-browser.cjs and --low-memory. The latter compares every native frame and tests LRU limits across image scale changes.
