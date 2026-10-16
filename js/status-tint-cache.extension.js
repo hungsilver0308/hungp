@@ -1,4 +1,4 @@
-/* Reuse exact rasterized status-filter frames instead of filtering each mob. */
+/* Cache full-sprite elemental recoloring without an outline or glow. */
 (()=>{
  'use strict';
  const entries=new Map(),visits=new Map(),ids=new WeakMap(),BUDGET=32*1024*1024;let serial=0,bytes=0,installed=false,enabled=false,parityError=null;
@@ -6,7 +6,7 @@
  function clear(){for(const entry of entries.values()){entry.canvas.width=entry.canvas.height=0}entries.clear();visits.clear();bytes=0}
  function cached(ctx,image,args,native,force=false){
   if(args.length!==8||!image||typeof image!=='object'||ctx.globalCompositeOperation!=='source-over'||ctx.shadowBlur||ctx.shadowOffsetX||ctx.shadowOffsetY)return false;
-  const filter=ctx.filter;if(!/^brightness\(1\.15\) drop-shadow\(0(?:px)? 0(?:px)? 3px #[0-9a-f]{6}\)$/i.test(filter))return false;
+  const filter=ctx.filter;if(!/^sepia\(1\) saturate\(2\.[24]\) hue-rotate\((155|-35|65)deg\)$/.test(filter))return false;
   const [sx,sy,sw,sh,dx,dy,dw,dh]=args,m=ctx.getTransform();
   if(m.b!==0||m.c!==0||m.a<=0||m.d<=0)return false;
   const pw=dw*m.a,ph=dh*m.d,px=dx*m.a+m.e,py=dy*m.d+m.f;
@@ -33,9 +33,9 @@
  }
  function parity(){
   const sprite=document.createElement('canvas');sprite.width=sprite.height=16;const paint=sprite.getContext('2d');paint.fillStyle='#ad7458';paint.fillRect(3,2,10,12);paint.clearRect(8,3,2,4);
-  for(const scale of [1,2])for(const alpha of [1,.75])for(const phase of [0,.25,.38,1/3]){
+  for(const filter of ['sepia(1) saturate(2.2) hue-rotate(155deg)','sepia(1) saturate(2.4) hue-rotate(-35deg)','sepia(1) saturate(2.2) hue-rotate(65deg)'])for(const scale of [1,2])for(const alpha of [1,.75])for(const phase of [0,.25,.38,1/3]){
    const pictures=[];
-   for(const useCache of [false,true]){const cv=document.createElement('canvas');cv.width=96;cv.height=96;const ctx=cv.getContext('2d');ctx.fillStyle='#26301f';ctx.fillRect(0,0,96,96);ctx.setTransform(scale,0,0,scale,0,0);ctx.globalAlpha=alpha;ctx.filter='brightness(1.15) drop-shadow(0 0 3px #ff5722)';const args=[0,0,16,16,(20+phase)/scale,20/scale,16,16];if(useCache){if(!cached(ctx,sprite,args,CanvasRenderingContext2D.prototype.drawImage,true)){parityError={filter:ctx.filter,stage:"unsupported"};return false}}else ctx.drawImage(sprite,...args);pictures.push(ctx.getImageData(0,0,96,96).data)}
+   for(const useCache of [false,true]){const cv=document.createElement('canvas');cv.width=96;cv.height=96;const ctx=cv.getContext('2d');ctx.fillStyle='#26301f';ctx.fillRect(0,0,96,96);ctx.setTransform(scale,0,0,scale,0,0);ctx.globalAlpha=alpha;ctx.filter=filter;const args=[0,0,16,16,(20+phase)/scale,20/scale,16,16];if(useCache){if(!cached(ctx,sprite,args,CanvasRenderingContext2D.prototype.drawImage,true)){parityError={filter:ctx.filter,stage:"unsupported"};return false}}else ctx.drawImage(sprite,...args);pictures.push(ctx.getImageData(0,0,96,96).data)}
    let max=0,count=0;for(let i=0;i<pictures[0].length;i++){const diff=Math.abs(pictures[0][i]-pictures[1][i]);if(diff){max=Math.max(max,diff);count++}}if(count){parityError={scale,alpha,phase,max,count};return false}
   }
   return true;
@@ -46,6 +46,6 @@
   if(enabled){const ctx=R,native=ctx.drawImage;ctx.drawImage=function(image,...args){try{if(this===ctx&&this.filter!=='none'&&cached(this,image,args,native))return}catch{enabled=false;clear();ctx.drawImage=native}stats.fallbacks++;return native.call(this,image,...args)}}
   installed=true;return true;
  }
- window.VLI_STATUS_TINT_CACHE={version:'227',clear,status:()=>({installed,enabled,physicalPixelSnap:true,parityError,bytes,entries:entries.size,budget:BUDGET,...stats})};
+ window.VLI_STATUS_TINT_CACHE={version:'248',clear,status:()=>({installed,enabled,physicalPixelSnap:true,parityError,bytes,entries:entries.size,budget:BUDGET,...stats})};
  if(!install()){const timer=setInterval(()=>{if(install())clearInterval(timer)},50)}
 })();

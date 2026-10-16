@@ -377,6 +377,7 @@
       ctx.save();
       ctx.fillStyle="#0007";ctx.beginPath();const shadowScale=ai.mounted?1.8:1.4;ctx.ellipse(ai.x,ai.y,15*shadowScale,5.5*shadowScale,0,0,7);ctx.fill();
       if(!ai.jx&&nm&&I)ai.jx=aiJx(ai.avatar,ai.mounted);
+      if(I.showEnemyStatusColor!==false)ctx.filter=Gf(ai)||"none";
       let drawn=0,old=j.jx,oldP=j.P;
       const jxAction=ai.act==="at"&&!ai.attack.useAR&&ai.jx?.asc?.mg?"mg":ai.act;
       if(ai.jx&&(ai.jx.asc?.[jxAction]||ai.mounted&&ai.act==="die")&&typeof xm==="function"){
