@@ -1,0 +1,32 @@
+{
+  "factions": 10,
+  "skills": 170,
+  "casesPerVersion": 32640,
+  "phaseComparisons": 86112,
+  "stateComparisons": 50,
+  "failures": [],
+  "failureCount": 0,
+  "longerDueToRestoredFrames": {
+    "90": "Mê Tung ảo ảnh",
+    "153": "Nộ Lôi Chỉ",
+    "155": "Thương Hải Minh Nguyệt",
+    "158": "Kiếm Phi Kinh Thiên",
+    "164": "Bác Cấp Nhi Phục",
+    "165": "Vô Ngã Vô Kiếm",
+    "169": "Hô Phong Pháp",
+    "172": "Thiên Tế Tấn Lôi",
+    "174": "Ki Bán phù",
+    "176": "Cuồng Phong Sậu Điện",
+    "179": "Cuồng Lôi Chấn Địa",
+    "182": "Ngũ Lôi Chánh Pháp",
+    "267": "Tam Hoàn Thao Nguyệt",
+    "318": "Đạt Ma Độ Giang",
+    "355": "Huyền Âm Trảm",
+    "365": "Thiên Địa Vô Cực",
+    "368": "Nhân Kiếm Hợp Nhất",
+    "372": "Ngạo Tuyết Tiêu Phong",
+    "375": "Lôi động Cửu Thiên",
+    "392": "Thúc Phược Chú"
+  },
+  "errors": []
+}

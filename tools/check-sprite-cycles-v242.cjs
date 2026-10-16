@@ -1,0 +1,1 @@
+const fs=require('fs');const rows=JSON.parse(fs.readFileSync('tools/skill-playback-policy-v242.json','utf8'));for(const r of rows){const oldFrames=Number(r.old.split('|')[1]);if(r.newFrames*r.newMs<oldFrames*r.oldMs-1e-7)throw Error('Shortened sprite cycle: '+r.old)}console.log('All',rows.length,'sprite cycles preserve or extend the previous cycle');

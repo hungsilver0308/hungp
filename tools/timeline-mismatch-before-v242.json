@@ -1,0 +1,2598 @@
+[
+  {
+    "id": 10,
+    "fac": "shaolin",
+    "name": "Kim Cang Phục Ma",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.224,
+        "currentDuration": 0.08,
+        "oldFrames": 4,
+        "currentFrames": 4,
+        "ratio": 2.8
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "fac": "shaolin",
+    "name": "Hàng Long Bất Vũ",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.888,
+        "currentDuration": 0.75,
+        "oldFrames": 8,
+        "currentFrames": 15,
+        "ratio": 1.184
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "fac": "shaolin",
+    "name": "Bất động Minh Vương",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.931,
+        "currentDuration": 0.8,
+        "oldFrames": 7,
+        "currentFrames": 20,
+        "ratio": 1.16375
+      },
+      {
+        "phase": "primary",
+        "index": 1,
+        "kind": "boom",
+        "oldDuration": 0.555,
+        "currentDuration": 0.5,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 1.11
+      },
+      {
+        "phase": "primary",
+        "index": 2,
+        "kind": "boom",
+        "oldDuration": 0.555,
+        "currentDuration": 0.5,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 1.11
+      },
+      {
+        "phase": "primary",
+        "index": 3,
+        "kind": "boom",
+        "oldDuration": 0.555,
+        "currentDuration": 0.5,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 1.11
+      },
+      {
+        "phase": "state",
+        "oldDuration": 1.196,
+        "currentDuration": 0.494,
+        "oldFrames": 13,
+        "currentFrames": 13,
+        "ratio": 2.4210526315789473
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "fac": "shaolin",
+    "name": "La Hán Trận",
+    "diff": [
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 0.4,
+        "oldFrames": 10,
+        "currentFrames": 10,
+        "ratio": 3
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "fac": "shaolin",
+    "name": "Sư Tử Hống",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.555,
+        "currentDuration": 0.5,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 1.11
+      },
+      {
+        "phase": "primary",
+        "index": 1,
+        "kind": "mis",
+        "oldDuration": 0.2511501394587501,
+        "currentDuration": 0.1946610312439179,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 1.2901921758754535
+      },
+      {
+        "phase": "primary",
+        "index": 2,
+        "kind": "mis",
+        "oldDuration": 0.22952308932261206,
+        "currentDuration": 0.19792307697367617,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 1.159658049137639
+      },
+      {
+        "phase": "primary",
+        "index": 3,
+        "kind": "mis",
+        "oldDuration": 0.21035698406120978,
+        "currentDuration": 0.21089166069785642,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 0.9974646857306858
+      },
+      {
+        "phase": "primary",
+        "index": 4,
+        "kind": "mis",
+        "oldDuration": 0.1976551041565078,
+        "currentDuration": 0.23019778115483183,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 0.8586316651921344
+      },
+      {
+        "phase": "primary",
+        "index": 5,
+        "kind": "mis",
+        "oldDuration": 0.1947364338606452,
+        "currentDuration": 0.2518417757567747,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 0.7732491294403792
+      },
+      {
+        "phase": "primary",
+        "index": 6,
+        "kind": "mis",
+        "oldDuration": 0.20245649372104396,
+        "currentDuration": 0.2723723696690244,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 0.7433077516895737
+      },
+      {
+        "phase": "primary",
+        "index": 7,
+        "kind": "mis",
+        "oldDuration": 0.21863159711177754,
+        "currentDuration": 0.2892054972070901,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 0.7559731720978422
+      },
+      {
+        "phase": "primary",
+        "index": 8,
+        "kind": "mis",
+        "oldDuration": 0.23941339571936102,
+        "currentDuration": 0.3005735600414845,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 0.7965218087922228
+      },
+      {
+        "phase": "primary",
+        "index": 9,
+        "kind": "mis",
+        "oldDuration": 0.2609529592781489,
+        "currentDuration": 0.30541761969674774,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 0.8544135716113946
+      },
+      {
+        "phase": "primary",
+        "index": 10,
+        "kind": "mis",
+        "oldDuration": 0.2801642214380291,
+        "currentDuration": 0.3033138557788698,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 0.9236776233601478
+      },
+      {
+        "phase": "primary",
+        "index": 11,
+        "kind": "mis",
+        "oldDuration": 0.294826692758381,
+        "currentDuration": 0.29444447176721283,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 1.001298108906152
+      },
+      {
+        "phase": "primary",
+        "index": 12,
+        "kind": "mis",
+        "oldDuration": 0.30348854888949733,
+        "currentDuration": 0.27961012331023516,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 1.0853990023557494
+      },
+      {
+        "phase": "primary",
+        "index": 13,
+        "kind": "mis",
+        "oldDuration": 0.30536954797983934,
+        "currentDuration": 0.26028553453822045,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 1.1732098309712202
+      },
+      {
+        "phase": "primary",
+        "index": 14,
+        "kind": "mis",
+        "oldDuration": 0.3003068558264259,
+        "currentDuration": 0.23871768209969924,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 1.258000049200395
+      },
+      {
+        "phase": "primary",
+        "index": 15,
+        "kind": "mis",
+        "oldDuration": 0.28874394236161255,
+        "currentDuration": 0.21802068684272294,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 1.3243878209131061
+      },
+      {
+        "phase": "primary",
+        "index": 16,
+        "kind": "mis",
+        "oldDuration": 0.27176104477334023,
+        "currentDuration": 0.20206032393857262,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 1.3449500598442918
+      },
+      {
+        "phase": "primary",
+        "index": 17,
+        "kind": "mis",
+        "oldDuration": 0.25115013945875025,
+        "currentDuration": 0.1946610312439179,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 1.2901921758754544
+      },
+      {
+        "phase": "primary",
+        "index": 18,
+        "kind": "mis",
+        "oldDuration": 0.22952308932261206,
+        "currentDuration": 0.19792307697367634,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 1.159658049137638
+      },
+      {
+        "phase": "primary",
+        "index": 19,
+        "kind": "mis",
+        "oldDuration": 0.21035698406120978,
+        "currentDuration": 0.21089166069785642,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 0.9974646857306858
+      },
+      {
+        "phase": "primary",
+        "index": 20,
+        "kind": "mis",
+        "oldDuration": 0.1976551041565078,
+        "currentDuration": 0.23019778115483183,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 0.8586316651921344
+      },
+      {
+        "phase": "primary",
+        "index": 21,
+        "kind": "mis",
+        "oldDuration": 0.1947364338606452,
+        "currentDuration": 0.2518417757567747,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 0.7732491294403792
+      },
+      {
+        "phase": "primary",
+        "index": 22,
+        "kind": "mis",
+        "oldDuration": 0.20245649372104396,
+        "currentDuration": 0.2723723696690244,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 0.7433077516895737
+      },
+      {
+        "phase": "primary",
+        "index": 23,
+        "kind": "mis",
+        "oldDuration": 0.21863159711177735,
+        "currentDuration": 0.2892054972070898,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 0.7559731720978422
+      },
+      {
+        "phase": "primary",
+        "index": 24,
+        "kind": "mis",
+        "oldDuration": 0.2394133957193611,
+        "currentDuration": 0.3005735600414845,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 0.7965218087922231
+      },
+      {
+        "phase": "primary",
+        "index": 25,
+        "kind": "mis",
+        "oldDuration": 0.2609529592781486,
+        "currentDuration": 0.30541761969674774,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 0.8544135716113938
+      },
+      {
+        "phase": "primary",
+        "index": 26,
+        "kind": "mis",
+        "oldDuration": 0.28016422143802916,
+        "currentDuration": 0.3033138557788698,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 0.9236776233601479
+      },
+      {
+        "phase": "primary",
+        "index": 27,
+        "kind": "mis",
+        "oldDuration": 0.294826692758381,
+        "currentDuration": 0.29444447176721283,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 1.001298108906152
+      },
+      {
+        "phase": "primary",
+        "index": 28,
+        "kind": "mis",
+        "oldDuration": 0.30348854888949733,
+        "currentDuration": 0.27961012331023516,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 1.0853990023557494
+      },
+      {
+        "phase": "primary",
+        "index": 29,
+        "kind": "mis",
+        "oldDuration": 0.30536954797983934,
+        "currentDuration": 0.26028553453822045,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 1.1732098309712202
+      },
+      {
+        "phase": "primary",
+        "index": 30,
+        "kind": "mis",
+        "oldDuration": 0.3003068558264259,
+        "currentDuration": 0.23871768209969924,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 1.258000049200395
+      },
+      {
+        "phase": "primary",
+        "index": 31,
+        "kind": "mis",
+        "oldDuration": 0.2887439423616128,
+        "currentDuration": 0.2180206868427231,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 1.3243878209131064
+      },
+      {
+        "phase": "primary",
+        "index": 32,
+        "kind": "mis",
+        "oldDuration": 0.27176104477334023,
+        "currentDuration": 0.20206032393857262,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 1.3449500598442918
+      },
+      {
+        "phase": "primary",
+        "index": 33,
+        "kind": "boom",
+        "oldDuration": 0.56,
+        "currentDuration": 0.5,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 1.12
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "fac": "shaolin",
+    "name": "Hoành Tảo Lục Hợp",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.224,
+        "currentDuration": 0.08,
+        "oldFrames": 4,
+        "currentFrames": 4,
+        "ratio": 2.8
+      }
+    ]
+  },
+  {
+    "id": 273,
+    "fac": "shaolin",
+    "name": "Như Lai Thiên Diệp",
+    "diff": [
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 0.495,
+        "oldFrames": 15,
+        "currentFrames": 15,
+        "ratio": 2.4242424242424243
+      }
+    ]
+  },
+  {
+    "id": 319,
+    "fac": "shaolin",
+    "name": "Hoành Tảo Thiên Quân",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.448,
+        "currentDuration": 0.4,
+        "oldFrames": 8,
+        "currentFrames": 8,
+        "ratio": 1.1199999999999999
+      }
+    ]
+  },
+  {
+    "id": 29,
+    "fac": "tianwang",
+    "name": "Trảm Long quyết",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.224,
+        "currentDuration": 0.08,
+        "oldFrames": 4,
+        "currentFrames": 4,
+        "ratio": 2.8
+      }
+    ]
+  },
+  {
+    "id": 30,
+    "fac": "tianwang",
+    "name": "Hồi Phong Lạc Nhạn",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.224,
+        "currentDuration": 0.08,
+        "oldFrames": 4,
+        "currentFrames": 4,
+        "ratio": 2.8
+      }
+    ]
+  },
+  {
+    "id": 34,
+    "fac": "tianwang",
+    "name": "Kinh Lôi Trảm",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.224,
+        "currentDuration": 0.08,
+        "oldFrames": 4,
+        "currentFrames": 4,
+        "ratio": 2.8
+      }
+    ]
+  },
+  {
+    "id": 33,
+    "fac": "tianwang",
+    "name": "Tĩnh Tâm Quyết",
+    "diff": [
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 0.8,
+        "oldFrames": 10,
+        "currentFrames": 10,
+        "ratio": 1.5
+      }
+    ]
+  },
+  {
+    "id": 31,
+    "fac": "tianwang",
+    "name": "Hàng Vân Quyết",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.224,
+        "currentDuration": 0.08,
+        "oldFrames": 4,
+        "currentFrames": 4,
+        "ratio": 2.8
+      }
+    ]
+  },
+  {
+    "id": 35,
+    "fac": "tianwang",
+    "name": "Dương Quan Tam Điệp",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.224,
+        "currentDuration": 0.08,
+        "oldFrames": 4,
+        "currentFrames": 4,
+        "ratio": 2.8
+      }
+    ]
+  },
+  {
+    "id": 37,
+    "fac": "tianwang",
+    "name": "Bát Phong Trảm",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.224,
+        "currentDuration": 0.08,
+        "oldFrames": 4,
+        "currentFrames": 4,
+        "ratio": 2.8
+      }
+    ]
+  },
+  {
+    "id": 40,
+    "fac": "tianwang",
+    "name": "Đoạn Hồn Thích",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.224,
+        "currentDuration": 0.08,
+        "oldFrames": 4,
+        "currentFrames": 4,
+        "ratio": 2.8
+      }
+    ]
+  },
+  {
+    "id": 42,
+    "fac": "tianwang",
+    "name": "Kim Chung Tráo",
+    "diff": [
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 1,
+        "oldFrames": 20,
+        "currentFrames": 20,
+        "ratio": 1.2
+      }
+    ]
+  },
+  {
+    "id": 32,
+    "fac": "tianwang",
+    "name": "Vô Tâm Trảm",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.224,
+        "currentDuration": 0.08,
+        "oldFrames": 4,
+        "currentFrames": 4,
+        "ratio": 2.8
+      }
+    ]
+  },
+  {
+    "id": 41,
+    "fac": "tianwang",
+    "name": "Huyết Chiến Bát Phương",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.224,
+        "currentDuration": 0.08,
+        "oldFrames": 4,
+        "currentFrames": 4,
+        "ratio": 2.8
+      }
+    ]
+  },
+  {
+    "id": 322,
+    "fac": "tianwang",
+    "name": "Phá Thiên Trảm",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.448,
+        "currentDuration": 0.4,
+        "oldFrames": 8,
+        "currentFrames": 8,
+        "ratio": 1.1199999999999999
+      }
+    ]
+  },
+  {
+    "id": 323,
+    "fac": "tianwang",
+    "name": "Truy Tinh Trục Nguyệt",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.336,
+        "currentDuration": 0.246,
+        "oldFrames": 6,
+        "currentFrames": 6,
+        "ratio": 1.3658536585365855
+      }
+    ]
+  },
+  {
+    "id": 58,
+    "fac": "tangmen",
+    "name": "Thiên La Địa Võng",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "mis",
+        "oldDuration": 0.13224570690646106,
+        "currentDuration": 0.15618019507746703,
+        "oldFrames": 8,
+        "currentFrames": 8,
+        "ratio": 0.8467508114000357
+      },
+      {
+        "phase": "primary",
+        "index": 1,
+        "kind": "mis",
+        "oldDuration": 0.1961935418031501,
+        "currentDuration": 0.20345555582801,
+        "oldFrames": 8,
+        "currentFrames": 8,
+        "ratio": 0.964306632004688
+      },
+      {
+        "phase": "primary",
+        "index": 2,
+        "kind": "mis",
+        "oldDuration": 0.17739145083776697,
+        "currentDuration": 0.14718064797744898,
+        "oldFrames": 8,
+        "currentFrames": 8,
+        "ratio": 1.205263417952521
+      }
+    ]
+  },
+  {
+    "id": 67,
+    "fac": "wudu",
+    "name": "Cửu Thiên Cuồng Lôi",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.448,
+        "currentDuration": 0.4,
+        "oldFrames": 8,
+        "currentFrames": 8,
+        "ratio": 1.1199999999999999
+      },
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 0.9,
+        "oldFrames": 24,
+        "currentFrames": 30,
+        "ratio": 1.3333333333333333
+      }
+    ]
+  },
+  {
+    "id": 70,
+    "fac": "wudu",
+    "name": "Xích Diệm Thực Thiên",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.448,
+        "currentDuration": 0.4,
+        "oldFrames": 8,
+        "currentFrames": 8,
+        "ratio": 1.1199999999999999
+      },
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 0.9,
+        "oldFrames": 24,
+        "currentFrames": 30,
+        "ratio": 1.3333333333333333
+      }
+    ]
+  },
+  {
+    "id": 64,
+    "fac": "wudu",
+    "name": "Băng Lam Huyền Tinh",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.448,
+        "currentDuration": 0.4,
+        "oldFrames": 8,
+        "currentFrames": 8,
+        "ratio": 1.1199999999999999
+      },
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 0.9,
+        "oldFrames": 24,
+        "currentFrames": 30,
+        "ratio": 1.3333333333333333
+      }
+    ]
+  },
+  {
+    "id": 68,
+    "fac": "wudu",
+    "name": "U Minh Khô Lâu",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.448,
+        "currentDuration": 0.4,
+        "oldFrames": 8,
+        "currentFrames": 8,
+        "ratio": 1.1199999999999999
+      }
+    ]
+  },
+  {
+    "id": 69,
+    "fac": "wudu",
+    "name": "Vô Hình Độc",
+    "diff": [
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 0.9,
+        "oldFrames": 24,
+        "currentFrames": 30,
+        "ratio": 1.3333333333333333
+      }
+    ]
+  },
+  {
+    "id": 73,
+    "fac": "wudu",
+    "name": "Vạn Độc Thực Tâm",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.448,
+        "currentDuration": 0.4,
+        "oldFrames": 8,
+        "currentFrames": 8,
+        "ratio": 1.1199999999999999
+      },
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 0.6,
+        "oldFrames": 20,
+        "currentFrames": 20,
+        "ratio": 2
+      }
+    ]
+  },
+  {
+    "id": 356,
+    "fac": "wudu",
+    "name": "Xuyên Y Phá Giáp",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.448,
+        "currentDuration": 0.4,
+        "oldFrames": 8,
+        "currentFrames": 8,
+        "ratio": 1.1199999999999999
+      },
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 0.75,
+        "oldFrames": 15,
+        "currentFrames": 15,
+        "ratio": 1.6
+      }
+    ]
+  },
+  {
+    "id": 72,
+    "fac": "wudu",
+    "name": "Xuyên Tâm Độc Thích",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.448,
+        "currentDuration": 0.4,
+        "oldFrames": 8,
+        "currentFrames": 8,
+        "ratio": 1.1199999999999999
+      },
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 0.9,
+        "oldFrames": 24,
+        "currentFrames": 30,
+        "ratio": 1.3333333333333333
+      }
+    ]
+  },
+  {
+    "id": 71,
+    "fac": "wudu",
+    "name": "Thiên Cương Địa Sát",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.448,
+        "currentDuration": 0.4,
+        "oldFrames": 8,
+        "currentFrames": 8,
+        "ratio": 1.1199999999999999
+      },
+      {
+        "phase": "primary",
+        "index": 1,
+        "kind": "boom",
+        "oldDuration": 0.3333333333333333,
+        "currentDuration": 0.4,
+        "oldFrames": 8,
+        "currentFrames": 8,
+        "ratio": 0.8333333333333333
+      }
+    ]
+  },
+  {
+    "id": 74,
+    "fac": "wudu",
+    "name": "Chu Cáp Thanh Minh",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.448,
+        "currentDuration": 0.4,
+        "oldFrames": 8,
+        "currentFrames": 8,
+        "ratio": 1.1199999999999999
+      }
+    ]
+  },
+  {
+    "id": 353,
+    "fac": "wudu",
+    "name": "Âm Phong Thực Cốt",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.448,
+        "currentDuration": 0.4,
+        "oldFrames": 8,
+        "currentFrames": 8,
+        "ratio": 1.1199999999999999
+      },
+      {
+        "phase": "primary",
+        "index": 1,
+        "kind": "boom",
+        "oldDuration": 0.7222222222222222,
+        "currentDuration": 1,
+        "oldFrames": 7,
+        "currentFrames": 20,
+        "ratio": 0.7222222222222222
+      },
+      {
+        "phase": "primary",
+        "index": 2,
+        "kind": "boom",
+        "oldDuration": 2.912,
+        "currentDuration": 2.6,
+        "oldFrames": 13,
+        "currentFrames": 13,
+        "ratio": 1.1199999999999999
+      },
+      {
+        "phase": "secondary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 2.912,
+        "currentDuration": 2.6,
+        "oldFrames": 13,
+        "currentFrames": 13,
+        "ratio": 1.1199999999999999
+      },
+      {
+        "phase": "secondary",
+        "index": 1,
+        "kind": "boom",
+        "oldDuration": 2.912,
+        "currentDuration": 2.6,
+        "oldFrames": 13,
+        "currentFrames": 13,
+        "ratio": 1.1199999999999999
+      },
+      {
+        "phase": "secondary",
+        "index": 2,
+        "kind": "boom",
+        "oldDuration": 0.448,
+        "currentDuration": 0.4,
+        "oldFrames": 8,
+        "currentFrames": 8,
+        "ratio": 1.1199999999999999
+      }
+    ]
+  },
+  {
+    "id": 355,
+    "fac": "wudu",
+    "name": "Huyền Âm Trảm",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 1,
+        "kind": "boom",
+        "oldDuration": 0.888,
+        "currentDuration": 0.896,
+        "oldFrames": 8,
+        "currentFrames": 16,
+        "ratio": 0.9910714285714286
+      },
+      {
+        "phase": "primary",
+        "index": 3,
+        "kind": "boom",
+        "oldDuration": 0.888,
+        "currentDuration": 0.896,
+        "oldFrames": 8,
+        "currentFrames": 16,
+        "ratio": 0.9910714285714286
+      },
+      {
+        "phase": "secondary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.888,
+        "currentDuration": 0.896,
+        "oldFrames": 8,
+        "currentFrames": 16,
+        "ratio": 0.9910714285714286
+      },
+      {
+        "phase": "secondary",
+        "index": 1,
+        "kind": "boom",
+        "oldDuration": 0.888,
+        "currentDuration": 0.896,
+        "oldFrames": 8,
+        "currentFrames": 16,
+        "ratio": 0.9910714285714286
+      },
+      {
+        "phase": "secondary",
+        "index": 2,
+        "kind": "boom",
+        "oldDuration": 0.888,
+        "currentDuration": 0.896,
+        "oldFrames": 8,
+        "currentFrames": 16,
+        "ratio": 0.9910714285714286
+      }
+    ]
+  },
+  {
+    "id": 390,
+    "fac": "wudu",
+    "name": "Đoạn Cân Hủ Cốt",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.448,
+        "currentDuration": 0.4,
+        "oldFrames": 8,
+        "currentFrames": 8,
+        "ratio": 1.1199999999999999
+      },
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 0.6,
+        "oldFrames": 20,
+        "currentFrames": 20,
+        "ratio": 2
+      }
+    ]
+  },
+  {
+    "id": 80,
+    "fac": "emei",
+    "name": "Phiêu Tuyết Xuyên Vân",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.335,
+        "currentDuration": 0.3,
+        "oldFrames": 5,
+        "currentFrames": 5,
+        "ratio": 1.1166666666666667
+      }
+    ]
+  },
+  {
+    "id": 82,
+    "fac": "emei",
+    "name": "Tứ Tượng Đồng Quy",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.335,
+        "currentDuration": 0.3,
+        "oldFrames": 5,
+        "currentFrames": 5,
+        "ratio": 1.1166666666666667
+      },
+      {
+        "phase": "primary",
+        "index": 1,
+        "kind": "boom",
+        "oldDuration": 1.998,
+        "currentDuration": 1.8,
+        "oldFrames": 6,
+        "currentFrames": 18,
+        "ratio": 1.1099999999999999
+      }
+    ]
+  },
+  {
+    "id": 89,
+    "fac": "emei",
+    "name": "Mộng Điệp",
+    "diff": [
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 0.8,
+        "oldFrames": 16,
+        "currentFrames": 16,
+        "ratio": 1.5
+      }
+    ]
+  },
+  {
+    "id": 385,
+    "fac": "emei",
+    "name": "Thôi Song Vọng Nguyệt",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.335,
+        "currentDuration": 0.3,
+        "oldFrames": 5,
+        "currentFrames": 5,
+        "ratio": 1.1166666666666667
+      }
+    ]
+  },
+  {
+    "id": 86,
+    "fac": "emei",
+    "name": "Lưu Thủy",
+    "diff": [
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 0.8,
+        "oldFrames": 16,
+        "currentFrames": 16,
+        "ratio": 1.5
+      }
+    ]
+  },
+  {
+    "id": 92,
+    "fac": "emei",
+    "name": "Phật Tâm Từ Hữu",
+    "diff": [
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 0.75,
+        "oldFrames": 15,
+        "currentFrames": 15,
+        "ratio": 1.6
+      }
+    ]
+  },
+  {
+    "id": 88,
+    "fac": "emei",
+    "name": "Bất Diệt Bất Tuyệt",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.335,
+        "currentDuration": 0.3,
+        "oldFrames": 5,
+        "currentFrames": 5,
+        "ratio": 1.1166666666666667
+      }
+    ]
+  },
+  {
+    "id": 91,
+    "fac": "emei",
+    "name": "Phật Quang Phổ Chiếu",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.335,
+        "currentDuration": 0.3,
+        "oldFrames": 5,
+        "currentFrames": 5,
+        "ratio": 1.1166666666666667
+      },
+      {
+        "phase": "primary",
+        "index": 1,
+        "kind": "boom",
+        "oldDuration": 0.6666666666666666,
+        "currentDuration": 0.8,
+        "oldFrames": 8,
+        "currentFrames": 8,
+        "ratio": 0.8333333333333333
+      }
+    ]
+  },
+  {
+    "id": 328,
+    "fac": "emei",
+    "name": "Tam Nga Tề Tuyết",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.335,
+        "currentDuration": 0.3,
+        "oldFrames": 5,
+        "currentFrames": 5,
+        "ratio": 1.1166666666666667
+      },
+      {
+        "phase": "secondary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.784,
+        "currentDuration": 0.63,
+        "oldFrames": 7,
+        "currentFrames": 7,
+        "ratio": 1.2444444444444445
+      },
+      {
+        "phase": "secondary",
+        "index": 1,
+        "kind": "boom",
+        "oldDuration": 0.784,
+        "currentDuration": 0.63,
+        "oldFrames": 7,
+        "currentFrames": 7,
+        "ratio": 1.2444444444444445
+      },
+      {
+        "phase": "secondary",
+        "index": 2,
+        "kind": "boom",
+        "oldDuration": 0.896,
+        "currentDuration": 0.8,
+        "oldFrames": 8,
+        "currentFrames": 8,
+        "ratio": 1.1199999999999999
+      }
+    ]
+  },
+  {
+    "id": 332,
+    "fac": "emei",
+    "name": "Phổ Độ Chúng Sinh",
+    "diff": [
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 1,
+        "oldFrames": 20,
+        "currentFrames": 20,
+        "ratio": 1.2
+      }
+    ]
+  },
+  {
+    "id": 380,
+    "fac": "emei",
+    "name": "Phong Sương Toái ảnh",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.335,
+        "currentDuration": 0.3,
+        "oldFrames": 5,
+        "currentFrames": 5,
+        "ratio": 1.1166666666666667
+      },
+      {
+        "phase": "primary",
+        "index": 1,
+        "kind": "boom",
+        "oldDuration": 0.6666666666666666,
+        "currentDuration": 2.24,
+        "oldFrames": 8,
+        "currentFrames": 40,
+        "ratio": 0.29761904761904756
+      },
+      {
+        "phase": "primary",
+        "index": 2,
+        "kind": "boom",
+        "oldDuration": 0.777,
+        "currentDuration": 0.63,
+        "oldFrames": 7,
+        "currentFrames": 7,
+        "ratio": 1.2333333333333334
+      },
+      {
+        "phase": "secondary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.392,
+        "currentDuration": 0.63,
+        "oldFrames": 7,
+        "currentFrames": 7,
+        "ratio": 0.6222222222222222
+      },
+      {
+        "phase": "secondary",
+        "index": 1,
+        "kind": "boom",
+        "oldDuration": 0.392,
+        "currentDuration": 0.63,
+        "oldFrames": 7,
+        "currentFrames": 7,
+        "ratio": 0.6222222222222222
+      },
+      {
+        "phase": "secondary",
+        "index": 2,
+        "kind": "boom",
+        "oldDuration": 0.224,
+        "currentDuration": 0.2,
+        "oldFrames": 4,
+        "currentFrames": 4,
+        "ratio": 1.1199999999999999
+      }
+    ]
+  },
+  {
+    "id": 99,
+    "fac": "cuiyan",
+    "name": "Phong Hoa Tuyết Nguyệt",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.335,
+        "currentDuration": 0.3,
+        "oldFrames": 5,
+        "currentFrames": 5,
+        "ratio": 1.1166666666666667
+      }
+    ]
+  },
+  {
+    "id": 102,
+    "fac": "cuiyan",
+    "name": "Phong Quyển Tàn Tuyết",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.335,
+        "currentDuration": 0.3,
+        "oldFrames": 5,
+        "currentFrames": 5,
+        "ratio": 1.1166666666666667
+      }
+    ]
+  },
+  {
+    "id": 269,
+    "fac": "cuiyan",
+    "name": "Băng Tâm Trái ảnh",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 1.2,
+        "currentDuration": 0.6,
+        "oldFrames": 20,
+        "currentFrames": 20,
+        "ratio": 2
+      }
+    ]
+  },
+  {
+    "id": 105,
+    "fac": "cuiyan",
+    "name": "Vũ Đả Lê Hoa",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.335,
+        "currentDuration": 0.3,
+        "oldFrames": 5,
+        "currentFrames": 5,
+        "ratio": 1.1166666666666667
+      }
+    ]
+  },
+  {
+    "id": 113,
+    "fac": "cuiyan",
+    "name": "Phù Vân Tán Tuyết",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.335,
+        "currentDuration": 0.3,
+        "oldFrames": 5,
+        "currentFrames": 5,
+        "ratio": 1.1166666666666667
+      },
+      {
+        "phase": "primary",
+        "index": 1,
+        "kind": "boom",
+        "oldDuration": 0.8333333333333334,
+        "currentDuration": 0.8,
+        "oldFrames": 8,
+        "currentFrames": 16,
+        "ratio": 1.0416666666666667
+      }
+    ]
+  },
+  {
+    "id": 100,
+    "fac": "cuiyan",
+    "name": "Hộ Thể Hàn Băng",
+    "diff": [
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 0.64,
+        "oldFrames": 16,
+        "currentFrames": 16,
+        "ratio": 1.875
+      }
+    ]
+  },
+  {
+    "id": 109,
+    "fac": "cuiyan",
+    "name": "Tuyết ảnh",
+    "diff": [
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 0.48,
+        "oldFrames": 16,
+        "currentFrames": 16,
+        "ratio": 2.5
+      }
+    ]
+  },
+  {
+    "id": 108,
+    "fac": "cuiyan",
+    "name": "Mục Dã Lưu Tinh",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.335,
+        "currentDuration": 0.3,
+        "oldFrames": 5,
+        "currentFrames": 5,
+        "ratio": 1.1166666666666667
+      }
+    ]
+  },
+  {
+    "id": 111,
+    "fac": "cuiyan",
+    "name": "Bích Hải Triều Sinh",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.335,
+        "currentDuration": 0.3,
+        "oldFrames": 5,
+        "currentFrames": 5,
+        "ratio": 1.1166666666666667
+      },
+      {
+        "phase": "primary",
+        "index": 2,
+        "kind": "boom",
+        "oldDuration": 0.336,
+        "currentDuration": 0.3,
+        "oldFrames": 6,
+        "currentFrames": 6,
+        "ratio": 1.12
+      }
+    ]
+  },
+  {
+    "id": 336,
+    "fac": "cuiyan",
+    "name": "Băng Tung Vô ảnh",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.335,
+        "currentDuration": 0.3,
+        "oldFrames": 5,
+        "currentFrames": 5,
+        "ratio": 1.1166666666666667
+      },
+      {
+        "phase": "secondary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 1.232,
+        "currentDuration": 1.1,
+        "oldFrames": 22,
+        "currentFrames": 22,
+        "ratio": 1.1199999999999999
+      }
+    ]
+  },
+  {
+    "id": 337,
+    "fac": "cuiyan",
+    "name": "Băng Tâm Tiên Tử",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.335,
+        "currentDuration": 0.3,
+        "oldFrames": 5,
+        "currentFrames": 5,
+        "ratio": 1.1166666666666667
+      },
+      {
+        "phase": "primary",
+        "index": 1,
+        "kind": "boom",
+        "oldDuration": 2.24,
+        "currentDuration": 2,
+        "oldFrames": 40,
+        "currentFrames": 40,
+        "ratio": 1.12
+      },
+      {
+        "phase": "secondary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 2.24,
+        "currentDuration": 2,
+        "oldFrames": 40,
+        "currentFrames": 40,
+        "ratio": 1.12
+      },
+      {
+        "phase": "secondary",
+        "index": 1,
+        "kind": "boom",
+        "oldDuration": 2.24,
+        "currentDuration": 2,
+        "oldFrames": 40,
+        "currentFrames": 40,
+        "ratio": 1.12
+      }
+    ]
+  },
+  {
+    "id": 277,
+    "fac": "gaibang",
+    "name": "Hoạt Bất Lưu Thủ",
+    "diff": [
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 0.75,
+        "oldFrames": 15,
+        "currentFrames": 15,
+        "ratio": 1.6
+      }
+    ]
+  },
+  {
+    "id": 130,
+    "fac": "gaibang",
+    "name": "Túy Điệp Cuồng Vũ",
+    "diff": [
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 0.96,
+        "oldFrames": 16,
+        "currentFrames": 16,
+        "ratio": 1.25
+      }
+    ]
+  },
+  {
+    "id": 359,
+    "fac": "gaibang",
+    "name": "Thiên Hạ Vô Cẩu",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 2,
+        "kind": "boom",
+        "oldDuration": 0.666,
+        "currentDuration": 0.6,
+        "oldFrames": 6,
+        "currentFrames": 6,
+        "ratio": 1.11
+      },
+      {
+        "phase": "primary",
+        "index": 4,
+        "kind": "boom",
+        "oldDuration": 0.666,
+        "currentDuration": 0.6,
+        "oldFrames": 6,
+        "currentFrames": 6,
+        "ratio": 1.11
+      },
+      {
+        "phase": "primary",
+        "index": 6,
+        "kind": "boom",
+        "oldDuration": 0.666,
+        "currentDuration": 0.6,
+        "oldFrames": 6,
+        "currentFrames": 6,
+        "ratio": 1.11
+      }
+    ]
+  },
+  {
+    "id": 136,
+    "fac": "tianren",
+    "name": "Hỏa Liên Phần Hoa",
+    "diff": [
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 0.15,
+        "oldFrames": 5,
+        "currentFrames": 5,
+        "ratio": 8
+      }
+    ]
+  },
+  {
+    "id": 137,
+    "fac": "tianren",
+    "name": "Ảo ảnh Phi Hồ",
+    "diff": [
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 0.6,
+        "oldFrames": 15,
+        "currentFrames": 15,
+        "ratio": 2
+      }
+    ]
+  },
+  {
+    "id": 140,
+    "fac": "tianren",
+    "name": "Phi Hồng Vô Tích",
+    "diff": [
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 0.6,
+        "oldFrames": 15,
+        "currentFrames": 15,
+        "ratio": 2
+      }
+    ]
+  },
+  {
+    "id": 364,
+    "fac": "tianren",
+    "name": "Bi Tô Thanh Phong",
+    "diff": [
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 0.75,
+        "oldFrames": 15,
+        "currentFrames": 15,
+        "ratio": 1.6
+      }
+    ]
+  },
+  {
+    "id": 143,
+    "fac": "tianren",
+    "name": "Lịch Ma Đoạt Hồn",
+    "diff": [
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 0.6,
+        "oldFrames": 15,
+        "currentFrames": 15,
+        "ratio": 2
+      }
+    ]
+  },
+  {
+    "id": 142,
+    "fac": "tianren",
+    "name": "Thâu Thiên Hoán Nhật",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.555,
+        "currentDuration": 0.15,
+        "oldFrames": 5,
+        "currentFrames": 5,
+        "ratio": 3.7000000000000006
+      }
+    ]
+  },
+  {
+    "id": 148,
+    "fac": "tianren",
+    "name": "Ma Diệm Thất Sát",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 1,
+        "kind": "boom",
+        "oldDuration": 0.336,
+        "currentDuration": 0.6,
+        "oldFrames": 6,
+        "currentFrames": 6,
+        "ratio": 0.56
+      }
+    ]
+  },
+  {
+    "id": 150,
+    "fac": "tianren",
+    "name": "Thiên Ma Giải Thể",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.3,
+        "currentDuration": 0.25,
+        "oldFrames": 5,
+        "currentFrames": 5,
+        "ratio": 1.2
+      },
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 0.75,
+        "oldFrames": 15,
+        "currentFrames": 15,
+        "ratio": 1.6
+      }
+    ]
+  },
+  {
+    "id": 362,
+    "fac": "tianren",
+    "name": "Thiên Ngoại Lưu Tinh",
+    "diff": [
+      {
+        "phase": "secondary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 1.96,
+        "currentDuration": 1.47,
+        "oldFrames": 35,
+        "currentFrames": 35,
+        "ratio": 1.3333333333333333
+      },
+      {
+        "phase": "secondary",
+        "index": 1,
+        "kind": "boom",
+        "oldDuration": 1.96,
+        "currentDuration": 1.47,
+        "oldFrames": 35,
+        "currentFrames": 35,
+        "ratio": 1.3333333333333333
+      }
+    ]
+  },
+  {
+    "id": 391,
+    "fac": "tianren",
+    "name": "Nhiếp Hồn Loạn Tâm",
+    "diff": [
+      {
+        "phase": "state",
+        "oldDuration": 1.206,
+        "currentDuration": 1.8,
+        "oldFrames": 18,
+        "currentFrames": 18,
+        "ratio": 0.67
+      }
+    ]
+  },
+  {
+    "id": 153,
+    "fac": "wudang",
+    "name": "Nộ Lôi Chỉ",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.28,
+        "currentDuration": 0.5,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 0.56
+      }
+    ]
+  },
+  {
+    "id": 155,
+    "fac": "wudang",
+    "name": "Thương Hải Minh Nguyệt",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.28,
+        "currentDuration": 0.5,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 0.56
+      }
+    ]
+  },
+  {
+    "id": 158,
+    "fac": "wudang",
+    "name": "Kiếm Phi Kinh Thiên",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.28,
+        "currentDuration": 0.5,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 0.56
+      },
+      {
+        "phase": "primary",
+        "index": 1,
+        "kind": "boom",
+        "oldDuration": 0.8888888888888888,
+        "currentDuration": 0.85,
+        "oldFrames": 6,
+        "currentFrames": 17,
+        "ratio": 1.0457516339869282
+      }
+    ]
+  },
+  {
+    "id": 164,
+    "fac": "wudang",
+    "name": "Bác Cấp Nhi Phục",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.28,
+        "currentDuration": 0.5,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 0.56
+      },
+      {
+        "phase": "primary",
+        "index": 1,
+        "kind": "boom",
+        "oldDuration": 0.6666666666666666,
+        "currentDuration": 0.672,
+        "oldFrames": 6,
+        "currentFrames": 12,
+        "ratio": 0.992063492063492
+      }
+    ]
+  },
+  {
+    "id": 157,
+    "fac": "wudang",
+    "name": "Tọa Vọng Vô Ngã",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.6,
+        "currentDuration": 0.5,
+        "oldFrames": 10,
+        "currentFrames": 10,
+        "ratio": 1.2
+      },
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 1.08,
+        "oldFrames": 24,
+        "currentFrames": 36,
+        "ratio": 1.1111111111111112
+      }
+    ]
+  },
+  {
+    "id": 165,
+    "fac": "wudang",
+    "name": "Vô Ngã Vô Kiếm",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.28,
+        "currentDuration": 0.5,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 0.56
+      }
+    ]
+  },
+  {
+    "id": 267,
+    "fac": "wudang",
+    "name": "Tam Hoàn Thao Nguyệt",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.28,
+        "currentDuration": 0.5,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 0.56
+      }
+    ]
+  },
+  {
+    "id": 365,
+    "fac": "wudang",
+    "name": "Thiên Địa Vô Cực",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.28,
+        "currentDuration": 0.5,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 0.56
+      },
+      {
+        "phase": "primary",
+        "index": 1,
+        "kind": "boom",
+        "oldDuration": 1.1111111111111112,
+        "currentDuration": 1,
+        "oldFrames": 7,
+        "currentFrames": 20,
+        "ratio": 1.1111111111111112
+      }
+    ]
+  },
+  {
+    "id": 368,
+    "fac": "wudang",
+    "name": "Nhân Kiếm Hợp Nhất",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.28,
+        "currentDuration": 0.5,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 0.56
+      },
+      {
+        "phase": "secondary",
+        "index": 2,
+        "kind": "boom",
+        "oldDuration": 0.616,
+        "currentDuration": 0.55,
+        "oldFrames": 11,
+        "currentFrames": 11,
+        "ratio": 1.1199999999999999
+      }
+    ]
+  },
+  {
+    "id": 169,
+    "fac": "kunlun",
+    "name": "Hô Phong Pháp",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.28,
+        "currentDuration": 0.56,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 0.5
+      }
+    ]
+  },
+  {
+    "id": 171,
+    "fac": "kunlun",
+    "name": "Thanh Phong phù",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.6,
+        "currentDuration": 0.5,
+        "oldFrames": 10,
+        "currentFrames": 10,
+        "ratio": 1.2
+      },
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 0.6,
+        "oldFrames": 15,
+        "currentFrames": 15,
+        "ratio": 2
+      }
+    ]
+  },
+  {
+    "id": 179,
+    "fac": "kunlun",
+    "name": "Cuồng Lôi Chấn Địa",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.28,
+        "currentDuration": 0.56,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 0.5
+      },
+      {
+        "phase": "primary",
+        "index": 1,
+        "kind": "boom",
+        "oldDuration": 0.2222222222222222,
+        "currentDuration": 0.4,
+        "oldFrames": 5,
+        "currentFrames": 5,
+        "ratio": 0.5555555555555555
+      }
+    ]
+  },
+  {
+    "id": 392,
+    "fac": "kunlun",
+    "name": "Thúc Phược Chú",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.28,
+        "currentDuration": 0.56,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 0.5
+      },
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 1.995,
+        "oldFrames": 15,
+        "currentFrames": 15,
+        "ratio": 0.6015037593984962
+      }
+    ]
+  },
+  {
+    "id": 174,
+    "fac": "kunlun",
+    "name": "Ki Bán phù",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.28,
+        "currentDuration": 0.56,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 0.5
+      },
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 1.995,
+        "oldFrames": 15,
+        "currentFrames": 15,
+        "ratio": 0.6015037593984962
+      }
+    ]
+  },
+  {
+    "id": 172,
+    "fac": "kunlun",
+    "name": "Thiên Tế Tấn Lôi",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.28,
+        "currentDuration": 0.56,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 0.5
+      }
+    ]
+  },
+  {
+    "id": 173,
+    "fac": "kunlun",
+    "name": "Thiên Thanh Địa Trọc",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.6,
+        "currentDuration": 0.5,
+        "oldFrames": 10,
+        "currentFrames": 10,
+        "ratio": 1.2
+      },
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 0.6,
+        "oldFrames": 20,
+        "currentFrames": 20,
+        "ratio": 2
+      }
+    ]
+  },
+  {
+    "id": 178,
+    "fac": "kunlun",
+    "name": "Nhất Khí Tam Thanh",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.6,
+        "currentDuration": 0.5,
+        "oldFrames": 10,
+        "currentFrames": 10,
+        "ratio": 1.2
+      },
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 0.8,
+        "oldFrames": 24,
+        "currentFrames": 40,
+        "ratio": 1.5
+      }
+    ]
+  },
+  {
+    "id": 393,
+    "fac": "kunlun",
+    "name": "Bắc Minh Đáo Hải",
+    "diff": [
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 1.995,
+        "oldFrames": 15,
+        "currentFrames": 15,
+        "ratio": 0.6015037593984962
+      }
+    ]
+  },
+  {
+    "id": 175,
+    "fac": "kunlun",
+    "name": "Khi Hàn Ngạo Tuyết",
+    "diff": [
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 0.75,
+        "oldFrames": 15,
+        "currentFrames": 15,
+        "ratio": 1.6
+      }
+    ]
+  },
+  {
+    "id": 90,
+    "fac": "kunlun",
+    "name": "Mê Tung ảo ảnh",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.28,
+        "currentDuration": 0.56,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 0.5
+      },
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 1.995,
+        "oldFrames": 15,
+        "currentFrames": 15,
+        "ratio": 0.6015037593984962
+      }
+    ]
+  },
+  {
+    "id": 176,
+    "fac": "kunlun",
+    "name": "Cuồng Phong Sậu Điện",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.28,
+        "currentDuration": 0.56,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 0.5
+      }
+    ]
+  },
+  {
+    "id": 182,
+    "fac": "kunlun",
+    "name": "Ngũ Lôi Chánh Pháp",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.28,
+        "currentDuration": 0.56,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 0.5
+      },
+      {
+        "phase": "primary",
+        "index": 1,
+        "kind": "boom",
+        "oldDuration": 0.2222222222222222,
+        "currentDuration": 0.4,
+        "oldFrames": 5,
+        "currentFrames": 5,
+        "ratio": 0.5555555555555555
+      },
+      {
+        "phase": "primary",
+        "index": 2,
+        "kind": "boom",
+        "oldDuration": 0.2222222222222222,
+        "currentDuration": 0.4,
+        "oldFrames": 5,
+        "currentFrames": 5,
+        "ratio": 0.5555555555555555
+      },
+      {
+        "phase": "primary",
+        "index": 3,
+        "kind": "boom",
+        "oldDuration": 0.2222222222222222,
+        "currentDuration": 0.4,
+        "oldFrames": 5,
+        "currentFrames": 5,
+        "ratio": 0.5555555555555555
+      },
+      {
+        "phase": "primary",
+        "index": 4,
+        "kind": "boom",
+        "oldDuration": 0.2222222222222222,
+        "currentDuration": 0.4,
+        "oldFrames": 5,
+        "currentFrames": 5,
+        "ratio": 0.5555555555555555
+      },
+      {
+        "phase": "primary",
+        "index": 5,
+        "kind": "boom",
+        "oldDuration": 0.2222222222222222,
+        "currentDuration": 0.4,
+        "oldFrames": 5,
+        "currentFrames": 5,
+        "ratio": 0.5555555555555555
+      },
+      {
+        "phase": "primary",
+        "index": 6,
+        "kind": "boom",
+        "oldDuration": 0.2222222222222222,
+        "currentDuration": 0.4,
+        "oldFrames": 5,
+        "currentFrames": 5,
+        "ratio": 0.5555555555555555
+      },
+      {
+        "phase": "primary",
+        "index": 7,
+        "kind": "boom",
+        "oldDuration": 0.2222222222222222,
+        "currentDuration": 0.4,
+        "oldFrames": 5,
+        "currentFrames": 5,
+        "ratio": 0.5555555555555555
+      },
+      {
+        "phase": "primary",
+        "index": 8,
+        "kind": "boom",
+        "oldDuration": 0.2222222222222222,
+        "currentDuration": 0.4,
+        "oldFrames": 5,
+        "currentFrames": 5,
+        "ratio": 0.5555555555555555
+      },
+      {
+        "phase": "primary",
+        "index": 9,
+        "kind": "boom",
+        "oldDuration": 0.2222222222222222,
+        "currentDuration": 0.4,
+        "oldFrames": 5,
+        "currentFrames": 5,
+        "ratio": 0.5555555555555555
+      },
+      {
+        "phase": "primary",
+        "index": 10,
+        "kind": "boom",
+        "oldDuration": 0.2222222222222222,
+        "currentDuration": 0.4,
+        "oldFrames": 5,
+        "currentFrames": 5,
+        "ratio": 0.5555555555555555
+      },
+      {
+        "phase": "primary",
+        "index": 11,
+        "kind": "boom",
+        "oldDuration": 0.2222222222222222,
+        "currentDuration": 0.4,
+        "oldFrames": 5,
+        "currentFrames": 5,
+        "ratio": 0.5555555555555555
+      },
+      {
+        "phase": "primary",
+        "index": 12,
+        "kind": "boom",
+        "oldDuration": 0.2222222222222222,
+        "currentDuration": 0.4,
+        "oldFrames": 5,
+        "currentFrames": 5,
+        "ratio": 0.5555555555555555
+      },
+      {
+        "phase": "primary",
+        "index": 13,
+        "kind": "boom",
+        "oldDuration": 0.2222222222222222,
+        "currentDuration": 0.4,
+        "oldFrames": 5,
+        "currentFrames": 5,
+        "ratio": 0.5555555555555555
+      },
+      {
+        "phase": "primary",
+        "index": 14,
+        "kind": "boom",
+        "oldDuration": 0.2222222222222222,
+        "currentDuration": 0.4,
+        "oldFrames": 5,
+        "currentFrames": 5,
+        "ratio": 0.5555555555555555
+      },
+      {
+        "phase": "primary",
+        "index": 15,
+        "kind": "boom",
+        "oldDuration": 0.2222222222222222,
+        "currentDuration": 0.4,
+        "oldFrames": 5,
+        "currentFrames": 5,
+        "ratio": 0.5555555555555555
+      },
+      {
+        "phase": "primary",
+        "index": 16,
+        "kind": "boom",
+        "oldDuration": 0.2222222222222222,
+        "currentDuration": 0.4,
+        "oldFrames": 5,
+        "currentFrames": 5,
+        "ratio": 0.5555555555555555
+      }
+    ]
+  },
+  {
+    "id": 630,
+    "fac": "kunlun",
+    "name": "Huyền Thiên Vô Cực",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.6,
+        "currentDuration": 0.5,
+        "oldFrames": 10,
+        "currentFrames": 10,
+        "ratio": 1.2
+      }
+    ]
+  },
+  {
+    "id": 372,
+    "fac": "kunlun",
+    "name": "Ngạo Tuyết Tiêu Phong",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.28,
+        "currentDuration": 0.56,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 0.5
+      }
+    ]
+  },
+  {
+    "id": 375,
+    "fac": "kunlun",
+    "name": "Lôi động Cửu Thiên",
+    "diff": [
+      {
+        "phase": "primary",
+        "index": 0,
+        "kind": "boom",
+        "oldDuration": 0.28,
+        "currentDuration": 0.56,
+        "oldFrames": 5,
+        "currentFrames": 10,
+        "ratio": 0.5
+      }
+    ]
+  },
+  {
+    "id": 394,
+    "fac": "kunlun",
+    "name": "Túy Tiên Tá Cốt",
+    "diff": [
+      {
+        "phase": "state",
+        "oldDuration": 1.2,
+        "currentDuration": 0.32,
+        "oldFrames": 8,
+        "currentFrames": 8,
+        "ratio": 3.75
+      }
+    ]
+  }
+]
