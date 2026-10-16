@@ -7,15 +7,18 @@
   const spec=sprite&&bounds[sprite.f];
   if(!enabled||!spec||sprite.w!==spec.w||sprite.h!==spec.h||sprite.n!==spec.n||R.filter!=='none'||R.shadowBlur||R.shadowOffsetX||R.shadowOffsetY)return original.apply(this,arguments);
   const frame=loop?Math.floor(time*1000/sprite.ms)%sprite.n:Math.min(sprite.n-1,Math.floor(time*1000/sprite.ms));
-  const trim=spec.frames[frame];if(!trim)return original.apply(this,arguments);
+  const direction=sprite.d>1?Math.round(dir*sprite.d/16)%sprite.d:0,frameIndex=direction*sprite.n+frame;
+  const trim=spec.frames[frameIndex];if(!trim)return original.apply(this,arguments);
   const image=z(sprite.f);if(!nf(image))return false;
   const [left,top,width,height]=trim;stats.draws++;stats.fullPixels+=sprite.w*sprite.h;stats.trimmedPixels+=width*height;
   if(!width||!height)return true;
-  const density=sprite.renderScale||1,sx=frame%spec.cols*sprite.w+left,sy=Math.floor(frame/spec.cols)*sprite.h+top;
+  const density=sprite.renderScale||1,sx=frame%spec.cols*sprite.w+left,sy=(Math.floor(frame/spec.cols)+direction)*sprite.h+top;
   const m=R.getTransform(),xScale=scale*scaleX*density,yScale=scale*scaleY*density;
   if(m.b||m.c||m.a<=0||m.d<=0||xScale<=0||yScale<=0){stats.fallbacks++;return original.apply(this,arguments)}
+  // Atlas-edge frames retain native sampling instead of an intermediate raster.
+  if(spec.directFrames?.includes(frameIndex)){stats.fallbacks++;const dx=(Math.round((x-sprite.ax*xScale)*m.a+m.e)-m.e)/m.a+sprite.ax*xScale,dy=(Math.round((y-sprite.ay*yScale)*m.d+m.f)-m.f)/m.d+sprite.ay*yScale;return original.call(this,sprite,dir,time,dx,dy,loop,scale,scaleX,scaleY)}
   let imageId=imageIds.get(image);if(!imageId){imageId=++serial;imageIds.set(image,imageId)}
-  const pxScale=xScale*m.a,pyScale=yScale*m.d,key=[imageId,frame,pxScale,pyScale,R.imageSmoothingEnabled,R.imageSmoothingQuality].join('|');
+  const pxScale=xScale*m.a,pyScale=yScale*m.d,key=[imageId,frameIndex,pxScale,pyScale,R.imageSmoothingEnabled,R.imageSmoothingQuality].join('|');
   let entry=cache.get(key);
   if(entry){cache.delete(key);cache.set(key,entry);stats.hits++}
   else{
@@ -23,7 +26,7 @@
    const cw=Math.ceil(width*pxScale+qx)+pad*2,ch=Math.ceil(height*pyScale+qy)+pad*2,size=cw*ch*4;if(!(cw>0&&ch>0&&size<=budget)){stats.fallbacks++;return original.apply(this,arguments)}
    const canvas=document.createElement('canvas');canvas.width=cw;canvas.height=ch;
    const raster=canvas.getContext('2d',{willReadFrequently:true});raster.imageSmoothingEnabled=R.imageSmoothingEnabled;raster.imageSmoothingQuality=R.imageSmoothingQuality;
-   raster.setTransform(m.a,0,0,m.d,0,0);raster.drawImage(image,frame%spec.cols*sprite.w,Math.floor(frame/spec.cols)*sprite.h,sprite.w,sprite.h,(pad-Math.floor(left*pxScale))/m.a,(pad-Math.floor(top*pyScale))/m.d,sprite.w*scale*scaleX*density,sprite.h*scale*scaleY*density);
+   raster.setTransform(m.a,0,0,m.d,0,0);raster.drawImage(image,frame%spec.cols*sprite.w,(Math.floor(frame/spec.cols)+direction)*sprite.h,sprite.w,sprite.h,(pad-Math.floor(left*pxScale))/m.a,(pad-Math.floor(top*pyScale))/m.d,sprite.w*scale*scaleX*density,sprite.h*scale*scaleY*density);
    while(cache.size&&(bytes+size>budget||cache.size>=512)){const first=cache.keys().next().value,old=cache.get(first);cache.delete(first);bytes-=old.bytes;old.canvas.width=old.canvas.height=0;stats.evictions++}
    entry={canvas,bytes:size,pad};cache.set(key,entry);bytes+=size;stats.misses++;
   }
@@ -34,5 +37,5 @@
   R.save();try{R.setTransform(1,0,0,1,0,0);R.drawImage(entry.canvas,px,py)}finally{R.restore()}
   return true;
  };
- window.VLI_TRAP_RENDER_BUDGET={version:'237',setEnabled:value=>enabled=!!value,status:()=>({enabled,...stats,sampledAreaReduction:stats.fullPixels?1-stats.trimmedPixels/stats.fullPixels:0,cacheBytes:bytes,cacheBudget:budget,cacheEntries:cache.size,physicalPixelSnap:true})};
+ window.VLI_TRAP_RENDER_BUDGET={version:'238',register:specs=>Object.assign(bounds,specs),setEnabled:value=>enabled=!!value,status:()=>({enabled,...stats,sampledAreaReduction:stats.fullPixels?1-stats.trimmedPixels/stats.fullPixels:0,cacheBytes:bytes,cacheBudget:budget,cacheEntries:cache.size,physicalPixelSnap:true})};
 })();

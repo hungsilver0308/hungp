@@ -1,0 +1,255 @@
+[
+  {
+    "hash": "2C9ACF8E",
+    "sourceSha256": "a899291a14d45fa799ff1e2198a82e56f86983982a119eeb8d0800249b84e341",
+    "sprite": {
+      "f": "fx/tangmen-skills-v238/35-fly.webp",
+      "n": 10,
+      "d": 1,
+      "w": 13,
+      "h": 15,
+      "ax": 6,
+      "ay": 44,
+      "cols": 10,
+      "ms": 50,
+      "renderScale": 0.6
+    },
+    "sourceInterval": 50,
+    "pixelIdentical": true,
+    "frames": 10,
+    "sourceCanvas": {
+      "w": 100,
+      "h": 100
+    }
+  },
+  {
+    "hash": "19684DB0",
+    "sourceSha256": "382f30c5e824411bca72528c586fb2e3069e27ee2d96c43932c5489956badf6b",
+    "sprite": {
+      "f": "fx/tangmen-skills-v238/35-hit.webp",
+      "n": 6,
+      "d": 1,
+      "w": 103,
+      "h": 111,
+      "ax": 51,
+      "ay": 69,
+      "cols": 6,
+      "ms": 100,
+      "renderScale": 0.6
+    },
+    "sourceInterval": 100,
+    "pixelIdentical": true,
+    "frames": 6,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 320
+    }
+  },
+  {
+    "hash": "4543A8C4",
+    "sourceSha256": "fcd5d1bc55aba139419f5b3de9cb4d5fdba787f4103bb2a406182f750bf585cb",
+    "sprite": {
+      "f": "fx/tangmen-skills-v238/96-116-fly.webp",
+      "n": 16,
+      "d": 1,
+      "w": 88,
+      "h": 71,
+      "ax": 41,
+      "ay": 69,
+      "cols": 8,
+      "ms": 50,
+      "renderScale": 0.6
+    },
+    "sourceInterval": 50,
+    "pixelIdentical": true,
+    "frames": 16,
+    "sourceCanvas": {
+      "w": 140,
+      "h": 140
+    }
+  },
+  {
+    "hash": "77EC007E",
+    "sourceSha256": "2efa6a80be37e8f1317d8de52016304336d4eae3e9f3d01aabd6d9c26e1ea7d7",
+    "sprite": {
+      "f": "fx/tangmen-skills-v238/37-fly.webp",
+      "n": 10,
+      "d": 16,
+      "w": 123,
+      "h": 107,
+      "ax": 60,
+      "ay": 88,
+      "cols": 10,
+      "ms": 40,
+      "renderScale": 0.6
+    },
+    "sourceInterval": 40,
+    "pixelIdentical": true,
+    "frames": 160,
+    "sourceCanvas": {
+      "w": 270,
+      "h": 270
+    }
+  },
+  {
+    "hash": "D70A1DC1",
+    "sourceSha256": "d277bdb13c0746b50078348ae4999503473e6d03c0ff4dac56cacbf17b351c12",
+    "sprite": {
+      "f": "fx/tangmen-skills-v238/38-fly.webp",
+      "n": 34,
+      "d": 1,
+      "w": 288,
+      "h": 450,
+      "ax": 132,
+      "ay": 391,
+      "cols": 8,
+      "ms": 30,
+      "renderScale": 0.6
+    },
+    "sourceInterval": 30,
+    "pixelIdentical": true,
+    "frames": 34,
+    "sourceCanvas": {
+      "w": 450,
+      "h": 450
+    }
+  },
+  {
+    "hash": "0CE6B749",
+    "sourceSha256": "66520bdd14cb29e0bb507113d047aa4361b946f70faba2b8700cf27819d9a1b4",
+    "sprite": {
+      "f": "fx/tangmen-skills-v238/106-hit.webp",
+      "n": 4,
+      "d": 1,
+      "w": 63,
+      "h": 59,
+      "ax": 29,
+      "ay": 65,
+      "cols": 4,
+      "ms": 20,
+      "renderScale": 0.6
+    },
+    "sourceInterval": 20,
+    "pixelIdentical": true,
+    "frames": 4,
+    "sourceCanvas": {
+      "w": 140,
+      "h": 140
+    }
+  },
+  {
+    "hash": "25149170",
+    "sourceSha256": "c2727ee1d362b276f00f77f754f557ee4f31f2023e05de5e81d2a54700ab4740",
+    "sprite": {
+      "f": "fx/tangmen-skills-v238/151-fly-hit.webp",
+      "n": 15,
+      "d": 1,
+      "w": 36,
+      "h": 24,
+      "ax": 17,
+      "ay": 49,
+      "cols": 8,
+      "ms": 50,
+      "renderScale": 0.6
+    },
+    "sourceInterval": 50,
+    "pixelIdentical": true,
+    "frames": 15,
+    "sourceCanvas": {
+      "w": 120,
+      "h": 120
+    }
+  },
+  {
+    "hash": "7F1D7CEF",
+    "sourceSha256": "9b14dd33a426965fd455d61d0ae0a0439a6148eaba1e126ddaa1c3f5ecc5b910",
+    "sprite": {
+      "f": "fx/tangmen-skills-v238/149-fly.webp",
+      "n": 18,
+      "d": 1,
+      "w": 47,
+      "h": 24,
+      "ax": 24,
+      "ay": 11,
+      "cols": 6,
+      "ms": 50,
+      "renderScale": 0.6
+    },
+    "sourceInterval": 50,
+    "pixelIdentical": true,
+    "frames": 18,
+    "sourceCanvas": {
+      "w": 300,
+      "h": 300
+    }
+  },
+  {
+    "hash": "D223FABB",
+    "sourceSha256": "995c1845df29d121bf0b6df831e409e3495eb79f81688d325a6d8ae44f3af09f",
+    "sprite": {
+      "f": "fx/tangmen-skills-v238/150-fly.webp",
+      "n": 16,
+      "d": 1,
+      "w": 364,
+      "h": 340,
+      "ax": 195,
+      "ay": 288,
+      "cols": 8,
+      "ms": 50,
+      "renderScale": 0.6
+    },
+    "sourceInterval": 50,
+    "pixelIdentical": true,
+    "frames": 16,
+    "sourceCanvas": {
+      "w": 400,
+      "h": 400
+    }
+  },
+  {
+    "hash": "1689A84E",
+    "sourceSha256": "0cf7c1ea3efc631c25a4ae53a75d85dfec67e0905d85268b1cc60db9f279c58c",
+    "sprite": {
+      "f": "fx/tangmen-skills-v238/152-fly-hit.webp",
+      "n": 8,
+      "d": 1,
+      "w": 21,
+      "h": 18,
+      "ax": 11,
+      "ay": 47,
+      "cols": 8,
+      "ms": 50,
+      "renderScale": 0.6
+    },
+    "sourceInterval": 50,
+    "pixelIdentical": true,
+    "frames": 8,
+    "sourceCanvas": {
+      "w": 200,
+      "h": 200
+    }
+  },
+  {
+    "hash": "B64B4368",
+    "sourceSha256": "92cfe8ec7f1624bd2fc1ea181f1e18b838dd828017331b34da7baac78c8be3ad",
+    "sprite": {
+      "f": "fx/tangmen-skills-v238/67-fly.webp",
+      "n": 8,
+      "d": 16,
+      "w": 53,
+      "h": 35,
+      "ax": 27,
+      "ay": 55,
+      "cols": 8,
+      "ms": 50,
+      "renderScale": 0.6
+    },
+    "sourceInterval": 50,
+    "pixelIdentical": true,
+    "frames": 128,
+    "sourceCanvas": {
+      "w": 180,
+      "h": 180
+    }
+  }
+]

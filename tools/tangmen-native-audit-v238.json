@@ -1,0 +1,224 @@
+[
+  {
+    "id": 43,
+    "name": "Đường Môn ám khí",
+    "attack": false,
+    "old": null,
+    "current": null
+  },
+  {
+    "id": 45,
+    "name": "Phích Lịch đơn",
+    "attack": true,
+    "old": {
+      "n": 5,
+      "ms": 111
+    },
+    "current": {
+      "n": 10,
+      "ms": 50
+    }
+  },
+  {
+    "id": 347,
+    "name": "Địa Diệm Hỏa",
+    "attack": true,
+    "old": {
+      "n": 30,
+      "ms": 50
+    },
+    "current": {
+      "n": 30,
+      "ms": 50
+    }
+  },
+  {
+    "id": 303,
+    "name": "Độc Thích Cốt",
+    "attack": true,
+    "old": {
+      "n": 30,
+      "ms": 50
+    },
+    "current": {
+      "n": 30,
+      "ms": 50
+    }
+  },
+  {
+    "id": 47,
+    "name": "Đoạt Hồn Tiêu",
+    "attack": true,
+    "old": {
+      "n": 8,
+      "ms": 111
+    },
+    "current": {
+      "n": 16,
+      "ms": 50
+    }
+  },
+  {
+    "id": 50,
+    "name": "Truy Tâm Tiễn",
+    "attack": true,
+    "old": {
+      "n": 5,
+      "ms": 111
+    },
+    "current": {
+      "n": 10,
+      "ms": 40
+    }
+  },
+  {
+    "id": 54,
+    "name": "Mạn Thiên Hoa Vũ",
+    "attack": true,
+    "old": {
+      "n": 7,
+      "ms": 833
+    },
+    "current": {
+      "n": 34,
+      "ms": 30
+    }
+  },
+  {
+    "id": 343,
+    "name": "Xuyên Tâm Thích",
+    "attack": true,
+    "old": {
+      "n": 30,
+      "ms": 50
+    },
+    "current": {
+      "n": 30,
+      "ms": 50
+    }
+  },
+  {
+    "id": 345,
+    "name": "Hàn Băng Thích",
+    "attack": true,
+    "old": {
+      "n": 30,
+      "ms": 50
+    },
+    "current": {
+      "n": 30,
+      "ms": 50
+    }
+  },
+  {
+    "id": 349,
+    "name": "Lôi Kích Thuật",
+    "attack": true,
+    "old": {
+      "n": 30,
+      "ms": 50
+    },
+    "current": {
+      "n": 30,
+      "ms": 50
+    }
+  },
+  {
+    "id": 48,
+    "name": "Tâm Nhãn",
+    "attack": false,
+    "old": null,
+    "current": null
+  },
+  {
+    "id": 58,
+    "name": "Thiên La Địa Võng",
+    "attack": true,
+    "old": {
+      "n": 8,
+      "ms": 56
+    },
+    "current": {
+      "n": 8,
+      "ms": 50
+    }
+  },
+  {
+    "id": 249,
+    "name": "Tiểu Lý Phi Đao",
+    "attack": true,
+    "old": {
+      "n": 4,
+      "ms": 56
+    },
+    "current": {
+      "n": 4,
+      "ms": 20
+    }
+  },
+  {
+    "id": 341,
+    "name": "Tán Hoa Tiêu",
+    "attack": true,
+    "old": {
+      "n": 8,
+      "ms": 111
+    },
+    "current": {
+      "n": 15,
+      "ms": 50
+    }
+  },
+  {
+    "id": 302,
+    "name": "Bạo Vũ Lê Hoa",
+    "attack": true,
+    "old": {
+      "n": 8,
+      "ms": 111
+    },
+    "current": {
+      "n": 16,
+      "ms": 50
+    }
+  },
+  {
+    "id": 339,
+    "name": "Nhiếp Hồn Nguyệt ảnh",
+    "attack": true,
+    "old": {
+      "n": 6,
+      "ms": 167
+    },
+    "current": {
+      "n": 18,
+      "ms": 50
+    }
+  },
+  {
+    "id": 342,
+    "name": "Cửu Cung Phi Tinh",
+    "attack": true,
+    "old": {
+      "n": 8,
+      "ms": 56
+    },
+    "current": {
+      "n": 8,
+      "ms": 50
+    }
+  },
+  {
+    "id": 351,
+    "name": "Loạn Hoàn Kích",
+    "attack": true,
+    "old": {
+      "n": 30,
+      "ms": 50
+    },
+    "current": {
+      "n": 30,
+      "ms": 50
+    }
+  }
+]
