@@ -1,0 +1,532 @@
+{
+  "factions": 10,
+  "attackSkills": 87,
+  "failures": [],
+  "fullDamageEveryHit": true,
+  "baselineHitCountsPreserved": true,
+  "visualCollisionDisabled": true,
+  "rows": [
+    {
+      "id": 10,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 14,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 20,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 11,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 19,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 271,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 318,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 319,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 321,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 29,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 30,
+      "strikes": 2,
+      "hits": 2,
+      "damagePerHit": 420
+    },
+    {
+      "id": 34,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 31,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 35,
+      "strikes": 3,
+      "hits": 3,
+      "damagePerHit": 420
+    },
+    {
+      "id": 37,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 40,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 32,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 41,
+      "strikes": 4,
+      "hits": 4,
+      "damagePerHit": 420
+    },
+    {
+      "id": 324,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 322,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 323,
+      "strikes": 5,
+      "hits": 5,
+      "damagePerHit": 420
+    },
+    {
+      "id": 325,
+      "strikes": 3,
+      "hits": 3,
+      "damagePerHit": 420
+    },
+    {
+      "id": 45,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 347,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 303,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 47,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 50,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 54,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 343,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 345,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 349,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 58,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 249,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 302,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 339,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 351,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 63,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 65,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 68,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 384,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 71,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 74,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 353,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 355,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 80,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 85,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 82,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 385,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 88,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 91,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 328,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 380,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 99,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 102,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 105,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 113,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 108,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 111,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 337,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 119,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 122,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 125,
+      "hits": "one per first collision",
+      "damagePerHit": 420
+    },
+    {
+      "id": 128,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 357,
+      "strikes": 1,
+      "hits": 8,
+      "damagePerHit": 420
+    },
+    {
+      "id": 359,
+      "strikes": 1,
+      "hits": 6,
+      "damagePerHit": 420
+    },
+    {
+      "id": 135,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 145,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 138,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 141,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 142,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 148,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 361,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 362,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 153,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 155,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 158,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 164,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 267,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 365,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 368,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 169,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 179,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 172,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 176,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 182,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 372,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    },
+    {
+      "id": 375,
+      "strikes": 1,
+      "hits": 1,
+      "damagePerHit": 420
+    }
+  ],
+  "pageErrors": []
+}

@@ -1,0 +1,13 @@
+{
+  "skills": 4,
+  "cases": 768,
+  "rayComparisons": 5952,
+  "anglesUnchanged": true,
+  "countsUnchanged": true,
+  "speedUnchanged": true,
+  "framesAndIntervalsUnchanged": true,
+  "castFXUnchanged": true,
+  "failures": [],
+  "failureCount": 0,
+  "errors": []
+}

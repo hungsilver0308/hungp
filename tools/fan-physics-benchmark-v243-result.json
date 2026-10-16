@@ -1,0 +1,1 @@
+{"casters":32,"enemies":600,"rays":248,"frames":60,"collisionCpu":{"meanMs":1.0333333333333334,"p95Ms":2.5,"maxMs":4.299999997019768},"gridBuilds":60,"candidateChecks":275422,"fullScanEquivalent":8928000,"candidateReduction":0.9691507616487455,"hits":3374,"quietPhysics":true}
