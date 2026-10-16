@@ -1,0 +1,1160 @@
+[
+  {
+    "key": "JFX/m/110/hitb",
+    "sprite": {
+      "f": "fx/m110_hitb.webp",
+      "n": 8,
+      "d": 1,
+      "w": 170,
+      "h": 292,
+      "ax": 86,
+      "ay": 184,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/114/van",
+    "sprite": {
+      "f": "fx/m114_van.webp",
+      "n": 20,
+      "d": 1,
+      "w": 196,
+      "h": 196,
+      "ax": 100,
+      "ay": 136,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/128/flyb",
+    "sprite": {
+      "f": "fx/m128_flyb.webp",
+      "n": 16,
+      "d": 1,
+      "w": 254,
+      "h": 197,
+      "ax": 133,
+      "ay": 103,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/128/van",
+    "sprite": {
+      "f": "fx/m128_van.webp",
+      "n": 16,
+      "d": 1,
+      "w": 254,
+      "h": 197,
+      "ax": 133,
+      "ay": 103,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/128/vanb",
+    "sprite": {
+      "f": "fx/m128_vanb.webp",
+      "n": 16,
+      "d": 1,
+      "w": 254,
+      "h": 197,
+      "ax": 133,
+      "ay": 103,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/135/flyb",
+    "sprite": {
+      "f": "fx/m135_flyb.webp",
+      "n": 8,
+      "d": 1,
+      "w": 327,
+      "h": 197,
+      "ax": 161,
+      "ay": 90,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/138/hitb",
+    "sprite": {
+      "f": "fx/m138_hitb.webp",
+      "n": 4,
+      "d": 1,
+      "w": 55,
+      "h": 57,
+      "ax": 25,
+      "ay": 52,
+      "ms": 111
+    }
+  },
+  {
+    "key": "JFX/m/139/hitb",
+    "sprite": {
+      "f": "fx/m139_hitb.webp",
+      "n": 4,
+      "d": 1,
+      "w": 55,
+      "h": 57,
+      "ax": 25,
+      "ay": 52,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/140/flyb",
+    "sprite": {
+      "f": "fx/m140_flyb.webp",
+      "n": 10,
+      "d": 32,
+      "w": 82,
+      "h": 43,
+      "ax": 40,
+      "ay": 18,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/140/hitb",
+    "sprite": {
+      "f": "fx/m140_hitb.webp",
+      "n": 4,
+      "d": 1,
+      "w": 55,
+      "h": 57,
+      "ax": 25,
+      "ay": 52,
+      "ms": 83
+    }
+  },
+  {
+    "key": "JFX/m/141/flyb",
+    "sprite": {
+      "f": "fx/m141_flyb.webp",
+      "n": 10,
+      "d": 32,
+      "w": 82,
+      "h": 43,
+      "ax": 40,
+      "ay": 18,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/141/hitb",
+    "sprite": {
+      "f": "fx/m141_hitb.webp",
+      "n": 4,
+      "d": 1,
+      "w": 55,
+      "h": 57,
+      "ax": 25,
+      "ay": 52,
+      "ms": 83
+    }
+  },
+  {
+    "key": "JFX/m/171/van",
+    "sprite": {
+      "f": "fx/m171_van.webp",
+      "n": 6,
+      "d": 1,
+      "w": 189,
+      "h": 129,
+      "ax": 95,
+      "ay": 82,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/wd368/fly",
+    "sprite": {
+      "f": "fx/wudang_368_fly.webp",
+      "n": 5,
+      "d": 16,
+      "w": 230,
+      "h": 153,
+      "ax": 113,
+      "ay": 96,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/wd368cast/fly",
+    "sprite": {
+      "f": "fx/wudang_368_cast.webp",
+      "n": 11,
+      "d": 1,
+      "w": 295,
+      "h": 450,
+      "ax": 144,
+      "ay": 392,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/wd368cast/hit",
+    "sprite": {
+      "f": "fx/wudang_368_cast_hit.webp",
+      "n": 8,
+      "d": 1,
+      "w": 133,
+      "h": 128,
+      "ax": 64,
+      "ay": 102,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-318/fly",
+    "sprite": {
+      "f": "fx/advanced/m318_fly.webp",
+      "n": 10,
+      "d": 1,
+      "w": 227,
+      "h": 97,
+      "ax": 114,
+      "ay": 53,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-318/flyb",
+    "sprite": {
+      "f": "fx/advanced/m318_flyb.webp",
+      "n": 8,
+      "d": 1,
+      "w": 327,
+      "h": 197,
+      "ax": 161,
+      "ay": 90,
+      "ms": 69
+    }
+  },
+  {
+    "key": "JFX/m/advanced-318/hit",
+    "sprite": {
+      "f": "fx/advanced/m318_hit.webp",
+      "n": 6,
+      "d": 1,
+      "w": 68,
+      "h": 65,
+      "ax": 38,
+      "ay": 65,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-319/fly",
+    "sprite": {
+      "f": "fx/advanced/m319_fly.webp",
+      "n": 2,
+      "d": 16,
+      "w": 209,
+      "h": 144,
+      "ax": 104,
+      "ay": 92,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-319/hit",
+    "sprite": {
+      "f": "fx/advanced/m319_hit.webp",
+      "n": 6,
+      "d": 1,
+      "w": 135,
+      "h": 130,
+      "ax": 67,
+      "ay": 97,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-320/fly",
+    "sprite": {
+      "f": "fx/advanced/m320_fly.webp",
+      "n": 17,
+      "d": 1,
+      "w": 200,
+      "h": 185,
+      "ax": 111,
+      "ay": 121,
+      "ms": 52,
+      "directionFrames": 16
+    }
+  },
+  {
+    "key": "JFX/m/advanced-320/hit",
+    "sprite": {
+      "f": "fx/advanced/m320_hit.webp",
+      "n": 3,
+      "d": 1,
+      "w": 200,
+      "h": 170,
+      "ax": 97,
+      "ay": 104,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-323/fly",
+    "sprite": {
+      "f": "fx/advanced/m323_fly.webp",
+      "n": 1,
+      "d": 16,
+      "w": 179,
+      "h": 125,
+      "ax": 90,
+      "ay": 93,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-323/hit",
+    "sprite": {
+      "f": "fx/advanced/m323_hit.webp",
+      "n": 14,
+      "d": 1,
+      "w": 183,
+      "h": 217,
+      "ax": 94,
+      "ay": 141,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-324/fly",
+    "sprite": {
+      "f": "fx/advanced/m324_fly.webp",
+      "n": 10,
+      "d": 1,
+      "w": 390,
+      "h": 480,
+      "ax": 169,
+      "ay": 361,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-325/fly",
+    "sprite": {
+      "f": "fx/advanced/m325_fly.webp",
+      "n": 1,
+      "d": 16,
+      "w": 179,
+      "h": 125,
+      "ax": 90,
+      "ay": 93,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-325/hit",
+    "sprite": {
+      "f": "fx/advanced/m325_hit.webp",
+      "n": 14,
+      "d": 1,
+      "w": 183,
+      "h": 217,
+      "ax": 94,
+      "ay": 141,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-326/fly",
+    "sprite": {
+      "f": "fx/advanced/m326_fly.webp",
+      "n": 1,
+      "d": 16,
+      "w": 210,
+      "h": 204,
+      "ax": 105,
+      "ay": 133,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-326/hit",
+    "sprite": {
+      "f": "fx/advanced/m326_hit.webp",
+      "n": 10,
+      "d": 1,
+      "w": 191,
+      "h": 187,
+      "ax": 97,
+      "ay": 124,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-327/fly",
+    "sprite": {
+      "f": "fx/advanced/m327_fly.webp",
+      "n": 1,
+      "d": 16,
+      "w": 242,
+      "h": 177,
+      "ax": 119,
+      "ay": 123,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-327/hit",
+    "sprite": {
+      "f": "fx/advanced/m327_hit.webp",
+      "n": 8,
+      "d": 1,
+      "w": 139,
+      "h": 130,
+      "ax": 76,
+      "ay": 106,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-328/fly",
+    "sprite": {
+      "f": "fx/advanced/m328_fly.webp",
+      "n": 30,
+      "d": 1,
+      "w": 222,
+      "h": 232,
+      "ax": 108,
+      "ay": 136,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-328/hit",
+    "sprite": {
+      "f": "fx/advanced/m328_hit.webp",
+      "n": 10,
+      "d": 1,
+      "w": 300,
+      "h": 243,
+      "ax": 150,
+      "ay": 145,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-329/fly",
+    "sprite": {
+      "f": "fx/advanced/m329_fly.webp",
+      "n": 8,
+      "d": 16,
+      "w": 106,
+      "h": 103,
+      "ax": 52,
+      "ay": 95,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-330/fly",
+    "sprite": {
+      "f": "fx/advanced/m330_fly.webp",
+      "n": 6,
+      "d": 1,
+      "w": 180,
+      "h": 130,
+      "ax": 90,
+      "ay": 76,
+      "ms": 65
+    }
+  },
+  {
+    "key": "JFX/m/advanced-331/fly",
+    "sprite": {
+      "f": "fx/advanced/m331_fly.webp",
+      "n": 1,
+      "d": 16,
+      "w": 60,
+      "h": 80,
+      "ax": 30,
+      "ay": 66,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-332/fly",
+    "sprite": {
+      "f": "fx/advanced/m332_fly.webp",
+      "n": 10,
+      "d": 1,
+      "w": 80,
+      "h": 80,
+      "ax": 40,
+      "ay": 58,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-333/fly",
+    "sprite": {
+      "f": "fx/advanced/m333_fly.webp",
+      "n": 8,
+      "d": 1,
+      "w": 150,
+      "h": 150,
+      "ax": 73,
+      "ay": 88,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-333/hit",
+    "sprite": {
+      "f": "fx/advanced/m333_hit.webp",
+      "n": 16,
+      "d": 1,
+      "w": 139,
+      "h": 170,
+      "ax": 57,
+      "ay": 133,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-335/fly",
+    "sprite": {
+      "f": "fx/advanced/m335_fly.webp",
+      "n": 1,
+      "d": 16,
+      "w": 199,
+      "h": 185,
+      "ax": 99,
+      "ay": 108,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-336/fly",
+    "sprite": {
+      "f": "fx/advanced/m336_fly.webp",
+      "n": 1,
+      "d": 16,
+      "w": 164,
+      "h": 155,
+      "ax": 87,
+      "ay": 109,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-336/hit",
+    "sprite": {
+      "f": "fx/advanced/m336_hit.webp",
+      "n": 15,
+      "d": 1,
+      "w": 150,
+      "h": 133,
+      "ax": 75,
+      "ay": 105,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-337/fly",
+    "sprite": {
+      "f": "fx/advanced/m337_fly.webp",
+      "n": 8,
+      "d": 8,
+      "w": 208,
+      "h": 132,
+      "ax": 101,
+      "ay": 88,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-337/hit",
+    "sprite": {
+      "f": "fx/advanced/m337_hit.webp",
+      "n": 6,
+      "d": 1,
+      "w": 72,
+      "h": 83,
+      "ax": 35,
+      "ay": 78,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-340/fly",
+    "sprite": {
+      "f": "fx/advanced/m340_fly.webp",
+      "n": 35,
+      "d": 1,
+      "w": 220,
+      "h": 279,
+      "ax": 114,
+      "ay": 193,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-341/fly",
+    "sprite": {
+      "f": "fx/advanced/m341_fly.webp",
+      "n": 11,
+      "d": 1,
+      "w": 295,
+      "h": 450,
+      "ax": 144,
+      "ay": 392,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-342/fly",
+    "sprite": {
+      "f": "fx/advanced/m342_fly.webp",
+      "n": 21,
+      "d": 1,
+      "w": 170,
+      "h": 210,
+      "ax": 80,
+      "ay": 178,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-342/hit",
+    "sprite": {
+      "f": "fx/advanced/m342_hit.webp",
+      "n": 21,
+      "d": 1,
+      "w": 110,
+      "h": 110,
+      "ax": 54,
+      "ay": 97,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-343/fly",
+    "sprite": {
+      "f": "fx/advanced/m343_fly.webp",
+      "n": 60,
+      "d": 1,
+      "w": 270,
+      "h": 443,
+      "ax": 139,
+      "ay": 326,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-343/hit",
+    "sprite": {
+      "f": "fx/advanced/m343_hit.webp",
+      "n": 8,
+      "d": 1,
+      "w": 133,
+      "h": 128,
+      "ax": 64,
+      "ay": 102,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-344/fly",
+    "sprite": {
+      "f": "fx/advanced/m344_fly.webp",
+      "n": 6,
+      "d": 1,
+      "w": 116,
+      "h": 130,
+      "ax": 56,
+      "ay": 96,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-345/fly",
+    "sprite": {
+      "f": "fx/advanced/m345_fly.webp",
+      "n": 8,
+      "d": 16,
+      "w": 128,
+      "h": 152,
+      "ax": 64,
+      "ay": 135,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-345/hit",
+    "sprite": {
+      "f": "fx/advanced/m345_hit.webp",
+      "n": 14,
+      "d": 1,
+      "w": 203,
+      "h": 158,
+      "ax": 102,
+      "ay": 78,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-348/fly",
+    "sprite": {
+      "f": "fx/advanced/m348_fly.webp",
+      "n": 1,
+      "d": 16,
+      "w": 201,
+      "h": 153,
+      "ax": 102,
+      "ay": 111,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-348/hit",
+    "sprite": {
+      "f": "fx/advanced/m348_hit.webp",
+      "n": 3,
+      "d": 1,
+      "w": 200,
+      "h": 170,
+      "ax": 97,
+      "ay": 104,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-348/hitb",
+    "sprite": {
+      "f": "fx/advanced/m348_hitb.webp",
+      "n": 4,
+      "d": 1,
+      "w": 55,
+      "h": 57,
+      "ax": 25,
+      "ay": 52,
+      "ms": 42
+    }
+  },
+  {
+    "key": "JFX/m/advanced-349/fly",
+    "sprite": {
+      "f": "fx/advanced/m349_fly.webp",
+      "n": 8,
+      "d": 16,
+      "w": 124,
+      "h": 93,
+      "ax": 61,
+      "ay": 47,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-349/flyb",
+    "sprite": {
+      "f": "fx/advanced/m349_flyb.webp",
+      "n": 10,
+      "d": 32,
+      "w": 82,
+      "h": 43,
+      "ax": 40,
+      "ay": 18,
+      "ms": 40
+    }
+  },
+  {
+    "key": "JFX/m/advanced-349/hit",
+    "sprite": {
+      "f": "fx/advanced/m349_hit.webp",
+      "n": 8,
+      "d": 1,
+      "w": 197,
+      "h": 261,
+      "ax": 98,
+      "ay": 179,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-349/hitb",
+    "sprite": {
+      "f": "fx/advanced/m349_hitb.webp",
+      "n": 4,
+      "d": 1,
+      "w": 55,
+      "h": 57,
+      "ax": 25,
+      "ay": 52,
+      "ms": 111
+    }
+  },
+  {
+    "key": "JFX/m/advanced-350/fly",
+    "sprite": {
+      "f": "fx/advanced/m350_fly.webp",
+      "n": 2,
+      "d": 16,
+      "w": 130,
+      "h": 130,
+      "ax": 65,
+      "ay": 92,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-350/hit",
+    "sprite": {
+      "f": "fx/advanced/m350_hit.webp",
+      "n": 4,
+      "d": 1,
+      "w": 179,
+      "h": 133,
+      "ax": 86,
+      "ay": 82,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-353/fly",
+    "sprite": {
+      "f": "fx/advanced/m353_fly.webp",
+      "n": 10,
+      "d": 1,
+      "w": 100,
+      "h": 123,
+      "ax": 51,
+      "ay": 91,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-353/hit",
+    "sprite": {
+      "f": "fx/advanced/m353_hit.webp",
+      "n": 6,
+      "d": 1,
+      "w": 101,
+      "h": 92,
+      "ax": 51,
+      "ay": 85,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-354/fly",
+    "sprite": {
+      "f": "fx/advanced/m354_fly.webp",
+      "n": 5,
+      "d": 1,
+      "w": 46,
+      "h": 47,
+      "ax": 22,
+      "ay": 23,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-354/hit",
+    "sprite": {
+      "f": "fx/advanced/m354_hit.webp",
+      "n": 8,
+      "d": 1,
+      "w": 139,
+      "h": 130,
+      "ax": 76,
+      "ay": 106,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-355/fly",
+    "sprite": {
+      "f": "fx/advanced/m355_fly.webp",
+      "n": 7,
+      "d": 1,
+      "w": 150,
+      "h": 146,
+      "ax": 78,
+      "ay": 109,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-356/fly",
+    "sprite": {
+      "f": "fx/advanced/m356_fly.webp",
+      "n": 30,
+      "d": 1,
+      "w": 222,
+      "h": 232,
+      "ax": 108,
+      "ay": 136,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-356/hit",
+    "sprite": {
+      "f": "fx/advanced/m356_hit.webp",
+      "n": 10,
+      "d": 1,
+      "w": 300,
+      "h": 243,
+      "ax": 150,
+      "ay": 145,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-357/fly",
+    "sprite": {
+      "f": "fx/advanced/m357_fly.webp",
+      "n": 19,
+      "d": 1,
+      "w": 225,
+      "h": 230,
+      "ax": 112,
+      "ay": 141,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-358/fly",
+    "sprite": {
+      "f": "fx/advanced/m358_fly.webp",
+      "n": 30,
+      "d": 1,
+      "w": 222,
+      "h": 232,
+      "ax": 108,
+      "ay": 136,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-358/hit",
+    "sprite": {
+      "f": "fx/advanced/m358_hit.webp",
+      "n": 10,
+      "d": 1,
+      "w": 300,
+      "h": 243,
+      "ax": 150,
+      "ay": 145,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-359/fly",
+    "sprite": {
+      "f": "fx/advanced/m359_fly.webp",
+      "n": 20,
+      "d": 1,
+      "w": 195,
+      "h": 160,
+      "ax": 99,
+      "ay": 125,
+      "ms": 53
+    }
+  },
+  {
+    "key": "JFX/m/advanced-360/fly",
+    "sprite": {
+      "f": "fx/advanced/m360_fly.webp",
+      "n": 1,
+      "d": 16,
+      "w": 77,
+      "h": 64,
+      "ax": 38,
+      "ay": 38,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-360/hit",
+    "sprite": {
+      "f": "fx/advanced/m360_hit.webp",
+      "n": 13,
+      "d": 1,
+      "w": 61,
+      "h": 71,
+      "ax": 31,
+      "ay": 64,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-363/fly",
+    "sprite": {
+      "f": "fx/advanced/m363_fly.webp",
+      "n": 4,
+      "d": 16,
+      "w": 58,
+      "h": 57,
+      "ax": 29,
+      "ay": 59,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-363/hit",
+    "sprite": {
+      "f": "fx/advanced/m363_hit.webp",
+      "n": 8,
+      "d": 1,
+      "w": 102,
+      "h": 102,
+      "ax": 52,
+      "ay": 79,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-366/fly",
+    "sprite": {
+      "f": "fx/advanced/m366_fly.webp",
+      "n": 10,
+      "d": 1,
+      "w": 319,
+      "h": 320,
+      "ax": 157,
+      "ay": 210,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-369/fly",
+    "sprite": {
+      "f": "fx/advanced/m369_fly.webp",
+      "n": 36,
+      "d": 1,
+      "w": 150,
+      "h": 280,
+      "ax": 76,
+      "ay": 228,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/m/advanced-372/fly",
+    "sprite": {
+      "f": "fx/advanced/m372_fly.webp",
+      "n": 21,
+      "d": 1,
+      "w": 270,
+      "h": 210,
+      "ax": 135,
+      "ay": 117,
+      "ms": 53
+    }
+  },
+  {
+    "key": "JFX/m/advanced-375/fly",
+    "sprite": {
+      "f": "fx/advanced/m375_fly.webp",
+      "n": 10,
+      "d": 1,
+      "w": 253,
+      "h": 370,
+      "ax": 128,
+      "ay": 300,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/c/8",
+    "sprite": {
+      "f": "fx/p8.webp",
+      "n": 5,
+      "d": 1,
+      "w": 98,
+      "h": 94,
+      "ax": 51,
+      "ay": 68,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/c/advanced-5",
+    "sprite": {
+      "f": "fx/advanced/p5.webp",
+      "n": 8,
+      "d": 1,
+      "w": 125,
+      "h": 137,
+      "ax": 60,
+      "ay": 102,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/c/advanced-6",
+    "sprite": {
+      "f": "fx/advanced/p6.webp",
+      "n": 5,
+      "d": 1,
+      "w": 105,
+      "h": 101,
+      "ax": 53,
+      "ay": 82,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/c/advanced-7",
+    "sprite": {
+      "f": "fx/advanced/p7.webp",
+      "n": 10,
+      "d": 1,
+      "w": 185,
+      "h": 207,
+      "ax": 90,
+      "ay": 127,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/c/advanced-8",
+    "sprite": {
+      "f": "fx/advanced/p8.webp",
+      "n": 5,
+      "d": 1,
+      "w": 98,
+      "h": 94,
+      "ax": 51,
+      "ay": 68,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/c/advanced-17",
+    "sprite": {
+      "f": "fx/advanced/p17.webp",
+      "n": 10,
+      "d": 1,
+      "w": 280,
+      "h": 194,
+      "ax": 141,
+      "ay": 108,
+      "ms": 56
+    }
+  },
+  {
+    "key": "JFX/c/advanced-18",
+    "sprite": {
+      "f": "fx/advanced/p18.webp",
+      "n": 26,
+      "d": 1,
+      "w": 150,
+      "h": 160,
+      "ax": 75,
+      "ay": 99,
+      "ms": 56
+    }
+  }
+]

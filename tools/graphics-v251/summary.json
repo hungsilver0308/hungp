@@ -1,0 +1,98 @@
+{
+  "pairs": 20716,
+  "checked": 20805,
+  "groups": {
+    "map": {
+      "checked": 63,
+      "same": 40,
+      "equalResolution": 5,
+      "referenceHigher": 0,
+      "oursHigher": 0,
+      "missingReference": 18,
+      "missingOurs": 0,
+      "layoutDifferences": 0
+    },
+    "anim": {
+      "checked": 658,
+      "same": 594,
+      "equalResolution": 0,
+      "referenceHigher": 35,
+      "oursHigher": 0,
+      "missingReference": 20,
+      "missingOurs": 0,
+      "layoutDifferences": 9
+    },
+    "fx": {
+      "checked": 257,
+      "same": 58,
+      "equalResolution": 2,
+      "referenceHigher": 98,
+      "oursHigher": 24,
+      "missingReference": 0,
+      "missingOurs": 0,
+      "layoutDifferences": 75
+    },
+    "state": {
+      "checked": 48,
+      "same": 37,
+      "equalResolution": 0,
+      "referenceHigher": 0,
+      "oursHigher": 0,
+      "missingReference": 0,
+      "missingOurs": 0,
+      "layoutDifferences": 11
+    },
+    "image": {
+      "checked": 1350,
+      "same": 1128,
+      "equalResolution": 0,
+      "referenceHigher": 6,
+      "oursHigher": 2,
+      "missingReference": 211,
+      "missingOurs": 0,
+      "layoutDifferences": 3
+    },
+    "fx-file": {
+      "checked": 47,
+      "same": 1,
+      "equalResolution": 0,
+      "referenceHigher": 0,
+      "oursHigher": 6,
+      "missingReference": 40,
+      "missingOurs": 0,
+      "layoutDifferences": 0
+    },
+    "jx-custom": {
+      "checked": 126,
+      "same": 0,
+      "equalResolution": 0,
+      "referenceHigher": 0,
+      "oursHigher": 0,
+      "missingReference": 126,
+      "missingOurs": 0,
+      "layoutDifferences": 0
+    },
+    "doll": {
+      "checked": 11171,
+      "same": 11171,
+      "equalResolution": 0,
+      "referenceHigher": 0,
+      "oursHigher": 0,
+      "missingReference": 0,
+      "missingOurs": 0,
+      "layoutDifferences": 0
+    },
+    "jx": {
+      "checked": 6996,
+      "same": 6946,
+      "equalResolution": 50,
+      "referenceHigher": 0,
+      "oursHigher": 0,
+      "missingReference": 0,
+      "missingOurs": 0,
+      "layoutDifferences": 0
+    }
+  },
+  "candidates": 139,
+  "equalResolutionDifferent": 57
+}
