@@ -2,6 +2,7 @@
 (()=>{
  const labels=new WeakMap();let drawing=null,installed=false;
  const stats={queued:0,shown:0,withoutFX:0};
+ function didDraw(sprite,result){if(result&&drawing)for(const entry of drawing){const group=entry.group;if(group.shown||entry.sprite&&entry.sprite!==sprite)continue;group.shown=true;stats.shown++;rf(...group.args)}return result}
  function bind(event,group,sprite=null){if(!event)return;let entries=labels.get(event);if(!entries){entries=[];labels.set(event,entries)}entries.push({group,sprite})}
  function install(){
   if(installed)return true;
@@ -27,9 +28,9 @@
    return result;
   };
   wf=function(event){const previous=drawing;drawing=labels.get(event)||null;try{return draw.apply(this,arguments)}finally{drawing=previous}};
-  Sf=function(sprite){const result=spriteDraw.apply(this,arguments);if(result&&drawing)for(const entry of drawing){const group=entry.group;if(group.shown||entry.sprite&&entry.sprite!==sprite)continue;group.shown=true;stats.shown++;rf(...group.args)}return result};
+  Sf=function(sprite){return didDraw(sprite,spriteDraw.apply(this,arguments))};
   installed=true;return true;
  }
- window.VLI_PROC_TEXT_TIMING={version:'234',status:()=>({installed,...stats})};
+ window.VLI_PROC_TEXT_TIMING={version:'239',didDraw,status:()=>({installed,...stats})};
  if(!install()){const timer=setInterval(()=>{if(install())clearInterval(timer)},50)}
 })();

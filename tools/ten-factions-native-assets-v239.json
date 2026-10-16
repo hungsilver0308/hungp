@@ -1,0 +1,1394 @@
+[
+  {
+    "hash": "E03B4814",
+    "sourceSha256": "c301027a263fae46843f95d54ddb20e080249543fd5de7c99f71c43f36e5d62e",
+    "sprite": {
+      "f": "fx/native-skills-v239/E03B4814.webp",
+      "n": 15,
+      "d": 1,
+      "w": 254,
+      "h": 246,
+      "ax": 124,
+      "ay": 170,
+      "cols": 8,
+      "ms": 50
+    },
+    "pixelIdentical": true,
+    "frames": 15,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 320
+    },
+    "originalDecodedBytes": 3998976,
+    "decodedBytes": 1777664,
+    "encodedBytes": 177060
+  },
+  {
+    "hash": "57B117B0",
+    "sourceSha256": "e74b8bfd0cc03bc6a8b223efcad392cbe01e573b0a183394a857b73648959fa6",
+    "sprite": {
+      "f": "fx/native-skills-v239/57B117B0.webp",
+      "n": 10,
+      "d": 32,
+      "w": 82,
+      "h": 41,
+      "ax": 40,
+      "ay": 7,
+      "cols": 10,
+      "ms": 50
+    },
+    "pixelIdentical": true,
+    "frames": 320,
+    "sourceCanvas": {
+      "w": 240,
+      "h": 240
+    },
+    "originalDecodedBytes": 4303360,
+    "decodedBytes": 1650688,
+    "encodedBytes": 112948
+  },
+  {
+    "hash": "DD035109",
+    "sourceSha256": "29354f9a1b850fc4cf478d7cd956381300b549a8d2258e4898714641774f6577",
+    "sprite": {
+      "f": "fx/native-skills-v239/DD035109.webp",
+      "n": 20,
+      "d": 1,
+      "w": 98,
+      "h": 121,
+      "ax": 50,
+      "ay": 91,
+      "cols": 8,
+      "ms": 40
+    },
+    "pixelIdentical": true,
+    "frames": 20,
+    "sourceCanvas": {
+      "w": 150,
+      "h": 150
+    },
+    "originalDecodedBytes": 1138368,
+    "decodedBytes": 833536,
+    "encodedBytes": 104804
+  },
+  {
+    "hash": "BD017BD3",
+    "sourceSha256": "ded689ad07dfe584fc462fe940b5a8dfc753f92c94554e2f1e09b5a4b69aab4b",
+    "sprite": {
+      "f": "fx/native-skills-v239/BD017BD3.webp",
+      "n": 10,
+      "d": 32,
+      "w": 82,
+      "h": 43,
+      "ax": 40,
+      "ay": 18,
+      "cols": 10,
+      "ms": 50
+    },
+    "pixelIdentical": true,
+    "frames": 320,
+    "sourceCanvas": {
+      "w": 240,
+      "h": 240
+    },
+    "originalDecodedBytes": 4513280,
+    "decodedBytes": 1900544,
+    "encodedBytes": 131438
+  },
+  {
+    "hash": "65707ACF",
+    "sourceSha256": "b4137b9dc657343f3c3746882932fc233c26013d73cbf713a50c2839fa3c5356",
+    "sprite": {
+      "f": "fx/native-skills-v239/65707ACF.webp",
+      "n": 10,
+      "d": 1,
+      "w": 161,
+      "h": 194,
+      "ax": 81,
+      "ay": 132,
+      "cols": 8,
+      "ms": 50
+    },
+    "pixelIdentical": true,
+    "frames": 10,
+    "sourceCanvas": {
+      "w": 240,
+      "h": 240
+    },
+    "originalDecodedBytes": 1998976,
+    "decodedBytes": 501760,
+    "encodedBytes": 40340
+  },
+  {
+    "hash": "C7429DA3",
+    "sourceSha256": "e4e42c277f2e394d47dc27d9290ae2d5b4a74aaa247a41be92dc1f0a06d66a22",
+    "sprite": {
+      "f": "fx/native-skills-v239/C7429DA3.webp",
+      "n": 10,
+      "d": 16,
+      "w": 257,
+      "h": 188,
+      "ax": 134,
+      "ay": 88,
+      "cols": 10,
+      "ms": 1
+    },
+    "pixelIdentical": true,
+    "frames": 160,
+    "sourceCanvas": {
+      "w": 300,
+      "h": 300
+    },
+    "originalDecodedBytes": 30922240,
+    "decodedBytes": 8691712,
+    "encodedBytes": 752108
+  },
+  {
+    "hash": "4CE710E5",
+    "sourceSha256": "5b4a87059dd3a34378221ee86e464bc37173976ff4da8a88b30c292775e1c775",
+    "sprite": {
+      "f": "fx/native-skills-v239/4CE710E5.webp",
+      "n": 8,
+      "d": 16,
+      "w": 128,
+      "h": 83,
+      "ax": 63,
+      "ay": 82,
+      "cols": 8,
+      "ms": 50
+    },
+    "pixelIdentical": true,
+    "frames": 128,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 320
+    },
+    "originalDecodedBytes": 5439488,
+    "decodedBytes": 2895872,
+    "encodedBytes": 478788
+  },
+  {
+    "hash": "AFE532E2",
+    "sourceSha256": "5e972cc14f57d08331e05cc40a32df97a95e852534e4b411bd7506ac8bc68f3b",
+    "sprite": {
+      "f": "fx/native-skills-v239/AFE532E2.webp",
+      "n": 20,
+      "d": 1,
+      "w": 108,
+      "h": 108,
+      "ax": 55,
+      "ay": 82,
+      "cols": 8,
+      "ms": 30
+    },
+    "pixelIdentical": true,
+    "frames": 20,
+    "sourceCanvas": {
+      "w": 150,
+      "h": 150
+    },
+    "originalDecodedBytes": 1119744,
+    "decodedBytes": 659456,
+    "encodedBytes": 56562
+  },
+  {
+    "hash": "7DE81357",
+    "sourceSha256": "5cd06f661bba9b3ea597a870adb23efff6087d46ab3fe794e884207ea01185ff",
+    "sprite": {
+      "f": "fx/native-skills-v239/7DE81357.webp",
+      "n": 8,
+      "d": 1,
+      "w": 35,
+      "h": 57,
+      "ax": 18,
+      "ay": 56,
+      "cols": 8,
+      "ms": 50
+    },
+    "pixelIdentical": true,
+    "frames": 8,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 320
+    },
+    "originalDecodedBytes": 63840,
+    "decodedBytes": 71168,
+    "encodedBytes": 2644
+  },
+  {
+    "hash": "A5FB2719",
+    "sourceSha256": "0f5f05dd4c76fc2a6ff046ef07c42a106d5e9daba1e99f193164927eaa10dc61",
+    "sprite": {
+      "f": "fx/native-skills-v239/A5FB2719.webp",
+      "n": 16,
+      "d": 1,
+      "w": 254,
+      "h": 197,
+      "ax": 133,
+      "ay": 103,
+      "cols": 8,
+      "ms": 1
+    },
+    "pixelIdentical": true,
+    "frames": 16,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 320
+    },
+    "originalDecodedBytes": 3202432,
+    "decodedBytes": 1990656,
+    "encodedBytes": 179064
+  },
+  {
+    "hash": "C4822EB4",
+    "sourceSha256": "2d734db760f0cc0f35bb4f30a3cb76addfabfc6e28554b3f8e829b86e1cf1635",
+    "sprite": {
+      "f": "fx/native-skills-v239/C4822EB4.webp",
+      "n": 27,
+      "d": 1,
+      "w": 285,
+      "h": 294,
+      "ax": 146,
+      "ay": 208,
+      "cols": 8,
+      "ms": 50
+    },
+    "pixelIdentical": true,
+    "frames": 27,
+    "sourceCanvas": {
+      "w": 400,
+      "h": 400
+    },
+    "originalDecodedBytes": 10725120,
+    "decodedBytes": 3231744,
+    "encodedBytes": 339450
+  },
+  {
+    "hash": "1FFFED7E",
+    "sourceSha256": "f9298ae0c9b8f30415b2c6c78e4785a4e89734f7757500e428d9d372462a7d04",
+    "sprite": {
+      "f": "fx/native-skills-v239/1FFFED7E.webp",
+      "n": 13,
+      "d": 1,
+      "w": 61,
+      "h": 71,
+      "ax": 31,
+      "ay": 64,
+      "cols": 8,
+      "ms": 1
+    },
+    "pixelIdentical": true,
+    "frames": 13,
+    "sourceCanvas": {
+      "w": 100,
+      "h": 100
+    },
+    "originalDecodedBytes": 277184,
+    "decodedBytes": 190464,
+    "encodedBytes": 12890
+  },
+  {
+    "hash": "40A1C4FF",
+    "sourceSha256": "57b52b40f0ab88f728da4c269d393bfddb42d86054f5550bc6706a22188d897d",
+    "sprite": {
+      "f": "fx/native-skills-v239/40A1C4FF.webp",
+      "n": 8,
+      "d": 16,
+      "w": 166,
+      "h": 108,
+      "ax": 82,
+      "ay": 94,
+      "cols": 8,
+      "ms": 50
+    },
+    "pixelIdentical": true,
+    "frames": 128,
+    "sourceCanvas": {
+      "w": 250,
+      "h": 250
+    },
+    "originalDecodedBytes": 9179136,
+    "decodedBytes": 2232320,
+    "encodedBytes": 228888
+  },
+  {
+    "hash": "6A7B3A05",
+    "sourceSha256": "b831e9bbcb18bd39a3e3d576ef7c40c2107405bfdf57893ac45bb7eeb0deced6",
+    "sprite": {
+      "f": "fx/native-skills-v239/6A7B3A05.webp",
+      "n": 10,
+      "d": 1,
+      "w": 101,
+      "h": 102,
+      "ax": 50,
+      "ay": 91,
+      "cols": 8,
+      "ms": 50
+    },
+    "pixelIdentical": true,
+    "frames": 10,
+    "sourceCanvas": {
+      "w": 160,
+      "h": 160
+    },
+    "originalDecodedBytes": 659328,
+    "decodedBytes": 205824,
+    "encodedBytes": 20750
+  },
+  {
+    "hash": "75DFF2B1",
+    "sourceSha256": "f94bb14cba2164525244dba6a7a844543f8092c67083fe3b8917f302935de787",
+    "sprite": {
+      "f": "fx/native-skills-v239/75DFF2B1.webp",
+      "n": 13,
+      "d": 1,
+      "w": 286,
+      "h": 400,
+      "ax": 210,
+      "ay": 345,
+      "cols": 8,
+      "ms": 200
+    },
+    "pixelIdentical": true,
+    "frames": 13,
+    "sourceCanvas": {
+      "w": 400,
+      "h": 400
+    },
+    "originalDecodedBytes": 7321600,
+    "decodedBytes": 260096,
+    "encodedBytes": 23670
+  },
+  {
+    "hash": "F425B11D",
+    "sourceSha256": "ed4b5ea20d8038adbd94d2268df5cb3b9351f5d00d0162f9dacd73e48f460f18",
+    "sprite": {
+      "f": "fx/native-skills-v239/F425B11D.webp",
+      "n": 10,
+      "d": 16,
+      "w": 165,
+      "h": 111,
+      "ax": 83,
+      "ay": 90,
+      "cols": 10,
+      "ms": 50
+    },
+    "pixelIdentical": true,
+    "frames": 160,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 240
+    },
+    "originalDecodedBytes": 11721600,
+    "decodedBytes": 3989504,
+    "encodedBytes": 507154
+  },
+  {
+    "hash": "94026F3A",
+    "sourceSha256": "1203506e7dda9c56a0709309be56cf781e2a77852107406683f742e1b2767355",
+    "sprite": {
+      "f": "fx/native-skills-v239/94026F3A.webp",
+      "n": 20,
+      "d": 1,
+      "w": 208,
+      "h": 443,
+      "ax": 104,
+      "ay": 375,
+      "cols": 8,
+      "ms": 50
+    },
+    "pixelIdentical": true,
+    "frames": 20,
+    "sourceCanvas": {
+      "w": 450,
+      "h": 450
+    },
+    "originalDecodedBytes": 8845824,
+    "decodedBytes": 3497984,
+    "encodedBytes": 419316
+  },
+  {
+    "hash": "5698379E",
+    "sourceSha256": "7ae4ea44ac3956fd76d499111cd2b37ab19a480140738b8bce32cc1bf3c8bfe0",
+    "sprite": {
+      "f": "fx/native-skills-v239/5698379E.webp",
+      "n": 4,
+      "d": 16,
+      "w": 212,
+      "h": 147,
+      "ax": 104,
+      "ay": 104,
+      "cols": 4,
+      "ms": 50
+    },
+    "pixelIdentical": true,
+    "frames": 64,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 320
+    },
+    "originalDecodedBytes": 7977984,
+    "decodedBytes": 2355200,
+    "encodedBytes": 248722
+  },
+  {
+    "hash": "976B73AD",
+    "sourceSha256": "c457473f8b791bae50d673f5d5bcf89f50fdf7d61bd834c82f76edc426513cf9",
+    "sprite": {
+      "f": "fx/native-skills-v239/976B73AD.webp",
+      "n": 20,
+      "d": 1,
+      "w": 220,
+      "h": 303,
+      "ax": 114,
+      "ay": 231,
+      "cols": 8,
+      "ms": 40
+    },
+    "pixelIdentical": true,
+    "frames": 20,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 320
+    },
+    "originalDecodedBytes": 6399360,
+    "decodedBytes": 3538944,
+    "encodedBytes": 309874
+  },
+  {
+    "hash": "E8178D06",
+    "sourceSha256": "30a8c8070dcc4508b9a3cf2a05fdd036821a8a1da81370971f5b75257275287f",
+    "sprite": {
+      "f": "fx/native-skills-v239/E8178D06.webp",
+      "n": 18,
+      "d": 1,
+      "w": 251,
+      "h": 243,
+      "ax": 161,
+      "ay": 193,
+      "cols": 8,
+      "ms": 100
+    },
+    "pixelIdentical": true,
+    "frames": 18,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 320
+    },
+    "originalDecodedBytes": 5855328,
+    "decodedBytes": 798720,
+    "encodedBytes": 50602
+  },
+  {
+    "hash": "FF5045D9",
+    "sourceSha256": "79a1b12568316b3411c5459fd97692f195bcb138a8cde2bdf65daa2c56b8aae4",
+    "sprite": {
+      "f": "fx/native-skills-v239/FF5045D9.webp",
+      "n": 6,
+      "d": 16,
+      "w": 240,
+      "h": 134,
+      "ax": 120,
+      "ay": 104,
+      "cols": 6,
+      "ms": 1
+    },
+    "pixelIdentical": true,
+    "frames": 96,
+    "sourceCanvas": {
+      "w": 240,
+      "h": 240
+    },
+    "originalDecodedBytes": 12349440,
+    "decodedBytes": 2236416,
+    "encodedBytes": 178460
+  },
+  {
+    "hash": "7BCEFAE7",
+    "sourceSha256": "03cfe742981f88be673d7af2dfda3089f02df3cb2cb337d2416bf92fde2daa18",
+    "sprite": {
+      "f": "fx/native-skills-v239/7BCEFAE7.webp",
+      "n": 4,
+      "d": 16,
+      "w": 267,
+      "h": 178,
+      "ax": 131,
+      "ay": 123,
+      "cols": 4,
+      "ms": 50
+    },
+    "pixelIdentical": true,
+    "frames": 64,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 320
+    },
+    "originalDecodedBytes": 12166656,
+    "decodedBytes": 3121152,
+    "encodedBytes": 320364
+  },
+  {
+    "hash": "3B41A4A0",
+    "sourceSha256": "ea11bb63082cab65b03a4b93175d2756918b9783116e977db25405f030233daf",
+    "sprite": {
+      "f": "fx/native-skills-v239/3B41A4A0.webp",
+      "n": 40,
+      "d": 1,
+      "w": 336,
+      "h": 400,
+      "ax": 157,
+      "ay": 366,
+      "cols": 8,
+      "ms": 1
+    },
+    "pixelIdentical": true,
+    "frames": 40,
+    "sourceCanvas": {
+      "w": 400,
+      "h": 400
+    },
+    "originalDecodedBytes": 21504000,
+    "decodedBytes": 14114816,
+    "encodedBytes": 1062620
+  },
+  {
+    "hash": "461B0B4A",
+    "sourceSha256": "7da7826f4aaea3a27b68e10313e4c52391ff5f854d71d19388bbb123b95abe90",
+    "sprite": {
+      "f": "fx/native-skills-v239/461B0B4A.webp",
+      "n": 20,
+      "d": 1,
+      "w": 219,
+      "h": 216,
+      "ax": 158,
+      "ay": 171,
+      "cols": 8,
+      "ms": 30
+    },
+    "pixelIdentical": true,
+    "frames": 20,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 240
+    },
+    "originalDecodedBytes": 4541184,
+    "decodedBytes": 444416,
+    "encodedBytes": 20584
+  },
+  {
+    "hash": "3CB53EA0",
+    "sourceSha256": "d67a24244b8b3e2353f087034a2009efb72b300c20c9fb13156453da2df756f8",
+    "sprite": {
+      "f": "fx/native-skills-v239/3CB53EA0.webp",
+      "n": 19,
+      "d": 1,
+      "w": 235,
+      "h": 207,
+      "ax": 162,
+      "ay": 146,
+      "cols": 8,
+      "ms": 80
+    },
+    "pixelIdentical": true,
+    "frames": 19,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 320
+    },
+    "originalDecodedBytes": 4669920,
+    "decodedBytes": 851968,
+    "encodedBytes": 64850
+  },
+  {
+    "hash": "25A1382D",
+    "sourceSha256": "e429a0b787c2911ec22b7a2ed45701ff38099f102d82198ee80acd794c79518e",
+    "sprite": {
+      "f": "fx/native-skills-v239/25A1382D.webp",
+      "n": 16,
+      "d": 1,
+      "w": 480,
+      "h": 427,
+      "ax": 239,
+      "ay": 320,
+      "cols": 8,
+      "ms": 50
+    },
+    "pixelIdentical": true,
+    "frames": 16,
+    "sourceCanvas": {
+      "w": 480,
+      "h": 480
+    },
+    "originalDecodedBytes": 13117440,
+    "decodedBytes": 13107200,
+    "encodedBytes": 664688
+  },
+  {
+    "hash": "390B84CC",
+    "sourceSha256": "259ae1d41d4e90cd41b175051de21062c7efc199f00365ceacce99ad02c0b38b",
+    "sprite": {
+      "f": "fx/native-skills-v239/390B84CC.webp",
+      "n": 8,
+      "d": 16,
+      "w": 208,
+      "h": 150,
+      "ax": 106,
+      "ay": 127,
+      "cols": 8,
+      "ms": 50
+    },
+    "pixelIdentical": true,
+    "frames": 128,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 320
+    },
+    "originalDecodedBytes": 15974400,
+    "decodedBytes": 7856128,
+    "encodedBytes": 879346
+  },
+  {
+    "hash": "7770C465",
+    "sourceSha256": "2afd68e17ca66e9add15225d7dc352e5d92576dd15298bbd98374b80716ede0c",
+    "sprite": {
+      "f": "fx/native-skills-v239/7770C465.webp",
+      "n": 20,
+      "d": 1,
+      "w": 196,
+      "h": 196,
+      "ax": 100,
+      "ay": 136,
+      "cols": 8,
+      "ms": 50
+    },
+    "pixelIdentical": true,
+    "frames": 20,
+    "sourceCanvas": {
+      "w": 240,
+      "h": 240
+    },
+    "originalDecodedBytes": 3687936,
+    "decodedBytes": 1200128,
+    "encodedBytes": 112600
+  },
+  {
+    "hash": "04E27976",
+    "sourceSha256": "4d240a7753413267380d901b1217569275ba58211eff118bbcae57ed379b88e0",
+    "sprite": {
+      "f": "fx/native-skills-v239/04E27976.webp",
+      "n": 4,
+      "d": 16,
+      "w": 212,
+      "h": 124,
+      "ax": 106,
+      "ay": 89,
+      "cols": 4,
+      "ms": 50
+    },
+    "pixelIdentical": true,
+    "frames": 64,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 320
+    },
+    "originalDecodedBytes": 6729728,
+    "decodedBytes": 2220032,
+    "encodedBytes": 182102
+  },
+  {
+    "hash": "A31B9F04",
+    "sourceSha256": "e5f21a6bce0066361adc90ebf9b7486d9acd08732b7914f3dcb24c9feba59784",
+    "sprite": {
+      "f": "fx/native-skills-v239/A31B9F04.webp",
+      "n": 5,
+      "d": 16,
+      "w": 311,
+      "h": 179,
+      "ax": 157,
+      "ay": 123,
+      "cols": 5,
+      "ms": 50
+    },
+    "pixelIdentical": true,
+    "frames": 80,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 320
+    },
+    "originalDecodedBytes": 17814080,
+    "decodedBytes": 4890624,
+    "encodedBytes": 601386
+  },
+  {
+    "hash": "0B42100E",
+    "sourceSha256": "5f576ff8f36bfbd6348eadc35b6d8c83877b40dfe638a24c99ac7ea151e44af5",
+    "sprite": {
+      "f": "fx/native-skills-v239/0B42100E.webp",
+      "n": 3,
+      "d": 16,
+      "w": 283,
+      "h": 170,
+      "ax": 142,
+      "ay": 121,
+      "cols": 3,
+      "ms": 50
+    },
+    "pixelIdentical": true,
+    "frames": 48,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 320
+    },
+    "originalDecodedBytes": 9237120,
+    "decodedBytes": 2039808,
+    "encodedBytes": 163830
+  },
+  {
+    "hash": "997B962E",
+    "sourceSha256": "19fb46e1bc9f521032708ce88ce591b8e783d73adb3e231a7415eb6b49aaabf6",
+    "sprite": {
+      "f": "fx/native-skills-v239/997B962E.webp",
+      "n": 31,
+      "d": 1,
+      "w": 165,
+      "h": 231,
+      "ax": 77,
+      "ay": 148,
+      "cols": 8,
+      "ms": 20
+    },
+    "pixelIdentical": true,
+    "frames": 31,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 320
+    },
+    "originalDecodedBytes": 4878720,
+    "decodedBytes": 2703360,
+    "encodedBytes": 423234
+  },
+  {
+    "hash": "9A1A74D9",
+    "sourceSha256": "da1508513789a8b35bc20192d45c00211a21f2ea197f1336da618d37c66ac592",
+    "sprite": {
+      "f": "fx/native-skills-v239/9A1A74D9.webp",
+      "n": 10,
+      "d": 1,
+      "w": 161,
+      "h": 205,
+      "ax": 75,
+      "ay": 125,
+      "cols": 8,
+      "ms": 20
+    },
+    "pixelIdentical": true,
+    "frames": 10,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 320
+    },
+    "originalDecodedBytes": 2112320,
+    "decodedBytes": 899072,
+    "encodedBytes": 81584
+  },
+  {
+    "hash": "FD15D482",
+    "sourceSha256": "6b332ad6ab7911056ad99fb002ebcd69a72cc02f6ef9ae24266d2b98e060239a",
+    "sprite": {
+      "f": "fx/native-skills-v239/FD15D482.webp",
+      "n": 16,
+      "d": 1,
+      "w": 285,
+      "h": 302,
+      "ax": 161,
+      "ay": 179,
+      "cols": 8,
+      "ms": 100
+    },
+    "pixelIdentical": true,
+    "frames": 16,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 320
+    },
+    "originalDecodedBytes": 5508480,
+    "decodedBytes": 1646592,
+    "encodedBytes": 156988
+  },
+  {
+    "hash": "893845D8",
+    "sourceSha256": "202eef828f06bd7cedd5e3dbcf0078a30e8e996d54b6ed53cb143c009ccd3ffe",
+    "sprite": {
+      "f": "fx/native-skills-v239/893845D8.webp",
+      "n": 18,
+      "d": 1,
+      "w": 62,
+      "h": 192,
+      "ax": 31,
+      "ay": 174,
+      "cols": 8,
+      "ms": 50
+    },
+    "pixelIdentical": true,
+    "frames": 18,
+    "sourceCanvas": {
+      "w": 400,
+      "h": 400
+    },
+    "originalDecodedBytes": 1142784,
+    "decodedBytes": 602112,
+    "encodedBytes": 61886
+  },
+  {
+    "hash": "C9BA5BF1",
+    "sourceSha256": "51bc8e7e7ee02157a84be68b6df474ba792b5bd6b89ab818048d8b8673d74360",
+    "sprite": {
+      "f": "fx/native-skills-v239/C9BA5BF1.webp",
+      "n": 10,
+      "d": 16,
+      "w": 233,
+      "h": 163,
+      "ax": 114,
+      "ay": 120,
+      "cols": 10,
+      "ms": 1
+    },
+    "pixelIdentical": true,
+    "frames": 160,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 240
+    },
+    "originalDecodedBytes": 24306560,
+    "decodedBytes": 6324224,
+    "encodedBytes": 443406
+  },
+  {
+    "hash": "3DFCABC2",
+    "sourceSha256": "e335f1f8332bcf34b21bb78e5a8bfd5fcf2b688cb99dc95ef25a7902290f606b",
+    "sprite": {
+      "f": "fx/native-skills-v239/3DFCABC2.webp",
+      "n": 10,
+      "d": 1,
+      "w": 185,
+      "h": 207,
+      "ax": 90,
+      "ay": 127,
+      "cols": 8,
+      "ms": 50
+    },
+    "pixelIdentical": true,
+    "frames": 10,
+    "sourceCanvas": {
+      "w": 260,
+      "h": 260
+    },
+    "originalDecodedBytes": 2450880,
+    "decodedBytes": 765952,
+    "encodedBytes": 36268
+  },
+  {
+    "hash": "AA93D577",
+    "sourceSha256": "a321f5c3d355f8c25dfa95ba8d29584866682583c3b00521494a51a9543a0899",
+    "sprite": {
+      "f": "fx/native-skills-v239/AA93D577.webp",
+      "n": 17,
+      "d": 1,
+      "w": 254,
+      "h": 450,
+      "ax": 123,
+      "ay": 412,
+      "cols": 8,
+      "ms": 50
+    },
+    "pixelIdentical": true,
+    "frames": 17,
+    "sourceCanvas": {
+      "w": 450,
+      "h": 450
+    },
+    "originalDecodedBytes": 10972800,
+    "decodedBytes": 3612672,
+    "encodedBytes": 209702
+  },
+  {
+    "hash": "3D1EFA48",
+    "sourceSha256": "0124b11ff3c1564514843ff3240ddd86d83889f129bc1262a7225e1cee0b3621",
+    "sprite": {
+      "f": "fx/native-skills-v239/3D1EFA48.webp",
+      "n": 12,
+      "d": 1,
+      "w": 320,
+      "h": 208,
+      "ax": 157,
+      "ay": 114,
+      "cols": 8,
+      "ms": 1
+    },
+    "pixelIdentical": true,
+    "frames": 12,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 320
+    },
+    "originalDecodedBytes": 4259840,
+    "decodedBytes": 2068480,
+    "encodedBytes": 229482
+  },
+  {
+    "hash": "01744D1A",
+    "sourceSha256": "a87976e33d95fcd262aaf51110c481115b98d1730eefb771b39afce9369afe67",
+    "sprite": {
+      "f": "fx/native-skills-v239/01744D1A.webp",
+      "n": 6,
+      "d": 16,
+      "w": 171,
+      "h": 117,
+      "ax": 83,
+      "ay": 96,
+      "cols": 6,
+      "ms": 1
+    },
+    "pixelIdentical": true,
+    "frames": 96,
+    "sourceCanvas": {
+      "w": 240,
+      "h": 240
+    },
+    "originalDecodedBytes": 7682688,
+    "decodedBytes": 2289664,
+    "encodedBytes": 125498
+  },
+  {
+    "hash": "6233BE74",
+    "sourceSha256": "8716c4306c6653514230c362714d5701345ded237b1a42a9bd71891fe4a407de",
+    "sprite": {
+      "f": "fx/native-skills-v239/6233BE74.webp",
+      "n": 20,
+      "d": 1,
+      "w": 410,
+      "h": 341,
+      "ax": 204,
+      "ay": 271,
+      "cols": 8,
+      "ms": 50
+    },
+    "pixelIdentical": true,
+    "frames": 20,
+    "sourceCanvas": {
+      "w": 450,
+      "h": 450
+    },
+    "originalDecodedBytes": 13421760,
+    "decodedBytes": 4038656,
+    "encodedBytes": 308732
+  },
+  {
+    "hash": "151B73B5",
+    "sourceSha256": "54ca1779e606bd6805116ac5cc3604011e4ab5b6dc7d8e1a02e5e11297bee8fa",
+    "sprite": {
+      "f": "fx/native-skills-v239/151B73B5.webp",
+      "n": 10,
+      "d": 16,
+      "w": 230,
+      "h": 153,
+      "ax": 113,
+      "ay": 96,
+      "cols": 10,
+      "ms": 50
+    },
+    "pixelIdentical": true,
+    "frames": 160,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 240
+    },
+    "originalDecodedBytes": 22521600,
+    "decodedBytes": 6692864,
+    "encodedBytes": 475084
+  },
+  {
+    "hash": "7E86F383",
+    "sourceSha256": "99b6064565a696c626692b246023ad1c6266995dabff9b94a3c6879fc5051c4a",
+    "sprite": {
+      "f": "fx/native-skills-v239/7E86F383.webp",
+      "n": 15,
+      "d": 1,
+      "w": 102,
+      "h": 108,
+      "ax": 51,
+      "ay": 90,
+      "cols": 8,
+      "ms": 50
+    },
+    "pixelIdentical": true,
+    "frames": 15,
+    "sourceCanvas": {
+      "w": 160,
+      "h": 160
+    },
+    "originalDecodedBytes": 705024,
+    "decodedBytes": 645120,
+    "encodedBytes": 80584
+  },
+  {
+    "hash": "1D6470D8",
+    "sourceSha256": "b2c20f1a4bfa2568d69986e936845980a7fe7cd8a4429486d099f2a1c49d2c64",
+    "sprite": {
+      "f": "fx/native-skills-v239/1D6470D8.webp",
+      "n": 40,
+      "d": 1,
+      "w": 90,
+      "h": 94,
+      "ax": 48,
+      "ay": 64,
+      "cols": 8,
+      "ms": 40
+    },
+    "pixelIdentical": true,
+    "frames": 40,
+    "sourceCanvas": {
+      "w": 100,
+      "h": 100
+    },
+    "originalDecodedBytes": 1353600,
+    "decodedBytes": 743424,
+    "encodedBytes": 73864
+  },
+  {
+    "hash": "1C0DC57C",
+    "sourceSha256": "b37ace465837582be0524e62ff8c279bca5debd12e5160f75a00ec2f7eebe48e",
+    "sprite": {
+      "f": "fx/native-skills-v239/1C0DC57C.webp",
+      "n": 20,
+      "d": 1,
+      "w": 72,
+      "h": 77,
+      "ax": 34,
+      "ay": 40,
+      "cols": 8,
+      "ms": 40
+    },
+    "pixelIdentical": true,
+    "frames": 20,
+    "sourceCanvas": {
+      "w": 160,
+      "h": 160
+    },
+    "originalDecodedBytes": 532224,
+    "decodedBytes": 288768,
+    "encodedBytes": 34484
+  },
+  {
+    "hash": "E5F3FEF7",
+    "sourceSha256": "5d5261031c5de28742fa01a93081aa5629d444da36848df4030730b262dc61da",
+    "sprite": {
+      "f": "fx/native-skills-v239/E5F3FEF7.webp",
+      "n": 20,
+      "d": 1,
+      "w": 97,
+      "h": 96,
+      "ax": 47,
+      "ay": 53,
+      "cols": 8,
+      "ms": 40
+    },
+    "pixelIdentical": true,
+    "frames": 20,
+    "sourceCanvas": {
+      "w": 120,
+      "h": 120
+    },
+    "originalDecodedBytes": 893952,
+    "decodedBytes": 620544,
+    "encodedBytes": 73612
+  },
+  {
+    "hash": "52525703",
+    "sourceSha256": "4f19459c42a19a43925ed6dbaac0ad6139633d025f49dfb3a11388f28371ba70",
+    "sprite": {
+      "f": "fx/native-skills-v239/52525703.webp",
+      "n": 20,
+      "d": 1,
+      "w": 171,
+      "h": 186,
+      "ax": 82,
+      "ay": 121,
+      "cols": 8,
+      "ms": 50
+    },
+    "pixelIdentical": true,
+    "frames": 20,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 320
+    },
+    "originalDecodedBytes": 3053376,
+    "decodedBytes": 1851392,
+    "encodedBytes": 323452
+  },
+  {
+    "hash": "AC0E461D",
+    "sourceSha256": "dd39196ef82f3f92ea09ade4334c3c8635f4b41ce7df52509c43805c90cbe11d",
+    "sprite": {
+      "f": "fx/native-skills-v239/AC0E461D.webp",
+      "n": 54,
+      "d": 1,
+      "w": 217,
+      "h": 289,
+      "ax": 104,
+      "ay": 248,
+      "cols": 8,
+      "ms": 50
+    },
+    "pixelIdentical": true,
+    "frames": 54,
+    "sourceCanvas": {
+      "w": 400,
+      "h": 400
+    },
+    "originalDecodedBytes": 14047712,
+    "decodedBytes": 6111232,
+    "encodedBytes": 938138
+  },
+  {
+    "hash": "4F371C98",
+    "sourceSha256": "32607f21014c52c4e294fa0709174b9d44ecbbfa80aafa9037b19b823b7669df",
+    "sprite": {
+      "f": "fx/native-skills-v239/4F371C98.webp",
+      "n": 10,
+      "d": 1,
+      "w": 36,
+      "h": 40,
+      "ax": 16,
+      "ay": 116,
+      "cols": 8,
+      "ms": 80
+    },
+    "pixelIdentical": true,
+    "frames": 10,
+    "sourceCanvas": {
+      "w": 60,
+      "h": 60
+    },
+    "originalDecodedBytes": 92160,
+    "decodedBytes": 83456,
+    "encodedBytes": 7830
+  },
+  {
+    "hash": "AE5FCF0C",
+    "sourceSha256": "123a93207841d1d69340bc83df68a23c5a43c35b57626bdc93c6652a7857d89d",
+    "sprite": {
+      "f": "fx/native-skills-v239/AE5FCF0C.webp",
+      "n": 30,
+      "d": 1,
+      "w": 87,
+      "h": 109,
+      "ax": 41,
+      "ay": 158,
+      "cols": 8,
+      "ms": 30
+    },
+    "pixelIdentical": true,
+    "frames": 30,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 320
+    },
+    "originalDecodedBytes": 1213824,
+    "decodedBytes": 501760,
+    "encodedBytes": 29926
+  },
+  {
+    "hash": "F0D4DBE9",
+    "sourceSha256": "f90b227a8f7fff416b5d87ce06d640f0a68468b3371a915cfa2fe2a94fc3bab7",
+    "sprite": {
+      "f": "fx/native-skills-v239/F0D4DBE9.webp",
+      "n": 30,
+      "d": 1,
+      "w": 93,
+      "h": 123,
+      "ax": 44,
+      "ay": 163,
+      "cols": 8,
+      "ms": 30
+    },
+    "pixelIdentical": true,
+    "frames": 30,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 320
+    },
+    "originalDecodedBytes": 1464192,
+    "decodedBytes": 530432,
+    "encodedBytes": 21312
+  },
+  {
+    "hash": "DB45C230",
+    "sourceSha256": "d35415d0950e8138510dcbedcfe508ea748de1a5b1c3b70f65263a87dcc00b15",
+    "sprite": {
+      "f": "fx/native-skills-v239/DB45C230.webp",
+      "n": 30,
+      "d": 1,
+      "w": 117,
+      "h": 104,
+      "ax": 57,
+      "ay": 50,
+      "cols": 8,
+      "ms": 30
+    },
+    "pixelIdentical": true,
+    "frames": 30,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 240
+    },
+    "originalDecodedBytes": 1557504,
+    "decodedBytes": 788480,
+    "encodedBytes": 74676
+  },
+  {
+    "hash": "9DCDF8A5",
+    "sourceSha256": "3484b1247ddde8ff3bfff99444dabbd57f096c3f33c51d5543341e31407c5b89",
+    "sprite": {
+      "f": "fx/native-skills-v239/9DCDF8A5.webp",
+      "n": 30,
+      "d": 1,
+      "w": 89,
+      "h": 117,
+      "ax": 42,
+      "ay": 161,
+      "cols": 8,
+      "ms": 30
+    },
+    "pixelIdentical": true,
+    "frames": 30,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 320
+    },
+    "originalDecodedBytes": 1332864,
+    "decodedBytes": 552960,
+    "encodedBytes": 47970
+  },
+  {
+    "hash": "C9685A7E",
+    "sourceSha256": "4365a3d61b96d846f7acf1a68fbb1750db0361706713bd1445a87425561fd818",
+    "sprite": {
+      "f": "fx/native-skills-v239/C9685A7E.webp",
+      "n": 30,
+      "d": 1,
+      "w": 83,
+      "h": 109,
+      "ax": 39,
+      "ay": 159,
+      "cols": 8,
+      "ms": 30
+    },
+    "pixelIdentical": true,
+    "frames": 30,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 320
+    },
+    "originalDecodedBytes": 1158016,
+    "decodedBytes": 516096,
+    "encodedBytes": 39456
+  },
+  {
+    "hash": "7913B91B",
+    "sourceSha256": "4f3a307611f216c0c7ed409d50050c675f8afd3556898590d581fee7a9d3e395",
+    "sprite": {
+      "f": "fx/native-skills-v239/7913B91B.webp",
+      "n": 30,
+      "d": 1,
+      "w": 105,
+      "h": 82,
+      "ax": 53,
+      "ay": 43,
+      "cols": 8,
+      "ms": 40
+    },
+    "pixelIdentical": true,
+    "frames": 30,
+    "sourceCanvas": {
+      "w": 210,
+      "h": 210
+    },
+    "originalDecodedBytes": 1102080,
+    "decodedBytes": 593920,
+    "encodedBytes": 45976
+  },
+  {
+    "hash": "96966C66",
+    "sourceSha256": "a455992ac38477371f3d5f9e93cc4c5f204549c1576cf7feaf2a6bc572759808",
+    "sprite": {
+      "f": "fx/native-skills-v239/96966C66.webp",
+      "n": 40,
+      "d": 1,
+      "w": 94,
+      "h": 101,
+      "ax": 46,
+      "ay": 79,
+      "cols": 8,
+      "ms": 20
+    },
+    "pixelIdentical": true,
+    "frames": 40,
+    "sourceCanvas": {
+      "w": 140,
+      "h": 140
+    },
+    "originalDecodedBytes": 1519040,
+    "decodedBytes": 878592,
+    "encodedBytes": 32548
+  },
+  {
+    "hash": "D1D99399",
+    "sourceSha256": "2978fe6f937f246ec1191ff1b66592729272b02d502f6640c26a6bfd067a3806",
+    "sprite": {
+      "f": "fx/native-skills-v239/D1D99399.webp",
+      "n": 36,
+      "d": 1,
+      "w": 92,
+      "h": 96,
+      "ax": 43,
+      "ay": 139,
+      "cols": 8,
+      "ms": 30
+    },
+    "pixelIdentical": true,
+    "frames": 36,
+    "sourceCanvas": {
+      "w": 320,
+      "h": 320
+    },
+    "originalDecodedBytes": 1413120,
+    "decodedBytes": 249856,
+    "encodedBytes": 20834
+  },
+  {
+    "hash": "2C1C1AD0",
+    "sourceSha256": "74f5015e5afb479834b1e41b8d1f1a28d8be6d0214c6d4caf64911312c87ae2b",
+    "sprite": {
+      "f": "fx/native-skills-v239/2C1C1AD0.webp",
+      "n": 20,
+      "d": 1,
+      "w": 52,
+      "h": 46,
+      "ax": 23,
+      "ay": 97,
+      "cols": 8,
+      "ms": 30
+    },
+    "pixelIdentical": true,
+    "frames": 20,
+    "sourceCanvas": {
+      "w": 120,
+      "h": 120
+    },
+    "originalDecodedBytes": 229632,
+    "decodedBytes": 144384,
+    "encodedBytes": 17410
+  }
+]

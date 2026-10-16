@@ -1,0 +1,3538 @@
+[
+  {
+    "key": "fx/frame-fix-v195/m63_hit.webp|4|1|33|34|56|1|",
+    "file": "fx/frame-fix-v195/m63_hit.webp",
+    "owners": [
+      "skill:10:Kim Cang Ph\u1ee5c Ma.hit",
+      "emitted:10.s",
+      "skill:29:Tr\u1ea3m Long quy\u1ebft.hit",
+      "emitted:29.s",
+      "skill:30:H\u1ed3i Phong L\u1ea1c Nh\u1ea1n.hit",
+      "emitted:30.s",
+      "skill:34:Kinh L\u00f4i Tr\u1ea3m.hit",
+      "emitted:34.s",
+      "skill:31:H\u00e0ng V\u00e2n Quy\u1ebft.hit",
+      "emitted:31.s",
+      "skill:35:D\u01b0\u01a1ng Quan Tam \u0110i\u1ec7p.hit",
+      "emitted:35.s",
+      "skill:37:B\u00e1t Phong Tr\u1ea3m.hit",
+      "emitted:37.s",
+      "skill:32:V\u00f4 T\u00e2m Tr\u1ea3m.hit",
+      "emitted:32.s",
+      "skill:41:Huy\u1ebft Chi\u1ebfn B\u00e1t Ph\u01b0\u01a1ng.hit",
+      "emitted:41.s"
+    ],
+    "candidates": [
+      {
+        "hash": "B49010F8",
+        "frame": 0,
+        "n": 4,
+        "d": 1,
+        "ms": 20,
+        "score": 0.03898175433278084
+      },
+      {
+        "hash": "27401765",
+        "frame": 0,
+        "n": 4,
+        "d": 1,
+        "ms": 20,
+        "score": 0.06714775350924312
+      },
+      {
+        "hash": "AC3A8FBA",
+        "frame": 1,
+        "n": 7,
+        "d": 1,
+        "ms": 90,
+        "score": 0.06900576502084732
+      },
+      {
+        "hash": "8DE48699",
+        "frame": 32,
+        "n": 4,
+        "d": 16,
+        "ms": 50,
+        "score": 0.06979990005493164
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m79_fly.webp|5|16|46|23|111|1|",
+    "file": "fx/frame-fix-v195/m79_fly.webp",
+    "owners": [
+      "skill:15:B\u1ea5t \u0111\u1ed9ng Minh V\u01b0\u01a1ng.fly",
+      "emitted:15.s"
+    ],
+    "candidates": [
+      {
+        "hash": "57B117B0",
+        "frame": 1,
+        "n": 10,
+        "d": 32,
+        "ms": 50,
+        "score": 0.03110604762731552
+      },
+      {
+        "hash": "BD017BD3",
+        "frame": 0,
+        "n": 10,
+        "d": 32,
+        "ms": 50,
+        "score": 0.08341061857445213
+      },
+      {
+        "hash": "388A24FC",
+        "frame": 1,
+        "n": 10,
+        "d": 32,
+        "ms": 50,
+        "score": 0.09656780428884983
+      },
+      {
+        "hash": "A31B9F04",
+        "frame": 60,
+        "n": 5,
+        "d": 16,
+        "ms": 50,
+        "score": 0.11082223722943754
+      }
+    ]
+  },
+  {
+    "key": "fx/c9.webp|7|1|98|121|133|1|",
+    "file": "fx/c9.webp",
+    "owners": [
+      "cast:15",
+      "emitted:15.s"
+    ],
+    "candidates": [
+      {
+        "hash": "DD035109",
+        "frame": 0,
+        "n": 20,
+        "d": 1,
+        "ms": 40,
+        "score": 0.0011032482143491507
+      },
+      {
+        "hash": "106723AA",
+        "frame": 2,
+        "n": 5,
+        "d": 1,
+        "ms": 1,
+        "score": 0.05369882361618132
+      },
+      {
+        "hash": "65707ACF",
+        "frame": 0,
+        "n": 10,
+        "d": 1,
+        "ms": 50,
+        "score": 0.05501552356144121
+      },
+      {
+        "hash": "461B0B4A",
+        "frame": 10,
+        "n": 20,
+        "d": 1,
+        "ms": 30,
+        "score": 0.05608486195710583
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m59_fly.webp|5|16|45|23|112|1|",
+    "file": "fx/frame-fix-v195/m59_fly.webp",
+    "owners": [
+      "skill:20:S\u01b0 T\u1eed H\u1ed1ng.fly",
+      "emitted:20.s"
+    ],
+    "candidates": [
+      {
+        "hash": "BD017BD3",
+        "frame": 0,
+        "n": 10,
+        "d": 32,
+        "ms": 50,
+        "score": 0.03884266105396721
+      },
+      {
+        "hash": "388A24FC",
+        "frame": 0,
+        "n": 10,
+        "d": 32,
+        "ms": 50,
+        "score": 0.05825967875225518
+      },
+      {
+        "hash": "57B117B0",
+        "frame": 0,
+        "n": 10,
+        "d": 32,
+        "ms": 50,
+        "score": 0.0703637057255027
+      },
+      {
+        "hash": "A31B9F04",
+        "frame": 60,
+        "n": 5,
+        "d": 16,
+        "ms": 50,
+        "score": 0.11803213427075834
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m134_hit.webp|6|1|41|39|56|1|",
+    "file": "fx/frame-fix-v195/m134_hit.webp",
+    "owners": [
+      "skill:318:\u0110\u1ea1t Ma \u0110\u1ed9 Giang.hit",
+      "emitted:318.hit"
+    ],
+    "candidates": [
+      {
+        "hash": "84C5A2B2",
+        "frame": 0,
+        "n": 6,
+        "d": 1,
+        "ms": 41,
+        "score": 0.09513859964446235
+      },
+      {
+        "hash": "8A1DF06D",
+        "frame": 0,
+        "n": 8,
+        "d": 1,
+        "ms": 2,
+        "score": 0.13419276541902359
+      },
+      {
+        "hash": "4CE710E5",
+        "frame": 73,
+        "n": 8,
+        "d": 16,
+        "ms": 50,
+        "score": 0.13477530575924135
+      },
+      {
+        "hash": "D223FABB",
+        "frame": 8,
+        "n": 16,
+        "d": 1,
+        "ms": 50,
+        "score": 0.13978711189575588
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m135_hit.webp|6|1|41|39|56|1|",
+    "file": "fx/frame-fix-v195/m135_hit.webp",
+    "owners": [
+      "skill:319:Ho\u00e0nh T\u1ea3o Thi\u00ean Qu\u00e2n.hit",
+      "emitted:319.next"
+    ],
+    "candidates": [
+      {
+        "hash": "84C5A2B2",
+        "frame": 0,
+        "n": 6,
+        "d": 1,
+        "ms": 41,
+        "score": 0.09513859964446235
+      },
+      {
+        "hash": "8A1DF06D",
+        "frame": 0,
+        "n": 8,
+        "d": 1,
+        "ms": 2,
+        "score": 0.13419276541902359
+      },
+      {
+        "hash": "4CE710E5",
+        "frame": 73,
+        "n": 8,
+        "d": 16,
+        "ms": 50,
+        "score": 0.13477530575924135
+      },
+      {
+        "hash": "D223FABB",
+        "frame": 8,
+        "n": 16,
+        "d": 1,
+        "ms": 50,
+        "score": 0.13978711189575588
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m136_hit.webp|7|1|62|62|160|1|",
+    "file": "fx/frame-fix-v195/m136_hit.webp",
+    "owners": [
+      "skill:321:V\u00f4 T\u01b0\u1edbng Tr\u1ea3m.hit",
+      "emitted:321.hit"
+    ],
+    "candidates": [
+      {
+        "hash": "AFE532E2",
+        "frame": 0,
+        "n": 20,
+        "d": 1,
+        "ms": 30,
+        "score": 0.013756583996708134
+      },
+      {
+        "hash": "EA9D621D",
+        "frame": 1,
+        "n": 15,
+        "d": 1,
+        "ms": 50,
+        "score": 0.1355408153741187
+      },
+      {
+        "hash": "106723AA",
+        "frame": 2,
+        "n": 5,
+        "d": 1,
+        "ms": 1,
+        "score": 0.13981415069578143
+      },
+      {
+        "hash": "2896A6E5",
+        "frame": 240,
+        "n": 10,
+        "d": 32,
+        "ms": 50,
+        "score": 0.1403914328799818
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m284_hit.webp|4|1|33|34|56|1|",
+    "file": "fx/frame-fix-v195/m284_hit.webp",
+    "owners": [
+      "skill:40:\u0110o\u1ea1n H\u1ed3n Th\u00edch.hit",
+      "emitted:40.s"
+    ],
+    "candidates": [
+      {
+        "hash": "B49010F8",
+        "frame": 0,
+        "n": 4,
+        "d": 1,
+        "ms": 20,
+        "score": 0.03898175433278084
+      },
+      {
+        "hash": "27401765",
+        "frame": 0,
+        "n": 4,
+        "d": 1,
+        "ms": 20,
+        "score": 0.06714775350924312
+      },
+      {
+        "hash": "AC3A8FBA",
+        "frame": 1,
+        "n": 7,
+        "d": 1,
+        "ms": 90,
+        "score": 0.06900576502084732
+      },
+      {
+        "hash": "8DE48699",
+        "frame": 32,
+        "n": 4,
+        "d": 16,
+        "ms": 50,
+        "score": 0.06979990005493164
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m140_fly.webp|5|16|45|23|112|1|",
+    "file": "fx/frame-fix-v195/m140_fly.webp",
+    "owners": [
+      "skill:324:Th\u1eeba Long Quy\u1ebft.fly"
+    ],
+    "candidates": [
+      {
+        "hash": "BD017BD3",
+        "frame": 0,
+        "n": 10,
+        "d": 32,
+        "ms": 50,
+        "score": 0.03884266105396721
+      },
+      {
+        "hash": "388A24FC",
+        "frame": 0,
+        "n": 10,
+        "d": 32,
+        "ms": 50,
+        "score": 0.05825967875225518
+      },
+      {
+        "hash": "57B117B0",
+        "frame": 0,
+        "n": 10,
+        "d": 32,
+        "ms": 50,
+        "score": 0.0703637057255027
+      },
+      {
+        "hash": "A31B9F04",
+        "frame": 60,
+        "n": 5,
+        "d": 16,
+        "ms": 50,
+        "score": 0.11803213427075834
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m139_hit.webp|6|1|41|39|56|1|",
+    "file": "fx/frame-fix-v195/m139_hit.webp",
+    "owners": [
+      "skill:323:Truy Tinh Tr\u1ee5c Nguy\u1ec7t.hit",
+      "emitted:323.s"
+    ],
+    "candidates": [
+      {
+        "hash": "84C5A2B2",
+        "frame": 0,
+        "n": 6,
+        "d": 1,
+        "ms": 41,
+        "score": 0.09513859964446235
+      },
+      {
+        "hash": "8A1DF06D",
+        "frame": 0,
+        "n": 8,
+        "d": 1,
+        "ms": 2,
+        "score": 0.13419276541902359
+      },
+      {
+        "hash": "4CE710E5",
+        "frame": 73,
+        "n": 8,
+        "d": 16,
+        "ms": 50,
+        "score": 0.13477530575924135
+      },
+      {
+        "hash": "D223FABB",
+        "frame": 8,
+        "n": 16,
+        "d": 1,
+        "ms": 50,
+        "score": 0.13978711189575588
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m141_fly.webp|5|16|45|23|112|1|",
+    "file": "fx/frame-fix-v195/m141_fly.webp",
+    "owners": [
+      "skill:325:Truy Phong Quy\u1ebft.fly"
+    ],
+    "candidates": [
+      {
+        "hash": "BD017BD3",
+        "frame": 0,
+        "n": 10,
+        "d": 32,
+        "ms": 50,
+        "score": 0.03884266105396721
+      },
+      {
+        "hash": "388A24FC",
+        "frame": 0,
+        "n": 10,
+        "d": 32,
+        "ms": 50,
+        "score": 0.05825967875225518
+      },
+      {
+        "hash": "57B117B0",
+        "frame": 0,
+        "n": 10,
+        "d": 32,
+        "ms": 50,
+        "score": 0.0703637057255027
+      },
+      {
+        "hash": "A31B9F04",
+        "frame": 60,
+        "n": 5,
+        "d": 16,
+        "ms": 50,
+        "score": 0.11803213427075834
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m36_fly.webp|8|16|52|32|56|0.5|",
+    "file": "fx/frame-fix-v195/m36_fly.webp",
+    "owners": [
+      "skill:58:Thi\u00ean La \u0110\u1ecba V\u00f5ng.fly",
+      "emitted:58.s"
+    ],
+    "candidates": [
+      {
+        "hash": "B64B4368",
+        "frame": 0,
+        "n": 8,
+        "d": 16,
+        "ms": 50,
+        "score": 0.01292933485712249
+      },
+      {
+        "hash": "943F915D",
+        "frame": 1,
+        "n": 10,
+        "d": 1,
+        "ms": 25,
+        "score": 0.11411517528651352
+      },
+      {
+        "hash": "E8178D06",
+        "frame": 1,
+        "n": 18,
+        "d": 1,
+        "ms": 100,
+        "score": 0.11678521976299888
+      },
+      {
+        "hash": "8DE48699",
+        "frame": 8,
+        "n": 4,
+        "d": 16,
+        "ms": 50,
+        "score": 0.12241387321274443
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m126_fly.webp|1|16|66|34|56|0.5|",
+    "file": "fx/frame-fix-v195/m126_fly.webp",
+    "owners": [
+      "skill:302:B\u1ea1o V\u0169 L\u00ea Hoa.fly",
+      "emitted:302.s"
+    ],
+    "candidates": [
+      {
+        "hash": "50B9DFFE",
+        "frame": 0,
+        "n": 1,
+        "d": 16,
+        "ms": 1,
+        "score": 0.011490813553357113
+      },
+      {
+        "hash": "AC0E461D",
+        "frame": 27,
+        "n": 54,
+        "d": 1,
+        "ms": 50,
+        "score": 0.1342832128528814
+      },
+      {
+        "hash": "A31B9F04",
+        "frame": 2,
+        "n": 5,
+        "d": 16,
+        "ms": 50,
+        "score": 0.13449478950071336
+      },
+      {
+        "hash": "B82F6D7C",
+        "frame": 10,
+        "n": 20,
+        "d": 1,
+        "ms": 50,
+        "score": 0.1516628728032061
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m32_hit.webp|6|1|49|48|56|1|",
+    "file": "fx/frame-fix-v195/m32_hit.webp",
+    "owners": [
+      "skill:68:U Minh Kh\u00f4 L\u00e2u.hit",
+      "emitted:68.hit"
+    ],
+    "candidates": [
+      {
+        "hash": "5E076D16",
+        "frame": 0,
+        "n": 6,
+        "d": 1,
+        "ms": 50,
+        "score": 0.039984437389557474
+      },
+      {
+        "hash": "CFA8CA1D",
+        "frame": 7,
+        "n": 15,
+        "d": 1,
+        "ms": 133,
+        "score": 0.13800093640368213
+      },
+      {
+        "hash": "A3A11B8C",
+        "frame": 1,
+        "n": 36,
+        "d": 1,
+        "ms": 20,
+        "score": 0.14339719289971325
+      },
+      {
+        "hash": "1FFFED7E",
+        "frame": 1,
+        "n": 13,
+        "d": 1,
+        "ms": 1,
+        "score": 0.14412182561125284
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m190_hit.webp|6|1|49|48|56|1|",
+    "file": "fx/frame-fix-v195/m190_hit.webp",
+    "owners": [
+      "skill:384:B\u00e1ch \u0110\u1ed9c Xuy\u00ean T\u00e2m.hit"
+    ],
+    "candidates": [
+      {
+        "hash": "5E076D16",
+        "frame": 0,
+        "n": 6,
+        "d": 1,
+        "ms": 50,
+        "score": 0.039984437389557474
+      },
+      {
+        "hash": "CFA8CA1D",
+        "frame": 7,
+        "n": 15,
+        "d": 1,
+        "ms": 133,
+        "score": 0.13800093640368213
+      },
+      {
+        "hash": "A3A11B8C",
+        "frame": 1,
+        "n": 36,
+        "d": 1,
+        "ms": 20,
+        "score": 0.14339719289971325
+      },
+      {
+        "hash": "1FFFED7E",
+        "frame": 1,
+        "n": 13,
+        "d": 1,
+        "ms": 1,
+        "score": 0.14412182561125284
+      }
+    ]
+  },
+  {
+    "key": "fx/m33_fly.webp|8|1|174|222|56|1|",
+    "file": "fx/m33_fly.webp",
+    "owners": [
+      "skill:71:Thi\u00ean C\u01b0\u01a1ng \u0110\u1ecba S\u00e1t.fly",
+      "emitted:71.s"
+    ],
+    "candidates": [
+      {
+        "hash": "01FF9A99",
+        "frame": 0,
+        "n": 8,
+        "d": 1,
+        "ms": 50,
+        "score": 0.018259966959578888
+      },
+      {
+        "hash": "1271A358",
+        "frame": 0,
+        "n": 15,
+        "d": 1,
+        "ms": 33,
+        "score": 0.10166463372371297
+      },
+      {
+        "hash": "C5E9C6C9",
+        "frame": 1,
+        "n": 18,
+        "d": 1,
+        "ms": 100,
+        "score": 0.10268597203165486
+      },
+      {
+        "hash": "461B0B4A",
+        "frame": 1,
+        "n": 20,
+        "d": 1,
+        "ms": 30,
+        "score": 0.10294218021929492
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m33_hit.webp|7|1|172|240|444|1|",
+    "file": "fx/frame-fix-v195/m33_hit.webp",
+    "owners": [
+      "skill:71:Thi\u00ean C\u01b0\u01a1ng \u0110\u1ecba S\u00e1t.hit",
+      "emitted:71.next"
+    ],
+    "candidates": [
+      {
+        "hash": "75DFF2B1",
+        "frame": 0,
+        "n": 13,
+        "d": 1,
+        "ms": 200,
+        "score": 0.01713726669549942
+      },
+      {
+        "hash": "DED1CA09",
+        "frame": 5,
+        "n": 11,
+        "d": 1,
+        "ms": 50,
+        "score": 0.09224481286295189
+      },
+      {
+        "hash": "9F2BE064",
+        "frame": 0,
+        "n": 5,
+        "d": 16,
+        "ms": 50,
+        "score": 0.11211886397932778
+      },
+      {
+        "hash": "7BCEFAE7",
+        "frame": 1,
+        "n": 4,
+        "d": 16,
+        "ms": 50,
+        "score": 0.11331463199519132
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m34_hit.webp|6|1|49|48|56|1|",
+    "file": "fx/frame-fix-v195/m34_hit.webp",
+    "owners": [
+      "skill:74:Chu C\u00e1p Thanh Minh.hit",
+      "emitted:74.hit"
+    ],
+    "candidates": [
+      {
+        "hash": "5E076D16",
+        "frame": 0,
+        "n": 6,
+        "d": 1,
+        "ms": 50,
+        "score": 0.039984437389557474
+      },
+      {
+        "hash": "CFA8CA1D",
+        "frame": 7,
+        "n": 15,
+        "d": 1,
+        "ms": 133,
+        "score": 0.13800093640368213
+      },
+      {
+        "hash": "A3A11B8C",
+        "frame": 1,
+        "n": 36,
+        "d": 1,
+        "ms": 20,
+        "score": 0.14339719289971325
+      },
+      {
+        "hash": "1FFFED7E",
+        "frame": 1,
+        "n": 13,
+        "d": 1,
+        "ms": 1,
+        "score": 0.14412182561125284
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m164_fly.webp|8|1|262|400|56|0.5|",
+    "file": "fx/frame-fix-v195/m164_fly.webp",
+    "owners": [
+      "skill:353:\u00c2m Phong Th\u1ef1c C\u1ed1t.fly",
+      "emitted:353.s"
+    ],
+    "candidates": [
+      {
+        "hash": "01FF9A99",
+        "frame": 0,
+        "n": 8,
+        "d": 1,
+        "ms": 50,
+        "score": 0.003524261740369694
+      },
+      {
+        "hash": "1271A358",
+        "frame": 0,
+        "n": 15,
+        "d": 1,
+        "ms": 33,
+        "score": 0.10345987347028356
+      },
+      {
+        "hash": "461B0B4A",
+        "frame": 1,
+        "n": 20,
+        "d": 1,
+        "ms": 30,
+        "score": 0.10473262179196109
+      },
+      {
+        "hash": "C5E9C6C9",
+        "frame": 1,
+        "n": 18,
+        "d": 1,
+        "ms": 100,
+        "score": 0.1050248359408994
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m164_hit.webp|13|1|108|144|224|0.5|",
+    "file": "fx/frame-fix-v195/m164_hit.webp",
+    "owners": [
+      "skill:353:\u00c2m Phong Th\u1ef1c C\u1ed1t.hit",
+      "emitted:353.s"
+    ],
+    "candidates": [
+      {
+        "hash": "75DFF2B1",
+        "frame": 0,
+        "n": 13,
+        "d": 1,
+        "ms": 200,
+        "score": 0.0017519233515486121
+      },
+      {
+        "hash": "DED1CA09",
+        "frame": 5,
+        "n": 11,
+        "d": 1,
+        "ms": 50,
+        "score": 0.09546013327129615
+      },
+      {
+        "hash": "9F2BE064",
+        "frame": 0,
+        "n": 5,
+        "d": 16,
+        "ms": 50,
+        "score": 0.11305989466046105
+      },
+      {
+        "hash": "7BCEFAE7",
+        "frame": 1,
+        "n": 4,
+        "d": 16,
+        "ms": 50,
+        "score": 0.11550568383597348
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m165_hit.webp|6|1|49|48|56|1|",
+    "file": "fx/frame-fix-v195/m165_hit.webp",
+    "owners": [
+      "skill:355:Huy\u1ec1n \u00c2m Tr\u1ea3m.hit",
+      "emitted:355.hit"
+    ],
+    "candidates": [
+      {
+        "hash": "5E076D16",
+        "frame": 0,
+        "n": 6,
+        "d": 1,
+        "ms": 50,
+        "score": 0.039984437389557474
+      },
+      {
+        "hash": "CFA8CA1D",
+        "frame": 7,
+        "n": 15,
+        "d": 1,
+        "ms": 133,
+        "score": 0.13800093640368213
+      },
+      {
+        "hash": "A3A11B8C",
+        "frame": 1,
+        "n": 36,
+        "d": 1,
+        "ms": 20,
+        "score": 0.14339719289971325
+      },
+      {
+        "hash": "1FFFED7E",
+        "frame": 1,
+        "n": 13,
+        "d": 1,
+        "ms": 1,
+        "score": 0.14412182561125284
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m5_hit.webp|6|1|106|62|333|1|",
+    "file": "fx/frame-fix-v195/m5_hit.webp",
+    "owners": [
+      "skill:93:T\u1eeb H\u00e0ng Ph\u1ed5 \u0110\u1ed9.hit"
+    ],
+    "candidates": [
+      {
+        "hash": "E8178D06",
+        "frame": 0,
+        "n": 18,
+        "d": 1,
+        "ms": 100,
+        "score": 0.019889231874696822
+      },
+      {
+        "hash": "02249D13",
+        "frame": 1,
+        "n": 6,
+        "d": 1,
+        "ms": 50,
+        "score": 0.07199925633121505
+      },
+      {
+        "hash": "52FEE15B",
+        "frame": 1,
+        "n": 5,
+        "d": 1,
+        "ms": 30,
+        "score": 0.07264310546421945
+      },
+      {
+        "hash": "DB45C230",
+        "frame": 1,
+        "n": 30,
+        "d": 1,
+        "ms": 30,
+        "score": 0.07269359685243036
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m101_hit.webp|6|1|106|62|333|1|",
+    "file": "fx/frame-fix-v195/m101_hit.webp",
+    "owners": [
+      "skill:82:T\u1ee9 T\u01b0\u1ee3ng \u0110\u1ed3ng Quy.hit",
+      "emitted:82.s"
+    ],
+    "candidates": [
+      {
+        "hash": "E8178D06",
+        "frame": 0,
+        "n": 18,
+        "d": 1,
+        "ms": 100,
+        "score": 0.019889231874696822
+      },
+      {
+        "hash": "02249D13",
+        "frame": 1,
+        "n": 6,
+        "d": 1,
+        "ms": 50,
+        "score": 0.07199925633121505
+      },
+      {
+        "hash": "52FEE15B",
+        "frame": 1,
+        "n": 5,
+        "d": 1,
+        "ms": 30,
+        "score": 0.07264310546421945
+      },
+      {
+        "hash": "DB45C230",
+        "frame": 1,
+        "n": 30,
+        "d": 1,
+        "ms": 30,
+        "score": 0.07269359685243036
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m1_hit.webp|6|1|108|100|112|0.5|",
+    "file": "fx/frame-fix-v195/m1_hit.webp",
+    "owners": [
+      "skill:82:T\u1ee9 T\u01b0\u1ee3ng \u0110\u1ed3ng Quy.hit"
+    ],
+    "candidates": [
+      {
+        "hash": "F613C20A",
+        "frame": 0,
+        "n": 6,
+        "d": 1,
+        "ms": 100,
+        "score": 0.008316127213402521
+      },
+      {
+        "hash": "3CB53EA0",
+        "frame": 0,
+        "n": 19,
+        "d": 1,
+        "ms": 80,
+        "score": 0.02298847675035152
+      },
+      {
+        "hash": "AC3A8FBA",
+        "frame": 3,
+        "n": 7,
+        "d": 1,
+        "ms": 90,
+        "score": 0.08040970192173616
+      },
+      {
+        "hash": "E8178D06",
+        "frame": 0,
+        "n": 18,
+        "d": 1,
+        "ms": 100,
+        "score": 0.08179738102373563
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m191_fly.webp|6|16|144|80|56|1|",
+    "file": "fx/frame-fix-v195/m191_fly.webp",
+    "owners": [
+      "skill:385:Th\u00f4i Song V\u1ecdng Nguy\u1ec7t.fly",
+      "emitted:385.s"
+    ],
+    "candidates": [
+      {
+        "hash": "FF5045D9",
+        "frame": 0,
+        "n": 6,
+        "d": 16,
+        "ms": 1,
+        "score": 0.0251280870290833
+      },
+      {
+        "hash": "390B84CC",
+        "frame": 76,
+        "n": 8,
+        "d": 16,
+        "ms": 50,
+        "score": 0.11647279523722778
+      },
+      {
+        "hash": "F0D4DBE9",
+        "frame": 15,
+        "n": 30,
+        "d": 1,
+        "ms": 30,
+        "score": 0.12245172283806802
+      },
+      {
+        "hash": "0C9B55F0",
+        "frame": 0,
+        "n": 8,
+        "d": 1,
+        "ms": 100,
+        "score": 0.1250486746864792
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m281_fly.webp|8|1|188|198|444|1|",
+    "file": "fx/frame-fix-v195/m281_fly.webp",
+    "owners": [
+      "skill:282:Thanh \u00c2m Ph\u1ea1n X\u01b0\u1edbng.fly"
+    ],
+    "candidates": [
+      {
+        "hash": "1173EE0F",
+        "frame": 0,
+        "n": 35,
+        "d": 1,
+        "ms": 42,
+        "score": 0.0414028824252922
+      },
+      {
+        "hash": "106723AA",
+        "frame": 2,
+        "n": 5,
+        "d": 1,
+        "ms": 1,
+        "score": 0.046233601995457826
+      },
+      {
+        "hash": "1271A358",
+        "frame": 1,
+        "n": 15,
+        "d": 1,
+        "ms": 33,
+        "score": 0.05140742214566444
+      },
+      {
+        "hash": "D608117C",
+        "frame": 0,
+        "n": 19,
+        "d": 1,
+        "ms": 50,
+        "score": 0.05457254337370117
+      }
+    ]
+  },
+  {
+    "key": "fx/m333_fly.webp|8|1|90|90|56|1|",
+    "file": "fx/m333_fly.webp",
+    "owners": [
+      "skill:332:Ph\u1ed5 \u0110\u1ed9 Ch\u00fang Sinh.fly"
+    ],
+    "candidates": [
+      {
+        "hash": "A5FB2719",
+        "frame": 0,
+        "n": 16,
+        "d": 1,
+        "ms": 1,
+        "score": 0.057101848810297874
+      },
+      {
+        "hash": "9FBC7F91",
+        "frame": 0,
+        "n": 30,
+        "d": 1,
+        "ms": 30,
+        "score": 0.05720997511218728
+      },
+      {
+        "hash": "1271A358",
+        "frame": 7,
+        "n": 15,
+        "d": 1,
+        "ms": 33,
+        "score": 0.062498611768718494
+      },
+      {
+        "hash": "D6694BBA",
+        "frame": 9,
+        "n": 18,
+        "d": 1,
+        "ms": 50,
+        "score": 0.06875305852553389
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m333_hit.webp|8|1|77|102|111|1|",
+    "file": "fx/frame-fix-v195/m333_hit.webp",
+    "owners": [
+      "skill:332:Ph\u1ed5 \u0110\u1ed9 Ch\u00fang Sinh.hit"
+    ],
+    "candidates": [
+      {
+        "hash": "132FB4E6",
+        "frame": 1,
+        "n": 3,
+        "d": 16,
+        "ms": 50,
+        "score": 0.12759961041532486
+      },
+      {
+        "hash": "9F2BE064",
+        "frame": 6,
+        "n": 5,
+        "d": 16,
+        "ms": 50,
+        "score": 0.12827540378270594
+      },
+      {
+        "hash": "3010B8C3",
+        "frame": 7,
+        "n": 15,
+        "d": 1,
+        "ms": 100,
+        "score": 0.1372008858715029
+      },
+      {
+        "hash": "A6ED884C",
+        "frame": 5,
+        "n": 10,
+        "d": 16,
+        "ms": 50,
+        "score": 0.13804480034945207
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m6_hit.webp|6|1|61|55|111|1|",
+    "file": "fx/frame-fix-v195/m6_hit.webp",
+    "owners": [
+      "skill:99:Phong Hoa Tuy\u1ebft Nguy\u1ec7t.hit",
+      "emitted:99.hit"
+    ],
+    "candidates": [
+      {
+        "hash": "F613C20A",
+        "frame": 0,
+        "n": 6,
+        "d": 1,
+        "ms": 100,
+        "score": 0.04123522537083818
+      },
+      {
+        "hash": "3CB53EA0",
+        "frame": 0,
+        "n": 19,
+        "d": 1,
+        "ms": 80,
+        "score": 0.05105453659646743
+      },
+      {
+        "hash": "BD6F23B0",
+        "frame": 1,
+        "n": 18,
+        "d": 1,
+        "ms": 2,
+        "score": 0.08349816222160594
+      },
+      {
+        "hash": "E8178D06",
+        "frame": 0,
+        "n": 18,
+        "d": 1,
+        "ms": 100,
+        "score": 0.0904225417351156
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m111_fly.webp|7|1|131|128|167|1|",
+    "file": "fx/frame-fix-v195/m111_fly.webp",
+    "owners": [
+      "skill:269:B\u0103ng T\u00e2m Tr\u00e1i \u1ea3nh.fly"
+    ],
+    "candidates": [
+      {
+        "hash": "1271A358",
+        "frame": 1,
+        "n": 15,
+        "d": 1,
+        "ms": 33,
+        "score": 0.037974415823113894
+      },
+      {
+        "hash": "1173EE0F",
+        "frame": 0,
+        "n": 35,
+        "d": 1,
+        "ms": 42,
+        "score": 0.040614771879164235
+      },
+      {
+        "hash": "461B0B4A",
+        "frame": 1,
+        "n": 20,
+        "d": 1,
+        "ms": 30,
+        "score": 0.047056357995571105
+      },
+      {
+        "hash": "3CAE8F47",
+        "frame": 0,
+        "n": 5,
+        "d": 1,
+        "ms": 50,
+        "score": 0.048258381687320176
+      }
+    ]
+  },
+  {
+    "key": "fx/c2_269.webp|20|1|38|80|60|1|",
+    "file": "fx/c2_269.webp",
+    "owners": [
+      "cast:269",
+      "emitted:269.s"
+    ],
+    "candidates": [
+      {
+        "hash": "461B0B4A",
+        "frame": 1,
+        "n": 20,
+        "d": 1,
+        "ms": 30,
+        "score": 0.004385502943102268
+      },
+      {
+        "hash": "1271A358",
+        "frame": 0,
+        "n": 15,
+        "d": 1,
+        "ms": 33,
+        "score": 0.013157906507789138
+      },
+      {
+        "hash": "C5E9C6C9",
+        "frame": 1,
+        "n": 18,
+        "d": 1,
+        "ms": 100,
+        "score": 0.027411385323856383
+      },
+      {
+        "hash": "6C50CB3A",
+        "frame": 0,
+        "n": 13,
+        "d": 1,
+        "ms": 38,
+        "score": 0.027548693944331615
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m8_fly.webp|5|1|65|87|56|1|",
+    "file": "fx/frame-fix-v195/m8_fly.webp",
+    "owners": [
+      "skill:105:V\u0169 \u0110\u1ea3 L\u00ea Hoa.fly",
+      "emitted:105.s"
+    ],
+    "candidates": [
+      {
+        "hash": "A0CA3935",
+        "frame": 0,
+        "n": 5,
+        "d": 1,
+        "ms": 50,
+        "score": 0.009762722876017762
+      },
+      {
+        "hash": "3DEDF058",
+        "frame": 0,
+        "n": 5,
+        "d": 1,
+        "ms": 50,
+        "score": 0.07433522300039698
+      },
+      {
+        "hash": "55542141",
+        "frame": 61,
+        "n": 4,
+        "d": 16,
+        "ms": 50,
+        "score": 0.07990432003486048
+      },
+      {
+        "hash": "C0C3CCDA",
+        "frame": 45,
+        "n": 3,
+        "d": 16,
+        "ms": 50,
+        "score": 0.09045685177735799
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m8_hit.webp|7|1|140|124|333|1|",
+    "file": "fx/frame-fix-v195/m8_hit.webp",
+    "owners": [
+      "skill:105:V\u0169 \u0110\u1ea3 L\u00ea Hoa.hit",
+      "emitted:105.hit"
+    ],
+    "candidates": [
+      {
+        "hash": "3CB53EA0",
+        "frame": 0,
+        "n": 19,
+        "d": 1,
+        "ms": 80,
+        "score": 0.025934117978119002
+      },
+      {
+        "hash": "F613C20A",
+        "frame": 0,
+        "n": 6,
+        "d": 1,
+        "ms": 100,
+        "score": 0.03829710026037648
+      },
+      {
+        "hash": "E8178D06",
+        "frame": 0,
+        "n": 18,
+        "d": 1,
+        "ms": 100,
+        "score": 0.06800512716509544
+      },
+      {
+        "hash": "8DE48699",
+        "frame": 34,
+        "n": 4,
+        "d": 16,
+        "ms": 50,
+        "score": 0.06901222680461362
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m9_hit.webp|6|1|106|62|333|1|",
+    "file": "fx/frame-fix-v195/m9_hit.webp",
+    "owners": [
+      "skill:108:M\u1ee5c D\u00e3 L\u01b0u Tinh.hit",
+      "emitted:108.hit"
+    ],
+    "candidates": [
+      {
+        "hash": "E8178D06",
+        "frame": 0,
+        "n": 18,
+        "d": 1,
+        "ms": 100,
+        "score": 0.019889231874696822
+      },
+      {
+        "hash": "02249D13",
+        "frame": 1,
+        "n": 6,
+        "d": 1,
+        "ms": 50,
+        "score": 0.07199925633121505
+      },
+      {
+        "hash": "52FEE15B",
+        "frame": 1,
+        "n": 5,
+        "d": 1,
+        "ms": 30,
+        "score": 0.07264310546421945
+      },
+      {
+        "hash": "DB45C230",
+        "frame": 1,
+        "n": 30,
+        "d": 1,
+        "ms": 30,
+        "score": 0.07269359685243036
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m146_hit.webp|6|1|61|55|111|1|",
+    "file": "fx/frame-fix-v195/m146_hit.webp",
+    "owners": [
+      "skill:336:B\u0103ng Tung V\u00f4 \u1ea3nh.hit",
+      "emitted:336.hit"
+    ],
+    "candidates": [
+      {
+        "hash": "F613C20A",
+        "frame": 0,
+        "n": 6,
+        "d": 1,
+        "ms": 100,
+        "score": 0.04123522537083818
+      },
+      {
+        "hash": "3CB53EA0",
+        "frame": 0,
+        "n": 19,
+        "d": 1,
+        "ms": 80,
+        "score": 0.05105453659646743
+      },
+      {
+        "hash": "BD6F23B0",
+        "frame": 1,
+        "n": 18,
+        "d": 1,
+        "ms": 2,
+        "score": 0.08349816222160594
+      },
+      {
+        "hash": "E8178D06",
+        "frame": 0,
+        "n": 18,
+        "d": 1,
+        "ms": 100,
+        "score": 0.0904225417351156
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m47_fly.webp|4|16|127|74|56|1|",
+    "file": "fx/frame-fix-v195/m47_fly.webp",
+    "owners": [
+      "skill:125:B\u1ed5ng \u0110\u1ea3 \u00e1c C\u1ea9u.fly",
+      "emitted:125.s"
+    ],
+    "candidates": [
+      {
+        "hash": "04E27976",
+        "frame": 0,
+        "n": 4,
+        "d": 16,
+        "ms": 50,
+        "score": 0.038379781799008555
+      },
+      {
+        "hash": "C006ADD7",
+        "frame": 1,
+        "n": 4,
+        "d": 16,
+        "ms": 40,
+        "score": 0.12187795536847307
+      },
+      {
+        "hash": "A31B9F04",
+        "frame": 0,
+        "n": 5,
+        "d": 16,
+        "ms": 50,
+        "score": 0.15155649994809658
+      },
+      {
+        "hash": "9DCDF8A5",
+        "frame": 15,
+        "n": 30,
+        "d": 1,
+        "ms": 30,
+        "score": 0.15385681811586174
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m168_fly.webp|4|16|127|74|56|1|",
+    "file": "fx/frame-fix-v195/m168_fly.webp",
+    "owners": [
+      "skill:359:Thi\u00ean H\u1ea1 V\u00f4 C\u1ea9u.fly",
+      "emitted:359.s"
+    ],
+    "candidates": [
+      {
+        "hash": "04E27976",
+        "frame": 0,
+        "n": 4,
+        "d": 16,
+        "ms": 50,
+        "score": 0.038379781799008555
+      },
+      {
+        "hash": "C006ADD7",
+        "frame": 1,
+        "n": 4,
+        "d": 16,
+        "ms": 40,
+        "score": 0.12187795536847307
+      },
+      {
+        "hash": "A31B9F04",
+        "frame": 0,
+        "n": 5,
+        "d": 16,
+        "ms": 50,
+        "score": 0.15155649994809658
+      },
+      {
+        "hash": "9DCDF8A5",
+        "frame": 15,
+        "n": 30,
+        "d": 1,
+        "ms": 30,
+        "score": 0.15385681811586174
+      }
+    ]
+  },
+  {
+    "key": "fx/m69_hit.webp|5|1|45|35|111|1|",
+    "file": "fx/m69_hit.webp",
+    "owners": [
+      "skill:142:Th\u00e2u Thi\u00ean Ho\u00e1n Nh\u1eadt.hit",
+      "emitted:142.s"
+    ],
+    "candidates": [
+      {
+        "hash": "AF92BE47",
+        "frame": 0,
+        "n": 5,
+        "d": 1,
+        "ms": 30,
+        "score": 0.014479256608373983
+      },
+      {
+        "hash": "693ADC3D",
+        "frame": 0,
+        "n": 5,
+        "d": 1,
+        "ms": 30,
+        "score": 0.04532878625026725
+      },
+      {
+        "hash": "3A162626",
+        "frame": 15,
+        "n": 30,
+        "d": 1,
+        "ms": 50,
+        "score": 0.07121584149317187
+      },
+      {
+        "hash": "FD15D482",
+        "frame": 1,
+        "n": 16,
+        "d": 1,
+        "ms": 100,
+        "score": 0.07164311478419678
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m169_hit.webp|6|1|43|50|56|1|",
+    "file": "fx/frame-fix-v195/m169_hit.webp",
+    "owners": [
+      "skill:361:V\u00e2n Long K\u00edch.hit",
+      "emitted:361.hit"
+    ],
+    "candidates": [
+      {
+        "hash": "E87179C1",
+        "frame": 0,
+        "n": 6,
+        "d": 1,
+        "ms": 50,
+        "score": 0.06146322190761566
+      },
+      {
+        "hash": "9FD0B340",
+        "frame": 0,
+        "n": 15,
+        "d": 1,
+        "ms": 200,
+        "score": 0.10581426584288606
+      },
+      {
+        "hash": "C33E96C2",
+        "frame": 1,
+        "n": 6,
+        "d": 1,
+        "ms": 2,
+        "score": 0.10615025807199731
+      },
+      {
+        "hash": "F89EFC18",
+        "frame": 1,
+        "n": 16,
+        "d": 1,
+        "ms": 100,
+        "score": 0.11990106128486108
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m25_fly.webp|8|1|50|36|56|1|",
+    "file": "fx/frame-fix-v195/m25_fly.webp",
+    "owners": [
+      "skill:155:Th\u01b0\u01a1ng H\u1ea3i Minh Nguy\u1ec7t.fly",
+      "emitted:155.s"
+    ],
+    "candidates": [
+      {
+        "hash": "96A6C46D",
+        "frame": 0,
+        "n": 8,
+        "d": 1,
+        "ms": 1,
+        "score": 0.030840578407327377
+      },
+      {
+        "hash": "77EC007E",
+        "frame": 110,
+        "n": 10,
+        "d": 16,
+        "ms": 40,
+        "score": 0.11880487804670757
+      },
+      {
+        "hash": "3D1EFA48",
+        "frame": 1,
+        "n": 12,
+        "d": 1,
+        "ms": 1,
+        "score": 0.12294594609002092
+      },
+      {
+        "hash": "7BCEFAE7",
+        "frame": 53,
+        "n": 4,
+        "d": 16,
+        "ms": 50,
+        "score": 0.12297944042462307
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m211_fly.webp|5|16|45|23|111|1|",
+    "file": "fx/frame-fix-v195/m211_fly.webp",
+    "owners": [
+      "skill:159:Th\u1ea5t Tinh Tr\u1eadn.fly"
+    ],
+    "candidates": [
+      {
+        "hash": "BD017BD3",
+        "frame": 0,
+        "n": 10,
+        "d": 32,
+        "ms": 50,
+        "score": 0.03884266105396721
+      },
+      {
+        "hash": "388A24FC",
+        "frame": 0,
+        "n": 10,
+        "d": 32,
+        "ms": 50,
+        "score": 0.05825967875225518
+      },
+      {
+        "hash": "57B117B0",
+        "frame": 0,
+        "n": 10,
+        "d": 32,
+        "ms": 50,
+        "score": 0.0703637057255027
+      },
+      {
+        "hash": "A31B9F04",
+        "frame": 60,
+        "n": 5,
+        "d": 16,
+        "ms": 50,
+        "score": 0.11803213427075834
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m211_hit.webp|6|1|41|39|56|1|",
+    "file": "fx/frame-fix-v195/m211_hit.webp",
+    "owners": [
+      "skill:159:Th\u1ea5t Tinh Tr\u1eadn.hit"
+    ],
+    "candidates": [
+      {
+        "hash": "84C5A2B2",
+        "frame": 0,
+        "n": 6,
+        "d": 1,
+        "ms": 41,
+        "score": 0.09513859964446235
+      },
+      {
+        "hash": "8A1DF06D",
+        "frame": 0,
+        "n": 8,
+        "d": 1,
+        "ms": 2,
+        "score": 0.13419276541902359
+      },
+      {
+        "hash": "4CE710E5",
+        "frame": 73,
+        "n": 8,
+        "d": 16,
+        "ms": 50,
+        "score": 0.13477530575924135
+      },
+      {
+        "hash": "D223FABB",
+        "frame": 8,
+        "n": 16,
+        "d": 1,
+        "ms": 50,
+        "score": 0.13978711189575588
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m29_fly.webp|6|16|103|70|56|1|",
+    "file": "fx/frame-fix-v195/m29_fly.webp",
+    "owners": [
+      "skill:165:V\u00f4 Ng\u00e3 V\u00f4 Ki\u1ebfm.fly",
+      "emitted:165.s"
+    ],
+    "candidates": [
+      {
+        "hash": "01744D1A",
+        "frame": 0,
+        "n": 6,
+        "d": 16,
+        "ms": 1,
+        "score": 0.024663391798759992
+      },
+      {
+        "hash": "A31B9F04",
+        "frame": 0,
+        "n": 5,
+        "d": 16,
+        "ms": 50,
+        "score": 0.09271333342961957
+      },
+      {
+        "hash": "F0D4DBE9",
+        "frame": 15,
+        "n": 30,
+        "d": 1,
+        "ms": 30,
+        "score": 0.09803452334739687
+      },
+      {
+        "hash": "9DCDF8A5",
+        "frame": 15,
+        "n": 30,
+        "d": 1,
+        "ms": 30,
+        "score": 0.1036751311541755
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m14_fly.webp|8|1|61|65|111|1|",
+    "file": "fx/frame-fix-v195/m14_fly.webp",
+    "owners": [
+      "skill:169:H\u00f4 Phong Ph\u00e1p.fly",
+      "emitted:169.s"
+    ],
+    "candidates": [
+      {
+        "hash": "7E86F383",
+        "frame": 0,
+        "n": 15,
+        "d": 1,
+        "ms": 50,
+        "score": 0.010102238117864122
+      },
+      {
+        "hash": "A31B9F04",
+        "frame": 41,
+        "n": 5,
+        "d": 16,
+        "ms": 50,
+        "score": 0.09408778856098314
+      },
+      {
+        "hash": "9F2BE064",
+        "frame": 41,
+        "n": 5,
+        "d": 16,
+        "ms": 50,
+        "score": 0.09921760221507576
+      },
+      {
+        "hash": "8778AB4D",
+        "frame": 2,
+        "n": 5,
+        "d": 16,
+        "ms": 50,
+        "score": 0.10235006986649718
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m19_hit.webp|8|1|43|52|278|1|",
+    "file": "fx/frame-fix-v195/m19_hit.webp",
+    "owners": [
+      "skill:171:Thanh Phong ph\u00f9.hit"
+    ],
+    "candidates": [
+      {
+        "hash": "1D6470D8",
+        "frame": 1,
+        "n": 40,
+        "d": 1,
+        "ms": 40,
+        "score": 0.07988648222913657
+      },
+      {
+        "hash": "30C523B8",
+        "frame": 1,
+        "n": 40,
+        "d": 1,
+        "ms": 40,
+        "score": 0.11781678482220471
+      },
+      {
+        "hash": "FC3BBF56",
+        "frame": 0,
+        "n": 21,
+        "d": 16,
+        "ms": 50,
+        "score": 0.14888732625720033
+      },
+      {
+        "hash": "144206A6",
+        "frame": 0,
+        "n": 15,
+        "d": 1,
+        "ms": 50,
+        "score": 0.2756677606647904
+      }
+    ]
+  },
+  {
+    "key": "fx/m179_fly.webp|54|1|103|172|56|1|",
+    "file": "fx/m179_fly.webp",
+    "owners": [
+      "skill:372:Ng\u1ea1o Tuy\u1ebft Ti\u00eau Phong.fly"
+    ],
+    "candidates": [
+      {
+        "hash": "AC0E461D",
+        "frame": 0,
+        "n": 54,
+        "d": 1,
+        "ms": 50,
+        "score": 0.014266336246683203
+      },
+      {
+        "hash": "9FBC7F91",
+        "frame": 0,
+        "n": 30,
+        "d": 1,
+        "ms": 30,
+        "score": 0.06729410380123096
+      },
+      {
+        "hash": "CEFDF0A1",
+        "frame": 50,
+        "n": 10,
+        "d": 16,
+        "ms": 50,
+        "score": 0.06868355473558735
+      },
+      {
+        "hash": "AC3A8FBA",
+        "frame": 0,
+        "n": 7,
+        "d": 1,
+        "ms": 90,
+        "score": 0.07030606767217945
+      }
+    ]
+  },
+  {
+    "key": "fx/frame-fix-v195/m181_fly.webp|6|1|65|195|111|1|",
+    "file": "fx/frame-fix-v195/m181_fly.webp",
+    "owners": [
+      "skill:375:L\u00f4i \u0111\u1ed9ng C\u1eedu Thi\u00ean.fly",
+      "emitted:375.s"
+    ],
+    "candidates": [
+      {
+        "hash": "F9C4889B",
+        "frame": 0,
+        "n": 6,
+        "d": 1,
+        "ms": 50,
+        "score": 0.025807637485131773
+      },
+      {
+        "hash": "5E32125E",
+        "frame": 29,
+        "n": 4,
+        "d": 16,
+        "ms": 20,
+        "score": 0.19602506349883578
+      },
+      {
+        "hash": "2896A6E5",
+        "frame": 81,
+        "n": 10,
+        "d": 32,
+        "ms": 50,
+        "score": 0.1995444910501528
+      },
+      {
+        "hash": "A31B9F04",
+        "frame": 1,
+        "n": 5,
+        "d": 16,
+        "ms": 50,
+        "score": 0.20380599367702706
+      }
+    ]
+  },
+  {
+    "key": "fx/st_0.webp|13|1|342|239|92|1|body",
+    "file": "fx/st_0.webp",
+    "owners": [
+      "state:SHAOLIN_STATE_SPRITES:15"
+    ],
+    "candidates": [
+      {
+        "hash": "6C50CB3A",
+        "frame": 0,
+        "n": 13,
+        "d": 1,
+        "ms": 38,
+        "score": 0.0005030917818658054
+      },
+      {
+        "hash": "1271A358",
+        "frame": 0,
+        "n": 15,
+        "d": 1,
+        "ms": 33,
+        "score": 0.025031390989478083
+      },
+      {
+        "hash": "461B0B4A",
+        "frame": 1,
+        "n": 20,
+        "d": 1,
+        "ms": 30,
+        "score": 0.02717247262027895
+      },
+      {
+        "hash": "C5E9C6C9",
+        "frame": 1,
+        "n": 18,
+        "d": 1,
+        "ms": 100,
+        "score": 0.034550526887745375
+      }
+    ]
+  },
+  {
+    "key": "fx/st_1.webp|10|1|107|75|120|1|foot",
+    "file": "fx/st_1.webp",
+    "owners": [
+      "state:SHAOLIN_STATE_SPRITES:16"
+    ],
+    "candidates": [
+      {
+        "hash": "9E57EA3B",
+        "frame": 0,
+        "n": 10,
+        "d": 1,
+        "ms": 40,
+        "score": 0.0019481488270685077
+      },
+      {
+        "hash": "B64B4368",
+        "frame": 25,
+        "n": 8,
+        "d": 16,
+        "ms": 50,
+        "score": 0.13249900106091397
+      },
+      {
+        "hash": "0C9B55F0",
+        "frame": 4,
+        "n": 8,
+        "d": 1,
+        "ms": 100,
+        "score": 0.13441665945007378
+      },
+      {
+        "hash": "4CE710E5",
+        "frame": 68,
+        "n": 8,
+        "d": 16,
+        "ms": 50,
+        "score": 0.13464588252416862
+      }
+    ]
+  },
+  {
+    "key": "fx/st_29.webp|15|1|168|167|80|1|head",
+    "file": "fx/st_29.webp",
+    "owners": [
+      "state:SHAOLIN_STATE_SPRITES:273"
+    ],
+    "candidates": [
+      {
+        "hash": "1271A358",
+        "frame": 0,
+        "n": 15,
+        "d": 1,
+        "ms": 33,
+        "score": 0.0
+      },
+      {
+        "hash": "461B0B4A",
+        "frame": 1,
+        "n": 20,
+        "d": 1,
+        "ms": 30,
+        "score": 0.012256293654824592
+      },
+      {
+        "hash": "C5E9C6C9",
+        "frame": 0,
+        "n": 18,
+        "d": 1,
+        "ms": 100,
+        "score": 0.019513171089211263
+      },
+      {
+        "hash": "6C50CB3A",
+        "frame": 0,
+        "n": 13,
+        "d": 1,
+        "ms": 38,
+        "score": 0.02488486414616868
+      }
+    ]
+  },
+  {
+    "key": "fx/st_2.webp|10|1|36|40|120|1|head",
+    "file": "fx/st_2.webp",
+    "owners": [
+      "state:TIANWANG_STATE_SPRITES:33"
+    ],
+    "candidates": [
+      {
+        "hash": "4F371C98",
+        "frame": 0,
+        "n": 10,
+        "d": 1,
+        "ms": 80,
+        "score": 0.003732438664883375
+      },
+      {
+        "hash": "C33E96C2",
+        "frame": 0,
+        "n": 6,
+        "d": 1,
+        "ms": 2,
+        "score": 0.04082206319240117
+      },
+      {
+        "hash": "2FB700A3",
+        "frame": 1,
+        "n": 4,
+        "d": 1,
+        "ms": 60,
+        "score": 0.07016410698929593
+      },
+      {
+        "hash": "151B73B5",
+        "frame": 81,
+        "n": 10,
+        "d": 16,
+        "ms": 50,
+        "score": 0.07060227155578834
+      }
+    ]
+  },
+  {
+    "key": "fx/st_3.webp|20|1|75|78|60|1|head",
+    "file": "fx/st_3.webp",
+    "owners": [
+      "state:TIANWANG_STATE_SPRITES:42"
+    ],
+    "candidates": [
+      {
+        "hash": "909C3598",
+        "frame": 0,
+        "n": 20,
+        "d": 1,
+        "ms": 50,
+        "score": 0.003957525826990604
+      },
+      {
+        "hash": "FC3BBF56",
+        "frame": 316,
+        "n": 21,
+        "d": 16,
+        "ms": 50,
+        "score": 0.13016572073977734
+      },
+      {
+        "hash": "9BA1B99D",
+        "frame": 6,
+        "n": 13,
+        "d": 1,
+        "ms": 80,
+        "score": 0.1421467455272401
+      },
+      {
+        "hash": "40A1C4FF",
+        "frame": 121,
+        "n": 8,
+        "d": 16,
+        "ms": 50,
+        "score": 0.14665265863754817
+      }
+    ]
+  },
+  {
+    "key": "fx/st_4.webp|24|1|87|109|50|1|head",
+    "file": "fx/st_4.webp",
+    "owners": [
+      "state:WUDU_STATE_SPRITES:64"
+    ],
+    "candidates": [
+      {
+        "hash": "AE5FCF0C",
+        "frame": 0,
+        "n": 30,
+        "d": 1,
+        "ms": 30,
+        "score": 0.002724399557337165
+      },
+      {
+        "hash": "C9685A7E",
+        "frame": 0,
+        "n": 30,
+        "d": 1,
+        "ms": 30,
+        "score": 0.06887404268543094
+      },
+      {
+        "hash": "9DCDF8A5",
+        "frame": 0,
+        "n": 30,
+        "d": 1,
+        "ms": 30,
+        "score": 0.10339126690667583
+      },
+      {
+        "hash": "943F915D",
+        "frame": 5,
+        "n": 10,
+        "d": 1,
+        "ms": 25,
+        "score": 0.10797839673098572
+      }
+    ]
+  },
+  {
+    "key": "fx/st_5.webp|24|1|93|123|50|1|head",
+    "file": "fx/st_5.webp",
+    "owners": [
+      "state:WUDU_STATE_SPRITES:67"
+    ],
+    "candidates": [
+      {
+        "hash": "F0D4DBE9",
+        "frame": 0,
+        "n": 30,
+        "d": 1,
+        "ms": 30,
+        "score": 0.0006804007571190596
+      },
+      {
+        "hash": "AE5FCF0C",
+        "frame": 15,
+        "n": 30,
+        "d": 1,
+        "ms": 30,
+        "score": 0.09597500952235347
+      },
+      {
+        "hash": "AC0E461D",
+        "frame": 27,
+        "n": 54,
+        "d": 1,
+        "ms": 50,
+        "score": 0.10948263221045658
+      },
+      {
+        "hash": "9DCDF8A5",
+        "frame": 15,
+        "n": 30,
+        "d": 1,
+        "ms": 30,
+        "score": 0.11077833858736334
+      }
+    ]
+  },
+  {
+    "key": "fx/st_6.webp|24|1|115|104|50|1|foot",
+    "file": "fx/st_6.webp",
+    "owners": [
+      "state:WUDU_STATE_SPRITES:69"
+    ],
+    "candidates": [
+      {
+        "hash": "DB45C230",
+        "frame": 0,
+        "n": 30,
+        "d": 1,
+        "ms": 30,
+        "score": 0.001519200624898076
+      },
+      {
+        "hash": "AC3A8FBA",
+        "frame": 1,
+        "n": 7,
+        "d": 1,
+        "ms": 90,
+        "score": 0.03129677412148296
+      },
+      {
+        "hash": "CEFDF0A1",
+        "frame": 90,
+        "n": 10,
+        "d": 16,
+        "ms": 50,
+        "score": 0.03495910033915307
+      },
+      {
+        "hash": "02249D13",
+        "frame": 0,
+        "n": 6,
+        "d": 1,
+        "ms": 50,
+        "score": 0.03662737396593868
+      }
+    ]
+  },
+  {
+    "key": "fx/st_7.webp|24|1|89|117|50|1|head",
+    "file": "fx/st_7.webp",
+    "owners": [
+      "state:WUDU_STATE_SPRITES:70"
+    ],
+    "candidates": [
+      {
+        "hash": "9DCDF8A5",
+        "frame": 0,
+        "n": 30,
+        "d": 1,
+        "ms": 30,
+        "score": 0.0019305410096421838
+      },
+      {
+        "hash": "C9685A7E",
+        "frame": 0,
+        "n": 30,
+        "d": 1,
+        "ms": 30,
+        "score": 0.07804021546126945
+      },
+      {
+        "hash": "0B42100E",
+        "frame": 1,
+        "n": 3,
+        "d": 16,
+        "ms": 50,
+        "score": 0.08033006598802021
+      },
+      {
+        "hash": "9F2BE064",
+        "frame": 1,
+        "n": 5,
+        "d": 16,
+        "ms": 50,
+        "score": 0.08754839215076665
+      }
+    ]
+  },
+  {
+    "key": "fx/st_8.webp|24|1|83|109|50|1|head",
+    "file": "fx/st_8.webp",
+    "owners": [
+      "state:WUDU_STATE_SPRITES:72"
+    ],
+    "candidates": [
+      {
+        "hash": "C9685A7E",
+        "frame": 0,
+        "n": 30,
+        "d": 1,
+        "ms": 30,
+        "score": 0.002622415544465184
+      },
+      {
+        "hash": "AE5FCF0C",
+        "frame": 1,
+        "n": 30,
+        "d": 1,
+        "ms": 30,
+        "score": 0.06915823682020744
+      },
+      {
+        "hash": "9DCDF8A5",
+        "frame": 0,
+        "n": 30,
+        "d": 1,
+        "ms": 30,
+        "score": 0.07843253323318107
+      },
+      {
+        "hash": "0E78D0E4",
+        "frame": 1,
+        "n": 10,
+        "d": 16,
+        "ms": 50,
+        "score": 0.09826815920081944
+      }
+    ]
+  },
+  {
+    "key": "fx/st_9.webp|20|1|101|86|60|1|body",
+    "file": "fx/st_9.webp",
+    "owners": [
+      "state:WUDU_STATE_SPRITES:73"
+    ],
+    "candidates": [
+      {
+        "hash": "710EC859",
+        "frame": 0,
+        "n": 20,
+        "d": 1,
+        "ms": 30,
+        "score": 0.00416164007037878
+      },
+      {
+        "hash": "B8578E46",
+        "frame": 45,
+        "n": 10,
+        "d": 16,
+        "ms": 50,
+        "score": 0.07888104413478626
+      },
+      {
+        "hash": "CEFDF0A1",
+        "frame": 5,
+        "n": 10,
+        "d": 16,
+        "ms": 50,
+        "score": 0.07922742072350253
+      },
+      {
+        "hash": "B5DBDB69",
+        "frame": 121,
+        "n": 10,
+        "d": 16,
+        "ms": 50,
+        "score": 0.08059894566253273
+      }
+    ]
+  },
+  {
+    "key": "fx/st_27.webp|15|1|25|50|80|1|head",
+    "file": "fx/st_27.webp",
+    "owners": [
+      "state:WUDU_STATE_SPRITES:356",
+      "state:KUNLUN_STATE_SPRITES:175"
+    ],
+    "candidates": [
+      {
+        "hash": "E1BE8261",
+        "frame": 0,
+        "n": 15,
+        "d": 1,
+        "ms": 50,
+        "score": 0.004166747443377972
+      },
+      {
+        "hash": "AC0E461D",
+        "frame": 27,
+        "n": 54,
+        "d": 1,
+        "ms": 50,
+        "score": 0.10400701360205906
+      },
+      {
+        "hash": "132FB4E6",
+        "frame": 0,
+        "n": 3,
+        "d": 16,
+        "ms": 50,
+        "score": 0.11564611570638932
+      },
+      {
+        "hash": "F0D4DBE9",
+        "frame": 0,
+        "n": 30,
+        "d": 1,
+        "ms": 30,
+        "score": 0.11907410034895363
+      }
+    ]
+  },
+  {
+    "key": "fx/st_34.webp|20|1|52|46|60|1|head",
+    "file": "fx/st_34.webp",
+    "owners": [
+      "state:WUDU_STATE_SPRITES:390"
+    ],
+    "candidates": [
+      {
+        "hash": "2C1C1AD0",
+        "frame": 0,
+        "n": 20,
+        "d": 1,
+        "ms": 30,
+        "score": 0.005209167487919331
+      },
+      {
+        "hash": "C9BA5BF1",
+        "frame": 65,
+        "n": 10,
+        "d": 16,
+        "ms": 1,
+        "score": 0.07259895679707103
+      },
+      {
+        "hash": "3BA03CFC",
+        "frame": 0,
+        "n": 16,
+        "d": 1,
+        "ms": 30,
+        "score": 0.0789732876265095
+      },
+      {
+        "hash": "072376A5",
+        "frame": 0,
+        "n": 10,
+        "d": 1,
+        "ms": 50,
+        "score": 0.0790542469413197
+      }
+    ]
+  },
+  {
+    "key": "fx/st_17.webp|5|1|75|58|240|1|foot",
+    "file": "fx/st_17.webp",
+    "owners": [
+      "state:TIANREN_STATE_SPRITES:136"
+    ],
+    "candidates": [
+      {
+        "hash": "AF92BE47",
+        "frame": 0,
+        "n": 5,
+        "d": 1,
+        "ms": 30,
+        "score": 0.0014772363938391209
+      },
+      {
+        "hash": "693ADC3D",
+        "frame": 0,
+        "n": 5,
+        "d": 1,
+        "ms": 30,
+        "score": 0.04359239132401669
+      },
+      {
+        "hash": "057EDD50",
+        "frame": 7,
+        "n": 15,
+        "d": 1,
+        "ms": 40,
+        "score": 0.07167089312333227
+      },
+      {
+        "hash": "FD15D482",
+        "frame": 1,
+        "n": 16,
+        "d": 1,
+        "ms": 100,
+        "score": 0.07170478640707616
+      }
+    ]
+  },
+  {
+    "key": "fx/st_18.webp|15|1|64|52|80|1|head",
+    "file": "fx/st_18.webp",
+    "owners": [
+      "state:TIANREN_STATE_SPRITES:137"
+    ],
+    "candidates": [
+      {
+        "hash": "1AC91ACB",
+        "frame": 0,
+        "n": 15,
+        "d": 1,
+        "ms": 40,
+        "score": 0.001467110589146614
+      },
+      {
+        "hash": "057EDD50",
+        "frame": 0,
+        "n": 15,
+        "d": 1,
+        "ms": 40,
+        "score": 0.07289162684419515
+      },
+      {
+        "hash": "D608117C",
+        "frame": 0,
+        "n": 19,
+        "d": 1,
+        "ms": 50,
+        "score": 0.07306966716396042
+      },
+      {
+        "hash": "3CAE8F47",
+        "frame": 0,
+        "n": 5,
+        "d": 1,
+        "ms": 50,
+        "score": 0.07777749646356136
+      }
+    ]
+  },
+  {
+    "key": "fx/st_19.webp|15|1|67|55|80|1|head",
+    "file": "fx/st_19.webp",
+    "owners": [
+      "state:TIANREN_STATE_SPRITES:140"
+    ],
+    "candidates": [
+      {
+        "hash": "8604DD08",
+        "frame": 0,
+        "n": 15,
+        "d": 1,
+        "ms": 40,
+        "score": 0.002223457209765911
+      },
+      {
+        "hash": "D608117C",
+        "frame": 0,
+        "n": 19,
+        "d": 1,
+        "ms": 50,
+        "score": 0.07503637494097144
+      },
+      {
+        "hash": "5698379E",
+        "frame": 18,
+        "n": 4,
+        "d": 16,
+        "ms": 50,
+        "score": 0.07559495921860163
+      },
+      {
+        "hash": "52FEE15B",
+        "frame": 1,
+        "n": 5,
+        "d": 1,
+        "ms": 30,
+        "score": 0.079999307385286
+      }
+    ]
+  },
+  {
+    "key": "fx/st_20.webp|15|1|69|56|80|1|head",
+    "file": "fx/st_20.webp",
+    "owners": [
+      "state:TIANREN_STATE_SPRITES:143"
+    ],
+    "candidates": [
+      {
+        "hash": "057EDD50",
+        "frame": 0,
+        "n": 15,
+        "d": 1,
+        "ms": 40,
+        "score": 0.002202738542109728
+      },
+      {
+        "hash": "1AC91ACB",
+        "frame": 1,
+        "n": 15,
+        "d": 1,
+        "ms": 40,
+        "score": 0.06995644572891735
+      },
+      {
+        "hash": "876045F6",
+        "frame": 1,
+        "n": 15,
+        "d": 1,
+        "ms": 60,
+        "score": 0.07123103732352006
+      },
+      {
+        "hash": "997B962E",
+        "frame": 0,
+        "n": 31,
+        "d": 1,
+        "ms": 20,
+        "score": 0.07228253576094049
+      }
+    ]
+  },
+  {
+    "key": "fx/st_21.webp|15|1|62|74|80|1|head",
+    "file": "fx/st_21.webp",
+    "owners": [
+      "state:TIANREN_STATE_SPRITES:150"
+    ],
+    "candidates": [
+      {
+        "hash": "0BCE1FBD",
+        "frame": 0,
+        "n": 15,
+        "d": 1,
+        "ms": 50,
+        "score": 0.002295097569003701
+      },
+      {
+        "hash": "2FB700A3",
+        "frame": 2,
+        "n": 4,
+        "d": 1,
+        "ms": 60,
+        "score": 0.0774658493053025
+      },
+      {
+        "hash": "0B42100E",
+        "frame": 27,
+        "n": 3,
+        "d": 16,
+        "ms": 50,
+        "score": 0.08019303001163959
+      },
+      {
+        "hash": "D6694BBA",
+        "frame": 0,
+        "n": 18,
+        "d": 1,
+        "ms": 50,
+        "score": 0.0819253070127869
+      }
+    ]
+  },
+  {
+    "key": "fx/st_33.webp|15|1|60|51|80|1|body",
+    "file": "fx/st_33.webp",
+    "owners": [
+      "state:TIANREN_STATE_SPRITES:364"
+    ],
+    "candidates": [
+      {
+        "hash": "9E029242",
+        "frame": 0,
+        "n": 15,
+        "d": 1,
+        "ms": 50,
+        "score": 0.0003139483742415905
+      },
+      {
+        "hash": "6C50CB3A",
+        "frame": 6,
+        "n": 13,
+        "d": 1,
+        "ms": 38,
+        "score": 0.08165514128190601
+      },
+      {
+        "hash": "461B0B4A",
+        "frame": 1,
+        "n": 20,
+        "d": 1,
+        "ms": 30,
+        "score": 0.08584882053507595
+      },
+      {
+        "hash": "1271A358",
+        "frame": 0,
+        "n": 15,
+        "d": 1,
+        "ms": 33,
+        "score": 0.08642602735570827
+      }
+    ]
+  },
+  {
+    "key": "fx/st_35.webp|18|1|74|45|67|1|foot",
+    "file": "fx/st_35.webp",
+    "owners": [
+      "state:TIANREN_STATE_SPRITES:391"
+    ],
+    "candidates": [
+      {
+        "hash": "C5E9C6C9",
+        "frame": 0,
+        "n": 18,
+        "d": 1,
+        "ms": 100,
+        "score": 0.0007129202713258564
+      },
+      {
+        "hash": "1271A358",
+        "frame": 0,
+        "n": 15,
+        "d": 1,
+        "ms": 33,
+        "score": 0.019491678026834287
+      },
+      {
+        "hash": "461B0B4A",
+        "frame": 1,
+        "n": 20,
+        "d": 1,
+        "ms": 30,
+        "score": 0.026602246818844925
+      },
+      {
+        "hash": "3CAE8F47",
+        "frame": 0,
+        "n": 5,
+        "d": 1,
+        "ms": 50,
+        "score": 0.02738385469606622
+      }
+    ]
+  },
+  {
+    "key": "fx/st_14.webp|16|1|139|100|75|1|body",
+    "file": "fx/st_14.webp",
+    "owners": [
+      "state:THUYYEN_STATE_SPRITES:100"
+    ],
+    "candidates": [
+      {
+        "hash": "0EE1D9FA",
+        "frame": 0,
+        "n": 16,
+        "d": 1,
+        "ms": 40,
+        "score": 0.0007212368072941899
+      },
+      {
+        "hash": "C9BA5BF1",
+        "frame": 11,
+        "n": 10,
+        "d": 16,
+        "ms": 1,
+        "score": 0.08057584780187184
+      },
+      {
+        "hash": "CEFDF0A1",
+        "frame": 131,
+        "n": 10,
+        "d": 16,
+        "ms": 50,
+        "score": 0.08370579578162127
+      },
+      {
+        "hash": "AC3A8FBA",
+        "frame": 0,
+        "n": 7,
+        "d": 1,
+        "ms": 90,
+        "score": 0.08625989951373034
+      }
+    ]
+  },
+  {
+    "key": "fx/st_15.webp|16|1|122|138|75|1|body",
+    "file": "fx/st_15.webp",
+    "owners": [
+      "state:THUYYEN_STATE_SPRITES:109"
+    ],
+    "candidates": [
+      {
+        "hash": "3BA03CFC",
+        "frame": 0,
+        "n": 16,
+        "d": 1,
+        "ms": 30,
+        "score": 0.0010079859057441354
+      },
+      {
+        "hash": "106723AA",
+        "frame": 1,
+        "n": 5,
+        "d": 1,
+        "ms": 1,
+        "score": 0.0666009441620139
+      },
+      {
+        "hash": "361B4525",
+        "frame": 1,
+        "n": 8,
+        "d": 1,
+        "ms": 1,
+        "score": 0.0750869376256136
+      },
+      {
+        "hash": "51880782",
+        "frame": 1,
+        "n": 8,
+        "d": 1,
+        "ms": 40,
+        "score": 0.0750869376256136
+      }
+    ]
+  },
+  {
+    "key": "fx/st_12.webp|15|1|37|43|80|1|head",
+    "file": "fx/st_12.webp",
+    "owners": [
+      "state:KUNLUN_STATE_SPRITES:90"
+    ],
+    "candidates": [
+      {
+        "hash": "084AD7DC",
+        "frame": 0,
+        "n": 15,
+        "d": 1,
+        "ms": 133,
+        "score": 0.00948353298008442
+      },
+      {
+        "hash": "9FD0B340",
+        "frame": 0,
+        "n": 15,
+        "d": 1,
+        "ms": 200,
+        "score": 0.08348365563702477
+      },
+      {
+        "hash": "C33E96C2",
+        "frame": 1,
+        "n": 6,
+        "d": 1,
+        "ms": 2,
+        "score": 0.10701496326715836
+      },
+      {
+        "hash": "2217974B",
+        "frame": 1,
+        "n": 15,
+        "d": 1,
+        "ms": 133,
+        "score": 0.12217523064914111
+      }
+    ]
+  },
+  {
+    "key": "fx/st_24.webp|15|1|110|95|80|1|body",
+    "file": "fx/st_24.webp",
+    "owners": [
+      "state:KUNLUN_STATE_SPRITES:171"
+    ],
+    "candidates": [
+      {
+        "hash": "B37DA17A",
+        "frame": 0,
+        "n": 15,
+        "d": 1,
+        "ms": 40,
+        "score": 0.0012076088460162282
+      },
+      {
+        "hash": "9FBC7F91",
+        "frame": 1,
+        "n": 30,
+        "d": 1,
+        "ms": 30,
+        "score": 0.04027234130284519
+      },
+      {
+        "hash": "CEFDF0A1",
+        "frame": 1,
+        "n": 10,
+        "d": 16,
+        "ms": 50,
+        "score": 0.04366674442984289
+      },
+      {
+        "hash": "C654D1B7",
+        "frame": 15,
+        "n": 30,
+        "d": 1,
+        "ms": 50,
+        "score": 0.04725611102406197
+      }
+    ]
+  },
+  {
+    "key": "fx/st_25.webp|20|1|129|115|60|1|body",
+    "file": "fx/st_25.webp",
+    "owners": [
+      "state:KUNLUN_STATE_SPRITES:173"
+    ],
+    "candidates": [
+      {
+        "hash": "C777120E",
+        "frame": 0,
+        "n": 20,
+        "d": 1,
+        "ms": 30,
+        "score": 0.00115304219070822
+      },
+      {
+        "hash": "CEFDF0A1",
+        "frame": 0,
+        "n": 10,
+        "d": 16,
+        "ms": 50,
+        "score": 0.038139372372523496
+      },
+      {
+        "hash": "DB45C230",
+        "frame": 0,
+        "n": 30,
+        "d": 1,
+        "ms": 30,
+        "score": 0.040690695255001776
+      },
+      {
+        "hash": "AC3A8FBA",
+        "frame": 0,
+        "n": 7,
+        "d": 1,
+        "ms": 90,
+        "score": 0.04435975167290388
+      }
+    ]
+  },
+  {
+    "key": "fx/st_26.webp|15|1|39|45|80|1|head",
+    "file": "fx/st_26.webp",
+    "owners": [
+      "state:KUNLUN_STATE_SPRITES:174"
+    ],
+    "candidates": [
+      {
+        "hash": "CFA8CA1D",
+        "frame": 0,
+        "n": 15,
+        "d": 1,
+        "ms": 133,
+        "score": 0.007623717188835144
+      },
+      {
+        "hash": "CF72EE9D",
+        "frame": 0,
+        "n": 10,
+        "d": 1,
+        "ms": 100,
+        "score": 0.0873259994769017
+      },
+      {
+        "hash": "C9273AD3",
+        "frame": 1,
+        "n": 10,
+        "d": 1,
+        "ms": 100,
+        "score": 0.08796676074432319
+      },
+      {
+        "hash": "FC3BBF56",
+        "frame": 10,
+        "n": 21,
+        "d": 16,
+        "ms": 50,
+        "score": 0.10629106952435391
+      }
+    ]
+  },
+  {
+    "key": "fx/st_28.webp|24|1|94|100|50|1|body",
+    "file": "fx/st_28.webp",
+    "owners": [
+      "state:KUNLUN_STATE_SPRITES:178"
+    ],
+    "candidates": [
+      {
+        "hash": "96966C66",
+        "frame": 0,
+        "n": 40,
+        "d": 1,
+        "ms": 20,
+        "score": 0.000566829286981374
+      },
+      {
+        "hash": "1271A358",
+        "frame": 1,
+        "n": 15,
+        "d": 1,
+        "ms": 33,
+        "score": 0.046093595325773264
+      },
+      {
+        "hash": "C73B88C3",
+        "frame": 7,
+        "n": 1,
+        "d": 16,
+        "ms": 40,
+        "score": 0.04927151407617991
+      },
+      {
+        "hash": "461B0B4A",
+        "frame": 1,
+        "n": 20,
+        "d": 1,
+        "ms": 30,
+        "score": 0.056174205870861554
+      }
+    ]
+  },
+  {
+    "key": "fx/st_36.webp|15|1|38|49|80|1|head",
+    "file": "fx/st_36.webp",
+    "owners": [
+      "state:KUNLUN_STATE_SPRITES:392"
+    ],
+    "candidates": [
+      {
+        "hash": "FFB03F52",
+        "frame": 0,
+        "n": 15,
+        "d": 1,
+        "ms": 133,
+        "score": 0.007765448652207851
+      },
+      {
+        "hash": "FC3BBF56",
+        "frame": 10,
+        "n": 21,
+        "d": 16,
+        "ms": 50,
+        "score": 0.08788937237468174
+      },
+      {
+        "hash": "CF72EE9D",
+        "frame": 1,
+        "n": 10,
+        "d": 1,
+        "ms": 100,
+        "score": 0.09410950702540895
+      },
+      {
+        "hash": "7770C465",
+        "frame": 10,
+        "n": 20,
+        "d": 1,
+        "ms": 50,
+        "score": 0.09580025808323836
+      }
+    ]
+  },
+  {
+    "key": "fx/st_37.webp|15|1|37|45|80|1|head",
+    "file": "fx/st_37.webp",
+    "owners": [
+      "state:KUNLUN_STATE_SPRITES:393"
+    ],
+    "candidates": [
+      {
+        "hash": "4057567F",
+        "frame": 0,
+        "n": 15,
+        "d": 1,
+        "ms": 133,
+        "score": 0.007928661070764065
+      },
+      {
+        "hash": "9FD0B340",
+        "frame": 1,
+        "n": 15,
+        "d": 1,
+        "ms": 200,
+        "score": 0.1080632016680045
+      },
+      {
+        "hash": "F1EB2FFD",
+        "frame": 1,
+        "n": 7,
+        "d": 1,
+        "ms": 40,
+        "score": 0.1250061433342836
+      },
+      {
+        "hash": "C7830ACC",
+        "frame": 25,
+        "n": 3,
+        "d": 16,
+        "ms": 40,
+        "score": 0.1267292892169432
+      }
+    ]
+  },
+  {
+    "key": "fx/st_38.webp|8|1|133|128|150|1|body",
+    "file": "fx/st_38.webp",
+    "owners": [
+      "state:KUNLUN_STATE_SPRITES:394"
+    ],
+    "candidates": [
+      {
+        "hash": "51880782",
+        "frame": 0,
+        "n": 8,
+        "d": 1,
+        "ms": 40,
+        "score": 0.00033983992761932313
+      },
+      {
+        "hash": "361B4525",
+        "frame": 0,
+        "n": 8,
+        "d": 1,
+        "ms": 1,
+        "score": 0.00033983992761932313
+      },
+      {
+        "hash": "072376A5",
+        "frame": 5,
+        "n": 10,
+        "d": 1,
+        "ms": 50,
+        "score": 0.05055166874589402
+      },
+      {
+        "hash": "106723AA",
+        "frame": 1,
+        "n": 5,
+        "d": 1,
+        "ms": 1,
+        "score": 0.06695835095237723
+      }
+    ]
+  },
+  {
+    "key": "fx/st_22.webp|24|1|92|96|50|1|head",
+    "file": "fx/st_22.webp",
+    "owners": [
+      "state:WUDANG_STATE_SPRITES:157"
+    ],
+    "candidates": [
+      {
+        "hash": "D1D99399",
+        "frame": 0,
+        "n": 36,
+        "d": 1,
+        "ms": 30,
+        "score": 0.0030563967302441597
+      },
+      {
+        "hash": "9FD0B340",
+        "frame": 1,
+        "n": 15,
+        "d": 1,
+        "ms": 200,
+        "score": 0.11184829887921802
+      },
+      {
+        "hash": "8EB872C3",
+        "frame": 0,
+        "n": 6,
+        "d": 1,
+        "ms": 20,
+        "score": 0.12760589703806435
+      },
+      {
+        "hash": "4057567F",
+        "frame": 7,
+        "n": 15,
+        "d": 1,
+        "ms": 133,
+        "score": 0.12928216438300583
+      }
+    ]
+  },
+  {
+    "key": "fx/st_23.webp|24|1|104|82|50|1|foot",
+    "file": "fx/st_23.webp",
+    "owners": [
+      "state:WUDANG_STATE_SPRITES:159"
+    ],
+    "candidates": [
+      {
+        "hash": "7913B91B",
+        "frame": 0,
+        "n": 30,
+        "d": 1,
+        "ms": 40,
+        "score": 0.0009760935208760202
+      },
+      {
+        "hash": "B8578E46",
+        "frame": 31,
+        "n": 10,
+        "d": 16,
+        "ms": 50,
+        "score": 0.06483905048992411
+      },
+      {
+        "hash": "B5DBDB69",
+        "frame": 115,
+        "n": 10,
+        "d": 16,
+        "ms": 50,
+        "score": 0.06620855289760383
+      },
+      {
+        "hash": "C9BA5BF1",
+        "frame": 115,
+        "n": 10,
+        "d": 16,
+        "ms": 1,
+        "score": 0.06914814542729182
+      }
+    ]
+  },
+  {
+    "key": "fx/st_10.webp|16|1|91|64|75|1|foot",
+    "file": "fx/st_10.webp",
+    "owners": [
+      "state:EMEI_STATE_SPRITES:86"
+    ],
+    "candidates": [
+      {
+        "hash": "4DE4C558",
+        "frame": 0,
+        "n": 16,
+        "d": 1,
+        "ms": 50,
+        "score": 0.0029046388808637857
+      },
+      {
+        "hash": "D7B36B7F",
+        "frame": 0,
+        "n": 16,
+        "d": 1,
+        "ms": 50,
+        "score": 0.04489312089786664
+      },
+      {
+        "hash": "9BD21D8A",
+        "frame": 0,
+        "n": 16,
+        "d": 1,
+        "ms": 50,
+        "score": 0.054259851574897766
+      },
+      {
+        "hash": "7B145486",
+        "frame": 0,
+        "n": 16,
+        "d": 1,
+        "ms": 50,
+        "score": 0.06847241570883565
+      }
+    ]
+  },
+  {
+    "key": "fx/st_11.webp|16|1|92|65|75|1|foot",
+    "file": "fx/st_11.webp",
+    "owners": [
+      "state:EMEI_STATE_SPRITES:89"
+    ],
+    "candidates": [
+      {
+        "hash": "9BD21D8A",
+        "frame": 0,
+        "n": 16,
+        "d": 1,
+        "ms": 50,
+        "score": 0.0032100765965878963
+      },
+      {
+        "hash": "7B145486",
+        "frame": 0,
+        "n": 16,
+        "d": 1,
+        "ms": 50,
+        "score": 0.050211951636608174
+      },
+      {
+        "hash": "4DE4C558",
+        "frame": 0,
+        "n": 16,
+        "d": 1,
+        "ms": 50,
+        "score": 0.054570749402046204
+      },
+      {
+        "hash": "D7B36B7F",
+        "frame": 0,
+        "n": 16,
+        "d": 1,
+        "ms": 50,
+        "score": 0.06551110140786305
+      }
+    ]
+  },
+  {
+    "key": "fx/st_13.webp|15|1|99|75|80|1|foot",
+    "file": "fx/st_13.webp",
+    "owners": [
+      "state:EMEI_STATE_SPRITES:92"
+    ],
+    "candidates": [
+      {
+        "hash": "3CF0E438",
+        "frame": 0,
+        "n": 15,
+        "d": 1,
+        "ms": 50,
+        "score": 0.0024351412430405617
+      },
+      {
+        "hash": "E7A024F8",
+        "frame": 0,
+        "n": 15,
+        "d": 1,
+        "ms": 50,
+        "score": 0.0024351412430405617
+      },
+      {
+        "hash": "FD15D482",
+        "frame": 0,
+        "n": 16,
+        "d": 1,
+        "ms": 100,
+        "score": 0.08358475432369171
+      },
+      {
+        "hash": "151B73B5",
+        "frame": 60,
+        "n": 10,
+        "d": 16,
+        "ms": 50,
+        "score": 0.08483929496791032
+      }
+    ]
+  },
+  {
+    "key": "fx/st_32.webp|20|1|130|78|60|1|foot",
+    "file": "fx/st_32.webp",
+    "owners": [
+      "state:EMEI_STATE_SPRITES:332"
+    ],
+    "candidates": [
+      {
+        "hash": "60121760",
+        "frame": 0,
+        "n": 20,
+        "d": 1,
+        "ms": 50,
+        "score": 0.0025224939454346895
+      },
+      {
+        "hash": "81F0B3BF",
+        "frame": 0,
+        "n": 15,
+        "d": 1,
+        "ms": 50,
+        "score": 0.07779240481334494
+      },
+      {
+        "hash": "BD6F23B0",
+        "frame": 0,
+        "n": 18,
+        "d": 1,
+        "ms": 2,
+        "score": 0.10549148173709487
+      },
+      {
+        "hash": "943F915D",
+        "frame": 0,
+        "n": 10,
+        "d": 1,
+        "ms": 25,
+        "score": 0.11403734178044667
+      }
+    ]
+  },
+  {
+    "key": "fx/st_16.webp|16|1|130|98|75|1|body",
+    "file": "fx/st_16.webp",
+    "owners": [
+      "state:GAIBANG_STATE_SPRITES:130"
+    ],
+    "candidates": [
+      {
+        "hash": "7D34AF1D",
+        "frame": 0,
+        "n": 16,
+        "d": 1,
+        "ms": 60,
+        "score": 0.003018524032086134
+      },
+      {
+        "hash": "0B42100E",
+        "frame": 27,
+        "n": 3,
+        "d": 16,
+        "ms": 50,
+        "score": 0.11115869950889012
+      },
+      {
+        "hash": "106723AA",
+        "frame": 2,
+        "n": 5,
+        "d": 1,
+        "ms": 1,
+        "score": 0.11157781462524577
+      },
+      {
+        "hash": "51880782",
+        "frame": 4,
+        "n": 8,
+        "d": 1,
+        "ms": 40,
+        "score": 0.11444588502750411
+      }
+    ]
+  },
+  {
+    "key": "fx/st_30.webp|15|1|68|41|80|1|body",
+    "file": "fx/st_30.webp",
+    "owners": [
+      "state:GAIBANG_STATE_SPRITES:277"
+    ],
+    "candidates": [
+      {
+        "hash": "05D6E389",
+        "frame": 0,
+        "n": 15,
+        "d": 1,
+        "ms": 50,
+        "score": 0.0004364640626590699
+      },
+      {
+        "hash": "132FB4E6",
+        "frame": 43,
+        "n": 3,
+        "d": 16,
+        "ms": 50,
+        "score": 0.0971353857160981
+      },
+      {
+        "hash": "0B42100E",
+        "frame": 42,
+        "n": 3,
+        "d": 16,
+        "ms": 50,
+        "score": 0.09720307014634293
+      },
+      {
+        "hash": "021FDD52",
+        "frame": 25,
+        "n": 10,
+        "d": 32,
+        "ms": 50,
+        "score": 0.0985307888545602
+      }
+    ]
+  }
+]
