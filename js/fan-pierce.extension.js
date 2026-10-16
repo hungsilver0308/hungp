@@ -43,20 +43,20 @@
   if(window.VLI_VIEWPORT_BUDGET&&!window.VLI_VIEWPORT_BUDGET.inCamera(enemy.x,enemy.y))return;
   j.fx.push({k:'boom',s:sprite,x:enemy.x,y:enemy.y-14,t:0,life:xf(sprite),dir:0,__fanImpact:true,__fanSkill:cast.id});stats.impacts++;
  }
- function sweep(event,before,after){
+ function sweep(event,before,after,segment){
   const record=event.__fanPierce,cast=record.cast;if(!cast.attack||after<0)return;
-  const point=time=>{const t=Math.max(0,Math.min(1,time/event.life));return [event.x1+(event.x2-event.x1)*t,event.y1+(event.y2-event.y1)*t]},a=point(before),b=point(after);
+  const point=time=>{const t=Math.max(0,Math.min(1,time/event.life));return [event.x1+(event.x2-event.x1)*t,event.y1+(event.y2-event.y1)*t]},a=segment?segment[0]:point(before),b=segment?segment[1]:point(after),returning=record.phase==='return',seen=returning?cast.returnSeen:cast.seen;
   contacts.length=0;
   for(const enemy of candidates(a[0],a[1],b[0],b[1])){
-   if(enemy.dead||!(enemy.hp>0)||enemy.isPlayer||cast.seen.has(enemy))continue;
-   if((enemy.x-event.x1)*(event.x2-event.x1)+(enemy.y-14-event.y1)*(event.y2-event.y1)<0)continue;
+   if(enemy.dead||!(enemy.hp>0)||enemy.isPlayer||seen.has(enemy))continue;
+   if(!returning&&((enemy.x-event.x1)*(event.x2-event.x1)+(enemy.y-14-event.y1)*(event.y2-event.y1)<0))continue;
    const t=enter(a[0],a[1],b[0],b[1],enemy);if(t!=null)contacts.push({enemy,t});
   }
   contacts.sort((x,y)=>x.t-y.t);
   for(const {enemy}of contacts){
-   if(enemy.dead||!(enemy.hp>0)||cast.seen.has(enemy))continue;
-   cast.seen.add(enemy);
-   for(let hit=0;hit<cast.strikes&&enemy.hp>0&&!enemy.dead;hit++){Jc({attack:cast.attack,target:enemy,P:cast.offense,source:cast.source});stats.hits++}
+   if(enemy.dead||!(enemy.hp>0)||seen.has(enemy))continue;
+   seen.add(enemy);
+   for(let hit=0;hit<(returning?1:cast.strikes)&&enemy.hp>0&&!enemy.dead;hit++){Jc({attack:cast.attack,target:enemy,P:cast.offense,source:cast.source});stats.hits++}
    impact(event,enemy);
   }
  }
@@ -72,7 +72,7 @@
    // Isolated generation prevents a visual FX budget from deleting gameplay rays.
    j.fx=[];j.quiet=false;
    try{result=emit.apply(this,arguments);added=j.fx.slice()}finally{j.fx=saved;j.quiet=quiet}
-   const cast=context?.id===Number(skill.id)?context:{id:Number(skill.id),attack:null,quiet,seen:new WeakSet()};
+   const cast=context?.id===Number(skill.id)?context:{id:Number(skill.id),attack:null,quiet,seen:new WeakSet(),returnSeen:new WeakSet()};
    const meta=B.m[B.f[skill.id]?.c||B.s[skill.id]],hit=meta?.hit||(Number(skill.id)===165?wudangImpact:null);
    const targetDistance=Math.hypot(target.x-from.x,target.y-14-(from.y-20));
    for(const event of added){
@@ -80,23 +80,48 @@
     const dx=event.x2-event.x1,dy=event.y2-event.y1,length=Math.hypot(dx,dy);if(!(length>0)||!(event.life>0)){if(!quiet)j.fx.push(event);continue}
     const range=Math.max(length,Math.min(MAX_RANGE,Math.max(220,Number(skill.rad)||448,targetDistance+160))),ratio=range/length;
     event.x2=event.x1+dx*ratio;event.y2=event.y1+dy*ratio;event.life*=ratio;
-    event.hit=undefined;event.__fanPierce={cast,impact:hit,last:event.t};event.__fanQuiet=hidden;active.add(event);j.fx.push(event);stats.rays++;
+    event.hit=undefined;event.__fanPierce={cast,impact:hit,last:event.t,caster:cast.source||from,speed:range/event.life,heading:Math.atan2(dy,dx)};event.__fanQuiet=hidden;active.add(event);j.fx.push(event);stats.rays++;
    }
    return result;
   };
   Zc=function(skill,targets,primary=targets?.[0]){
    if(!IDS.has(Number(skill?.id))||!primary||primary.isPlayer)return strike.apply(this,arguments);
-   const previous=context;context={id:Number(skill.id),attack:Kc(skill),strikes:Math.max(1,Number(skill.strikes)||1),offense:qc(),source:j.aiCastSource,quiet:j.quiet,seen:new WeakSet()};context.attack.strikes=1;
+   const previous=context;context={id:Number(skill.id),attack:Kc(skill),strikes:Math.max(1,Number(skill.strikes)||1),offense:qc(),source:j.aiCastSource,quiet:j.quiet,seen:new WeakSet(),returnSeen:new WeakSet()};context.attack.strikes=1;
    try{stats.casts++;return vf(N,primary,skill)}finally{context=previous}
   };
   Cf=function(event,dt){
    const record=event.__fanPierce;if(!record||event.k!=='mis')return step.apply(this,arguments);
    const clock=window.VLI_SKILL_TIMING.status().simulationTime;
    if(record.clock===clock&&record.last===event.t)return record.alive;
-   const before=record.last,alive=step.apply(this,arguments);record.last=event.t;record.clock=clock;record.alive=alive;
-   sweep(event,before,event.t);if(!alive)active.delete(event);return alive;
+   let alive;
+   if(record.phase==='return'){
+    const elapsed=Math.max(0,clock-record.returnClock);record.returnClock=clock;
+    const caster=record.caster,dx=caster.x-record.x,dy=caster.y-20-record.y,distance=Math.hypot(dx,dy);
+    const a=[record.x,record.y],travel=Math.min(distance,record.speed*elapsed);
+    if(distance>0){record.x+=dx/distance*travel;record.y+=dy/distance*travel;event.dir=ff(dx,dy);const heading=Math.atan2(dy,dx);if(Number.isFinite(event.rotation))event.rotation+=heading-record.heading;record.heading=heading}
+    event.t+=elapsed;record.age+=elapsed;
+    sweep(event,0,0,[a,[record.x,record.y]]);
+    alive=Number.isFinite(distance)&&distance>travel+.01&&record.age<5;
+   }else{
+    const before=record.last;alive=step.apply(this,arguments);sweep(event,before,event.t);
+    if(!alive&&record.cast.id===341){
+     record.phase='return';record.x=event.x2;record.y=event.y2;record.returnClock=clock;record.age=0;alive=true;
+    }
+   }
+   record.last=event.t;record.clock=clock;record.alive=alive;
+   if(!alive)active.delete(event);return alive;
   };
-  wf=function(event){if(event.__fanQuiet)return true;return draw.apply(this,arguments)};
+  wf=function(event){
+   if(event.__fanQuiet)return true;
+   const record=event.__fanPierce;
+   if(record?.phase==='return'){
+    const proxy=record.drawEvent||(record.drawEvent={...event});
+    proxy.x1=proxy.x2=record.x;proxy.y1=proxy.y2=record.y;
+    proxy.t=event.t;proxy.life=event.t+1;proxy.dir=event.dir;
+    return draw.call(this,proxy);
+   }
+   return draw.apply(this,arguments)
+  };
   const afterTick=window.VLI_RUNTIME_PERF.afterTick;
   window.VLI_RUNTIME_PERF.afterTick=function(){
    const result=afterTick.apply(this,arguments);if(!active.size)return result;
@@ -107,6 +132,6 @@
   };
   installed=true;return true;
  }
- window.VLI_FAN_PIERCE={version:'243',skills:[...IDS],resetGrid,status:()=>({installed,skills:[...IDS],halfWidth:HALF_WIDTH,maxRange:MAX_RANGE,perEnemy:'once-per-cast',...stats})};
+ window.VLI_FAN_PIERCE={version:'252',skills:[...IDS],resetGrid,status:()=>({installed,skills:[...IDS],halfWidth:HALF_WIDTH,maxRange:MAX_RANGE,perEnemy:'once-per-cast',returnSkills:[341],returnPerEnemy:'once-per-return',...stats})};
  if(!install()){const timer=setInterval(()=>{if(install())clearInterval(timer)},50)}
 })();
