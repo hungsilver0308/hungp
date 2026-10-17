@@ -28,17 +28,18 @@
     const count = Math.max(1, Math.min(8, Number(skill.nMis) || 4));
     const speed = (fx.spd || 520) * SPEED_FACTOR;
     return Array.from({ length: count }, (_, index) => {
-      const lane = (index - (count - 1) / 2) * 20;
+      const lane = (index - (count - 1) / 2) * 30;
       const forward = Math.min(50, distance * .75);
-      const start = { x: x + ux * forward - uy * lane, y: y + uy * forward + ux * lane };
+      // Spawn in a horizontal row in front of the character, then keep that
+      // world-space spacing during the shared parallel flight segment.
+      const start = { x: x + ux * forward + lane, y: y + uy * forward };
       const hit = { x: tx, y: ty };
-      const exit = { x: tx + ux * EXIT_DISTANCE - uy * lane, y: ty + uy * EXIT_DISTANCE + ux * lane };
-      // Preserve legacy hit timing while the visuals first travel in parallel lanes.
-      const scheduleLane = skill.form === 0 ? lane : 0;
-      const scheduleStart = { x: x + ux * forward - uy * scheduleLane, y: y + uy * forward + ux * scheduleLane };
-      const scheduleExit = { x: tx + ux * EXIT_DISTANCE - uy * scheduleLane, y: ty + uy * EXIT_DISTANCE + ux * scheduleLane };
+      // Keep the previous visual exit lane and hit schedule unchanged.
+      const legacyLane = skill.form === 0 ? (index - (count - 1) / 2) * 20 : 0;
+      const exit = { x: tx + ux * EXIT_DISTANCE - uy * legacyLane, y: ty + uy * EXIT_DISTANCE + ux * legacyLane };
+      const scheduleStart = { x: x + ux * forward - uy * legacyLane, y: y + uy * forward + ux * legacyLane };
       const incoming = Math.max(.08, Math.hypot(tx - scheduleStart.x, ty - scheduleStart.y) / speed);
-      const outgoing = Math.hypot(scheduleExit.x - tx, scheduleExit.y - ty) / speed;
+      const outgoing = Math.hypot(exit.x - tx, exit.y - ty) / speed;
       const remaining = Math.hypot(hit.x - start.x, hit.y - start.y);
       const parallelDistance = Math.min(48, remaining * .35);
       const parallelEnd = { x: start.x + ux * parallelDistance, y: start.y + uy * parallelDistance };
