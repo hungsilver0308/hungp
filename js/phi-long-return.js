@@ -28,14 +28,23 @@
     const count = Math.max(1, Math.min(8, Number(skill.nMis) || 4));
     const speed = (fx.spd || 520) * SPEED_FACTOR;
     return Array.from({ length: count }, (_, index) => {
-      const lane = skill.form === 0 ? (index - (count - 1) / 2) * 30 : 0;
+      const lane = (index - (count - 1) / 2) * 30;
       const forward = Math.min(50, distance * .75);
       const start = { x: x + ux * forward - uy * lane, y: y + uy * forward + ux * lane };
       const hit = { x: tx, y: ty };
       const exit = { x: tx + ux * EXIT_DISTANCE - uy * lane, y: ty + uy * EXIT_DISTANCE + ux * lane };
-      const incoming = Math.max(.08, Math.hypot(tx - start.x, ty - start.y) / speed);
-      const outgoing = Math.hypot(exit.x - tx, exit.y - ty) / speed;
-      return { start, hit, exit, incoming, outgoing, finalHit: incoming + outgoing * 2 };
+      // Preserve legacy hit timing while the visuals first travel in parallel lanes.
+      const scheduleLane = skill.form === 0 ? lane : 0;
+      const scheduleStart = { x: x + ux * forward - uy * scheduleLane, y: y + uy * forward + ux * scheduleLane };
+      const scheduleExit = { x: tx + ux * EXIT_DISTANCE - uy * scheduleLane, y: ty + uy * EXIT_DISTANCE + ux * scheduleLane };
+      const incoming = Math.max(.08, Math.hypot(tx - scheduleStart.x, ty - scheduleStart.y) / speed);
+      const outgoing = Math.hypot(scheduleExit.x - tx, scheduleExit.y - ty) / speed;
+      const remaining = Math.hypot(hit.x - start.x, hit.y - start.y);
+      const parallelDistance = Math.min(48, remaining * .35);
+      const parallelEnd = { x: start.x + ux * parallelDistance, y: start.y + uy * parallelDistance };
+      const parallelLife = Math.min(.18, Math.max(.04, incoming * .25));
+      const diveLife = Math.max(.04, incoming - parallelLife);
+      return { start, parallelEnd, hit, exit, parallelLife, diveLife, incoming, outgoing, finalHit: incoming + outgoing * 2 };
     });
   }
   function emit(from, target, skill, nativeFx, receiver, args) {
@@ -58,9 +67,10 @@
         x1: a.x, y1: a.y, x2: b.x, y2: b.y, t: -delay, life,
         dir: dir(b.x - a.x, b.y - a.y), hit: final ? fx.hit : undefined,
         __phiLongReturn: true });
-      const dragon = leg(route.start, route.hit, 0, route.incoming, false);
-      // Four live dragons instead of twelve separately queued missile legs.
-      dragon.__phiLongLegs = [leg(route.hit, route.exit, 0, route.outgoing, false),
+      const dragon = leg(route.start, route.parallelEnd, 0, route.parallelLife, false);
+      // Keep the formation flying parallel before the four dragons dive at the target.
+      dragon.__phiLongLegs = [leg(route.parallelEnd, route.hit, 0, route.diveLife, false),
+        leg(route.hit, route.exit, 0, route.outgoing, false),
         leg(route.exit, route.hit, 0, route.outgoing, true)];
       runtime.fx.push(dragon);
       if (fx.hit) runtime.fx.push({ k: 'boom', s: fx.hit, x: route.hit.x, y: route.hit.y,
