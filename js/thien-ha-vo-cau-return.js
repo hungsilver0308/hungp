@@ -24,13 +24,14 @@
       const start = { x: x - uy * lane, y: y + ux * lane };
       const hit = { x: tx, y: ty };
       const incoming = Math.max(.08, distance / speed);
+      const turnStart = Math.max(PARALLEL_RATIO, LUNGE_START);
       const segments = [];
       let previous = start;
       // Fly in parallel for at least half the route, keep formation while pursuing,
       // then converge together during the final approach.
       for (let step = 1; step <= 10; step++) {
         const progress = step / 10;
-        const turn = Math.max(0, Math.min(1, (progress - LUNGE_START) / (1 - LUNGE_START)));
+        const turn = Math.max(0, Math.min(1, (progress - turnStart) / (1 - turnStart)));
         const easedTurn = turn * turn * (3 - 2 * turn);
         const point = step === 10 ? hit : {
           x: start.x + ux * distance * progress + uy * lane * easedTurn,
