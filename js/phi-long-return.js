@@ -36,7 +36,7 @@
       const legacyLane = skill.form === 0 ? (index - (count - 1) / 2) * 20 : 0;
       const exit = { x: tx + ux * EXIT_DISTANCE - uy * legacyLane, y: ty + uy * EXIT_DISTANCE + ux * legacyLane };
       const remaining = Math.hypot(hit.x - start.x, hit.y - start.y);
-      const parallelDistance = remaining * .72;
+      const parallelDistance = remaining * .9;
       const parallelEnd = { x: start.x + ux * parallelDistance, y: start.y + uy * parallelDistance };
       const parallelLife = Math.max(.04, parallelDistance / speed);
       const diveDistance = Math.hypot(hit.x - parallelEnd.x, hit.y - parallelEnd.y);
