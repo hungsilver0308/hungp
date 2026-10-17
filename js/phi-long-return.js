@@ -32,26 +32,24 @@
       const forward = Math.min(50, distance * .75);
       const start = { x: x + ux * forward - uy * lane, y: y + uy * forward + ux * lane };
       const hit = { x: tx, y: ty };
-      const pathDx = hit.x - start.x, pathDy = hit.y - start.y;
-      const pathLength = Math.hypot(pathDx, pathDy);
-      const pathUx = pathLength > .001 ? pathDx / pathLength : ux;
-      const pathUy = pathLength > .001 ? pathDy / pathLength : uy;
+      const pathLength = Math.max(0, distance - forward);
       const segments = [];
       let previous = start;
-      // Hold each dragon's lane for the first half, then ease it into the target.
-      for (let step = 1; step <= 8; step++) {
-        const progress = step / 8;
-        const turn = Math.max(0, Math.min(1, (progress - .5) * 2));
+      // Fly in parallel for the first half, keep formation while closing in,
+      // then make all dragons converge during the same final 20% of flight.
+      const incoming = Math.max(.08, pathLength / speed);
+      for (let step = 1; step <= 10; step++) {
+        const progress = step / 10;
+        const turn = Math.max(0, Math.min(1, (progress - .8) / .2));
         const easedTurn = turn * turn * (3 - 2 * turn);
-        const point = step === 8 ? hit : {
-          x: start.x + pathUx * pathLength * progress + uy * lane * easedTurn,
-          y: start.y + pathUy * pathLength * progress - ux * lane * easedTurn
+        const point = step === 10 ? hit : {
+          x: start.x + ux * pathLength * progress + uy * lane * easedTurn,
+          y: start.y + uy * pathLength * progress - ux * lane * easedTurn
         };
-        const life = Math.max(.001, Math.hypot(point.x - previous.x, point.y - previous.y) / speed);
+        const life = incoming / 10;
         segments.push({ from: previous, to: point, life });
         previous = point;
       }
-      const incoming = segments.reduce((sum, segment) => sum + segment.life, 0);
       const exit = { x: tx + ux * EXIT_DISTANCE - uy * lane, y: ty + uy * EXIT_DISTANCE + ux * lane };
       const outgoing = Math.hypot(exit.x - tx, exit.y - ty) / speed;
       return { start, hit, exit, segments, incoming, outgoing, finalHit: incoming + outgoing * 2 };
