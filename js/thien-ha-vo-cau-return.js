@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   if (window.VLI_THIEN_HA_VO_CAU) return;
-  const ID = 359, SPACING = 30, OVERSHOOT = 96, COUNT = 3, SPEED_FACTOR = .8, PARALLEL_DISTANCE = 60;
+  const ID = 359, SPACING = 30, OVERSHOOT = 96, COUNT = 3, SPEED_FACTOR = .8, PARALLEL_RATIO = .5, LUNGE_START = .8;
   let installed = false, casts = 0;
   const CAST_FRAME_MS = 56, CAST_ATLAS = 'fx/pc-hq-v194/3CAE8F47_c5.webp';
   function effect() {
@@ -19,19 +19,36 @@
     const dx = tx - x, dy = ty - y, distance = Math.hypot(dx, dy);
     const ux = distance > .001 ? dx / distance : 1, uy = distance > .001 ? dy / distance : 0;
     const speed = Math.max(1, Number(effect()?.spd) || 432) * SPEED_FACTOR;
-    const parallelDistance = Math.min(PARALLEL_DISTANCE, distance * .25);
     return Array.from({ length: COUNT }, (_, index) => {
       const lane = (index - 1) * SPACING;
       const start = { x: x - uy * lane, y: y + ux * lane };
-      const launch = { x: start.x + ux * parallelDistance, y: start.y + uy * parallelDistance };
       const hit = { x: tx, y: ty };
+      const incoming = Math.max(.08, distance / speed);
+      const segments = [];
+      let previous = start;
+      // Fly in parallel for at least half the route, keep formation while pursuing,
+      // then converge together during the final approach.
+      for (let step = 1; step <= 10; step++) {
+        const progress = step / 10;
+        const turn = Math.max(0, Math.min(1, (progress - LUNGE_START) / (1 - LUNGE_START)));
+        const easedTurn = turn * turn * (3 - 2 * turn);
+        const point = step === 10 ? hit : {
+          x: start.x + ux * distance * progress + uy * lane * easedTurn,
+          y: start.y + uy * distance * progress - ux * lane * easedTurn
+        };
+        segments.push({ from: previous, to: point, life: incoming / 10 });
+        previous = point;
+      }
+      const launch = {
+        x: start.x + ux * distance * .5,
+        y: start.y + uy * distance * .5
+      };
       const approachDistance = Math.hypot(hit.x - launch.x, hit.y - launch.y);
       const vx = approachDistance > .001 ? (hit.x - launch.x) / approachDistance : ux;
       const vy = approachDistance > .001 ? (hit.y - launch.y) / approachDistance : uy;
       const exit = { x: hit.x + vx * OVERSHOOT, y: hit.y + vy * OVERSHOOT };
-      const launchTime = parallelDistance / speed, approachTime = approachDistance > .001 ? approachDistance / speed : .08;
-      const incoming = launchTime + approachTime, outgoing = OVERSHOOT / speed;
-      return { start, launch, hit, exit, launchTime, approachTime, incoming, outgoing,
+      const outgoing = OVERSHOOT / speed;
+      return { start, launch, hit, exit, segments, incoming, outgoing,
         speed, finalHit: incoming + 2 * outgoing };
     });
   }
@@ -68,8 +85,7 @@
           x1: a.x, y1: a.y, x2: b.x, y2: b.y, t: 0, life,
           dir: direction(b.x - a.x, b.y - a.y), __thienHaReturn: true });
         const legs = [
-          ...(route.launchTime > 0 ? [leg(route.start, route.launch, route.launchTime)] : []),
-          leg(route.launch, route.hit, route.approachTime),
+          ...route.segments.map(segment => leg(segment.from, segment.to, segment.life)),
           leg(route.hit, route.exit, route.outgoing),
           leg(route.exit, route.hit, route.outgoing, fx.hit)
         ];
@@ -107,8 +123,8 @@
     installed = true;
     return true;
   }
-  window.VLI_THIEN_HA_VO_CAU = { plan, status: () => ({ version: '199', installed, staffs: COUNT,
-    spacing: SPACING, speedFactor: SPEED_FACTOR, parallelDistance: PARALLEL_DISTANCE,
+  window.VLI_THIEN_HA_VO_CAU = { plan, status: () => ({ version: '200', installed, staffs: COUNT,
+    spacing: SPACING, speedFactor: SPEED_FACTOR, parallelRatio: PARALLEL_RATIO, lungeStart: LUNGE_START,
     convergesOnPrimary: true, overshoot: OVERSHOOT, passes: 2, casts }) };
   if (!install()) {
     let attempts = 0;
