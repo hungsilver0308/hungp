@@ -32,10 +32,29 @@
       const forward = Math.min(50, distance * .75);
       const start = { x: x + ux * forward - uy * lane, y: y + uy * forward + ux * lane };
       const hit = { x: tx, y: ty };
+      const pathDx = hit.x - start.x, pathDy = hit.y - start.y;
+      const pathLength = Math.hypot(pathDx, pathDy);
+      const pathUx = pathLength > .001 ? pathDx / pathLength : ux;
+      const pathUy = pathLength > .001 ? pathDy / pathLength : uy;
+      const segments = [];
+      let previous = start;
+      // Hold each dragon's lane for the first half, then ease it into the target.
+      for (let step = 1; step <= 8; step++) {
+        const progress = step / 8;
+        const turn = Math.max(0, Math.min(1, (progress - .5) * 2));
+        const easedTurn = turn * turn * (3 - 2 * turn);
+        const point = step === 8 ? hit : {
+          x: start.x + pathUx * pathLength * progress + uy * lane * easedTurn,
+          y: start.y + pathUy * pathLength * progress - ux * lane * easedTurn
+        };
+        const life = Math.max(.001, Math.hypot(point.x - previous.x, point.y - previous.y) / speed);
+        segments.push({ from: previous, to: point, life });
+        previous = point;
+      }
+      const incoming = segments.reduce((sum, segment) => sum + segment.life, 0);
       const exit = { x: tx + ux * EXIT_DISTANCE - uy * lane, y: ty + uy * EXIT_DISTANCE + ux * lane };
-      const incoming = Math.max(.08, Math.hypot(tx - start.x, ty - start.y) / speed);
       const outgoing = Math.hypot(exit.x - tx, exit.y - ty) / speed;
-      return { start, hit, exit, incoming, outgoing, finalHit: incoming + outgoing * 2 };
+      return { start, hit, exit, segments, incoming, outgoing, finalHit: incoming + outgoing * 2 };
     });
   }
   function emit(from, target, skill, nativeFx, receiver, args) {
@@ -58,9 +77,10 @@
         x1: a.x, y1: a.y, x2: b.x, y2: b.y, t: -delay, life,
         dir: dir(b.x - a.x, b.y - a.y), hit: final ? fx.hit : undefined,
         __phiLongReturn: true });
-      const dragon = leg(route.start, route.hit, 0, route.incoming, false);
-      // Four live dragons instead of twelve separately queued missile legs.
-      dragon.__phiLongLegs = [leg(route.hit, route.exit, 0, route.outgoing, false),
+      const travelLegs = route.segments.map(segment => leg(segment.from, segment.to, 0, segment.life, false));
+      const dragon = travelLegs.shift();
+      // Keep each dragon alive through the parallel lane and eased turn, then retain the original two passes.
+      dragon.__phiLongLegs = [...travelLegs, leg(route.hit, route.exit, 0, route.outgoing, false),
         leg(route.exit, route.hit, 0, route.outgoing, true)];
       runtime.fx.push(dragon);
       if (fx.hit) runtime.fx.push({ k: 'boom', s: fx.hit, x: route.hit.x, y: route.hit.y,
