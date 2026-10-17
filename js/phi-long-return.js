@@ -28,22 +28,21 @@
     const count = Math.max(1, Math.min(8, Number(skill.nMis) || 4));
     const speed = (fx.spd || 520) * SPEED_FACTOR;
     return Array.from({ length: count }, (_, index) => {
-      const lane = (index - (count - 1) / 2) * 20;
+      const lane = (index - (count - 1) / 2) * 30;
       const forward = Math.min(50, distance * .75);
       const start = { x: x + ux * forward - uy * lane, y: y + uy * forward + ux * lane };
       const hit = { x: tx, y: ty };
-      const exit = { x: tx + ux * EXIT_DISTANCE - uy * lane, y: ty + uy * EXIT_DISTANCE + ux * lane };
-      // Preserve legacy hit timing while the visuals first travel in parallel lanes.
-      const scheduleLane = skill.form === 0 ? lane : 0;
-      const scheduleStart = { x: x + ux * forward - uy * scheduleLane, y: y + uy * forward + ux * scheduleLane };
-      const scheduleExit = { x: tx + ux * EXIT_DISTANCE - uy * scheduleLane, y: ty + uy * EXIT_DISTANCE + ux * scheduleLane };
-      const incoming = Math.max(.08, Math.hypot(tx - scheduleStart.x, ty - scheduleStart.y) / speed);
-      const outgoing = Math.hypot(scheduleExit.x - tx, scheduleExit.y - ty) / speed;
+      // Keep the post-dive exit and return phases unchanged.
+      const legacyLane = skill.form === 0 ? (index - (count - 1) / 2) * 20 : 0;
+      const exit = { x: tx + ux * EXIT_DISTANCE - uy * legacyLane, y: ty + uy * EXIT_DISTANCE + ux * legacyLane };
       const remaining = Math.hypot(hit.x - start.x, hit.y - start.y);
-      const parallelDistance = Math.min(48, remaining * .35);
+      const parallelDistance = remaining * .72;
       const parallelEnd = { x: start.x + ux * parallelDistance, y: start.y + uy * parallelDistance };
-      const parallelLife = Math.min(.18, Math.max(.04, incoming * .25));
-      const diveLife = Math.max(.04, incoming - parallelLife);
+      const parallelLife = Math.max(.04, parallelDistance / speed);
+      const diveDistance = Math.hypot(hit.x - parallelEnd.x, hit.y - parallelEnd.y);
+      const diveLife = Math.max(.04, diveDistance / speed);
+      const incoming = parallelLife + diveLife;
+      const outgoing = Math.hypot(exit.x - tx, exit.y - ty) / speed;
       return { start, parallelEnd, hit, exit, parallelLife, diveLife, incoming, outgoing, finalHit: incoming + outgoing * 2 };
     });
   }
