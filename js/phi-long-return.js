@@ -80,7 +80,7 @@
         k: 'mis', s: fx.fly,
         x1: a.x, y1: a.y, x2: b.x, y2: b.y, t: -delay, life,
         dir: dir(b.x - a.x, b.y - a.y), hit: final ? fx.hit : undefined,
-        __phiLongReturn: true });
+        __phiLongReturn: true, __longChienBackground: true });
       const dragon = leg(route.start, route.parallelEnd, 0, route.parallelLife, false);
       // Keep the formation flying parallel before the four dragons dive at the target.
       dragon.__phiLongLegs = [...route.diveLegs.map(part => leg(part.start, part.end, 0, part.life, false)),
@@ -88,7 +88,7 @@
         leg(route.exit, route.hit, 0, route.outgoing, true)];
       runtime.fx.push(dragon);
       if (fx.hit) runtime.fx.push({ k: 'boom', s: fx.hit, x: route.hit.x, y: route.hit.y,
-        t: -route.incoming, life: Math.min(3.2, fx.hit.n * fx.hit.ms / 1000), dir: 0 });
+        t: -route.incoming, life: Math.min(3.2, fx.hit.n * fx.hit.ms / 1000), dir: 0, __longChienBackground: true });
     });
     return result;
   }
