@@ -28,7 +28,7 @@
     const count = Math.max(1, Math.min(8, Number(skill.nMis) || 4));
     const speed = (fx.spd || 520) * SPEED_FACTOR;
     return Array.from({ length: count }, (_, index) => {
-      const lane = (index - (count - 1) / 2) * 30;
+      const lane = (index - (count - 1) / 2) * 25;
       const forward = Math.min(50, distance * .75);
       const start = { x: x + ux * forward - uy * lane, y: y + uy * forward + ux * lane };
       const hit = { x: tx, y: ty };
@@ -36,14 +36,29 @@
       const legacyLane = skill.form === 0 ? (index - (count - 1) / 2) * 20 : 0;
       const exit = { x: tx + ux * EXIT_DISTANCE - uy * legacyLane, y: ty + uy * EXIT_DISTANCE + ux * legacyLane };
       const remaining = Math.hypot(hit.x - start.x, hit.y - start.y);
-      const parallelDistance = remaining * .9;
+      const parallelDistance = remaining * .8;
       const parallelEnd = { x: start.x + ux * parallelDistance, y: start.y + uy * parallelDistance };
       const parallelLife = Math.max(.04, parallelDistance / speed);
       const diveDistance = Math.hypot(hit.x - parallelEnd.x, hit.y - parallelEnd.y);
-      const diveLife = Math.max(.04, diveDistance / speed);
+      const curveStart = parallelEnd, curveEnd = hit;
+      const curveControl1 = { x: curveStart.x + ux * diveDistance * .45, y: curveStart.y + uy * diveDistance * .45 };
+      const curveControl2 = { x: curveEnd.x - ux * diveDistance * .18, y: curveEnd.y - uy * diveDistance * .18 };
+      const diveLegs = [];
+      let previous = curveStart, diveLife = 0;
+      for (let step = 1; step <= 8; step++) {
+        const t = step / 8, mt = 1 - t;
+        const point = {
+          x: mt*mt*mt*curveStart.x + 3*mt*mt*t*curveControl1.x + 3*mt*t*t*curveControl2.x + t*t*t*curveEnd.x,
+          y: mt*mt*mt*curveStart.y + 3*mt*mt*t*curveControl1.y + 3*mt*t*t*curveControl2.y + t*t*t*curveEnd.y
+        };
+        const life = Math.max(.015, Math.hypot(point.x - previous.x, point.y - previous.y) / speed);
+        diveLegs.push({ start: previous, end: point, life });
+        diveLife += life;
+        previous = point;
+      }
       const incoming = parallelLife + diveLife;
       const outgoing = Math.hypot(exit.x - tx, exit.y - ty) / speed;
-      return { start, parallelEnd, hit, exit, parallelLife, diveLife, incoming, outgoing, finalHit: incoming + outgoing * 2 };
+      return { start, parallelEnd, hit, exit, parallelLife, diveLegs, diveLife, incoming, outgoing, finalHit: incoming + outgoing * 2 };
     });
   }
   function emit(from, target, skill, nativeFx, receiver, args) {
@@ -67,8 +82,8 @@
         dir: dir(b.x - a.x, b.y - a.y), hit: final ? fx.hit : undefined,
         __phiLongReturn: true });
       const dragon = leg(route.start, route.parallelEnd, 0, route.parallelLife, false);
-      // Keep the formation flying parallel before the four dragons dive at the target.
-      dragon.__phiLongLegs = [leg(route.parallelEnd, route.hit, 0, route.diveLife, false),
+      // Approximate a cubic curve with short legs to smooth the dive transition.
+      dragon.__phiLongLegs = [...route.diveLegs.map(part => leg(part.start, part.end, 0, part.life, false)),
         leg(route.hit, route.exit, 0, route.outgoing, false),
         leg(route.exit, route.hit, 0, route.outgoing, true)];
       runtime.fx.push(dragon);
