@@ -28,7 +28,7 @@
     const count = Math.max(1, Math.min(8, Number(skill.nMis) || 4));
     const speed = (fx.spd || 520) * SPEED_FACTOR;
     return Array.from({ length: count }, (_, index) => {
-      const lane = skill.form === 0 ? (index - (count - 1) / 2) * 30 : 0;
+      const lane = skill.form === 0 ? (index - (count - 1) / 2) * 25 : 0;
       const forward = Math.min(50, distance * .75);
       const start = { x: x + ux * forward - uy * lane, y: y + uy * forward + ux * lane };
       const hit = { x: tx, y: ty };
