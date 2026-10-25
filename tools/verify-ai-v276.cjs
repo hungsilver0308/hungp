@@ -3,7 +3,7 @@ const root=path.resolve(__dirname,'..'),g=fs.readFileSync(path.join(root,'assets
 const section=(a,b)=>{const start=g.indexOf(a),end=g.indexOf(b,start);assert.ok(start>=0&&end>start);return g.slice(start,end);};
 const player={life:200,mana:100},j={P:player,life:80,mana:30,aiCastSource:null},N={x:1,y:2};
 const math=Object.create(Math);math.random=()=>.5;
-const ctx={j,N,I:{lvl:100},Math:math,Kl:()=>null,zS:()=>({dmg:1}),Gr:()=>100,Hp(){},s:()=>1,wc:d=>d,re:()=>false,rf(){},d:String,oe:{phys:'#fff'},he:2,ie:[],w:{},uc:()=>1,Oc(value){j.life=Math.min(j.P.life,j.life+value);}};
+const ctx={vliMountedDeaths276:new WeakMap(),j,N,I:{lvl:100},Math:math,Kl:()=>null,zS:()=>({dmg:1}),Gr:()=>100,Hp(){},s:()=>1,wc:d=>d,re:()=>false,rf(){},d:String,oe:{phys:'#fff'},he:2,ie:[],w:{},uc:()=>1,Oc(value){j.life=Math.min(j.P.life,j.life+value);}};
 vm.createContext(ctx);vm.runInContext(section('function qc(','function Jc(')+section('function Tc(','function Ec('),ctx);
 const hit={parts:{phys:100},crit:0,series:0,leech:5,manaLeech:5};
 const target=()=>({hp:10000,max:10000,def:0,cls:'normal',res:{},series:0,act:'at'});
@@ -25,7 +25,7 @@ vm.runInContext(section('function aiTakeDamage(','function aiCastSkill('),ctx);
 const enemy=()=>({x:10,y:20,hp:1000,r:12,ar:1,dmg:100,series:0,cd:1});const hp=j.life,mp=j.mana;
 ctx.aiTakeDamage(shielded,enemy(),.1);assert.equal(shielded.mana,0);assert.equal(shielded.hp,120);assert.equal(j.life,hp);assert.equal(j.mana,mp);
 shielded.hp=30;shielded.move={};shielded.moving=true;shielded.attackLockT=1;ctx.aiTakeDamage(shielded,enemy(),.1);assert.equal(shielded.dead,true);assert.equal(shielded.deadT,3);assert.equal(shielded.move,null);assert.equal(shielded.moving,false);assert.equal(shielded.act,'die');assert.equal(j.mana,mp);
-console.log('PASS AI shield uses only AI mana, AI death stops movement and matches player corpse lifetime');
+console.log('PASS AI shield uses only AI mana, AI death stops movement and starts its corpse presentation');
 let clock=0;const conf={sx:'m',rows:{armor:0,horse:0},asc:{die:'骑马死亡'}};
 const deathContext={window:{VLI_SKILL_TIMING:{status:()=>({simulationTime:clock})}},performance:{now:()=>clock*1000},am:{躯体:5,马中:13},sm:{躯体:'armor',马中:'horse'},nm:{tabs:{m:{躯体:{0:{骑马死亡:'body'}},马中:{0:{骑马死亡:'horse'}}}},sheets:{'m/body':[10,10,0,0,14,8,1,1],'m/horse':[10,10,0,0,14,8,1,1]}},cm:(sx,key)=>sx+'/'+key,Yf:()=>.5};
 vm.createContext(deathContext);vm.runInContext(section('// One monotonic, simulation-based death clock','// Keep the last complete composite'),deathContext);
@@ -42,7 +42,7 @@ console.log('PASS shared mounted death: loading pause, frozen direction/position
 const drawStart=g.indexOf('window.__drawAIPlayers='),drawEnd=g.indexOf('try{Object.defineProperty(window,"AI_PLAYERS"',drawStart);
 let footDraws=0,mountDraws=0;const npc={dead:true,mounted:false,act:'die',actT:.5,dir:2,x:10,y:20,scale:1,animKey:'hero',avatar:{sex:0},jx:{asc:{die:'death'}},attack:{},hp:0,max:100};
 const drawing={save(){},restore(){},beginPath(){},ellipse(){},fill(){}};
-const drawContext={window:{},j:{aiPlayers:[npc],jx:{player:true},P:{player:true}},I:{showEnemyStatusColor:false},aiDrawOrder:[],Jd:1,Ed(ctx,x,y,act,dir,t,scale,alpha,avatar){footDraws++;assert.equal(act,'die');assert.equal(avatar,npc.avatar);return 50;},xm(...args){mountDraws++;assert.equal(args[12],npc);return 50;},Qf:()=>50,N:{y:0},dp(){}};
+const drawContext={vliMountedDeaths276:new WeakMap(),__aiDeathDuration288:()=>.5,performance:{now:()=>0},window:{},j:{aiPlayers:[npc],jx:{player:true},P:{player:true}},I:{showEnemyStatusColor:false},aiDrawOrder:[],Jd:1,Ed(ctx,x,y,act,dir,t,scale,alpha,avatar){footDraws++;assert.equal(act,'die');assert.equal(avatar,npc.avatar);return 50;},xm(...args){mountDraws++;assert.equal(args[12],npc);return 50;},Qf:()=>50,N:{y:0},dp(){}};
 vm.runInNewContext(g.slice(drawStart,drawEnd),drawContext);drawContext.window.__drawAIPlayers(drawing,true);assert.equal(footDraws,1);assert.equal(mountDraws,0);
 npc.mounted=true;drawContext.window.__drawAIPlayers(drawing,true);assert.equal(footDraws,1);assert.equal(mountDraws,1);
 console.log('PASS AI death selects player paper-doll renderer on foot and shared owner-aware native renderer while mounted');
