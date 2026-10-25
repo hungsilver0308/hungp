@@ -1,0 +1,1252 @@
+{
+  "source": "https://jxhungp.pages.dev/js/riding-world76.js?v=20261025-world88",
+  "sha256": "4f5522791f41540c4030ef2bcadabfe46946e09038c70c5bf29807b234bec9e6",
+  "pages": [
+    {
+      "path": "img/riding-world33/page-0.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 0,
+      "sha256": "1428dd831b6012ad846e890a1b927cd1c192fb1dcf7084ce9fe3a560baa351df"
+    },
+    {
+      "path": "img/riding-world33/page-1.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 0,
+      "sha256": "ff8b42dca2ec9ac1db1c51177aca411f488076422144fc3cc4c5bd0e05ed1684"
+    },
+    {
+      "path": "img/riding-world33/page-2.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 0,
+      "sha256": "3c31079ea270adcb19b8dea55667edcf73a3b9b0d2e1fd051737f6f079d4f12c"
+    },
+    {
+      "path": "img/riding-world33/page-3.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 0,
+      "sha256": "dde47c4c71580f01d91d8dba2357e50de1a7ca1368e5705ac6e0d407de0995e7"
+    },
+    {
+      "path": "img/riding-world33/page-4.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 0,
+      "sha256": "7e3d395708e84d71117b41af6527a5dd3590b7ce78001c957308e453b39568db"
+    },
+    {
+      "path": "img/riding-world33/page-5.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 0,
+      "sha256": "93abd91746326dd55bae57222a9d8513eeaab1e4ff4cd3da2e287f3d8021deed"
+    },
+    {
+      "path": "img/riding-world33/page-6.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 0,
+      "sha256": "a3bdc42fefc0a9d60f65bdd8b76b6a9d9775862207c119bfeb24c37b64b81846"
+    },
+    {
+      "path": "img/riding-world33/page-7.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 0,
+      "sha256": "9cc3dae8c12c1907567b160de9b98a3f512962ab1b640d553bb35dc5276e32a4"
+    },
+    {
+      "path": "img/riding-world33/page-8.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 0,
+      "sha256": "78403603b8a7c0774d275416bb576642e6b700afbf31e74ea00e9efc52f6b4af"
+    },
+    {
+      "path": "img/riding-world33/page-9.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 0,
+      "sha256": "295ee712b269b30eda95f23a22128ff2bc34d62c2a55fe97cb958fc6c83c9694"
+    },
+    {
+      "path": "img/riding-world33/page-10.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 0,
+      "sha256": "116480e98c0747af9e1a863903c1e6ee19eed996c62177b184cbfb90911800de"
+    },
+    {
+      "path": "img/riding-world33/page-11.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 0,
+      "sha256": "ed048ecd82ecbbdad9108cb230f6e0f924fd79e75fe5f64efd6fdf3d8663f68f"
+    },
+    {
+      "path": "img/riding-world33/page-12.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 0,
+      "sha256": "6a242a6d6246d7d96470a970de2f879f3d58f8f389ecadbae62797c27890b71c"
+    },
+    {
+      "path": "img/riding-world33/page-13.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 0,
+      "sha256": "49fb2aae9b3afb8414a1a21f09ed8841734d37b9b5e87a5e4dacf8a794e31692"
+    },
+    {
+      "path": "img/riding-world33/page-14.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 0,
+      "sha256": "bd6348ae74f2e2f011c80dd5725de32e091451f22ab8244ca1d2c7ca20592299"
+    },
+    {
+      "path": "img/riding-world33/page-15.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 0,
+      "sha256": "67d7d3a983cedc4a3c3d6adb650268eb7cb2abae64eef2be8af05bc56ea1cb48"
+    },
+    {
+      "path": "img/riding-world33/page-16.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 0,
+      "sha256": "40f2a1332f8309657a67ddf72dc2ed36c9b5b2fb89289eebec604a0a624be65b"
+    },
+    {
+      "path": "img/riding-world33/page-17.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 0,
+      "sha256": "65fb95472e35b662d06ffb232f74fb3350cdb58f0eee085ef9bed87459478343"
+    },
+    {
+      "path": "img/riding-world33/page-18.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 0,
+      "sha256": "d13ff4932e8f202b7cb8e274a9fc997d56126dd7c9b619d769b926f36c555b73"
+    },
+    {
+      "path": "img/riding-world33/page-19.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 0,
+      "sha256": "fdc26cbed62d058c3748dce3ecad5997f67ec93793030938950ecbeede6be154"
+    },
+    {
+      "path": "img/riding-world33/page-20.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 1,
+      "sha256": "0db0255ad0b74fd408b5ed1bac7120249e125008da549102d662db6bc0489541"
+    },
+    {
+      "path": "img/riding-world33/page-21.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 1,
+      "sha256": "02aaad79beed3ab17208e37ce2ecb563f53582f9635d188122d705a360b4535d"
+    },
+    {
+      "path": "img/riding-world33/page-22.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 1,
+      "sha256": "e662f40fb679f83de82fcd0ccd6569174dbfd8ed7483565f06dcb6a9a220d13d"
+    },
+    {
+      "path": "img/riding-world33/page-23.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 1,
+      "sha256": "a7f7b03d1e0f8750afc415911704b184089222410c5491f6d86ae57488d66562"
+    },
+    {
+      "path": "img/riding-world33/page-24.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 1,
+      "sha256": "ff548ef4bfaeaa6efbd1467462d0ddccd00e37dfaeb192d12bd427308b25c28b"
+    },
+    {
+      "path": "img/riding-world33/page-25.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 1,
+      "sha256": "876582dc5b19e782fdf0c195ed81925796ac9cbe258d5b2feb9996d4433a2ba9"
+    },
+    {
+      "path": "img/riding-world33/page-26.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 1,
+      "sha256": "04eb84dc650a57fc6f8cd31faf2bc39be46fbe49cb766f3f0caf680b6836b451"
+    },
+    {
+      "path": "img/riding-world33/page-27.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 1,
+      "sha256": "67e3447cd82ce4052e8168ae7d48be9068da821408a72e55989d6b0da69d1966"
+    },
+    {
+      "path": "img/riding-world33/page-28.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 1,
+      "sha256": "b95a51fcf856b8708a759b30e8884f3329b69a4546e7168fa2d60d002fb4e2b0"
+    },
+    {
+      "path": "img/riding-world33/page-29.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 1,
+      "sha256": "7a6331f0b505c87e7637402384dc8281dd9ed512d641d4f57ed7b6c5a6635f4b"
+    },
+    {
+      "path": "img/riding-world33/page-30.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 1,
+      "sha256": "5f92a90fbf3c01eaf56cddb62f93def8f3366f91e853a30cde3943227a2f2746"
+    },
+    {
+      "path": "img/riding-world33/page-31.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 1,
+      "sha256": "0576e588282a6ea7adfb9466b920088fdf0c6964f18944f389f994210ae3f202"
+    },
+    {
+      "path": "img/riding-world33/page-32.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 1,
+      "sha256": "6416648822f7908b6fa75246780ac461d777fe22363ce8cf11d381eae7c90461"
+    },
+    {
+      "path": "img/riding-world33/page-33.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 1,
+      "sha256": "39f141409c83ba04d8e2e1ec2291c6bdbb217be86bc6b02b8c6a044284a1f73b"
+    },
+    {
+      "path": "img/riding-world33/page-34.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 1,
+      "sha256": "e807799ac2cb5c236833c9459197bdf8154c20027b48b7d0156a88728b91e48e"
+    },
+    {
+      "path": "img/riding-world33/page-35.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 1,
+      "sha256": "83898d10be47eaaa58b8583276b51a096400ebd9fa2871521a4d498ce38cb5bd"
+    },
+    {
+      "path": "img/riding-world33/page-36.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 1,
+      "sha256": "15880847fedb5de8f4bec880031be55c852c28cb1c8abcdc34222a0bea04ec1c"
+    },
+    {
+      "path": "img/riding-world33/page-37.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 1,
+      "sha256": "290d3c38ecc520e093a4361d46a956ab94039bbdcb3aef9c06b3d4a3797508fa"
+    },
+    {
+      "path": "img/riding-world33/page-38.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 1,
+      "sha256": "8edd2e86d41bb5f3d20f7f80e4eb6ae1f0a517e5509c7b0e5ee36db7727f761a"
+    },
+    {
+      "path": "img/riding-world33/page-39.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 1,
+      "sha256": "4749a4a4327fae5d5216197ab5049edb7db559a47fcd89eedfa154d46672c9aa"
+    },
+    {
+      "path": "img/riding-world33/page-40.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 1,
+      "sha256": "e34831b68827093c9161123e142d7daa86e45822dbad94d4a80469207e8685a9"
+    },
+    {
+      "path": "img/riding-world33/page-41.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 1,
+      "sha256": "ba091c47aaf70a1ea215d0e945728c349d6e8523dde2fca3bb71d9aaf57f8935"
+    },
+    {
+      "path": "img/riding-world33/page-42.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 1,
+      "sha256": "ac59e87fc2bb7329d9a5dae62f0b7c1e0307fc81db0c5ea0fe0db650abf1d9cf"
+    },
+    {
+      "path": "img/riding-world33/page-43.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 1,
+      "sha256": "a511d903f388dd0edbdd8f53c60fe8105893bcbcc12b9b27b5e2f8e1deb76e7c"
+    },
+    {
+      "path": "img/riding-world33/page-44.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 2,
+      "sha256": "8566163078151ca11b9aaa7d8460d94a1ab87529bff57d5204649940474a13a2"
+    },
+    {
+      "path": "img/riding-world33/page-45.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 2,
+      "sha256": "8287f7042f24124621d2d16e4e7f68ee0b692a01c2efb1f84344b28ebca8870e"
+    },
+    {
+      "path": "img/riding-world33/page-46.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 2,
+      "sha256": "41f228d7938e213d0cc02b5af52c4be4530a087c7a04314379d22d33a06e472d"
+    },
+    {
+      "path": "img/riding-world33/page-47.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 2,
+      "sha256": "dc13dcde5f09c0ac714a669e4ed6d803286940754f158ddfe07aabdc0fe76bf2"
+    },
+    {
+      "path": "img/riding-world33/page-48.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 2,
+      "sha256": "1c377ff74fe561e28936e2b4bc6b9da16565744194f740e44fbe0ffad73e84e9"
+    },
+    {
+      "path": "img/riding-world33/page-49.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 2,
+      "sha256": "79934cf5a14bd135e4dc3629385413ed44b041d9cdd6be3434896f4e3d0aa951"
+    },
+    {
+      "path": "img/riding-world33/page-50.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 2,
+      "sha256": "a86641ab70952f34488b1a8419124ed157c64b28417f0b9cc514876411173716"
+    },
+    {
+      "path": "img/riding-world33/page-51.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 2,
+      "sha256": "dfc7369e186f5cc6013cf0dd14d5e561ecdab8cc30d931c0f227df82e6bb6b05"
+    },
+    {
+      "path": "img/riding-world33/page-52.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 2,
+      "sha256": "54ecb278b0958102c199bda7eda3ade991683acad48ed5754a96e6ea96564fcd"
+    },
+    {
+      "path": "img/riding-world33/page-53.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 2,
+      "sha256": "66dd78fec8aa90a15b42fdd941d7dfd29fd219938c9aa6fff344757b7a0d7bf9"
+    },
+    {
+      "path": "img/riding-world33/page-54.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 2,
+      "sha256": "233e43857b442ac257a5f0dcb012bee63493a50ba92db4fb034928067999b7d1"
+    },
+    {
+      "path": "img/riding-world33/page-55.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 2,
+      "sha256": "372f7adb7ef5e7e37f059d0d1e4f133ea5248bbbad64bf078996519ed465aa66"
+    },
+    {
+      "path": "img/riding-world33/page-56.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 2,
+      "sha256": "829cad5ed081df82a2a227dc66288a1a56ef04626d8af7538ca5977c80d7140d"
+    },
+    {
+      "path": "img/riding-world33/page-57.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 2,
+      "sha256": "0f0a4401c9349a47848dadeea285a18325c295244de51e1b624cc4b188c6444c"
+    },
+    {
+      "path": "img/riding-world33/page-58.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 2,
+      "sha256": "2fd6935b42774e95ffa64f5b4f99c34259dc2c119a9e8ba28047309fdfe522b2"
+    },
+    {
+      "path": "img/riding-world33/page-59.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 2,
+      "sha256": "a163e54cf9c66c78c979a00ffee20af58eac1ec3f5df7bd199fa2fb6a122c43f"
+    },
+    {
+      "path": "img/riding-world33/page-60.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 2,
+      "sha256": "4ed449cf65ea45e989022081b4d971cdc0a66985c191bcf0aa0e711f7fd8498a"
+    },
+    {
+      "path": "img/riding-world33/page-61.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 2,
+      "sha256": "1e7ae6a53aa44d46c366391b0160d0621561a0e40269cf146618b0c3f70d99f3"
+    },
+    {
+      "path": "img/riding-world33/page-62.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 2,
+      "sha256": "fc63a6b279637888cd7595ccaaaa6c398c916e910ef948220c45c6e362d20fdf"
+    },
+    {
+      "path": "img/riding-world33/page-63.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 2,
+      "sha256": "399864e610d06134f7dbb3cac96d9f1cbe2a3f3c81eeedbc97a1b07ce1f1a892"
+    },
+    {
+      "path": "img/riding-world33/page-64.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 2,
+      "sha256": "9f7688d4d69fbb4d0bda5951f7172ea1e040fb88b2ab97bfc2d28ff88aa53c27"
+    },
+    {
+      "path": "img/riding-world33/page-65.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 2,
+      "sha256": "365b03b9b78db92af75e36d3243300b897c117e00a8e682d0aa4c2f39e966ddc"
+    },
+    {
+      "path": "img/riding-world33/page-66.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 3,
+      "sha256": "24e3e7b66f3bbe408e8c5deea0f5ed6d2e67cc16603378c52b154f7685e7364f"
+    },
+    {
+      "path": "img/riding-world33/page-67.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 3,
+      "sha256": "8870e32bf2be7cac94a1b70f516d1b0a932ad180929a51042af7e584c4db4fbf"
+    },
+    {
+      "path": "img/riding-world33/page-68.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 3,
+      "sha256": "81c103a2b19cd6a1183ee935faa8ada444b87b115c0f3bc91d9be29c20b453e8"
+    },
+    {
+      "path": "img/riding-world33/page-69.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 3,
+      "sha256": "ad01ad6711b364ef467d54df69e7971240416606e24145fa18bf373bade154d7"
+    },
+    {
+      "path": "img/riding-world33/page-70.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 3,
+      "sha256": "f7c8200b3f79b0fa8f7718fe32ca85d204d0b658f9aa5af48b5dfe608a14684d"
+    },
+    {
+      "path": "img/riding-world33/page-71.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 3,
+      "sha256": "b2c7f50b22fc87e9ed4675eca71893766c3a048effc681c29cb08c1405a4e7c4"
+    },
+    {
+      "path": "img/riding-world33/page-72.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 3,
+      "sha256": "b05110ccee46e104960dadbbad96c7c13f0be921da84e56df334ef06403ba8ab"
+    },
+    {
+      "path": "img/riding-world33/page-73.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 3,
+      "sha256": "5a0bf6bf57e632b056fd7edccfd7ab4e6f8f6a7914a769c703245c7b1825b7a2"
+    },
+    {
+      "path": "img/riding-world33/page-74.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 3,
+      "sha256": "d6f4ef98885bad2fa277c9607782e3423d46925ff6133463c0c08b4db67ebb6b"
+    },
+    {
+      "path": "img/riding-world33/page-75.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 3,
+      "sha256": "dba10c5005cc453394f0b9bc1b68d8fa6bee83850596e587e0375692a8d320c0"
+    },
+    {
+      "path": "img/riding-world33/page-76.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 3,
+      "sha256": "e058eb13d475dffcdbca820840042bace87ed533438111d022d755b07049f8c9"
+    },
+    {
+      "path": "img/riding-world33/page-77.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 3,
+      "sha256": "5d40b2221a7c3203f14aface72c3ad4c40ce9e4312f74ecb1c34613507646828"
+    },
+    {
+      "path": "img/riding-world33/page-78.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 3,
+      "sha256": "fbeeabe1566b16ab508c47f8c2e0fdd5b33b9bceb1e6f5c95a133f8bac6f7ec3"
+    },
+    {
+      "path": "img/riding-world33/page-79.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 3,
+      "sha256": "5ef661ea4326c3fc7c6da79e7a49c21b1b01633c813376dc4de826aa7940f1de"
+    },
+    {
+      "path": "img/riding-world33/page-80.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 3,
+      "sha256": "3ab99b1166959513bad4653bc3768bf0325f7f9303ef7d7beb10206e52b59c95"
+    },
+    {
+      "path": "img/riding-world33/page-81.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 3,
+      "sha256": "9f2c77c5c4e8886ea00511e7adbf6e4e6f05834e13db8fe11d8400d6e64a1184"
+    },
+    {
+      "path": "img/riding-world33/page-82.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 3,
+      "sha256": "32d94c15519c7046a06ec77efced36429ebefbb02fbea4c795b5d87259c4c77d"
+    },
+    {
+      "path": "img/riding-world33/page-83.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 3,
+      "sha256": "c03cc4cc0d9103163b15428d41bd2b04a39c1f894fa1235bd434739b255e2858"
+    },
+    {
+      "path": "img/riding-world33/page-84.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 3,
+      "sha256": "bae6c0d05bcccc3f93731d0c19b9d47c444ece62499f484aea0b6ca5700741cc"
+    },
+    {
+      "path": "img/riding-world33/page-85.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 3,
+      "sha256": "5feb9e3ec9754d44c3f0db41dc68e892cc3bbfdcad12371f7da97fdc32f2a9ca"
+    },
+    {
+      "path": "img/riding-world33/page-86.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 3,
+      "sha256": "6ad1e96ed997bba16ca4bdb7367489d5347e3828548630c2149a9a008689b51e"
+    },
+    {
+      "path": "img/riding-world33/page-87.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 3,
+      "sha256": "680973e74aaf40bc63010b8d55a300ea416bcbf760e666778a8d943077c83307"
+    },
+    {
+      "path": "img/riding-world33/page-88.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 4,
+      "sha256": "50993a81b1ae95f20be4dac7ed63b1798ed65ad7b22d5530f14b68488eaaa3ac"
+    },
+    {
+      "path": "img/riding-world33/page-89.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 4,
+      "sha256": "e154fd13aeadee7bd894be31d36923f2faf58b38c2985cc9e8924920c4e1c5fe"
+    },
+    {
+      "path": "img/riding-world33/page-90.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 4,
+      "sha256": "082ad315470a5340dbe3f9fc47a2a8fc2809a6816264dec8aa5af07da00a8159"
+    },
+    {
+      "path": "img/riding-world33/page-91.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 4,
+      "sha256": "b9ae2c49c0b341a8ae494a8dd0538569e8a1efd3e365f363ef509d3ef27211c6"
+    },
+    {
+      "path": "img/riding-world33/page-92.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 4,
+      "sha256": "82f6ab4d9311b826b0c87098b2f18f330125f47e22bf5d916889654f255f68d4"
+    },
+    {
+      "path": "img/riding-world33/page-93.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 4,
+      "sha256": "e961a98673b4ea6fd62d6af196b2253f58b85d1e34a844e0ca236efc1fbc2a1f"
+    },
+    {
+      "path": "img/riding-world33/page-94.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 4,
+      "sha256": "87e06fe4ff4a630c6eb01924859d18bde4dc0f05e37b8de0f5e423d36bfba124"
+    },
+    {
+      "path": "img/riding-world33/page-95.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 4,
+      "sha256": "68a4bf87de40f5677aeb3c8bd7584c606dd2aacbff8b3ee6e24c8d1bb763f685"
+    },
+    {
+      "path": "img/riding-world33/page-96.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 4,
+      "sha256": "d8b370a6d0c2922fa302ff372a6d3f1dd999c27b25fb3f7bc650f1dd8c7c90e0"
+    },
+    {
+      "path": "img/riding-world33/page-97.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 4,
+      "sha256": "f3b669db830ab2950ea5a570b73c988e8b7aa31ef9f6b45978795687c246c2cb"
+    },
+    {
+      "path": "img/riding-world33/page-98.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 4,
+      "sha256": "1ca32359681ae82ceb9c84e3bd08d65bdb8be01eb92983ae3468f51e40144041"
+    },
+    {
+      "path": "img/riding-world33/page-99.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 4,
+      "sha256": "ce55dd0f4874037073eda15ae8ff882b5bb249ae97c8a631c84a0cb0022e78cf"
+    },
+    {
+      "path": "img/riding-world33/page-100.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 4,
+      "sha256": "127192ecd5e51eb0663066973824e3acd76d7b9194c746754b3bb725bf30e71d"
+    },
+    {
+      "path": "img/riding-world33/page-101.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 4,
+      "sha256": "a73cd1878caf4675dd3b8b2a2c8646b164812ef1f4ac030becce9c7184bb4928"
+    },
+    {
+      "path": "img/riding-world33/page-102.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 4,
+      "sha256": "48b088bf372231b9e18341ee4ca5a45a880f6cc003cf31decdbfe53238b2ff45"
+    },
+    {
+      "path": "img/riding-world33/page-103.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 4,
+      "sha256": "39b67c5a13542a03adee686dbacdee895eee4d6cfb7d1393a472390fffb3a168"
+    },
+    {
+      "path": "img/riding-world33/page-104.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 4,
+      "sha256": "91ee0df38de395ab732fb2e0a803098880756fa44e3c4dc61954e97866c5908d"
+    },
+    {
+      "path": "img/riding-world33/page-105.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 4,
+      "sha256": "afa3f339800a1c9493abd76643506372a5f6fb15dc13074ad5fe3f10bc5ed9b5"
+    },
+    {
+      "path": "img/riding-world33/page-106.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 4,
+      "sha256": "80812011fd6734226d9b36624f36f74cbe69ce97b03b9d45b832a6148e9bb4c7"
+    },
+    {
+      "path": "img/riding-world33/page-107.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 5,
+      "sha256": "87a5ae5c81b3aa8edd6adb60114af542204a03eb1ea3a6a1214b38a431df041f"
+    },
+    {
+      "path": "img/riding-world33/page-108.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 5,
+      "sha256": "fedfeb7e719fc0afb56e44aaa3e60cb05759a5aeb6cf830ba78450078a011440"
+    },
+    {
+      "path": "img/riding-world33/page-109.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 5,
+      "sha256": "d52017b2582da4c3d25183e7810da07b48d25742da7fb2720418d7e899bf6387"
+    },
+    {
+      "path": "img/riding-world33/page-110.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 5,
+      "sha256": "bc710f58a24a6ab868e0db5030a1899b403f057d9a9f68ccac75e046b7b07ab6"
+    },
+    {
+      "path": "img/riding-world33/page-111.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 5,
+      "sha256": "006a1a6ca59a6124c46b88949378e4cca8edad132e9b235a369ffc454529b896"
+    },
+    {
+      "path": "img/riding-world33/page-112.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 5,
+      "sha256": "d34d20992d44016cf05dcec12edeb579a909779337cf7f1b1397a0a7c2c1d876"
+    },
+    {
+      "path": "img/riding-world33/page-113.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 5,
+      "sha256": "2d1cfa86105af95ac63cc370c6365bec8f58014c79bf5e2c64c05cd08c01371f"
+    },
+    {
+      "path": "img/riding-world33/page-114.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 5,
+      "sha256": "ec88ee486b3bdf236f2787a1ae8c53e052d5b1f784e591ad6d4b890b46bc61eb"
+    },
+    {
+      "path": "img/riding-world33/page-115.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 5,
+      "sha256": "2602cfd0740ff7832da51e26f202e5ae609427187f40dc0dbe09cdf05606477e"
+    },
+    {
+      "path": "img/riding-world33/page-116.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 5,
+      "sha256": "8fe979563acee6a174848ca57897bdc4db97c55d36480b444480db3ffc74e879"
+    },
+    {
+      "path": "img/riding-world33/page-117.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 5,
+      "sha256": "88f9562305029b8f61759298a00c395c1f016cd704bdf0cda1747a376339f655"
+    },
+    {
+      "path": "img/riding-world33/page-118.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 5,
+      "sha256": "a5d8c4e143c40140e45ab723d6e6b8b130f824d8b13430e6f098b4b39dbbf83d"
+    },
+    {
+      "path": "img/riding-world33/page-119.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 5,
+      "sha256": "7051623806ccd7eab2c31411a3fcf633aab83bc82f83a372870577f693fa447b"
+    },
+    {
+      "path": "img/riding-world33/page-120.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 5,
+      "sha256": "560f690186d53cde19282f4bab94d57f4b27309abb1bf1e447b58cdd3c031755"
+    },
+    {
+      "path": "img/riding-world33/page-121.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 5,
+      "sha256": "9cf9334d44078965045833cd4692c59936a0ab8f24b068111251f14c263fcd9c"
+    },
+    {
+      "path": "img/riding-world33/page-122.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 5,
+      "sha256": "0ff3f0b2b649f020cddd4fac7a447c6aed022adb361d6ad029cf19b8149034af"
+    },
+    {
+      "path": "img/riding-world33/page-123.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 5,
+      "sha256": "17fd1014396c4ef485b428a54777b8991b4ec579eae33a857ac8e67af5c95147"
+    },
+    {
+      "path": "img/riding-world33/page-124.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 5,
+      "sha256": "c8a77326e6ea8a80c76a8532240513bb6b9ceea840442faf4b77483ee565dfbd"
+    },
+    {
+      "path": "img/riding-world33/page-125.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 5,
+      "sha256": "33b90378a09518cbe7c38aa17e1781b5b546f3c03e4948147e0a8bb8168893e9"
+    },
+    {
+      "path": "img/riding-world33/page-126.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 5,
+      "sha256": "e4411997481237152019ebb2f946999e7d6895a8c99859af60e4d9161754cdd0"
+    },
+    {
+      "path": "img/riding-world33/page-127.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 5,
+      "sha256": "7a279ee6064ea4f9cc76150ee526a137f1016deac05b5368da83134a33996392"
+    },
+    {
+      "path": "img/riding-world33/page-128.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 5,
+      "sha256": "695681a5d23d126fe1b6c10ee1f21e043246357ecc9a5ed4b2cd8f0e8adc65bb"
+    },
+    {
+      "path": "img/riding-world33/page-129.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 5,
+      "sha256": "8d4f1b06ae113298e8bcfca2976ef43071214662175b8ec18395341700bde626"
+    },
+    {
+      "path": "img/riding-world33/page-130.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 5,
+      "sha256": "948181b25a144e4f069a80d189eb87697b8fa01ac306a2125c1bfac6d0170808"
+    },
+    {
+      "path": "img/riding-world33/page-131.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 6,
+      "sha256": "9cd7f9e2faedd4f1d5c5cd0e2d3b5f812f4c66c82a14d5da565bacd9bece86f1"
+    },
+    {
+      "path": "img/riding-world33/page-132.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 6,
+      "sha256": "a5be38f4130085aa8aae7551ecde3677b20b03e40d69f22e35d9f311b1fbb570"
+    },
+    {
+      "path": "img/riding-world33/page-133.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 6,
+      "sha256": "f76d4fddbd0fcbe11c6b67b2b02fe0947c8b44fe3bd03788c9d991b456a1d1ac"
+    },
+    {
+      "path": "img/riding-world33/page-134.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 6,
+      "sha256": "b60886905f3eeb3c313c97d76acfd391406a8a21617eaa18d171d8620c4566ae"
+    },
+    {
+      "path": "img/riding-world33/page-135.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 6,
+      "sha256": "4c5b4d8c71562db8b200f067bb2f9774a2a8ada2e910a550beeccb469415cdcf"
+    },
+    {
+      "path": "img/riding-world33/page-136.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 6,
+      "sha256": "8c0d9471a25024d8969f6414b5339c917a2ede38ac0523cc079b614393ee85fc"
+    },
+    {
+      "path": "img/riding-world33/page-137.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 6,
+      "sha256": "58fb589774765c3d1d264c4d2d53dc82d8d6c70f8df30f2b5cad9d0f77ac99a3"
+    },
+    {
+      "path": "img/riding-world33/page-138.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 6,
+      "sha256": "6baa843d03867e5558e9f555861e5745271adc24bd810b3d1036382541b803e9"
+    },
+    {
+      "path": "img/riding-world33/page-139.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 6,
+      "sha256": "450a67338868415283225ae0ebbe73d798b5467d1a0d5ff34fd949c4d50a2e70"
+    },
+    {
+      "path": "img/riding-world33/page-140.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 6,
+      "sha256": "3f3d5a884df5bc41c6d447cfe0ed98d7b26c0baa61d20455d106b7e7d2966558"
+    },
+    {
+      "path": "img/riding-world33/page-141.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 6,
+      "sha256": "32de2aa3ba9d17631590705bd7e58b30e2a173def9990783b8825bfc407318fd"
+    },
+    {
+      "path": "img/riding-world33/page-142.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 6,
+      "sha256": "6dd859fbfd561785bb20bda8fefeb4da7a9f4eec3560eaf6fac5837ca7717b52"
+    },
+    {
+      "path": "img/riding-world33/page-143.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 6,
+      "sha256": "29c491620d31e94188795bd64e3e9cdf2c399f99e66083eaab74f6a572668d52"
+    },
+    {
+      "path": "img/riding-world33/page-144.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 6,
+      "sha256": "e53c027f8f5be9e5ed42465546b4a1b380911b279de74e0d6f59b05ce08c607b"
+    },
+    {
+      "path": "img/riding-world33/page-145.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 6,
+      "sha256": "2e7a0a555da5ba1d6c77fe30c78cab21fbcbb1554567be2810108080e6053a6c"
+    },
+    {
+      "path": "img/riding-world33/page-146.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 6,
+      "sha256": "8def87c3b98c6782514c7629bda790be0bcf4f9a3dd68a7f1ced07675d516072"
+    },
+    {
+      "path": "img/riding-world33/page-147.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 6,
+      "sha256": "0a0808d02c7eeb2d3fbf5d1e1f903736a376dc9c144654ce5f361dc37740a118"
+    },
+    {
+      "path": "img/riding-world33/page-148.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 6,
+      "sha256": "d964ccfb1daaf3cd1f9bbce7c18b9d61f8039a5d5f907b005ff1bdabab0415cd"
+    },
+    {
+      "path": "img/riding-world33/page-149.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 6,
+      "sha256": "5ffd4d8bf53c277bd31d15ae43a92cad5356903a8e982fa8269485dbe278c77b"
+    },
+    {
+      "path": "img/riding-world33/page-150.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 6,
+      "sha256": "a92df0c5f1465588b84cf45d23159faa26e169292a7b147d09fc48642924d4d4"
+    },
+    {
+      "path": "img/riding-world33/page-151.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 6,
+      "sha256": "a73df683ecc5c1000994e6843a902df17aecf0166afa3b6f95054e8532652650"
+    },
+    {
+      "path": "img/riding-world33/page-152.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 6,
+      "sha256": "b18a9df65c2a32b5b14fe4f58426848f45ba21f5fcbf95adcedd1feb6f52f06e"
+    },
+    {
+      "path": "img/riding-world33/page-153.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 6,
+      "sha256": "7ed605a6b65544fdaa1c6a6fd99c3850e83da30df732fcf5244fa9a90789bfab"
+    },
+    {
+      "path": "img/riding-world33/page-154.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 6,
+      "sha256": "9b51c47d507037e27e2747a9d4a053b520511355222e93820cba89108503de7d"
+    },
+    {
+      "path": "img/riding-world33/page-155.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 7,
+      "sha256": "fd1f92ae7111d3a446fff24ef541c4ed5709d035007e6b3e71594ddbae222408"
+    },
+    {
+      "path": "img/riding-world33/page-156.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 7,
+      "sha256": "29c9f5a5c8ad51448fc6272ad1aae3dc240fb0819183f38aacba380f4e30678e"
+    },
+    {
+      "path": "img/riding-world33/page-157.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 7,
+      "sha256": "9cc9e399194fd1ba6c0e12cdfeacd32d878a4e328b1d31a9df1ad733e78fd39e"
+    },
+    {
+      "path": "img/riding-world33/page-158.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 7,
+      "sha256": "c59fff26831fc7bac504e8c07233cb30c8645861901d910cd6cfe3dd86a2ada6"
+    },
+    {
+      "path": "img/riding-world33/page-159.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 7,
+      "sha256": "6fe5e78dbca8632848ad66474c3895cf0011a7fee716e81f3b213e87be1cb015"
+    },
+    {
+      "path": "img/riding-world33/page-160.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 7,
+      "sha256": "3c77af2046f7fc164eefad4ca126f8542a15e6e5612fa7d68916496a34d6f14c"
+    },
+    {
+      "path": "img/riding-world33/page-161.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 7,
+      "sha256": "88ca77eb04bf28bc21568b1f3045d55de11a94ab202766109e9cfefc7cb62945"
+    },
+    {
+      "path": "img/riding-world33/page-162.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 7,
+      "sha256": "d2bdcabd30d39600db34b12b12113ab4a58ebd66779028fc05375699df4ec5c2"
+    },
+    {
+      "path": "img/riding-world33/page-163.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 7,
+      "sha256": "0ad815011d7d2e2f8c2d976a6c4cedc780716eed2968fe15b0ef73dc24879db2"
+    },
+    {
+      "path": "img/riding-world33/page-164.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 7,
+      "sha256": "8b419d2c906df158674dccdce1b7cd49bf94abd7740ffbd2b114c5ba5c860207"
+    },
+    {
+      "path": "img/riding-world33/page-165.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 7,
+      "sha256": "1670fbad7b9c889ca0d91755b9ee98fa0058e5828282477077dc1a6d5b80d8ec"
+    },
+    {
+      "path": "img/riding-world33/page-166.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 7,
+      "sha256": "dc0531461f084ef2b3576f727d96c805d102600e4e896d603c26010e4adf06ba"
+    },
+    {
+      "path": "img/riding-world33/page-167.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 7,
+      "sha256": "87a8e9ffb5a005cb117916954389c017ddf13205b51008d38cc6e1eab562cca3"
+    },
+    {
+      "path": "img/riding-world33/page-168.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 7,
+      "sha256": "1fcf210ce688c4f820216258153b1c27534c73f534bc223d35aaeb5e39eb1c32"
+    },
+    {
+      "path": "img/riding-world33/page-169.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 7,
+      "sha256": "5e1393ce89eef5b55a3c1f6ed3fc1cb900cdca915cbf860bf27487e4e7dcd403"
+    },
+    {
+      "path": "img/riding-world33/page-170.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 7,
+      "sha256": "66f38a62adf9580ff41b7bfac016aad671ad47de83e155e0564c4c3be6aa3896"
+    },
+    {
+      "path": "img/riding-world33/page-171.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 7,
+      "sha256": "2e22c3bc7ae0a2d9329d03c63d4218d14dec988b3882f52141a2ac89ac1f6ae8"
+    },
+    {
+      "path": "img/riding-world33/page-172.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 7,
+      "sha256": "fe43332015bb0594c431ff25fbe428a70ad726172bf06ffdff162f13139a6bd8"
+    },
+    {
+      "path": "img/riding-world33/page-173.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 7,
+      "sha256": "121dd84d0807dae395932bb6e03b8877581e2bf9784ca83e4a4822e342e78417"
+    },
+    {
+      "path": "img/riding-world33/page-174.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 7,
+      "sha256": "6134c7440ef173a9ef588dd386688cb3a4de7e1fbfad3e98707bf3c293088246"
+    },
+    {
+      "path": "img/riding-world33/page-175.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 7,
+      "sha256": "8e40c319ab36ac1f2a8a46db84c377a5b2088cd631f2a08c47bb79ca81fd51f1"
+    },
+    {
+      "path": "img/riding-world33/page-176.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 7,
+      "sha256": "a2078f7d274643811c03aaaaa7ae0176ffa43d28962c34691ce0dc95387ce5e8"
+    },
+    {
+      "path": "img/riding-world33/page-177.webp",
+      "width": 2048,
+      "height": 2048,
+      "direction": 7,
+      "sha256": "88249c78a944a124ca8251fea94c4aeb41909377551975db687046c51579ecfd"
+    }
+  ]
+}

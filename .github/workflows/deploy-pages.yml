@@ -22,6 +22,12 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v6
 
+      - name: Import pinned original mounted artwork
+        run: node tools/import-riding-v274.cjs
+
+      - name: Verify mounted frame references and attack release
+        run: node tools/verify-mounted-v274.cjs
+
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v4
         with:

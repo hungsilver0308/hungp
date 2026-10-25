@@ -1,0 +1,122 @@
+{
+  "source": "https://jxhungp.pages.dev/js/riding-world76.js?v=20261025-world88",
+  "sha256": "4f5522791f41540c4030ef2bcadabfe46946e09038c70c5bf29807b234bec9e6",
+  "pages": 178,
+  "sheets": 3547,
+  "counts": {
+    "m": {
+      "头部": {
+        "rows": 40,
+        "missingActions": 175,
+        "missingMetadata": 175
+      },
+      "发型": {
+        "rows": 11,
+        "missingActions": 64,
+        "missingMetadata": 64
+      },
+      "肩膀": {
+        "rows": 21,
+        "missingActions": 147,
+        "missingMetadata": 147
+      },
+      "躯体": {
+        "rows": 66,
+        "missingActions": 357,
+        "missingMetadata": 227
+      },
+      "左手": {
+        "rows": 66,
+        "missingActions": 357,
+        "missingMetadata": 227
+      },
+      "右手": {
+        "rows": 66,
+        "missingActions": 357,
+        "missingMetadata": 227
+      },
+      "左手武器": {
+        "rows": 26,
+        "missingActions": 67,
+        "missingMetadata": 52
+      },
+      "右手武器": {
+        "rows": 26,
+        "missingActions": 67,
+        "missingMetadata": 67
+      },
+      "马前": {
+        "rows": 31,
+        "missingActions": 167,
+        "missingMetadata": 167
+      },
+      "马中": {
+        "rows": 31,
+        "missingActions": 167,
+        "missingMetadata": 167
+      },
+      "马后": {
+        "rows": 31,
+        "missingActions": 167,
+        "missingMetadata": 167
+      }
+    },
+    "f": {
+      "头部": {
+        "rows": 41,
+        "missingActions": 182,
+        "missingMetadata": 172
+      },
+      "发型": {
+        "rows": 23,
+        "missingActions": 106,
+        "missingMetadata": 96
+      },
+      "肩膀": {
+        "rows": 21,
+        "missingActions": 147,
+        "missingMetadata": 147
+      },
+      "躯体": {
+        "rows": 67,
+        "missingActions": 364,
+        "missingMetadata": 239
+      },
+      "左手": {
+        "rows": 67,
+        "missingActions": 364,
+        "missingMetadata": 239
+      },
+      "右手": {
+        "rows": 67,
+        "missingActions": 364,
+        "missingMetadata": 239
+      },
+      "左手武器": {
+        "rows": 26,
+        "missingActions": 67,
+        "missingMetadata": 52
+      },
+      "右手武器": {
+        "rows": 26,
+        "missingActions": 67,
+        "missingMetadata": 67
+      },
+      "马前": {
+        "rows": 31,
+        "missingActions": 167,
+        "missingMetadata": 167
+      },
+      "马中": {
+        "rows": 31,
+        "missingActions": 167,
+        "missingMetadata": 167
+      },
+      "马后": {
+        "rows": 31,
+        "missingActions": 167,
+        "missingMetadata": 167
+      }
+    }
+  }
+}
