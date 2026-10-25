@@ -65,7 +65,12 @@ before('function Pf(e,t){',"var __mini278c=null;function __mini278(img){if(__min
 //      while it was still being drawn (background only, actors/labels missing) - visible flicker. Draw into the
 //      normal double-buffered canvas (same as jxhungp world47).
 once('R=Gd.getContext(`2d`,{alpha:true,desynchronized:true})','R=Gd.getContext(`2d`,{alpha:true,desynchronized:false})');
-rt=rt.replaceAll('20261025-v277','20261025-v280');
-const out=process.argv[3]||path.join(root,'../../assets/game.hungp-v280.js');
+// ---- J. camera-area monsters + asset warm-up (v281)
+before('var Hs={cell:400',frag('stream.js'));
+once('for(let e of j.field.slots)Ws(e);Gs()','for(let e of j.field.slots)__str280In(e)&&Ws(e);Gs()');
+once('function qs(e){if(!(!j.field||j.tower||j.town)){for(let t of j.field.slots)t.enemy||(t.wait-=e,t.wait<=0&&Math.hypot(t.x-N.x,t.y-N.y)>60&&Ws(t));',
+ 'function qs(e){if(!(!j.field||j.tower||j.town)){__str280Tick(e);for(let t of j.field.slots)t.enemy||(t.wait-=e,t.wait<=0&&Math.hypot(t.x-N.x,t.y-N.y)>60&&__str280In(t)&&(t.parked?__str280Unpark(t):Ws(t)));');
+rt=rt.replaceAll('20261025-v277','20261025-v281');
+const out=process.argv[3]||path.join(root,'../../assets/game.hungp-v281.js');
 fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,rt);
 console.log({out,bytes:rt.length});

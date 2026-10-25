@@ -64,3 +64,8 @@ Lệnh: `node tools/verify-v278.cjs`. Lệnh này cũng chạy trong GitHub Acti
 ## v280 — nhìn xuyên vật cản (thay cho lớp che)
 
 Theo yêu cầu: nhân vật, quái và AI luôn vẽ trên cây, mái nhà, tường. Khi đứng sau một vật thể (mặt phẳng chiều sâu gốc nằm trước và chính điểm ảnh của vật thể phủ lên thân), nhân vật mờ dần còn 45% độ đục trong khoảng 0,2 giây, và rõ lại khi bước ra. Tên và thanh máu không mờ. Chỉ nhân vật đang đứng sau vật thể mới dùng canvas phụ. Dữ liệu dùng chung `img/occlusion-v278` (chỉ đọc kênh alpha một lần khi vào map).
+
+## v281 — quái theo vùng camera, tải trước tài nguyên
+
+- Quái chỉ được tạo trong vùng camera mở rộng thêm 1000 px mỗi phía trên PC, 500 px mỗi phía trên điện thoại. Mọi điểm sinh của map vẫn giữ nguyên; điểm ngoài vùng chờ đến khi vùng tới. Quái yên, đầy máu ra xa quá vùng (thêm 200 px chống dao động) được cất ở điểm sinh và quay lại nguyên trạng khi vùng tới gần. Trùm, trùm vàng, quái đang đánh, bị thương hoặc đang bị nhắm không bao giờ bị cất.
+- Tải trước: khi vào game, đổi trang bị, lên/xuống ngựa, các tư thế đứng/chạy/đánh/phép của nhân vật (đi bộ và cưỡi ngựa) được vẽ thử một lần lên canvas ẩn để tải và giải mã đúng ảnh sẽ dùng; khi vào map, mọi động tác (đứng, chạy, đánh, trúng đòn, ngã) của các loại quái và trùm có thể xuất hiện trên map được tải trước. Chạy theo lát 6 ms khi trình duyệt rảnh, không chặn khung hình.
