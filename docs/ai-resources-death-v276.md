@@ -15,3 +15,5 @@ The obsolete horse-death-v23-2.js include is removed: its asynchronous table mer
 ## Regression checks
 
 node tools/verify-ai-v276.cjs covers actual queued resolution after caster context has been restored, explicit fallback sources, AI resource isolation, caps, dead casters, player leech, AI mana shield, death movement lock/lifetime, separate player/AI visual clocks, fixed facing/position, loading pause, duplicate render prevention, native duration/final hold and legacy-hook exclusion. Existing complete mounted resource/attack-release checks still pass. Browser preview verified mounted male/female corpse poses without console errors.
+
+Final entry point: assets/game.hungp-v277.js. AI on-foot corpses also prioritize the same equipment-aware paper-doll death renderer as the player; mounted corpses use the shared owner-aware native renderer. Regression fixtures exercise both dispatch paths.

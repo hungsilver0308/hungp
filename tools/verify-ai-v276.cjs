@@ -1,5 +1,5 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),path=require('path');
-const root=path.resolve(__dirname,'..'),g=fs.readFileSync(path.join(root,'assets/game.hungp-v276.js'),'utf8');
+const root=path.resolve(__dirname,'..'),g=fs.readFileSync(path.join(root,'assets/game.hungp-v277.js'),'utf8');
 const section=(a,b)=>{const start=g.indexOf(a),end=g.indexOf(b,start);assert.ok(start>=0&&end>start);return g.slice(start,end);};
 const player={life:200,mana:100},j={P:player,life:80,mana:30,aiCastSource:null},N={x:1,y:2};
 const math=Object.create(Math);math.random=()=>.5;
@@ -38,3 +38,11 @@ assert.ok(!fs.readFileSync(path.join(root,'index.html'),'utf8').includes('horse-
 assert.ok(fs.readFileSync(path.join(root,'js/riding-v276.js'),'utf8').includes('s.ready.has(frame)'));
 assert.ok(g.includes('ai.actT,ai.dir,false,ai)'));
 console.log('PASS shared mounted death: loading pause, frozen direction/position, no duplicate frame advance, native duration, final frame hold, separate player/AI clocks, no legacy overwrites');
+
+const drawStart=g.indexOf('window.__drawAIPlayers='),drawEnd=g.indexOf('try{Object.defineProperty(window,"AI_PLAYERS"',drawStart);
+let footDraws=0,mountDraws=0;const npc={dead:true,mounted:false,act:'die',actT:.5,dir:2,x:10,y:20,scale:1,animKey:'hero',avatar:{sex:0},jx:{asc:{die:'death'}},attack:{},hp:0,max:100};
+const drawing={save(){},restore(){},beginPath(){},ellipse(){},fill(){}};
+const drawContext={window:{},j:{aiPlayers:[npc],jx:{player:true},P:{player:true}},I:{showEnemyStatusColor:false},aiDrawOrder:[],Jd:1,Ed(ctx,x,y,act,dir,t,scale,alpha,avatar){footDraws++;assert.equal(act,'die');assert.equal(avatar,npc.avatar);return 50;},xm(...args){mountDraws++;assert.equal(args[12],npc);return 50;},Qf:()=>50,N:{y:0},dp(){}};
+vm.runInNewContext(g.slice(drawStart,drawEnd),drawContext);drawContext.window.__drawAIPlayers(drawing,true);assert.equal(footDraws,1);assert.equal(mountDraws,0);
+npc.mounted=true;drawContext.window.__drawAIPlayers(drawing,true);assert.equal(footDraws,1);assert.equal(mountDraws,1);
+console.log('PASS AI death selects player paper-doll renderer on foot and shared owner-aware native renderer while mounted');
