@@ -1,0 +1,25 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),path=require('path');const g=fs.readFileSync(process.argv[2]||path.join(__dirname,'../assets/game.hungp-v284.js'),'utf8');
+const part=(a,b)=>{const i=g.indexOf(a),j=g.indexOf(b,i+a.length);assert(i>=0&&j>i,a);return g.slice(i,j)};
+const normal={hp:100,dead:false,aggro:true,x:10,y:10},boss={hp:500,cls:'boss'},gold={hp:700,cls:'boss',goldBoss:true};let resets=0;
+const field={I:{fac:'f',autoAtk:false,stage:10,wave:2},N:{x:10,y:10},j:{sweepT:-1e9,P:{life:100,mana:100,regen:0,manaRegen:0},life:100,mana:100,field:{quest:{kills:0,target:6,boss:null}},enemies:[normal,boss,gold],ground:[],atkT:0,stall:0},an(){},u:(n,a,b)=>Math.min(b,Math.max(a,n)),Ic(){},ly(){},sb(){},Xc(){},qs(){},T_:()=>false,ja:()=>false,Rc:()=>[normal],ll(){},gl(){},Sc(){resets++},P(){},G(){},hc:()=>45};
+vm.createContext(field);vm.runInContext(part('function ul(','var dl=')+part('function hl(){','function gl(){'),field);for(let k=0;k<10000;k++)field.ul(1);field.hl();assert.equal(resets,0);assert.equal(field.j.stall,0);assert.equal(field.I.stage,10);assert.equal(field.I.wave,2);assert.equal(field.j.enemies[1],boss);assert.equal(field.j.enemies[2],gold);
+for(const [flag,handler]of [['dg','KC'],['tyvo','CS'],['tower','Ly'],['tk','Ax']]){let called=0;for(const f of ['dg','tyvo','tower','tk'])field.j[f]=null;field.j[flag]={};field[handler]=()=>called++;field.hl();assert.equal(called,1);}for(const f of ['dg','tyvo','tower','tk'])field.j[f]=null;
+// Quest kills still advance the wave at exactly the same threshold.
+let advanced=0;const progress={j:{enemies:[],field:{key:1,quest:{kills:0,target:3,boss:null}},quiet:true},I:{stage:1},T:{1:{anim:'m'}},_l(){},Mm(){},Hs:{respawn:5.6},s:()=>0,ic:()=>({id:1}),xl(){advanced++},Gs(){},Sc(){throw Error('Unexpected map reset')}};vm.createContext(progress);vm.runInContext(part('function Js(','function Xs(')+part('function gl(){','function _l('),progress);for(let k=0;k<3;k++){progress.j.enemies=[{tid:1,hp:0,fieldSlot:{}}];progress.gl();assert.equal(advanced,k===2?1:0);}
+// Name/faction catalogs: at most 25 male + 25 female names per map; avoid active names.
+let seed=123;const rng=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/2**32};const math=Object.create(Math);math.random=rng;
+let validates=0;const ctx={Math:math,Ht:{key:'mapA'},j:{aiPlayers:[]},I:{fac:'f',sex:0,eq:{}},C:{f:{id:1,series:0,wcode:0}},window:{},i:{sets:{gold:[]},items:{}},Gn:({weapon})=>weapon.k,cd:(slot,item)=>item.lvl,Vd(){validates++;return true},p_:()=>({eq:{}}),Ki:(d,k,lvl)=>({d,k,lvl})};vm.createContext(ctx);vm.runInContext('const aiPick=items=>items[Math.floor(Math.random()*items.length)];'+part('const aiNameParts289=','const aiNoScale=' )+part('function aiRandomHorse(','function aiJx('),ctx);
+const names=new Set;for(let k=0;k<2000;k++)names.add(ctx.aiName289(k%2));assert.equal(names.size,50);const used=[...names].slice(0,10);ctx.j.aiPlayers=used.map(name=>({name}));for(let k=0;k<80;k++)assert(!used.includes(ctx.aiName289(k%2)));
+ctx.Ht.key='mapB';const other=new Set;for(let k=0;k<200;k++)other.add(ctx.aiName289(k%2));assert.equal(other.size,50);
+ctx.j.aiPlayers=[];const facs=['f','g','h','i'];const first=Array.from({length:4},()=>ctx.aiFaction289(facs));assert.equal(new Set(first).size,4);ctx.j.aiPlayers=[{fac:'f'},{fac:'f'},{fac:'g'}];for(let k=0;k<20;k++)assert(['h','i'].includes(ctx.aiFaction289(facs)));
+// Appearance catalogs have bounded unique rows and are validated only once.
+for(const d of [0,1,2,7,10])ctx.i.items[d]={list:Array.from({length:80},(_,n)=>({k:0,lvl:n+1,n:'Gear '+d+' '+n,req:[]}))};
+ctx.i.sets.gold=Array.from({length:20},(_,n)=>({d:7,k:0,lvl:100+n,n:'Gold '+n,req:[[39,1],[38,0]]}));
+for(const sex of [0,1])for(const slot of ['helm','armor','weapon']){const rows=new Set;for(let k=0;k<1000;k++)rows.add(ctx.aiVisual289('f',sex,slot).lvl);assert(rows.size<=8);}
+const initial=validates;for(let k=0;k<100;k++)ctx.aiVisual289('f',0,'armor');assert.equal(validates,initial);
+ctx.i.items[10].list=Array.from({length:80},(_,n)=>({k:n,lvl:n+1,n:'Horse '+String.fromCharCode(65+n),req:[]}));
+for(const sex of [0,1]){const horses=new Set;for(let k=0;k<100;k++)horses.add(ctx.aiRandomHorse(sex).lvl);assert(horses.size<=6);}
+// Reused object receives an entirely new identity, gear and combat state.
+const pooled={id:'old',fac:'old',name:'old',avatar:{old:true},__deathWarm288:new Set(['old']),__deathFinalAt288:5};const fresh={id:'new',fac:'new',name:'new',avatar:{sex:1,eq:{armor:{lvl:2}}},hp:100};const reuseCtx={aiSpawn:()=>fresh,vliMountedDeaths276:new WeakMap(),vliMountedPoses274:new WeakMap(),__str280:{aiReuse:0}};vm.createContext(reuseCtx);vm.runInContext(part('const reuse=(ai,x,y)=>{','let added285=0;')+'this.reuse=reuse;',reuseCtx);assert.equal(reuseCtx.reuse(pooled,20,20),pooled);assert.equal(pooled.id,'new');assert.equal(pooled.name,'new');assert.equal(pooled.avatar,fresh.avatar);assert.equal('__deathWarm288' in pooled,false);
+console.log('PASS v289: field remains without timeout, kill-based progression intact, 50 names/map, faction diversity, bounded cached gear/horses, fresh identities on reuse');
+
