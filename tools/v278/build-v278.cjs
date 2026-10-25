@@ -49,11 +49,11 @@ once("count<=512)break;","count<=maxCount)break;");
 // ---- G. scenery layers ----
 before('function vp(e){',frag('occlusion.js'));
 once('let r=window.VLI_RUNTIME_PERF.renderOrder(e);for(let n of r){if(n.ai){',
- 'let r=window.VLI_RUNTIME_PERF.renderOrder(e);__occ278.frame++;for(let n of r){const __L=n.hero?null:(n.ai||Uf(n.x,n.y))?__occ278Begin(t,n.ai||n):null;try{if(n.ai){');
+ 'let r=window.VLI_RUNTIME_PERF.renderOrder(e);__occ278.frame++;for(let n of r){const __L=n.hero?null:(n.ai||Uf(n.x,n.y))?__occ278Begin(t,n.ai||n):null;if(__L)t=R=__L.ctx;try{if(n.ai){');
 once('if(n.hero){(j.jx&&j.jx.ride||typeof wd!=`function`||!wd(I,N.act||`st`))',
- 'if(n.hero){__occ278Hero.x=N.x;__occ278Hero.y=N.y;const __H=__occ278Begin(t,__occ278Hero);try{(j.jx&&j.jx.ride||typeof wd!=`function`||!wd(I,N.act||`st`))');
-once('typeof tm==`function`&&tm(t,e);continue}','typeof tm==`function`&&tm(t,e);}finally{if(__H)__occ278End(__H);}continue}');
-once('n.petBleedT/4),2)))}j.fx=','n.petBleedT/4),2)))}finally{if(__L)__occ278End(__L);}}j.fx=');
+ 'if(n.hero){__occ278Hero.x=N.x;__occ278Hero.y=N.y;const __H=__occ278Begin(t,__occ278Hero);if(__H)t=R=__H.ctx;try{(j.jx&&j.jx.ride||typeof wd!=`function`||!wd(I,N.act||`st`))');
+once('typeof tm==`function`&&tm(t,e);continue}','typeof tm==`function`&&tm(t,e);}finally{if(__H){t=R=__H.original;__occ278End(__H);}}continue}');
+once('n.petBleedT/4),2)))}j.fx=','n.petBleedT/4),2)))}finally{if(__L){t=R=__L.original;__occ278End(__L);}}}j.fx=');
 
 
 // ---- H. minimap: the map background was downscaled from 3584x3584 into the minimap every frame (a heavy
@@ -65,7 +65,7 @@ before('function Pf(e,t){',"var __mini278c=null;function __mini278(img){if(__min
 //      while it was still being drawn (background only, actors/labels missing) - visible flicker. Draw into the
 //      normal double-buffered canvas (same as jxhungp world47).
 once('R=Gd.getContext(`2d`,{alpha:true,desynchronized:true})','R=Gd.getContext(`2d`,{alpha:true,desynchronized:false})');
-rt=rt.replaceAll('20261025-v277','20261025-v279');
-const out=process.argv[3]||path.join(root,'../../assets/game.hungp-v279.js');
+rt=rt.replaceAll('20261025-v277','20261025-v280');
+const out=process.argv[3]||path.join(root,'../../assets/game.hungp-v280.js');
 fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,rt);
 console.log({out,bytes:rt.length});

@@ -60,3 +60,7 @@ Không có lỗi console ở 9 map đã kiểm tra (2, 21, 41, 70, 145, 224, 319
 ## Kiểm tra
 
 Lệnh: `node tools/verify-v278.cjs`. Lệnh này cũng chạy trong GitHub Actions, cùng với `verify-mounted-v274` và `verify-ai-v276` (hai script này nay kiểm tra bundle v278).
+
+## v280 — nhìn xuyên vật cản (thay cho lớp che)
+
+Theo yêu cầu: nhân vật, quái và AI luôn vẽ trên cây, mái nhà, tường. Khi đứng sau một vật thể (mặt phẳng chiều sâu gốc nằm trước và chính điểm ảnh của vật thể phủ lên thân), nhân vật mờ dần còn 45% độ đục trong khoảng 0,2 giây, và rõ lại khi bước ra. Tên và thanh máu không mờ. Chỉ nhân vật đang đứng sau vật thể mới dùng canvas phụ. Dữ liệu dùng chung `img/occlusion-v278` (chỉ đọc kênh alpha một lần khi vào map).
