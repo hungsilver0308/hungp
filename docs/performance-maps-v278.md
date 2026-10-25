@@ -95,3 +95,7 @@ Theo yêu cầu: nhân vật, quái và AI luôn vẽ trên cây, mái nhà, tư
   - AI ra ngoài vùng, AI dư, AI chết hết thời gian nằm và AI của map cũ được cất vào bể (tối đa 48).
   - Khi thiếu, AI trong bể được đặt lại vào một điểm đi được trong vùng (ưu tiên ngay ngoài màn hình), hồi đầy máu và nội lực, chỉ dựng lại chỉ số khi cấp chênh nhiều. Chỉ khi bể rỗng mới tạo AI mới.
   - Số AI bằng 10% số điểm sinh quái nằm trong vùng.
+
+## v284 — vùng sinh quái 250 px
+
+Vùng sinh quái (và vùng giữ quái, AI) là camera mở rộng 250 px mỗi phía trên cả PC và điện thoại.

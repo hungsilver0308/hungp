@@ -1,10 +1,10 @@
-/* v283: the monster area is the camera plus 500 px each side on PC, 250 px on phones. Monsters and AI players
+/* v283: the monster area is the camera plus 250 px each side (PC and phones). Monsters and AI players
    are created only inside it, and every monster or AI player outside it is removed whatever it is doing
    (fighting, hurt, returning, targeted), except bosses and gold bosses. Removed objects are kept and reused:
    a monster waits on its spawn point and comes back (restored to full health) when the area reaches it again;
    an AI player goes to a pool and is placed again inside the area instead of creating a new one. */
 var __str280={acc:0,parks:0,unparks:0,refresh:0,aiParks:0,aiReuse:0,aiNew:0};
-function __str280Margin(){return __nav278Mobile()?250:500;}
+function __str280Margin(){return 250;}
 function __str280In(p,extra=0){
  const m=__str280Margin()+extra,cx=N.x,cy=N.y-M.h*.05;
  return Math.abs(p.x-cx)<=M.w/2+m&&Math.abs(p.y-cy)<=M.h/2+m;
@@ -47,7 +47,7 @@ function __ai283Point(avoid){
   return [x,y];}
  return null;
 }
-window.VLI_STREAM={version:'20261025-v283',status:()=>({margin:__str280Margin(),slots:j.field?.slots.length||0,active:j.field?j.field.slots.filter(s=>s.enemy).length:0,parked:j.field?j.field.slots.filter(s=>s.parked).length:0,enemies:j.enemies.length,ai:(j.aiPlayers||[]).length,aiPool:(j.aiPool||[]).length,aiDesired:j.aiDesired,...__str280})};
+window.VLI_STREAM={version:'20261025-v284',status:()=>({margin:__str280Margin(),slots:j.field?.slots.length||0,active:j.field?j.field.slots.filter(s=>s.enemy).length:0,parked:j.field?j.field.slots.filter(s=>s.parked).length:0,enemies:j.enemies.length,ai:(j.aiPlayers||[]).length,aiPool:(j.aiPool||[]).length,aiDesired:j.aiDesired,...__str280})};
 
 /* v281: warm the hero's and the map monsters' sprites before they are needed. The hero's standing, running,
    attack and cast poses (on foot or mounted) are drawn once onto a hidden canvas, which loads and decodes the
