@@ -1,5 +1,5 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
-const root=require('path').resolve(__dirname,'..');const g=fs.readFileSync(root+'/assets/game.hungp-v274.js','utf8');
+const root=require('path').resolve(__dirname,'..');const g=fs.readFileSync(root+'/assets/game.hungp-v275.js','utf8');
 const source=fs.readFileSync(root+'/js/riding-v274.js','utf8');const native=JSON.parse(source.slice(source.indexOf('=')+1,source.indexOf(';\n')));
 let refs=0,frames=0;
 for(const sx of ['m','f'])for(const [part,rows]of Object.entries(native.tabs[sx]))for(const [row,actions]of Object.entries(rows))for(const [action,ref]of Object.entries(actions)){
@@ -23,3 +23,5 @@ context.Jc({outside:true});assert.equal(resolved.length,1);
 context.Zc=function(){};
 assert.ok(g.includes('window.__jxRiding33?.apply(nm)'));assert.ok(g.includes('window.__jxRiding33.draw(paint274,key,g,v,r,i,a,ne,re)'));
 console.log('PASS attack release: player/AI wind-up, immediate and queued damage, secondary stage, external hits');
+
+assert.ok(g.includes("die:deathState.native&&window.__jxRiding33?'骑马死亡'"));console.log('PASS mounted death keeps native rider and equipped mount rows');
