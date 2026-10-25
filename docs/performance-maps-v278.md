@@ -77,3 +77,21 @@ Theo yêu cầu: nhân vật, quái và AI luôn vẽ trên cây, mái nhà, tư
 - Runtime lấy ảnh từ chính hungp; không còn yêu cầu nào tới volamidle.pages.dev (chỉ dùng làm dự phòng nếu một khóa thiếu trong gói).
 - Vùng sinh quái theo camera: 500 px mỗi phía trên PC, 250 px trên điện thoại.
 - Công cụ: `tools/v282/` (đọc paks.idx, băm tên, giải nén NRV, giải mã SPR, dựng và đóng gói).
+
+## v283 — một máy chủ duy nhất, quái và AI chỉ trong vùng camera
+
+- Mọi tài nguyên game giờ chỉ lấy từ hungp.pages.dev:
+  - Bỏ dự phòng volamidle.pages.dev trong `__jxl282Url`. Khóa nào không có trong gói thì không vẽ.
+  - Bỏ thuộc tính `crossOrigin` dành riêng cho volamidle.
+  - Bỏ 36 trường `url` trỏ tới volam.vinarpg.com trong danh mục ảnh hiệu ứng `graphics/hq-v251`. Ảnh vẫn nạp từ `path` cục bộ như trước.
+  - Ảnh cưỡi ngựa (`js/riding-v276.js` + 178 tấm `img/riding-world33/*.webp`, 275 MB) nay nằm trong repo. Bước deploy chỉ kiểm tra SHA-256, không còn tải từ jxhungp.pages.dev.
+  - `tools/verify-v278.cjs` kiểm tra các file runtime không còn địa chỉ máy chủ khác. Ngoại lệ: liên kết nhóm Zalo do người chơi bấm mở, và namespace SVG.
+  - API chat và kết nối mạng vẫn đi qua `/api` cùng tên miền (`_worker.js`).
+- Vùng sinh quái là camera mở rộng 500 px mỗi phía trên PC, 250 px trên điện thoại.
+  - Mọi quái ngoài vùng bị gỡ khỏi bản đồ trong vòng 0,25 giây, ở bất kỳ trạng thái nào: đang đánh, bị thương, đang quay về hay đang bị nhắm. Ngoại lệ: trùm, trùm hoàng kim, boss tuần và Dummy.
+  - Quái bị gỡ được giữ lại trên điểm sinh. Khi vùng tới gần, chính đối tượng đó quay lại. Nếu lúc bị gỡ nó đã bị thương hoặc đang đánh thì được hồi đầy máu và đặt lại trạng thái.
+  - Mục tiêu của nhân vật và AI trỏ vào quái bị gỡ được xóa.
+- AI cũng chỉ ở trong vùng:
+  - AI ra ngoài vùng, AI dư, AI chết hết thời gian nằm và AI của map cũ được cất vào bể (tối đa 48).
+  - Khi thiếu, AI trong bể được đặt lại vào một điểm đi được trong vùng (ưu tiên ngay ngoài màn hình), hồi đầy máu và nội lực, chỉ dựng lại chỉ số khi cấp chênh nhiều. Chỉ khi bể rỗng mới tạo AI mới.
+  - Số AI bằng 10% số điểm sinh quái nằm trong vùng.

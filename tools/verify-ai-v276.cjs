@@ -1,5 +1,5 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),path=require('path');
-const root=path.resolve(__dirname,'..'),g=fs.readFileSync(path.join(root,'assets/game.hungp-v282.js'),'utf8');
+const root=path.resolve(__dirname,'..'),g=fs.readFileSync(path.join(root,'assets/game.hungp-v283.js'),'utf8');
 const section=(a,b)=>{const start=g.indexOf(a),end=g.indexOf(b,start);assert.ok(start>=0&&end>start);return g.slice(start,end);};
 const player={life:200,mana:100},j={P:player,life:80,mana:30,aiCastSource:null},N={x:1,y:2};
 const math=Object.create(Math);math.random=()=>.5;

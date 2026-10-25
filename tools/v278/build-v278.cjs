@@ -76,7 +76,23 @@ once("z(`https://volamidle.pages.dev/img/jx/`+u+`.webp`)","__jxl282Img(u)");
 once("z(a.startsWith(\"m/vli_pc_k\")?`${location.origin}/img/jx/${a}.png`:`https://volamidle.pages.dev/img/jx/${a}.webp`)","(a.startsWith(\"m/vli_pc_k\")?z(`${location.origin}/img/jx/${a}.png`):__jxl282Img(a))");
 once("z(k.startsWith(\"m/vli_pc_k\")?`${location.origin}/img/jx/${k}.png`:`https://volamidle.pages.dev/img/jx/${k}.webp`)","(k.startsWith(\"m/vli_pc_k\")?z(`${location.origin}/img/jx/${k}.png`):__jxl282Img(k))");
 once("paint274.drawImage(e,g*c,v*l,c,l,r+(u-ne)*a,i+(f-re)*a,c*a,l*a)","__jxl282Draw(paint274,e,key,g,v,c,l,r+(u-ne)*a,i+(f-re)*a,c*a,l*a)");
-rt=rt.replaceAll('20261025-v277','20261025-v282');
-const out=process.argv[3]||path.join(root,'../../assets/game.hungp-v282.js');
+// ---- L. one origin only + AI inside the monster area, reused from a pool (v283)
+once("/^https:\\/\\/volamidle\\.pages\\.dev\\/img\\/jx\\//i.test(e)&&(n.crossOrigin=`anonymous`),","");
+{const n=(rt.match(/"url":"https:\/\/volam\.vinarpg\.com\/[^"]*",/g)||[]).length;if(n!==36)throw Error('vinarpg urls '+n);rt=rt.replace(/"url":"https:\/\/volam\.vinarpg\.com\/[^"]*",/g,'');}
+once("if(j.aiZone!==key){j.aiZone=key;j.aiPlayers=[];}","if(j.aiZone!==key){j.aiZone=key;for(const ai of j.aiPlayers||[])__ai283Park(ai);j.aiPlayers=[];}");
+once(`    j.aiDesired=Math.round(monsters*.1);
+    if(!Ht.g||!Ht.g.ok||!Ht.g.gw||!Ht.g.gh){j.aiPlayers=[];return}
+    let living=0;
+    j.aiPlayers=j.aiPlayers.filter(ai=>ai.dead||++living<=j.aiDesired);
+    living=Math.min(living,j.aiDesired);
+    while(living<j.aiDesired){
+      const point=aiWalkPoint(null,null,null,[{x:N.x,y:N.y},...j.aiPlayers]);
+      if(!point)break;
+      const [x,y]=point;
+      if(!Number.isFinite(x)||!Number.isFinite(y))break;
+      const ai=aiSpawn(x,y);if(!ai)break;`,frag('ai-zone.js'));
+once('if(ai.dead){ai.deadT-=dt;if(ai.deadT<=0)continue;','if(ai.dead){ai.deadT-=dt;if(ai.deadT<=0){__ai283Park(ai);continue;}');
+rt=rt.replaceAll('20261025-v277','20261025-v283').replaceAll('20261025-v282','20261025-v283');
+const out=process.argv[3]||path.join(root,'../../assets/game.hungp-v283.js');
 fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,rt);
 console.log({out,bytes:rt.length});

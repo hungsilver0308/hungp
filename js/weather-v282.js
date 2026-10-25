@@ -153,7 +153,7 @@ function __jxWeatherParticles61(ctx,state,profile,mobile,fade,now){
 
 window.VLI_WEATHER={
  version:'20261025-v282',
- source:'https://jxhungp.pages.dev/ (world88)',
+ source:'jxhungp world88 (ported)',
  install(bridge){runtime=bridge;},
  draw(ctx){if(!runtime)return;syncFrame();__jxWeather59(ctx);},
  force:window.__jxWeatherForce,

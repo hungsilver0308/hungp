@@ -22,7 +22,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v6
 
-      - name: Import pinned original mounted artwork
+      - name: Check mounted artwork stored in the repository
         run: node tools/import-riding-v276.cjs
 
       - name: Verify mounted frames, attack release, navigation and scenery layers
