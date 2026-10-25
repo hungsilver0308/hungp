@@ -1,5 +1,5 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
-const root=require('path').resolve(__dirname,'..');const g=fs.readFileSync(root+'/assets/game.hungp-v278.js','utf8');
+const root=require('path').resolve(__dirname,'..');const g=fs.readFileSync(root+'/assets/game.hungp-v279.js','utf8');
 const source=fs.readFileSync(root+'/js/riding-v276.js','utf8');const native=JSON.parse(source.slice(source.indexOf('=')+1,source.indexOf(';\n')));
 let refs=0,frames=0;
 for(const sx of ['m','f'])for(const [part,rows]of Object.entries(native.tabs[sx]))for(const [row,actions]of Object.entries(rows))for(const [action,ref]of Object.entries(actions)){

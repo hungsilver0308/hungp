@@ -5,7 +5,7 @@
    the actor out with the mask, but needs no offscreen layer per actor. Pieces are built once from the loaded
    background and cached, so the map art is never recompressed or resampled. Actors are drawn in ascending y,
    so every earlier actor is also behind an object that covers a later one. */
-var __occ278={map:null,scene:null,pages:[],req:null,retryAt:0,frame:0,budgetFrame:-1,budget:0,pieces:new Map(),pieceBytes:0,bg:null,stats:{covers:0,pieces:0,skipped:0,evicted:0}};
+var __occ278={buildFrame:-1,builds:0,map:null,scene:null,pages:[],req:null,retryAt:0,frame:0,budgetFrame:-1,budget:0,pieces:new Map(),pieceBytes:0,bg:null,stats:{covers:0,pieces:0,skipped:0,evicted:0}};
 var __occ278Hero={heroBox:true,x:0,y:0};
 function __occ278MapId(){
  if(!Ht.g||!Ht.g.native)return null;
@@ -33,7 +33,7 @@ function __occ278Begin(ctx,actor){
  if(!actor||!ctx||ctx.canvas?.id!=='arena'||$.on||window.__occ278Off)return null;
  const id=__occ278MapId();if(!id)return null;
  if(!actor.heroBox){const m=__nav278Mobile();if(S.budgetFrame!==S.frame){S.budgetFrame=S.frame;S.budget=0;}
-  if((actor.x-N.x)**2+(actor.y-N.y)**2>(m?420:720)**2||S.budget>=(m?10:24)){S.stats.skipped++;return null;}S.budget++;}
+  if((actor.x-N.x)**2+(actor.y-N.y)**2>(m?360:720)**2||S.budget>=(m?6:24)){S.stats.skipped++;return null;}S.budget++;}
  __occ278Load(id);if(!S.scene)return null;
  const bg=j.bgImg;if(!nf(bg))return null;
  if(S.bg!==bg){__occ278Reset();S.bg=bg;}
@@ -47,7 +47,7 @@ function __occ278Begin(ctx,actor){
   const list=S.scene.bins.get(gx+','+gy);if(!list)continue;
   for(const row of list){if(row[7]>actor.y+.01&&row[5]<left+width&&row[6]<top+height&&row[5]+row[3]>left&&row[6]+row[4]>top){if(!rows)rows=[row];else if(!rows.includes(row))rows.push(row);}}}
  if(!rows)return null;
- for(const row of rows){const page=S.pages[row[0]];if(!page||!page.ready)return null;}
+ for(const row of rows){const page=S.pages[row[0]];if(!page||!page.ready)return null;if(!S.pieces.has(row[11])){if(S.buildFrame!==S.frame){S.buildFrame=S.frame;S.builds=0;}if(++S.builds>2)return null;}}
  return {ctx,matrix:ctx.getTransform(),rows,depth:actor.y,box:[left,top,left+width,top+height]};
 }
 function __occ278Piece(row){

@@ -59,18 +59,22 @@ function __jxWeatherState59(world,cfg,now){
 // CPU-rasterised canvases (most phones); a 1:1 copy of the cached veil costs ~0.35 ms. It is re-rendered only
 // when the canvas size, the darkness step (1/20) or the hero's screen position (24px steps) changes.
 var __jxVignette77=null;
+// v279: the veil is rendered once per canvas size (full darkness, half resolution, twice the view so the light
+// circle can follow the hero continuously). Darkness is applied with globalAlpha (gradient alphas scale
+// linearly), so fades and hero movement no longer re-render it or move it in 24 px steps.
 function __jxNightVeil77(ctx,hx,hy,night,mobile){
- const cv=ctx.canvas,W=cv.width,H=cv.height,k=Kd||1,q=Math.round(night*20)/20;if(q<=0)return;
- const px=Math.round(hx*k/24)*24,py=Math.round(hy*k/24)*24,key=W+'x'+H+':'+q+':'+px+':'+py+':'+(mobile?1:0);
- let v=__jxVignette77;
+ const cv=ctx.canvas,W=cv.width,H=cv.height,k=Kd||1;if(night<=.001)return;
+ const key=W+'x'+H+':'+(mobile?1:0);let v=__jxVignette77;
  if(!v||v.key!==key){
-  const c=(v&&v.canvas)||document.createElement('canvas');if(c.width!==W||c.height!==H){c.width=W;c.height=H;}
-  const g=c.getContext('2d'),cssW=W/k,cssH=H/k,inner=Math.min(cssW,cssH)*(mobile?.16:.14)*k,outer=Math.max(cssW,cssH)*.62*k;
-  const gr=g.createRadialGradient(px,py,inner,px,py,outer);
-  gr.addColorStop(0,'rgba(8,14,36,'+(q*.22)+')');gr.addColorStop(.4,'rgba(6,12,32,'+(q*.62)+')');gr.addColorStop(1,'rgba(3,6,20,'+(q*.82)+')');
+  const c=(v&&v.canvas)||document.createElement('canvas');c.width=W;c.height=H;// = (2W x 2H) at half scale
+  const g=c.getContext('2d'),cssW=W/k,cssH=H/k,s=.5,inner=Math.min(cssW,cssH)*(mobile?.16:.14)*k*s,outer=Math.max(cssW,cssH)*.62*k*s;
+  const gr=g.createRadialGradient(W/2,H/2,inner,W/2,H/2,outer);
+  gr.addColorStop(0,'rgba(8,14,36,.22)');gr.addColorStop(.4,'rgba(6,12,32,.62)');gr.addColorStop(1,'rgba(3,6,20,.82)');
   g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);g.fillStyle=gr;g.fillRect(0,0,W,H);v=__jxVignette77={key,canvas:c};
  }
- ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(v.canvas,0,0);ctx.restore();
+ const px=hx*k,py=hy*k;
+ ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=Math.min(1,night);ctx.imageSmoothingEnabled=true;
+ ctx.drawImage(v.canvas,(W-px)/2,(H-py)/2,W/2,H/2,0,0,W,H);ctx.restore();
 }
 function __jxWeather59(ctx){
  const world=__jxWorld(),cfg=climate(world);if(!cfg)return;
@@ -90,7 +94,8 @@ function __jxWeather59(ctx){
  if(veil>.001){ctx.fillStyle=snow?'rgba(200,215,235,'+veil+')':'rgba(14,24,44,'+veil+')';ctx.fillRect(0,0,M.w,M.h);}
  if(storm&&!saver){
   // Brief lightning flashes, derived from time only (no timers).
-  const cycle=now%9000;if(cycle<120||(cycle>260&&cycle<330)){ctx.fillStyle='rgba(220,232,255,'+(.22*fade)+')';ctx.fillRect(0,0,M.w,M.h);}
+  // v279: two smooth flashes (rise/decay) instead of hard on/off frames.
+  const cycle=now%9000,pulse=cycle<160?Math.sin(Math.PI*cycle/160):(cycle>260&&cycle<360?.8*Math.sin(Math.PI*(cycle-260)/100):0);if(pulse>.01){ctx.fillStyle='rgba(220,232,255,'+(.22*fade*pulse).toFixed(3)+')';ctx.fillRect(0,0,M.w,M.h);}
  }
  if(!saver&&(rain||snow))__jxWeatherParticles61(ctx,state,profile,mobile,fade,now);
  ctx.restore();
@@ -147,7 +152,7 @@ function __jxWeatherParticles61(ctx,state,profile,mobile,fade,now){
 
 
 window.VLI_WEATHER={
- version:'20261025-v278',
+ version:'20261025-v279',
  source:'https://jxhungp.pages.dev/ (world88)',
  install(bridge){runtime=bridge;},
  draw(ctx){if(!runtime)return;syncFrame();__jxWeather59(ctx);},

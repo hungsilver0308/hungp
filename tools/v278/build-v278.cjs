@@ -61,7 +61,11 @@ once('n.petBleedT/4),2)))}j.fx=','n.petBleedT/4),2)))}finally{if(__L)__occ278End
 once('let o=j.bgImg;if(nf(o)){if(Ht.g)e.drawImage(o,t,n,r,r);','let o=j.bgImg;if(nf(o)){if(Ht.g)e.drawImage(__mini278(o),t,n,r,r);');
 before('function Pf(e,t){',"var __mini278c=null;function __mini278(img){if(__mini278c?.src===img&&__mini278c.w===img.naturalWidth)return __mini278c.c;const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(img,0,0,512,512);__mini278c={src:img,w:img.naturalWidth,c};return c}");
 
-rt=rt.replaceAll('20261025-v277','20261025-v278');
-const out=process.argv[3]||path.join(root,'../../assets/game.hungp-v278.js');
+// ---- I. presentation: the arena used a desynchronized (low-latency) canvas, so the screen could show a frame
+//      while it was still being drawn (background only, actors/labels missing) - visible flicker. Draw into the
+//      normal double-buffered canvas (same as jxhungp world47).
+once('R=Gd.getContext(`2d`,{alpha:true,desynchronized:true})','R=Gd.getContext(`2d`,{alpha:true,desynchronized:false})');
+rt=rt.replaceAll('20261025-v277','20261025-v279');
+const out=process.argv[3]||path.join(root,'../../assets/game.hungp-v279.js');
 fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,rt);
 console.log({out,bytes:rt.length});

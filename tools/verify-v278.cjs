@@ -1,14 +1,14 @@
 // v278 regression checks (no browser): navigation data, scenery layers, runtime patches, weather.
 const fs=require('fs'),path=require('path'),assert=require('assert'),vm=require('vm');
 const root=path.resolve(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8');
-const g=read('assets/game.hungp-v278.js'),index=read('index.html');
+const g=read('assets/game.hungp-v279.js'),index=read('index.html');
 // index
-assert.ok(index.includes('assets/game.hungp-v278.js')&&index.includes('js/nav-v278.js')&&index.includes('js/weather-v278.js'));
+assert.ok(index.includes('assets/game.hungp-v279.js')&&index.includes('js/nav-v278.js')&&index.includes('js/weather-v279.js'));
 assert.strictEqual((index.match(/riding-v276\.js/g)||[]).length,1,'riding runtime loaded once');
-assert.ok(index.indexOf('nav-v278.js')<index.indexOf('game.hungp-v278.js'),'nav data before the game module');
+assert.ok(index.indexOf('nav-v278.js')<index.indexOf('game.hungp-v279.js'),'nav data before the game module');
 // runtime patches present
-for(const s of ['function Wt0(e)','__nav278Decode','__jxPathPool75','__repath278','(i>>2)+`,`+(a>>2)','Bk=(typeof matchMedia','__sv278Run','__jxRunSliced83','Math.ceil(I.attrPts/12)','maxCount=__nav278Mobile()?1500:4000','__occ278Begin(t,n.ai||n)','__occ278End(__H)','__mini278(o)','if(n.native&&i>240)continue;'])assert.ok(g.includes(s),'patch '+s);
-assert.ok(!g.includes('20261025-v277'),'version strings');
+for(const s of ['function Wt0(e)','__nav278Decode','__jxPathPool75','__repath278','(i>>2)+`,`+(a>>2)','Bk=(typeof matchMedia','__sv278Run','__jxRunSliced83','Math.ceil(I.attrPts/12)','maxCount=__nav278Mobile()?1500:4000','__occ278Begin(t,n.ai||n)','__occ278End(__H)','__mini278(o)','if(n.native&&i>240)continue;','desynchronized:false'])assert.ok(g.includes(s),'patch '+s);
+assert.ok(!g.includes('20261025-v277')&&!g.includes('desynchronized:true'),'version strings');
 // navigation data
 const sandbox={window:{}};vm.runInNewContext(read('js/nav-v278.js'),sandbox);const NAV=sandbox.window.JMO_V278;
 let maps=0;
@@ -23,5 +23,5 @@ for(const [id,v] of Object.entries(NAV)){
 assert.ok(maps>=39,'maps '+maps);
 assert.strictEqual(NAV['225'].ok,NAV['224'].ok,'Sa Mac 1 walks on the image it shows (224)');
 // weather: continuous particle clock, cached mist, snow rect for sub-pixel flakes
-const w=read('js/weather-v278.js');assert.ok(w.includes('const t=now/1000;')&&!w.includes('Math.floor(now/1000*fps)/fps')&&w.includes('__mist278'));
+const w=read('js/weather-v279.js');assert.ok(w.includes('const t=now/1000;')&&!w.includes('Math.floor(now/1000*fps)/fps')&&w.includes('__mist278')&&w.includes('ctx.globalAlpha=Math.min(1,night)')&&w.includes('Math.sin(Math.PI*cycle/160)'));
 console.log('PASS v278: '+maps+' maps navigation, scenery layers, runtime patches, weather');
