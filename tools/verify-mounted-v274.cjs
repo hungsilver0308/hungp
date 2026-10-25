@@ -1,6 +1,6 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
-const root=require('path').resolve(__dirname,'..');const g=fs.readFileSync(root+'/assets/game.hungp-v275.js','utf8');
-const source=fs.readFileSync(root+'/js/riding-v274.js','utf8');const native=JSON.parse(source.slice(source.indexOf('=')+1,source.indexOf(';\n')));
+const root=require('path').resolve(__dirname,'..');const g=fs.readFileSync(root+'/assets/game.hungp-v276.js','utf8');
+const source=fs.readFileSync(root+'/js/riding-v276.js','utf8');const native=JSON.parse(source.slice(source.indexOf('=')+1,source.indexOf(';\n')));
 let refs=0,frames=0;
 for(const sx of ['m','f'])for(const [part,rows]of Object.entries(native.tabs[sx]))for(const [row,actions]of Object.entries(rows))for(const [action,ref]of Object.entries(actions)){
  const key=ref.startsWith('m:')?'m/'+ref.slice(2):sx+'/'+ref,meta=native.sheets[key];assert.ok(meta,'Missing metadata '+key);assert.ok(native.frames[key],'Missing frames '+key);refs++;
