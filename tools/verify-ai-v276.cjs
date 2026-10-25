@@ -3,7 +3,7 @@ const root=path.resolve(__dirname,'..'),g=fs.readFileSync(path.join(root,'assets
 const section=(a,b)=>{const start=g.indexOf(a),end=g.indexOf(b,start);assert.ok(start>=0&&end>start);return g.slice(start,end);};
 const player={life:200,mana:100},j={P:player,life:80,mana:30,aiCastSource:null},N={x:1,y:2};
 const math=Object.create(Math);math.random=()=>.5;
-const ctx={j,N,Math:math,Kl:()=>null,zS:()=>({dmg:1}),Gr:()=>100,Hp(){},s:()=>1,wc:d=>d,re:()=>false,rf(){},d:String,oe:{phys:'#fff'},he:2,ie:[],w:{},uc:()=>1,Oc(value){j.life=Math.min(j.P.life,j.life+value);}};
+const ctx={j,N,I:{lvl:100},Math:math,Kl:()=>null,zS:()=>({dmg:1}),Gr:()=>100,Hp(){},s:()=>1,wc:d=>d,re:()=>false,rf(){},d:String,oe:{phys:'#fff'},he:2,ie:[],w:{},uc:()=>1,Oc(value){j.life=Math.min(j.P.life,j.life+value);}};
 vm.createContext(ctx);vm.runInContext(section('function qc(','function Jc(')+section('function Tc(','function Ec('),ctx);
 const hit={parts:{phys:100},crit:0,series:0,leech:5,manaLeech:5};
 const target=()=>({hp:10000,max:10000,def:0,cls:'normal',res:{},series:0,act:'at'});

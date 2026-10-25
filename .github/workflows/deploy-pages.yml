@@ -30,6 +30,7 @@ jobs:
           node tools/verify-mounted-v274.cjs
           node tools/verify-ai-v276.cjs
           node tools/verify-v278.cjs
+          node tools/verify-v285.cjs
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v4
