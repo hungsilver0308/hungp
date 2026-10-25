@@ -1,0 +1,219 @@
+{
+"2": {
+"objects": 751,
+"pieces": 145,
+"pages": 1,
+"bytes": 661190
+},
+"3": {
+"objects": 226,
+"pieces": 79,
+"pages": 1,
+"bytes": 472296
+},
+"4": {
+"objects": 368,
+"pieces": 111,
+"pages": 1,
+"bytes": 92500
+},
+"7": {
+"objects": 444,
+"pieces": 108,
+"pages": 1,
+"bytes": 572564
+},
+"8": {
+"objects": 732,
+"pieces": 72,
+"pages": 1,
+"bytes": 12412
+},
+"19": {
+"objects": 233,
+"pieces": 71,
+"pages": 1,
+"bytes": 455208
+},
+"21": {
+"objects": 238,
+"pieces": 102,
+"pages": 1,
+"bytes": 654682
+},
+"37": {
+"objects": 560,
+"pieces": 271,
+"pages": 2,
+"bytes": 849346
+},
+"41": {
+"objects": 595,
+"pieces": 184,
+"pages": 1,
+"bytes": 589074
+},
+"43": {
+"objects": 191,
+"pieces": 72,
+"pages": 1,
+"bytes": 544614
+},
+"50": {
+"objects": 345,
+"pieces": 56,
+"pages": 1,
+"bytes": 36824
+},
+"56": {
+"objects": 442,
+"pieces": 176,
+"pages": 1,
+"bytes": 676600
+},
+"68": {
+"objects": 409,
+"pieces": 134,
+"pages": 1,
+"bytes": 671464
+},
+"70": {
+"objects": 559,
+"pieces": 150,
+"pages": 1,
+"bytes": 818768
+},
+"74": {
+"objects": 650,
+"pieces": 178,
+"pages": 1,
+"bytes": 634036
+},
+"75": {
+"objects": 966,
+"pieces": 165,
+"pages": 1,
+"bytes": 94232
+},
+"90": {
+"objects": 609,
+"pieces": 163,
+"pages": 1,
+"bytes": 574638
+},
+"92": {
+"objects": 216,
+"pieces": 76,
+"pages": 1,
+"bytes": 495878
+},
+"93": {
+"objects": 361,
+"pieces": 90,
+"pages": 1,
+"bytes": 70810
+},
+"122": {
+"objects": 608,
+"pieces": 157,
+"pages": 1,
+"bytes": 721474
+},
+"123": {
+"objects": 537,
+"pieces": 88,
+"pages": 1,
+"bytes": 73778
+},
+"140": {
+"objects": 313,
+"pieces": 111,
+"pages": 1,
+"bytes": 729038
+},
+"141": {
+"objects": 966,
+"pieces": 80,
+"pages": 1,
+"bytes": 11628
+},
+"145": {
+"objects": 242,
+"pieces": 76,
+"pages": 1,
+"bytes": 75538
+},
+"167": {
+"objects": 239,
+"pieces": 66,
+"pages": 1,
+"bytes": 195488
+},
+"179": {
+"objects": 196,
+"pieces": 88,
+"pages": 1,
+"bytes": 566818
+},
+"193": {
+"objects": 530,
+"pieces": 143,
+"pages": 1,
+"bytes": 798224
+},
+"195": {
+"objects": 161,
+"pieces": 66,
+"pages": 1,
+"bytes": 415864
+},
+"201": {
+"objects": 917,
+"pieces": 91,
+"pages": 1,
+"bytes": 18752
+},
+"205": {
+"objects": 503,
+"pieces": 95,
+"pages": 1,
+"bytes": 72768
+},
+"224": {
+"objects": 198,
+"pieces": 44,
+"pages": 1,
+"bytes": 54078
+},
+"319": {
+"objects": 566,
+"pieces": 110,
+"pages": 1,
+"bytes": 582904
+},
+"320": {
+"objects": 189,
+"pieces": 64,
+"pages": 1,
+"bytes": 409534
+},
+"322": {
+"objects": 232,
+"pieces": 50,
+"pages": 1,
+"bytes": 292640
+},
+"341": {
+"objects": 171,
+"pieces": 56,
+"pages": 1,
+"bytes": 105364
+},
+"342": {
+"objects": 688,
+"pieces": 106,
+"pages": 1,
+"bytes": 248394
+},
+"225": "uses 224 (img/z/225.jpg is the 224 image)"
+}

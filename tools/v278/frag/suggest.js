@@ -1,0 +1,8 @@
+/* v278 (jxhungp world83): the skill suggestion runs the existing allocation generator ai() in 10 ms slices
+   across frames; simulation pauses and saves wait while the temporary trial state exists. */
+var __jxBusy83=false;
+function __jxRunSliced83(gen,done,fail){const step=()=>{let r;try{const end=performance.now()+10;do{r=gen.next()}while(!r.done&&performance.now()<end)}catch(err){console.error('[goi y]',err);fail&&fail(err);return}if(r.done){done(r.value);return}requestAnimationFrame(step)};step()}
+function __jxLE83(done){let e=oE(),t=ri(Er()),n={skills:[],attrs:[],gainSk:0,gainAt:0},sim=j.sim;const restore=()=>{j.sim=sim;try{sE(e)}catch(x){}__jxBusy83=false};const finish=()=>{try{if(sE(e),I.attrPts>0){let e2=Object.assign({},I.attr);cE();for(let k of Object.keys(vg)){let r=I.attr[k]-e2[k];r>0&&n.attrs.push({k,n:vg[k],d:r})}n.gainAt=ri(Er())/Math.max(1,t)-1}}finally{sE(e);__jxBusy83=false}done(n)};
+ if(I.skPts>0||C[I.fac].skills.some(x=>rr(w[x])&&vi(w[x]))){let before=Object.assign({},I.sk);j.sim=!0;__jxRunSliced83(ai(),()=>{j.sim=sim;for(let k in I.sk){let d=I.sk[k]-(before[k]||0);d>0&&n.skills.push({id:+k,n:w[k].n,d,to:I.sk[k],max:w[k].max})}n.gainSk=ri(Er())/Math.max(1,t)-1;finish()},restore)}else finish()}
+function uE(){if(__jxBusy83)return;q(`<h3>Gợi ý cộng điểm</h3><p class="desc">Đang tính gợi ý…</p>`);__jxBusy83=true;__jxLE83(e=>uE83(e))}
+function __jxApplySk83(){if(__jxBusy83)return;__jxBusy83=true;__jxRunSliced83(ai(),()=>{__jxBusy83=false;F(),L(),Y(),uE()},()=>{__jxBusy83=false;F()})}

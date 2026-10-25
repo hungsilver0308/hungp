@@ -25,10 +25,11 @@ jobs:
       - name: Import pinned original mounted artwork
         run: node tools/import-riding-v276.cjs
 
-      - name: Verify mounted frame references and attack release
+      - name: Verify mounted frames, attack release, navigation and scenery layers
         run: |
           node tools/verify-mounted-v274.cjs
           node tools/verify-ai-v276.cjs
+          node tools/verify-v278.cjs
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v4
