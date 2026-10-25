@@ -1,13 +1,13 @@
 // v278 regression checks (no browser): navigation data, scenery layers, runtime patches, weather.
 const fs=require('fs'),path=require('path'),assert=require('assert'),vm=require('vm');
 const root=path.resolve(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8');
-const g=read('assets/game.hungp-v281.js'),index=read('index.html');
+const g=read('assets/game.hungp-v282.js'),index=read('index.html');
 // index
-assert.ok(index.includes('assets/game.hungp-v281.js')&&index.includes('js/nav-v278.js')&&index.includes('js/weather-v281.js'));
+assert.ok(index.includes('assets/game.hungp-v282.js')&&index.includes('js/nav-v278.js')&&index.includes('js/weather-v282.js'));
 assert.strictEqual((index.match(/riding-v276\.js/g)||[]).length,1,'riding runtime loaded once');
-assert.ok(index.indexOf('nav-v278.js')<index.indexOf('game.hungp-v281.js'),'nav data before the game module');
+assert.ok(index.indexOf('nav-v278.js')<index.indexOf('game.hungp-v282.js'),'nav data before the game module');
 // runtime patches present
-for(const s of ['function Wt0(e)','__nav278Decode','__jxPathPool75','__repath278','(i>>2)+`,`+(a>>2)','Bk=(typeof matchMedia','__sv278Run','__jxRunSliced83','Math.ceil(I.attrPts/12)','maxCount=__nav278Mobile()?1500:4000','__occ278Begin(t,n.ai||n)','__occ278End(__H)','__mini278(o)','if(n.native&&i>240)continue;','desynchronized:false','__str280In(e)&&Ws(e)','__str280Tick(e)','__warm281Hero'])assert.ok(g.includes(s),'patch '+s);
+for(const s of ['function Wt0(e)','__nav278Decode','__jxPathPool75','__repath278','(i>>2)+`,`+(a>>2)','Bk=(typeof matchMedia','__sv278Run','__jxRunSliced83','Math.ceil(I.attrPts/12)','maxCount=__nav278Mobile()?1500:4000','__occ278Begin(t,n.ai||n)','__occ278End(__H)','__mini278(o)','if(n.native&&i>240)continue;','desynchronized:false','__str280In(e)&&Ws(e)','__str280Tick(e)','__warm281Hero','__jxl282Draw(paint274,e,key','?250:500'])assert.ok(g.includes(s),'patch '+s);
 assert.ok(!g.includes('20261025-v277')&&!g.includes('desynchronized:true'),'version strings');
 // navigation data
 const sandbox={window:{}};vm.runInNewContext(read('js/nav-v278.js'),sandbox);const NAV=sandbox.window.JMO_V278;
@@ -23,5 +23,11 @@ for(const [id,v] of Object.entries(NAV)){
 assert.ok(maps>=39,'maps '+maps);
 assert.strictEqual(NAV['225'].ok,NAV['224'].ok,'Sa Mac 1 walks on the image it shows (224)');
 // weather: continuous particle clock, cached mist, snow rect for sub-pixel flakes
-const w=read('js/weather-v281.js');assert.ok(w.includes('const t=now/1000;')&&!w.includes('Math.floor(now/1000*fps)/fps')&&w.includes('__mist278')&&w.includes('ctx.globalAlpha=Math.min(1,night)')&&w.includes('Math.sin(Math.PI*cycle/160)'));
+const w=read('js/weather-v282.js');assert.ok(w.includes('const t=now/1000;')&&!w.includes('Math.floor(now/1000*fps)/fps')&&w.includes('__mist278')&&w.includes('ctx.globalAlpha=Math.min(1,night)')&&w.includes('Math.sin(Math.PI*cycle/160)'));
+// JX-look pack: every sheet the riding pack does not cover is served locally
+{const sb={window:{}};vm.runInNewContext(read('js/jxpack-v282.js'),sb);const P=sb.window.JX_PACK282;const sb2={window:{}};vm.runInNewContext(read('jxlook.js'),sb2);
+ const rid={window:{}};vm.runInNewContext(read('js/riding-v276.js').split('\n')[0],rid);const rk=new Set(Object.keys(rid.window.JX_RIDING33.sheets));
+ const missing=Object.keys(sb2.window.JXLOOK.sheets).filter(k=>!rk.has(k)&&!P.s[k]&&!k.startsWith('m/vli_pc_k'));assert.strictEqual(missing.length,0,'pack missing '+missing.slice(0,5));
+ for(const f of P.pages)assert.ok(fs.existsSync(path.join(root,'img/jxpack-v282/'+f)),'page '+f);
+ assert.ok(!g.includes('`https://volamidle.pages.dev/img/jx/`+u'),'volamidle url in runtime');}
 console.log('PASS v278: '+maps+' maps navigation, scenery layers, runtime patches, weather');

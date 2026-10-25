@@ -67,5 +67,13 @@ Theo yêu cầu: nhân vật, quái và AI luôn vẽ trên cây, mái nhà, tư
 
 ## v281 — quái theo vùng camera, tải trước tài nguyên
 
-- Quái chỉ được tạo trong vùng camera mở rộng thêm 1000 px mỗi phía trên PC, 500 px mỗi phía trên điện thoại. Mọi điểm sinh của map vẫn giữ nguyên; điểm ngoài vùng chờ đến khi vùng tới. Quái yên, đầy máu ra xa quá vùng (thêm 200 px chống dao động) được cất ở điểm sinh và quay lại nguyên trạng khi vùng tới gần. Trùm, trùm vàng, quái đang đánh, bị thương hoặc đang bị nhắm không bao giờ bị cất.
+- Quái chỉ được tạo trong vùng camera mở rộng thêm 1000 px mỗi phía trên PC, 500 px mỗi phía trên điện thoại (v282: 500 px PC, 250 px điện thoại). Mọi điểm sinh của map vẫn giữ nguyên; điểm ngoài vùng chờ đến khi vùng tới. Quái yên, đầy máu ra xa quá vùng (thêm 200 px chống dao động) được cất ở điểm sinh và quay lại nguyên trạng khi vùng tới gần. Trùm, trùm vàng, quái đang đánh, bị thương hoặc đang bị nhắm không bao giờ bị cất.
 - Tải trước: khi vào game, đổi trang bị, lên/xuống ngựa, các tư thế đứng/chạy/đánh/phép của nhân vật (đi bộ và cưỡi ngựa) được vẽ thử một lần lên canvas ẩn để tải và giải mã đúng ảnh sẽ dùng; khi vào map, mọi động tác (đứng, chạy, đánh, trúng đòn, ngã) của các loại quái và trùm có thể xuất hiện trên map được tải trước. Chạy theo lát 6 ms khi trình duyệt rảnh, không chặn khung hình.
+
+## v282 — ảnh nhân vật JX từ máy chủ hungp, vùng quái 500/250 px
+
+- 7.748 ảnh động tác nhân vật (đầu, tóc, áo, tay, vũ khí của nam/nữ) mà gói ngựa `riding-v276` chưa có được dựng lại từ SPR gốc trong các gói `.pak` của jxweb.online (đường dẫn `\spr\npcres\man|woman\<tên>.spr`, đủ 9.613/9.613 tên của `jxlook.js`), cùng kích thước, điểm neo, số khung và tỉ lệ 0,6 như `jxlook.js` (kênh trong suốt trùng khớp tuyệt đối với ảnh cũ).
+- Đóng gói theo từng món trang bị (mọi động tác của một món nằm chung một tấm): `img/jxpack-v282/*.webp` + chỉ mục `js/jxpack-v282.js` (khóa → tấm, x, y, số cột khi ảnh quá rộng phải xuống dòng).
+- Runtime lấy ảnh từ chính hungp; không còn yêu cầu nào tới volamidle.pages.dev (chỉ dùng làm dự phòng nếu một khóa thiếu trong gói).
+- Vùng sinh quái theo camera: 500 px mỗi phía trên PC, 250 px trên điện thoại.
+- Công cụ: `tools/v282/` (đọc paks.idx, băm tên, giải nén NRV, giải mã SPR, dựng và đóng gói).

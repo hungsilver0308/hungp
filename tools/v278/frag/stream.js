@@ -1,9 +1,9 @@
-/* v281: monsters are created only inside the camera plus a margin (1000 px each side on PC, 500 px on phones).
+/* v281: monsters are created only inside the camera plus a margin (500 px each side on PC, 250 px on phones).
    Every spawn point of the map is kept; points outside the area wait. A calm, unhurt monster that ends up
    farther than the margin (+200 px hysteresis) is parked on its spawn point and comes back unchanged when the
    area reaches it again. Bosses, gold bosses, aggressive, hurt or targeted monsters are never parked. */
 var __str280={acc:0,parks:0,unparks:0};
-function __str280Margin(){return __nav278Mobile()?500:1000;}
+function __str280Margin(){return __nav278Mobile()?250:500;}
 function __str280In(slot,extra=0){
  const m=__str280Margin()+extra,cx=N.x,cy=N.y-M.h*.05;
  return Math.abs(slot.x-cx)<=M.w/2+m&&Math.abs(slot.y-cy)<=M.h/2+m;

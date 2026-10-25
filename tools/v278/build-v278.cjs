@@ -70,7 +70,13 @@ before('var Hs={cell:400',frag('stream.js'));
 once('for(let e of j.field.slots)Ws(e);Gs()','for(let e of j.field.slots)__str280In(e)&&Ws(e);Gs()');
 once('function qs(e){if(!(!j.field||j.tower||j.town)){for(let t of j.field.slots)t.enemy||(t.wait-=e,t.wait<=0&&Math.hypot(t.x-N.x,t.y-N.y)>60&&Ws(t));',
  'function qs(e){if(!(!j.field||j.tower||j.town)){__str280Tick(e);for(let t of j.field.slots)t.enemy||(t.wait-=e,t.wait<=0&&Math.hypot(t.x-N.x,t.y-N.y)>60&&__str280In(t)&&(t.parked?__str280Unpark(t):Ws(t)));');
-rt=rt.replaceAll('20261025-v277','20261025-v281');
-const out=process.argv[3]||path.join(root,'../../assets/game.hungp-v281.js');
+// ---- K. JX-look sheets from this site (v282)
+before('function xm(e,t,n,r,i,a,o,s,',frag('jxpack.js'));
+once("z(`https://volamidle.pages.dev/img/jx/`+u+`.webp`)","__jxl282Img(u)");
+once("z(a.startsWith(\"m/vli_pc_k\")?`${location.origin}/img/jx/${a}.png`:`https://volamidle.pages.dev/img/jx/${a}.webp`)","(a.startsWith(\"m/vli_pc_k\")?z(`${location.origin}/img/jx/${a}.png`):__jxl282Img(a))");
+once("z(k.startsWith(\"m/vli_pc_k\")?`${location.origin}/img/jx/${k}.png`:`https://volamidle.pages.dev/img/jx/${k}.webp`)","(k.startsWith(\"m/vli_pc_k\")?z(`${location.origin}/img/jx/${k}.png`):__jxl282Img(k))");
+once("paint274.drawImage(e,g*c,v*l,c,l,r+(u-ne)*a,i+(f-re)*a,c*a,l*a)","__jxl282Draw(paint274,e,key,g,v,c,l,r+(u-ne)*a,i+(f-re)*a,c*a,l*a)");
+rt=rt.replaceAll('20261025-v277','20261025-v282');
+const out=process.argv[3]||path.join(root,'../../assets/game.hungp-v282.js');
 fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,rt);
 console.log({out,bytes:rt.length});
