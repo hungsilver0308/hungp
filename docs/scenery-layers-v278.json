@@ -215,5 +215,19 @@
 "pages": 1,
 "bytes": 248394
 },
-"225": "uses 224 (img/z/225.jpg is the 224 image)"
+"225": "uses 224 (img/z/225.jpg is the 224 image)",
+"336": {
+"objects": 153,
+"pieces": 84,
+"pages": 1,
+"bytes": 516786,
+"source": "native-foreground-world63"
+},
+"340": {
+"objects": 169,
+"pieces": 30,
+"pages": 1,
+"bytes": 36952,
+"source": "native-foreground-world63"
+}
 }

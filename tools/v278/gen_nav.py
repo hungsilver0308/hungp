@@ -71,7 +71,7 @@ for k,m in J.items():
   second=np.sort(sz)[-2] if n>1 else 0
   old=old_grid(m)
   rep[k]=dict(voidSrc=('z' if os.path.exists(bgp) else ('tiles' if L is not None else 'none')),oldWalk=round(float(old.mean()),3),newWalk=round(float(main.mean()),3),gained=round(float((main&~old).mean()),3),lost=round(float((old&~main).mean()),3),comps=int(n),second=round(float(second/max(1,sz.max())),3),half=int(((s>=2)&(s<=5)).sum()),free9=int((c==9).sum()))
-  occ=k if os.path.exists('build/img/occlusion-v278/%s.json'%k) and k not in ('336','340') else None
+  occ=k if os.path.exists('build/img/occlusion-v278/%s.json'%k) else None
   out[k]=dict(w=3584,h=3584,gw=448,gh=448,cw=8,ch=8,native=1,ok=rle(G),off=[ox*512,oy*512])
   if occ: out[k]['occ']=occ
   print(k,rep[k],flush=True)

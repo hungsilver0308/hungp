@@ -21,10 +21,10 @@ Dựa trên v277 (`tools/v278/build-v278.cjs`). Không đổi ảnh nền, sprit
 ## Lớp cảnh vật trước/sau
 
 - Dữ liệu là mặt phẳng chiều sâu và alpha gốc của từng cây, mái nhà, tường, vách (jxhungp world26/63), cắt theo khung ảnh hungp: `img/occlusion-v278/<map>.json` và `<map>-<n>.webp`.
-- Alpha được đóng gói riêng, không lưu màu: 36 map (map 225 dùng chung với 224), khoảng 15 MB.
+- Alpha được đóng gói riêng, không lưu màu: 38 map (map 225 dùng chung với 224), khoảng 16 MB.
 - Khi nhân vật, quái hoặc AI đứng sau một vật thể, phần vật thể nằm trước được vẽ lại từ chính ảnh nền, che theo alpha gốc. Kết quả giống cách cắt lớp của jxhungp nhưng không cần canvas phụ cho từng nhân vật.
 - Các mảnh này được tạo một lần rồi lưu cache: tối đa 96 MB trên PC, 24 MB trên điện thoại.
-- Map 336 và 340 không bật lớp che vì dữ liệu nguồn có mặt nạ hình hộp.
+- Phong Lăng Độ (336) và Mạc Cao Quật (340) dùng dữ liệu native-foreground-world63 (bản world37 có mặt nạ hình hộp nên không dùng).
 
 ## Hiệu năng
 

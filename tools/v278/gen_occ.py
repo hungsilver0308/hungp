@@ -3,11 +3,10 @@ from PIL import Image
 CMP=json.load(open('jmo_cmp.json'));base='/home/claude/jxhungp/'
 def src(k):
   k=int(k)
-  if k in (341,342): return base+'img/native-foreground-world63/%d.json'%k
-  if k in (336,340): return base+'img/foreground-world37/%d.json'%k
+  if k in (336,340,341,342): return base+'img/native-foreground-world63/%d.json'%k
   return base+'img/native-foreground-world26/%d.json'%k
 def atlas_path(k,i):
-  return base+('img/native-foreground-world63/%s-atlas-%d.webp'%(k,i) if k in('341','342') else 'img/native-foreground-world26/atlas-%d.png'%i)
+  return base+('img/native-foreground-world63/%s-atlas-%d.webp'%(k,i) if k in('336','340','341','342') else 'img/native-foreground-world26/atlas-%d.png'%i)
 os.makedirs('build/img/occlusion-v278',exist_ok=True)
 cache={}
 def load(k,i):
@@ -17,7 +16,10 @@ def load(k,i):
     cache[p]=np.asarray(Image.open(p).convert('RGBA'))[:,:,3]
   return cache[p]
 report={}
+import sys
+ONLY=sys.argv[1:]
 for k,v in CMP.items():
+  if ONLY and k not in ONLY: continue
   if v=='nosrc' or not os.path.exists(src(k)):continue
   d=json.load(open(src(k)));X=v[2]*512;Y=v[3]*512
   if 'crop' in d: X-=d['crop'][0];Y-=d['crop'][1]
@@ -66,4 +68,4 @@ for k,v in CMP.items():
   json.dump({'id':int(k),'version':278,'pages':npg,'objects':out_rows},open('build/img/occlusion-v278/%s.json'%k,'w'),separators=(',',':'))
   report[k]=dict(objects=len(out_rows),pieces=len(pieces),pages=npg,bytes=size)
   print(k,report[k],flush=True)
-json.dump(report,open('occ-report-v278.json','w'))
+
