@@ -45,6 +45,7 @@ jobs:
           node tools/verify-advanced-v310.cjs
           node tools/verify-advanced-size-v313.cjs
           node tools/verify-ai-skills-v314.cjs
+          node tools/verify-long-chien-v315.cjs
 
       - name: Publish version information
         run: node tools/write-version-manifest.cjs
