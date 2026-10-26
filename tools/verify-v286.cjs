@@ -1,4 +1,4 @@
-const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),path=require('path');const g=fs.readFileSync(process.argv[2]||path.join(__dirname,'../assets/game.hungp-v288.js'),'utf8');
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),path=require('path');const g=fs.readFileSync(process.argv[2]||path.join(__dirname,'../assets/game.hungp-v289.js'),'utf8');
 function part(a,b){const i=g.indexOf(a),j=g.indexOf(b,i+a.length);assert(i>=0&&j>i);return g.slice(i,j)}
 let moves=0,hits=0;const foe={x:161,y:150,r:17,hp:100};const ctx={I:{rw:{pet:{tid:1,lvl:1}}},T:{1:{anim:'pet'}},N:{x:100,y:150},V:{x:0,y:0},M:{w:400,h:400},Ht:{key:1},j:{petPos:{x:100,y:150,map:1,t:0,act:'st',actT:0,dir:0}},Yf:()=>.8,Jt:()=>true,Qt:()=>true,Yt:(x,y)=>[x,y],qf:(x,y)=>x+y,Rc:()=>[foe],Zy:()=>[],Wy:()=>1,$y:()=>hits++,on(p,x,y,d){moves++;const r=Math.hypot(x-p.x,y-p.y);p.x+=(x-p.x)*d/r;p.y+=(y-p.y)*d/r;}};
 vm.createContext(ctx);vm.runInContext(part('function op(','function cp(')+part('function __pet285InCamera(','var cb=100;'),ctx);

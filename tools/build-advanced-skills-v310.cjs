@@ -1,0 +1,21 @@
+const fs=require('fs');let source=fs.readFileSync('js/advanced-skills-v310.extension.js','utf8');
+source=source.replace('const active=new Set(),packs=new Map(),stats=', 'const extents=new WeakMap(),active=new Set(),packs=new Map();let epoch=0;const stats=');
+source=source.replace("const extent=(sprite?.rects?Math.max(...sprite.rects.filter((_,i)=>i%6===2||i%6===3)):Math.max(sprite?.w||0,sprite?.h||0))*scale;", "let size=extents.get(sprite);if(size===undefined){size=Math.max(sprite?.w||0,sprite?.h||0);if(sprite?.rects)for(let i=0;i<sprite.rects.length;i+=6)size=Math.max(size,sprite.rects[i+2],sprite.rects[i+3]);extents.set(sprite,size)}const extent=size*scale;");
+source=source.replace('event.__advanced310={last:now()}','event.__advanced310={last:now(),epoch}');
+source=source.replace("for(const event of active)if(!j.fx.includes(event))active.delete(event);j.fx=window.VLI_RUNTIME_PERF.compact(j.fx,event=>{if(!event.__advanced310)return true;const alive=step(event);if(!alive)active.delete(event);return alive})", "epoch++;j.fx=window.VLI_RUNTIME_PERF.compact(j.fx,event=>{if(!event.__advanced310)return true;event.__advanced310.epoch=epoch;const alive=step(event);if(!alive)active.delete(event);return alive});for(const event of active)if(event.__advanced310.epoch!==epoch)active.delete(event)");
+fs.writeFileSync('js/advanced-skills-v310.extension.js',source);
+const data=JSON.parse(fs.readFileSync('tools/skills-v310/data.json')),resources=JSON.parse(fs.readFileSync('tools/skills-v310/resources.json')),sizes=Object.fromEntries(resources.map(r=>[r.path,[r.width,r.height]]));let bundle=fs.readFileSync('assets/game.hungp-v288.js','utf8');
+const init=source.slice(0,source.indexOf(' const extents=')).replace('(()=>{','(()=>{')+'})();\n';
+// Keep the data and skill registration before startup normalization. Renderer installation follows existing runtime extensions.
+const split=source.indexOf(' const extents=');const dataStart=source.slice(0,source.indexOf('(()=>{'));
+const registration=source.slice(source.indexOf('(()=>{'),split)+'})();\n';const renderer='(()=>{\n'+source.slice(split);
+const passive=fs.readFileSync('js/advanced-passives-v310.extension.js','utf8'),damageFunction=passive.slice(0,passive.indexOf('(()=>{'));
+const early=(dataStart+damageFunction+registration).replace('__ADVANCED_DATA_310__',JSON.stringify(data)).replace('__ADVANCED_ASSETS_310__',JSON.stringify(sizes));
+if(!bundle.includes('mA(),(()=>'))throw Error('Main startup marker');bundle=bundle.replace('mA(),(()=>',early+'\nmA(),(()=>');
+if(!bundle.includes('let l=Gn(e),d=O(t,`allskill_v`)'))throw Error('Stats marker');bundle=bundle.replace('let l=Gn(e),d=O(t,`allskill_v`)','advancedStats310(t,s);let l=Gn(e),d=O(t,`allskill_v`)');
+bundle=bundle.replace('f.dmgMul=f.rebDmg*ji(I.fac,n)*(1+h.dmg/100)','f.dmgMul=f.rebDmg*ji(I.fac,n)*(1+h.dmg/100)*advancedDamage310()');
+const gate='if(!sr(i))return j.rotI=previousRotation296';if(!bundle.includes(gate))throw Error('Cast gate');bundle=bundle.replace(gate,'if(window.VLI_ADVANCED_SKILLS&&!window.VLI_ADVANCED_SKILLS.prepare(i)){j.rotI=previousRotation296;return .05}'+gate);
+const imageKey="key=file.startsWith('graphics/hq-v251/')?file:";if(!bundle.includes(imageKey))throw Error('Residency key');bundle=bundle.replace(imageKey,"key=(file.startsWith('graphics/hq-v251/')||file.startsWith('fx/advanced-v310/'))?file:");
+bundle=bundle.replace('if(entry.frame===frameId||now-entry.used<grace)continue','if(now-entry.used<grace)continue');
+bundle+='\n/* Advanced tier renderer v310 */\n'+renderer+'\n'+passive.slice(passive.indexOf('(()=>{'));
+fs.writeFileSync('assets/game.hungp-v289.js',bundle);fs.writeFileSync('index.html',fs.readFileSync('index.html','utf8').replaceAll('game.hungp-v288.js','game.hungp-v289.js').replaceAll('20261026-v309','20261026-v310'));require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:bundle});console.log({skills:Object.keys(data.skills).length,bundleBytes:Buffer.byteLength(bundle)});

@@ -1,5 +1,5 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
-const root=require('path').resolve(__dirname,'..');const g=fs.readFileSync(root+'/assets/game.hungp-v288.js','utf8');
+const root=require('path').resolve(__dirname,'..');const g=fs.readFileSync(root+'/assets/game.hungp-v289.js','utf8');
 const source=fs.readFileSync(root+'/js/riding-v276.js','utf8');const native=JSON.parse(source.slice(source.indexOf('=')+1,source.indexOf(';\n')));
 let refs=0,frames=0;
 for(const sx of ['m','f'])for(const [part,rows]of Object.entries(native.tabs[sx]))for(const [row,actions]of Object.entries(rows))for(const [action,ref]of Object.entries(actions)){
@@ -14,7 +14,7 @@ console.log('PASS original mounted resources: '+refs+' layer/action references, 
 let time=0,resolved=[],queued=[];
 const actor={animKey:'hero'},target={hp:100},state={fx:[],hitSeq:[],jx:null,aiCastSource:null};
 const context={window:{VLI_SKILL_TIMING:{status:()=>({installed:true,simulationTime:time})}},j:state,N:actor,I:{},a:{anim:{hero:{at:{n:10}}}},Yf:()=>1,sd:()=>false,Jc(hit){resolved.push(hit);},Yc(hit,delay){if(delay<=0)context.Jc(hit);else state.hitSeq.push({hit,at:time+delay});},Zc(skill){state.fx.push({k:'mis',t:0});context.Yc({skill,instant:true},0);context.Yc({skill,instant:false},.4);},Qc(){state.fx.push({k:'boom',t:0});context.Yc({stage:true},.2);},setInterval(){throw Error('Unexpected installation wait');},clearInterval(){}};
-vm.runInNewContext(g.slice(g.indexOf('// Release projectiles and their contact damage')),context);
+vm.runInNewContext(g.slice(g.indexOf('// Release projectiles and their contact damage')).split('/* Advanced tier renderer v310 */')[0],context);
 context.Zc({id:372,rate:2},[target]);assert.equal(resolved.length,0);assert.equal(state.fx[0].t,-.25);assert.equal(state.hitSeq[0].at,.65);assert.equal(state.hitSeq[1].at,.25);
 context.Qc({id:372,rate:2});assert.equal(state.fx[1].t,-.25);assert.equal(state.hitSeq[2].at,.45);
 state.aiCastSource={animKey:'hero',avatar:{},jx:null};context.Zc({id:372,rate:2},[target]);assert.equal(state.fx[2].t,-.5);assert.equal(state.hitSeq[3].at,.9);assert.equal(state.hitSeq[4].at,.5);

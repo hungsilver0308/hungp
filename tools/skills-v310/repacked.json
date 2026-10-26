@@ -1,0 +1,106 @@
+[
+  {
+    "path": "fx/advanced-v310/m328_fly.webp",
+    "from": [
+      6660,
+      232
+    ],
+    "to": [
+      3996,
+      464
+    ],
+    "frames": 30,
+    "pixelsPreserved": true
+  },
+  {
+    "path": "fx/advanced-v310/m340_fly.webp",
+    "from": [
+      7700,
+      279
+    ],
+    "to": [
+      3960,
+      558
+    ],
+    "frames": 35,
+    "pixelsPreserved": true
+  },
+  {
+    "path": "fx/advanced-v310/m343_fly.webp",
+    "from": [
+      16200,
+      443
+    ],
+    "to": [
+      4050,
+      1772
+    ],
+    "frames": 60,
+    "pixelsPreserved": true
+  },
+  {
+    "path": "fx/advanced-v310/m356_fly.webp",
+    "from": [
+      6660,
+      232
+    ],
+    "to": [
+      3996,
+      464
+    ],
+    "frames": 30,
+    "pixelsPreserved": true
+  },
+  {
+    "path": "fx/advanced-v310/m357_fly.webp",
+    "from": [
+      4275,
+      230
+    ],
+    "to": [
+      4050,
+      460
+    ],
+    "frames": 19,
+    "pixelsPreserved": true
+  },
+  {
+    "path": "fx/advanced-v310/m358_fly.webp",
+    "from": [
+      6660,
+      232
+    ],
+    "to": [
+      3996,
+      464
+    ],
+    "frames": 30,
+    "pixelsPreserved": true
+  },
+  {
+    "path": "fx/advanced-v310/m369_fly.webp",
+    "from": [
+      5400,
+      280
+    ],
+    "to": [
+      4050,
+      560
+    ],
+    "frames": 36,
+    "pixelsPreserved": true
+  },
+  {
+    "path": "fx/advanced-v310/m372_fly.webp",
+    "from": [
+      5670,
+      210
+    ],
+    "to": [
+      4050,
+      420
+    ],
+    "frames": 21,
+    "pixelsPreserved": true
+  }
+]

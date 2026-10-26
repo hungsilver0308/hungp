@@ -1,4 +1,4 @@
-const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),path=require('path');const g=fs.readFileSync(process.argv[2]||path.join(__dirname,'../assets/game.hungp-v288.js'),'utf8');
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),path=require('path');const g=fs.readFileSync(process.argv[2]||path.join(__dirname,'../assets/game.hungp-v289.js'),'utf8');
 const part=(a,b)=>{const i=g.indexOf(a),j=g.indexOf(b,i+a.length);assert(i>=0&&j>i,a);return g.slice(i,j)};
 const u=(x,a,b)=>Math.max(a,Math.min(b,x));let seed=1;const math=Object.create(Math);math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/2**32;};
 const grid={gw:448,gh:448,cw:8,ch:8,native:true,ok:new Uint8Array(448*448)};for(let y=0;y<448;y++)for(let x=0;x<448;x++)grid.ok[y*448+x]=+(x%19!==0||y%23===0);
