@@ -11,7 +11,7 @@ function climate(world){
  const cfg=window.VLI_WEATHER_MAPS?.[world.climateId??world.id];
  // Unknown scenes and enclosed instances can have night, but never precipitation.
  const indoor=world.indoor??cfg?.indoor??true;
- return {indoor,rain:!indoor&&!!cfg?.rain,snow:!indoor&&(cfg?.snow||false)};
+ return {indoor,rain:!indoor,snow:!indoor?'mix':false};
 }
 var __jxMobile75=null;function __jxMobileDevice49(){if(__jxMobile75===null){__jxMobile75=!!(window.matchMedia?.('(pointer: coarse)').matches||window.innerWidth<700);if(!window.__jxMobile75Bound){window.__jxMobile75Bound=true;window.addEventListener('resize',()=>{__jxMobile75=null},{passive:true});}}return __jxMobile75;}
 
@@ -22,21 +22,14 @@ var __jxWeather59States=new Map(),__jxWeather61Force=null;
 window.__jxWeatherForce=function(kind){__jxWeather61Force=/^(rain|snow|dark|storm|clear)$/.test(kind||'')?kind:null;__jxWeather59States.clear();return __jxWeather61Force||'auto';};
 function __jxWeatherPick61(cfg){
  const roll=Math.random();
- // Indoor: 75% clear, 25% night. Outdoor: 50% clear, 35% precipitation, 15% night.
- if(cfg.indoor)return roll<.75?'clear':'dark';
- if(roll<.5)return 'clear';
- if(roll>=.85)return 'dark';
- if(cfg.snow==='only')return 'snow';
- if(cfg.snow==='mix')return Math.random()<.5?'snow':(cfg.rain?'rain':'snow');
- if(cfg.rain)return Math.random()<.25?'storm':'rain';
- // A dry outdoor climate cannot produce precipitation.
- return 'clear';
+ if(cfg.indoor)return roll<.5?'clear':'dark';
+ return roll<.25?'clear':roll<.5?'rain':roll<.75?'snow':'dark';
 }
 function __jxWeatherState59(world,cfg,now){
  let state=__jxWeather59States.get(world.id);
  if(!state){
-  // Every map starts with a short clear interval. Revisiting keeps its schedule.
-  state={start:now,end:now,next:now+10000+Math.random()*20000,kind:'clear'};
+  // Pick immediately on first entry; revisiting keeps the current schedule.
+  state={start:now,end:now,next:now,kind:'clear'};
   if(__jxWeather59States.size>=160)__jxWeather59States.delete(__jxWeather59States.keys().next().value);
   __jxWeather59States.set(world.id,state);
  }
@@ -50,8 +43,8 @@ function __jxWeatherState59(world,cfg,now){
  if(now>=state.next){
   state.kind=__jxWeatherPick61(cfg);
   state.start=now;state.end=now+40000+Math.random()*60000;state.wind=(Math.random()<.5?-1:1)*(.08+Math.random()*.22);state.power=.6+Math.random()*.4;
-  // Always leave a clear gap of 30-90 seconds between weather events.
-  state.next=state.end+30000+Math.random()*60000;
+  // Equal-duration scheduling for every kind; no extra clear-only gap biases the odds.
+  state.next=state.end;
  }
  return state;
 }
@@ -152,7 +145,7 @@ function __jxWeatherParticles61(ctx,state,profile,mobile,fade,now){
 
 
 window.VLI_WEATHER={
- version:'20261025-v282',
+ version:'20261026-v302',
  source:'jxhungp world88 (ported)',
  install(bridge){runtime=bridge;},
  draw(ctx){if(!runtime)return;syncFrame();__jxWeather59(ctx);},
