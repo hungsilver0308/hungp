@@ -2,7 +2,7 @@
 (function(){
  'use strict';
  if(window.VLI_LONG_CHIEN_FX)return;
- const VERSION='20261026-v315',SIZES={'fx/htz-v313/70d46004.webp':[1976,308],'fx/htz-v313/377228dc.webp':[1940,374]};
+ const VERSION='20261026-v316',SIZES={'fx/htz-v313/70d46004.webp':[1976,308],'fx/htz-v313/377228dc.webp':[1940,374]};
  let installed=false,enabled=true,attempts=0,phiLongCasts=0,procEffects=0,errors=0,lastCast=null;
  function sprites(){
   const fx=window.VLI_ADVANCED_SKILLS?.data?.fx,spec=fx?.f?.[1073],family=fx?.m?.[spec?.c];
@@ -29,8 +29,8 @@
    try{
     ready();
     const common={__longChienFx:true,__longChien315:true,t:0,wait:0,x:target.x,y:target.y};
-    runtime.fx.push({...common,k:'longChienCast315',s:s.cast,life:s.cast.n*s.cast.ms/1000,__longChienBackground:true});
-    runtime.fx.push({...common,k:'longChienHead315',s:s.fly,life:160/300,flipX:!Number.isFinite(cast.x)||target.x<=cast.x});
+    runtime.fx.push({...common,k:'boom',s:s.cast,life:s.cast.n*s.cast.ms/1000,__longChienBackground:true});
+    runtime.fx.push({...common,k:'mis',s:s.fly,x1:target.x,y1:target.y,x2:target.x,y2:target.y-160,life:160/300,flipX:!Number.isFinite(cast.x)||target.x<=cast.x});
     procEffects++;
    }catch(error){errors++;console.warn('[Long Chien FX]',error)}
   };
@@ -43,7 +43,7 @@
    if(!event.__longChien315)return oldDraw.apply(this,arguments);
    if(event.t<0||!ready())return false;
    const api=window.VLI_ADVANCED_SKILLS;
-   if(event.k==='longChienCast315')return api.drawSprite(event.s,0,event.t,event.x,event.y,false,1.4);
+   if(event.k==='boom')return api.drawSprite(event.s,0,event.t,event.x,event.y,false,1.4);
    const ctx=window.CX,x=event.x,y=event.y-160*Math.min(1,event.t/event.life);
    ctx.save();ctx.translate(x,y);if(event.flipX)ctx.scale(-1,1);ctx.rotate(-Math.PI/2);ctx.translate(-x,-y);
    try{return api.drawSprite(event.s,12,event.t,x,y,true,1.4)}finally{ctx.restore()}

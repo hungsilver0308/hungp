@@ -6,11 +6,12 @@ const window={H:{x:100,y:100},R:{fx:[],quiet:false},CX:ctx,VLI_ADVANCED_SKILLS:{
 vm.runInNewContext(source,{window,console,Date,Number,Math,Image:function(){}});
 assert.equal(window.skillFx(window.H,{x:200,y:100},{id:357}),'native');assert.equal(window.R.fx.length,4);
 window.skillEventFx({x:200,y:100},{id:357},null,window.H);assert.equal(window.R.fx.length,6);
-const [ring,head]=window.R.fx.slice(4);assert.equal(ring.s,cast);assert.equal(head.s,fly);assert.equal(ring.x,200);assert.equal(ring.y,100);assert.equal(head.flipX,false);
+const [ring,head]=window.R.fx.slice(4);assert.equal(ring.s,cast);assert.equal(head.s,fly);assert.equal(ring.x,200);assert.equal(ring.y,100);assert.equal(head.flipX,false);assert.equal(ring.k,'boom');assert.equal(head.k,'mis');for(const key of ['x1','y1','x2','y2'])assert.ok(Number.isFinite(head[key]),'Missing projectile coordinates '+key);
 warm=false;assert.equal(window.stepFx(head,.5),true);assert.equal(head.t,0);warm=true;assert.equal(window.stepFx(head,.2),true);window.drawFx(head);assert.equal(draws[0][0],fly);assert.equal(window.stepFx(head,1),false);
 assert.equal(window.stepFx(ring,.2),true);window.drawFx(ring);assert.equal(draws[1][0],cast);assert.equal(window.stepFx(ring,1),false);
 assert.equal(window.stepFx({},.1),'originalStep');assert.equal(window.drawFx({}),'originalDraw');assert.equal(oldSteps,1);assert.equal(oldDraws,1);
 window.R.fx=[];window.skillEventFx({x:50,y:100},{id:357},null,window.H);assert.equal(window.R.fx[1].flipX,true);
 window.skillEventFx({x:50,y:100},{id:1});window.VLI_LONG_CHIEN_FX.setEnabled(false);window.skillEventFx({x:50,y:100},{id:357});assert.equal(fallback,2);
+window.VLI_LONG_CHIEN_FX.setEnabled(true);window.R.fx=[];window.skillEventFx({x:200,y:100},{id:357},null,window.H);const delayed=window.R.fx[1];delayed.t=-.4;assert.equal(window.stepFx(delayed,.25),true);assert.equal(window.drawFx(delayed),false);assert.equal(window.stepFx(delayed,.2),true);assert.equal(window.drawFx(delayed),true);
 assert.ok(!source.includes('makeGoldSprite'));assert.ok(!source.includes('vli-pc-cai-bang-150-v247'));
 console.log('PASS: native 1073 sprite identity, four parent dragons, target-ground cast, mirrored rising head, cold-image wait, cleanup and unrelated FX preserved');
