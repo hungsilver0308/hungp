@@ -10,6 +10,11 @@ function plan(files,read){
  return [...keep].sort();
 }
 function list(root,prefix=''){let out=[];for(const d of fs.readdirSync(path.join(root,prefix),{withFileTypes:true})){if(['.git','.github','.wrangler','.pages-dist','node_modules'].includes(d.name))continue;const p=prefix?prefix+'/'+d.name:d.name;if(d.isDirectory())out.push(...list(root,p));else if(d.isFile())out.push(p)}return out}
+function guard(worker,retired){
+ const marker='    const url = new URL(request.url);';if(!worker.includes(marker))throw Error('Worker URL marker missing');
+ const paths=[...new Set(retired.map(p=>'/'+p))].sort();
+ return 'const RETIRED_ASSETS318=new Set('+JSON.stringify(paths)+');\n'+worker.replace(marker,marker+"\n    if(RETIRED_ASSETS318.has(url.pathname))return new Response('Not found',{status:404,headers:{'Cache-Control':'no-store','X-Hungp-Retired':'1'}});");
+}
 if(require.main===module){
  const root=path.resolve(__dirname,'..'),files=list(root),selected=plan(files,p=>fs.readFileSync(path.join(root,p),'utf8')),out=path.resolve(root,'.pages-dist');
  if(out!==path.join(root,'.pages-dist')||!out.startsWith(root+path.sep))throw Error('Invalid output path');
@@ -19,6 +24,9 @@ if(require.main===module){
  for(const p of selected)if(p.startsWith('tools/')||p.startsWith('docs/')||p.startsWith('vli-pc-cai-bang-150-v247/'))throw Error('Development file in production '+p);
  // Pages should return a real 404 for removed assets instead of serving index.html.
  if(!fs.existsSync(path.join(out,'404.html')))fs.writeFileSync(path.join(out,'404.html'),'<!doctype html><html lang="vi"><meta charset="utf-8"><title>Không tìm thấy</title><p>Không tìm thấy trang hoặc tài nguyên.</p><a href="/">Về game</a></html>');
- console.log(JSON.stringify({files:selected.length,bytes,output:'.pages-dist',scripts:selected.filter(p=>p.endsWith('.js'))}));
+ const selectedSet=new Set(selected),cleanup=JSON.parse(fs.readFileSync(path.join(root,'tools/cleanup-v318.json'),'utf8'));
+ const retired=[...files.filter(p=>!selectedSet.has(p)),...cleanup.removed.map(f=>f.p)];
+ const worker=guard(fs.readFileSync(path.join(root,'_worker.js'),'utf8'),retired);fs.writeFileSync(path.join(out,'_worker.js'),worker);
+ console.log(JSON.stringify({files:selected.length,bytes,blockedRetiredPaths:new Set(retired).size,output:'.pages-dist',scripts:selected.filter(p=>p.endsWith('.js'))}));
 }
-module.exports={plan};
+module.exports={plan,guard};
