@@ -4,3 +4,4 @@ node_modules/
 test_*.png
 tools/*.png
 data/
+.pages-dist/

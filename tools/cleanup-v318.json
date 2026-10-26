@@ -1,0 +1,1224 @@
+{
+  "base": "35106e30e0db75b9dc4268d19a71fae06945a13a",
+  "scannedFiles": 16563,
+  "scannedTextFiles": 655,
+  "removed": [
+    {
+      "p": "assets/game.hungp-v100.js",
+      "h": "411dc9b4a7c951d08970bf56d48110cef866844c",
+      "s": 5034030,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v101.js",
+      "h": "a81044bcc7ef2f7011d2a4d1a138af9053028297",
+      "s": 5036418,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v102.js",
+      "h": "721ca541c79dc8861e8374b9f558e6e3a1bd2711",
+      "s": 5036418,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v103.js",
+      "h": "8c1a2d5c5be41373a98691e7e4c4a2daf6c25721",
+      "s": 5036664,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v104.js",
+      "h": "8b3ebf8499b91f3e655ecc806a7bfebf569f590d",
+      "s": 5036855,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v105.js",
+      "h": "fb7c7d01d87c496e9f7412a50c3a0ccbb8183176",
+      "s": 5036813,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v106.js",
+      "h": "6f319b19a86e7084e21aceff21ba13446fb9bc14",
+      "s": 5036771,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v107.js",
+      "h": "b0a690f59604c62567b09a44153a6f09fec2de25",
+      "s": 5036871,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v108.js",
+      "h": "cbd48020190e8736f6c7ef6175633f339fcc38a0",
+      "s": 5036990,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v109.js",
+      "h": "fe4d34e278cbcb97e36d496a28005877f6eff423",
+      "s": 5036870,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v110.js",
+      "h": "0fe9888832ce216d9f38fa1a0506f92af6c6f166",
+      "s": 5036879,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v111.js",
+      "h": "bf78a266a83ca9effe54b70b550a07432c9652c5",
+      "s": 5037031,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v112.js",
+      "h": "30b94ebca8f0100fb472359c3a98dbe63db63a12",
+      "s": 5037031,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v113.js",
+      "h": "ce68374df4018757fa1723ca0c12b493daa2f0b4",
+      "s": 5037062,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v114.js",
+      "h": "97b1dff1a87788006658e489df8255d02139eebd",
+      "s": 5037062,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v115.js",
+      "h": "ebebd4a315399c4f313065f32204336cf541057d",
+      "s": 5036937,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v116.js",
+      "h": "f014e1974b304a3f80b9ce24125dd06cee71dfa4",
+      "s": 5037059,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v117.js",
+      "h": "ae4e7ef2cc4f780bbe22d7e36b9a087c2ce621db",
+      "s": 5037069,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v118.js",
+      "h": "f4999a1f14d5fc60f5eba14201ebdb39d4cfe75d",
+      "s": 5037426,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v119.js",
+      "h": "e4e65f38d50994ef724f43f62fa688b1907111d6",
+      "s": 5037157,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v120.js",
+      "h": "237b3afdb66bd49512393f2758411efc3a8abf42",
+      "s": 5037177,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v121.js",
+      "h": "5c41f40e45d1ee4e56b0176d456ee88d8f83dd05",
+      "s": 5037160,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v122.js",
+      "h": "31fd0d8a000238fa9997f3a738c74087a45565f8",
+      "s": 5037161,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v123.js",
+      "h": "5c41f40e45d1ee4e56b0176d456ee88d8f83dd05",
+      "s": 5037160,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v124.js",
+      "h": "36bec058b4ecccbb4478602805012192b5314161",
+      "s": 5037161,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v125.js",
+      "h": "1dc1eed5528b72a03f33f3ac10e019abed1ae041",
+      "s": 5037161,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v126.js",
+      "h": "833772b1eeb6f414555c3b39e6a8ba9870047cba",
+      "s": 5037161,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v127.js",
+      "h": "f2ea830b00c73cc60eb7e90795baa0780ded1d44",
+      "s": 5037162,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v128.js",
+      "h": "3f7e868075e5b72ff41e4df943ada4dae5289f91",
+      "s": 5037162,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v129.js",
+      "h": "366e35116a6c0f089fc1af112608de1156789ddf",
+      "s": 5037171,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v130.js",
+      "h": "be27197e44b77d3773001b42b11321b43695ba68",
+      "s": 5037273,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v131.js",
+      "h": "1a8e025290c3fa535d76b8e1a7e394451689c026",
+      "s": 5037288,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v132.js",
+      "h": "24cc5e70955ceed32e77d5fd86ac0579feb44442",
+      "s": 5037288,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v133.js",
+      "h": "e0ba352aab41767e90cd507805ff73ee0383ba1c",
+      "s": 5037289,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v134.js",
+      "h": "1d7cf5495626e42887ee013b7e0eb07c231eb77e",
+      "s": 5037289,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v135.js",
+      "h": "f2735dfae0ef48d1968d93f510f181845f28e208",
+      "s": 5049669,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v136.js",
+      "h": "af1725e563f762d9f46b4c5ad7de28e1f468f8aa",
+      "s": 5049668,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v137.js",
+      "h": "0bc4af4057a9cdaa1d2349fe76987f6d8d5a16b5",
+      "s": 5049965,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v138.js",
+      "h": "5261d201a33416fea404938d322d475384276e00",
+      "s": 5051276,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v139.js",
+      "h": "9c29f825bcad5178df1d3fcbfa8bbf4f90741772",
+      "s": 5051785,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v140.js",
+      "h": "171a780b1878795a7805d78da4663a1259ba3e66",
+      "s": 5051790,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v141.js",
+      "h": "b0b85e8beaeffe5aefcbe6f4f5db7a235e4283ba",
+      "s": 5054218,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v142.js",
+      "h": "565f07bd2fc3b91deafe7280928c3e3f636ebb8e",
+      "s": 5054734,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v143.js",
+      "h": "2499bcf13f778f48c17033c9f6b5591496457606",
+      "s": 5055650,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v144.js",
+      "h": "99d17c8c7547cb59f6745009142c0d15c6297b14",
+      "s": 5055785,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v145.js",
+      "h": "19805ddae41e4f439cd6e2ef3d7ebf3b7419e839",
+      "s": 5055918,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v146.js",
+      "h": "bc6ac0cad4d4b90e49a36a0c8f1c6608b11f072b",
+      "s": 5055918,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v147.js",
+      "h": "2d7db4da5e76a2b3c2a2f1904920847ef1b4f7ae",
+      "s": 5057100,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v148.js",
+      "h": "7ab23746527d7b50e8b78a78a088e52e7cdf16b8",
+      "s": 5057654,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v149.js",
+      "h": "88f5326cc45afec7ae86adf4bbf0356a13de25d8",
+      "s": 5057914,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v150.js",
+      "h": "d7e9d5587504c3c822694cd484db23c9f3a8b475",
+      "s": 5057830,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v151.js",
+      "h": "c1efc908ff5bf425a3b632735ab3e5666839bd53",
+      "s": 5057310,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v152.js",
+      "h": "c0e762c2be1069c45fd33cd8de370154b137bf92",
+      "s": 5057454,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v153.js",
+      "h": "d0549979a5ae1fcab24f9ebffc9579fc7480c3c1",
+      "s": 5057532,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v154.js",
+      "h": "d02e3afa57fc85f3fac214166fa48001b4e12366",
+      "s": 5057863,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v158.js",
+      "h": "66a59bb3761eb8e4fe8582e931d2cc070fb9f2e7",
+      "s": 5057850,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v159.js",
+      "h": "55b2abd713c6a500318808635fb0fae5232c0419",
+      "s": 5058197,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v160.js",
+      "h": "8845e455db8eeef0b453bc74e2e13a19ac4b44b7",
+      "s": 5058258,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v161.js",
+      "h": "4f0fb2bbf93a7c4220a4498af73764a0c853b531",
+      "s": 5058559,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v163.js",
+      "h": "b1ac592c22cdd644d12469f0a5288c235f7cd0be",
+      "s": 5059479,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v166.js",
+      "h": "ba739b9e0a05e4529c2f5e0deef62be6631cedf6",
+      "s": 5059052,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v167.js",
+      "h": "ed0971336290d3336f6131da5353accadcc35250",
+      "s": 5059077,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v172.js",
+      "h": "d97182b71cd2529b68e37920c1acd26a38589506",
+      "s": 5059031,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v173.js",
+      "h": "d129ac67e990ae6a4ace3d995912e312276fa846",
+      "s": 5059575,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v174.js",
+      "h": "1622050f2f5cc26f8cd281028013c63522251727",
+      "s": 5059591,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v175.js",
+      "h": "6fb81f18f41fdd0834dabe6e2d90823f545f29f4",
+      "s": 5059695,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v176.js",
+      "h": "3c70b29c41acf8c3d9c81f33685d03a1bc468f12",
+      "s": 5060384,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v177.js",
+      "h": "a9d998b1bdd3cbecd6d4ccf26886295805a15554",
+      "s": 5060680,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v179.js",
+      "h": "f4e61ae8e0e7d11323ec11aa6dff6680b85daafa",
+      "s": 5091759,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v180.js",
+      "h": "51c53dd77aa3148061a590c6a9206521eb9c71ba",
+      "s": 5107894,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v181.js",
+      "h": "b4233903283684842b0ac9ab2e94b753a06cd8f0",
+      "s": 5125449,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v182.js",
+      "h": "caa02f7b12067f989550537e15e2129880f27257",
+      "s": 5126336,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v183.js",
+      "h": "eecec824dc24ad64362f7d161550c5a33b411273",
+      "s": 5126698,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v184.js",
+      "h": "8190189e1a1789bd4b54d23917cd6e764696ee2f",
+      "s": 5126880,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v185.js",
+      "h": "1265acb04614e1cb29f46694ed131bb9d4a7e40c",
+      "s": 5126789,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v186.js",
+      "h": "4b3968169f710e6986d72c13133b335547cd22a8",
+      "s": 5127999,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v187.js",
+      "h": "bb57c4c0d51ede78ea856f32e9b0b61efd1f614f",
+      "s": 5128967,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v189.js",
+      "h": "ebcc47fa7a313d507e33866e4c75ef68952ee8a0",
+      "s": 5129119,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v190.js",
+      "h": "c28a6a61974973c1ef00e0b5ca3e568b10d0c1da",
+      "s": 5131059,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v191.js",
+      "h": "76c96d4e2fdcbf730dd31ccbaf19f43485a08787",
+      "s": 5131394,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v192.js",
+      "h": "ed61423f30c54589dde1a5f2ab7e3738a26aca75",
+      "s": 5132298,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v193.js",
+      "h": "2d30bbff7da0b29f31238209bec63ac46182a198",
+      "s": 5132297,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v194.js",
+      "h": "add82f6827c77a961cbf6d91eaaf927a898a1acd",
+      "s": 5132295,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v195.js",
+      "h": "9233f3775b2327146d0ac552c7f1a88447469960",
+      "s": 5133742,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v202.js",
+      "h": "ad74bc644ed4a630b15103d9867d91a6a4825fc5",
+      "s": 5135483,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v203.js",
+      "h": "bcd7252b0833c48d933fe114d8946c11bc7affa4",
+      "s": 5135483,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v206.js",
+      "h": "3a2a0b6d00280cdea85b2116531152838ea1fd17",
+      "s": 5154663,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v274.js",
+      "h": "4891bf60ce2628f394e49d159799df14851185d7",
+      "s": 5384971,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v275.js",
+      "h": "d9cdec755708fce557b667dd9536daa4bd9212eb",
+      "s": 5385233,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v276.js",
+      "h": "d68b265b00c3ea53dc6b4900150644c6ee0480d8",
+      "s": 5387193,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v282.js",
+      "h": "30b2d73acdc79257ebef78aeab0bda0310e8343b",
+      "s": 5407702,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v283.js",
+      "h": "8db0f4b7fd4e826adcea2478eef8b780075b706d",
+      "s": 5409373,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v84.js",
+      "h": "efdf6159c70d078cf693e5cae56ba27272b322fc",
+      "s": 5029179,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v85.js",
+      "h": "06d04d25578022064068ad8f70b1a1469577709d",
+      "s": 5029227,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v86.js",
+      "h": "61f58734fd2b95793386bdbd6255049728286cf6",
+      "s": 5029327,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v87.js",
+      "h": "8e7c70ef3339fef9969fe7a96b1cb2c2b9c3aa3b",
+      "s": 5029222,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v88.js",
+      "h": "da5b0f2dbca30c27ea84a5843c712e42235d8680",
+      "s": 5029388,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v89.js",
+      "h": "205bc080e3945121bf18d9843fac523b9bfedb7c",
+      "s": 5031712,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v90.js",
+      "h": "1bd35330184743249a236b873a17d3ffd0837419",
+      "s": 5031815,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v91.js",
+      "h": "6791ab312b1344853fc2e8d503e8bdd5e50043c2",
+      "s": 5031788,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v94.js",
+      "h": "1745b8b37155947f1edf25ed198898be28b7be97",
+      "s": 5032982,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v95.js",
+      "h": "1a6390c4a3e619ab65cede0a0365ba4acbe19b91",
+      "s": 5033769,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v96.js",
+      "h": "40e68a80d249ab04cf6c173016e23cccd45ad3ac",
+      "s": 5033979,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v97.js",
+      "h": "54ec488e19bc2ed47244bee856b0eb1171f9be57",
+      "s": 5033834,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v98.js",
+      "h": "5bb717960676532f6a5204ec2818dc20940eaf78",
+      "s": 5033889,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "assets/game.hungp-v99.js",
+      "h": "54ec488e19bc2ed47244bee856b0eb1171f9be57",
+      "s": 5033834,
+      "reason": "Unreferenced historical game bundle"
+    },
+    {
+      "p": "fx/advanced-v310/bang-tuoc/1ab43ee1.webp",
+      "h": "505f3905b3ab13e13a5a55894d3670d369d10ffc",
+      "s": 46164,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/bang-tuoc/2f8c6d50.webp",
+      "h": "7daf1ad35f8db560e2c2c98ffd9cd4f8ed8cc23e",
+      "s": 15714,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/bang-tuoc/60626b77.webp",
+      "h": "ae85ea2ccaadb90a8f251f597f6d32726b8ea9de",
+      "s": 100064,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/bang-tuoc/68bff215.webp",
+      "h": "4603b9841835c691dcd76b8cf75608d73fde6634",
+      "s": 8596,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/bang-tuoc/891aa645.webp",
+      "h": "ef52e8a5677aadfa2122ffdabf2a49063f7b3655",
+      "s": 137910,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/can-khon/64145ce1.webp",
+      "h": "d9d78d4456b6bb7650a3035a2912d2680cc71bf0",
+      "s": 101798,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/can-khon/d496a5b5.webp",
+      "h": "f2e07508f3331f45035a1b232b38b770622cb680",
+      "s": 53740,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m318_fly.webp",
+      "h": "bf6939e7736e808b426ad93a2a38e60295517776",
+      "s": 48736,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m318_flyb.webp",
+      "h": "129f4e0218293b4e38fdbc48affbb308c8c1249c",
+      "s": 48414,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m318_hit.webp",
+      "h": "12d61ed6b7626c427330a0b8deca79b9a3713807",
+      "s": 6160,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m319_fly.webp",
+      "h": "d2d5fd4bbe7ee228633b2a12d9cb6a6efed89884",
+      "s": 179780,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m319_hit.webp",
+      "h": "93de520f50e55a1763084440f89338df3e05e03a",
+      "s": 26438,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m320_fly.webp",
+      "h": "276a882de43a08bd9eea016e584d76ad329652d7",
+      "s": 170856,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m320_hit.webp",
+      "h": "1f7776ebcd571329f7607323ffae12e91c591514",
+      "s": 38848,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m323_fly.webp",
+      "h": "f908a4ee123c99b6780cde755039e615294574e6",
+      "s": 80146,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m323_hit.webp",
+      "h": "75e8b6b25f4e69058c14da85c7a53f5a8479caff",
+      "s": 94400,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m324_fly.webp",
+      "h": "29c150d2e7787a5fcf3f948138d4781e72ce1bc1",
+      "s": 823474,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m325_fly.webp",
+      "h": "f908a4ee123c99b6780cde755039e615294574e6",
+      "s": 80146,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m325_hit.webp",
+      "h": "75e8b6b25f4e69058c14da85c7a53f5a8479caff",
+      "s": 94400,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m326_fly.webp",
+      "h": "33656d4cdcbbb10274a92e2a02359bdd69c1c661",
+      "s": 123414,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m326_hit.webp",
+      "h": "e1704c4ecbc8ef246742b3fa29304e76331b4107",
+      "s": 107758,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m327_fly.webp",
+      "h": "f2cc06755e529ffd51dbe84558ebd24eb583eb51",
+      "s": 164594,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m327_hit.webp",
+      "h": "b91033faaac835c80e5b6767b6e804411fcd72e2",
+      "s": 57622,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m328_fly.webp",
+      "h": "f4966771c7f55e49ad431a6e0d95c53ad4135fb0",
+      "s": 1063076,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m328_hit.webp",
+      "h": "06855a17e682219e32de8f70a239a6842bf0a11f",
+      "s": 153564,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m329_fly.webp",
+      "h": "c94244acb136ae1de3c641c28cd3bdac81692549",
+      "s": 138608,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m330_fly.webp",
+      "h": "63ef261e006285264ecc88604de8d71187c8ef16",
+      "s": 63330,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m331_fly.webp",
+      "h": "532d952c48bb06a06cc9924c053a0d8cd4c951c1",
+      "s": 16014,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m332_fly.webp",
+      "h": "787946369461c1c249bb5c1a70116d4ab3417c62",
+      "s": 55384,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m333_fly.webp",
+      "h": "fda85dc4b494837b33a67479ae24c5fa76b61738",
+      "s": 52562,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m333_hit.webp",
+      "h": "268a4c77883fc14685dbe4648bd95798fef34fb3",
+      "s": 86690,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m335_fly.webp",
+      "h": "0e7efa2fb97afe57b5cec506c22972d72e277975",
+      "s": 211896,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m336_fly.webp",
+      "h": "96d0f8119de0fbf356c0449b0bb405fb4080a67b",
+      "s": 68400,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m336_hit.webp",
+      "h": "117535351c5f89fe8fb4e115e0f0105ab4135bb5",
+      "s": 74572,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m337_fly.webp",
+      "h": "ae04588bf7c5800ae726923a76d43c4af1991dc7",
+      "s": 201380,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m337_hit.webp",
+      "h": "7c6f39b5efb593f8ef6b53c54826c21f077d078b",
+      "s": 8360,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m340_fly.webp",
+      "h": "98776e992dff356263035655f1cb800659cda737",
+      "s": 1449130,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m341_fly.webp",
+      "h": "99850589c4ab793197a750204100bbc40eeebfae",
+      "s": 27314,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m342_fly.webp",
+      "h": "30f34209adb8819f7b994bd0910d26d6007c3238",
+      "s": 361834,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m342_hit.webp",
+      "h": "550ca56366939122066d2f0445be8bfe8c0a3ceb",
+      "s": 101126,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m343_fly.webp",
+      "h": "78ea93a2b379e24c32d31f32eccd912562f1520c",
+      "s": 5912104,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m343_hit.webp",
+      "h": "f72ebd2de4ab7103c52c9829490f67712e8621a7",
+      "s": 7234,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m344_fly.webp",
+      "h": "a37a9b5381ce1b354d4c9d71de6387ff0a421bd6",
+      "s": 40612,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m345_fly.webp",
+      "h": "7d3a68aa33e946c6237cd799e28415f382f01dd0",
+      "s": 913994,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m345_hit.webp",
+      "h": "94304e24ab9fc5dcbb4c5fcb1bc677d465ac7e13",
+      "s": 140026,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m348_fly.webp",
+      "h": "a5f5feb2cdfb4421f0304fae4bda57fc2ff8bd99",
+      "s": 105364,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m348_hit.webp",
+      "h": "1f7776ebcd571329f7607323ffae12e91c591514",
+      "s": 38848,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m348_hitb.webp",
+      "h": "09e7d1f9909d65b92133b74d02bed160bf70cd88",
+      "s": 2340,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m349_fly.webp",
+      "h": "c677c181f7057b97911c707b9957595093770af1",
+      "s": 325008,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m349_flyb.webp",
+      "h": "e48dc5e2d331ba70e3eeb9f6209086c9d3620394",
+      "s": 124676,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m349_hit.webp",
+      "h": "f16be08b0981b4735b0a2dc8566ce7ef769af0d2",
+      "s": 85796,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m349_hitb.webp",
+      "h": "09e7d1f9909d65b92133b74d02bed160bf70cd88",
+      "s": 2340,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m350_fly.webp",
+      "h": "ee1a60a8646b64f4428fc1f8ece014f49a96493a",
+      "s": 108954,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m350_hit.webp",
+      "h": "197165e4a486d417e3ac7ebc6e522668634094bc",
+      "s": 33044,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m353_fly.webp",
+      "h": "68e531b77b9e96e08c1725f5bbcb1c8bd52eb4f7",
+      "s": 82450,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m353_hit.webp",
+      "h": "a9ef6af58ff766e9686610156c4b110672383d19",
+      "s": 9722,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m354_fly.webp",
+      "h": "0aea79bfb74fdfb7946d59621ab800d4a3ac0ffc",
+      "s": 7310,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m354_hit.webp",
+      "h": "b91033faaac835c80e5b6767b6e804411fcd72e2",
+      "s": 57622,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m355_fly.webp",
+      "h": "36a95e714e7d6e9dd814a05fde399d4c252098df",
+      "s": 86664,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m356_fly.webp",
+      "h": "f4966771c7f55e49ad431a6e0d95c53ad4135fb0",
+      "s": 1063076,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m356_hit.webp",
+      "h": "06855a17e682219e32de8f70a239a6842bf0a11f",
+      "s": 153564,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m357_fly.webp",
+      "h": "097d1b80031e62f87ed0eef3b66089d103af515f",
+      "s": 604998,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m358_fly.webp",
+      "h": "f4966771c7f55e49ad431a6e0d95c53ad4135fb0",
+      "s": 1063076,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m358_hit.webp",
+      "h": "06855a17e682219e32de8f70a239a6842bf0a11f",
+      "s": 153564,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m359_fly.webp",
+      "h": "a8c54703360659342c31acf296f02ec0dfa18338",
+      "s": 117784,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m360_fly.webp",
+      "h": "c09644e84ebb9b589900ded83af1fad94761ec6a",
+      "s": 14944,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m360_hit.webp",
+      "h": "f9babbfa63f7b99ed019c04a2119235665afbafa",
+      "s": 10318,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m363_fly.webp",
+      "h": "5bb8b91a1bbcdf272c885464c961ff5dad20be6f",
+      "s": 64418,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m363_hit.webp",
+      "h": "e474c24bec9d0cadcb85b43d954066f6cbc858b7",
+      "s": 20178,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m366_fly.webp",
+      "h": "c972cbcbe3d400032219e260f0001c963921e947",
+      "s": 462640,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m369_fly.webp",
+      "h": "c7b30a0ee0b4ba557f6a154e9acae30e4e706873",
+      "s": 1375154,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m372_fly.webp",
+      "h": "363975e82807932de92399d25b8fb1e4bdeb9821",
+      "s": 1172154,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/m375_fly.webp",
+      "h": "aee77c659e32d9b8142b282be2eb58f9fa0b027f",
+      "s": 261326,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/p17.webp",
+      "h": "63e5eaeb6776df663b9b3dd71e0d8236210f96e1",
+      "s": 231810,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/p18.webp",
+      "h": "2206dbba9f4df28cd2f75c1c8058c9dbdd0b85f9",
+      "s": 271274,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/p5.webp",
+      "h": "41d4c9fa7be4f5032d5d17a56a1a55ef55b240a5",
+      "s": 22206,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/p6.webp",
+      "h": "8d2264eeaa1d6462a38791b6e23b77953dad4d07",
+      "s": 9108,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/p7.webp",
+      "h": "27b3ff5237af03563f334d1e910475a8192ec257",
+      "s": 16532,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/p8.webp",
+      "h": "3b624dd8a79e38aad45e8a9dd2ebfdf88b5c31c7",
+      "s": 7354,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/tam-gioi/45caf027.webp",
+      "h": "187625f0a40012bd598c8ffcd617467e501357b8",
+      "s": 185594,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/tam-gioi/ce471042.webp",
+      "h": "6215765cc0341cf718fc43b3a8ca5742c9f85a85",
+      "s": 27604,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/thuy-anh/1ab43ee1.webp",
+      "h": "505f3905b3ab13e13a5a55894d3670d369d10ffc",
+      "s": 46164,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/thuy-anh/2f8c6d50.webp",
+      "h": "7daf1ad35f8db560e2c2c98ffd9cd4f8ed8cc23e",
+      "s": 15714,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/thuy-anh/337e7d16.webp",
+      "h": "8dc109cf0be51a9ae5d0873f0d1c87dd8ac02944",
+      "s": 106812,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "fx/advanced-v310/thuy-anh/d67ddeac.webp",
+      "h": "99660719ca36ebdcbc1ae0ac6f435b394f35f430",
+      "s": 61596,
+      "reason": "Superseded 120/150 artwork; active data uses HTZ"
+    },
+    {
+      "p": "vli-pc-cai-bang-150-v247/assets/cast_1073_fit.webp",
+      "h": "98f6e1120664e1b53f40a44625e0b0c163614d4d",
+      "s": 169410,
+      "reason": "Replaced Long Chien artwork"
+    },
+    {
+      "p": "vli-pc-cai-bang-150-v247/assets/cast_1073_native.webp",
+      "h": "ec06d8e29835aaab4b6036ec8816bc563fb12957",
+      "s": 254462,
+      "reason": "Replaced Long Chien artwork"
+    },
+    {
+      "p": "vli-pc-cai-bang-150-v247/assets/fly_335_fit.webp",
+      "h": "f65eb6ea6e1811f61dbfac796a918b07cce46c13",
+      "s": 108312,
+      "reason": "Replaced Long Chien artwork"
+    },
+    {
+      "p": "vli-pc-cai-bang-150-v247/assets/fly_335_native.webp",
+      "h": "fe44c42823649d5e647534f703a4ec35459270fc",
+      "s": 155554,
+      "reason": "Replaced Long Chien artwork"
+    },
+    {
+      "p": "vli-pc-cai-bang-150-v247/assets/hit_344_fit.webp",
+      "h": "c43f9801c8c42e20353fe19b8ac7c2513ced48aa",
+      "s": 29054,
+      "reason": "Replaced Long Chien artwork"
+    },
+    {
+      "p": "vli-pc-cai-bang-150-v247/assets/hit_344_native.webp",
+      "h": "47165d2295cdbb204a754501dcf8017d28518e9a",
+      "s": 41772,
+      "reason": "Replaced Long Chien artwork"
+    }
+  ],
+  "removedBytes": 561139004,
+  "production": {
+    "files": 15715,
+    "bytes": 1276476014,
+    "excluded": 651,
+    "scripts": [
+      "_worker.js",
+      "assets/game.hungp-v291.js",
+      "assets/modulepreload-polyfill.P2Xu9kJm.js",
+      "data.js",
+      "edit_map.js",
+      "fx.js",
+      "jmo.js",
+      "js/cai-bang-long-chien-fx.js",
+      "js/core.js",
+      "js/doll-data.js",
+      "js/forge.js",
+      "js/jxpack-v282.js",
+      "js/khang-long-pierce.js",
+      "js/mapobs.js",
+      "js/multiplayer_bridge.js",
+      "js/nav-v278.js",
+      "js/phi-long-return.js",
+      "js/pvk_upgrade.js",
+      "js/render.js",
+      "js/rewards.js",
+      "js/riding-v276.js",
+      "js/thien-ha-vo-cau-return.js",
+      "js/weather-maps-v271.js",
+      "js/weather-v282.js",
+      "jxlook.js",
+      "sw.js",
+      "world.js"
+    ]
+  }
+}

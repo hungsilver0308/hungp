@@ -46,14 +46,19 @@ jobs:
           node tools/verify-advanced-size-v313.cjs
           node tools/verify-ai-skills-v314.cjs
           node tools/verify-long-chien-v315.cjs
+          node tools/verify-pages-v318.cjs
+          node tools/verify-cleanup-v318.cjs
 
       - name: Publish version information
         run: node tools/write-version-manifest.cjs
+
+      - name: Prepare production files
+        run: node tools/prepare-pages-v318.cjs
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy . --project-name=hungp --branch=main
+          command: pages deploy .pages-dist --project-name=hungp --branch=main
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}

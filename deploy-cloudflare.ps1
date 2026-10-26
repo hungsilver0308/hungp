@@ -5,7 +5,9 @@ $repoRoot = $PSScriptRoot
 
 Push-Location $repoRoot
 try {
-    npx --yes wrangler pages deploy . --project-name $projectName
+    node tools/prepare-pages-v318.cjs
+    if ($LASTEXITCODE -ne 0) { throw 'Preparing production files failed' }
+    npx --yes wrangler pages deploy .pages-dist --project-name $projectName
     if ($LASTEXITCODE -ne 0) {
         throw "Wrangler Pages deploy failed with exit code $LASTEXITCODE"
     }
@@ -13,3 +15,4 @@ try {
 finally {
     Pop-Location
 }
+
