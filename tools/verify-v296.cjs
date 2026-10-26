@@ -1,4 +1,4 @@
-const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),path=require('path');const g=fs.readFileSync(process.argv[2]||path.join(__dirname,'../assets/game.hungp-v286.js'),'utf8');const part=(a,b)=>{let i=g.indexOf(a),j=g.indexOf(b,i+a.length);assert(i>=0&&j>i,a);return g.slice(i,j)};
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),path=require('path');const g=fs.readFileSync(process.argv[2]||path.join(__dirname,'../assets/game.hungp-v287.js'),'utf8');const part=(a,b)=>{let i=g.indexOf(a),j=g.indexOf(b,i+a.length);assert(i>=0&&j>i,a);return g.slice(i,j)};
 // Test the actual attack constructor across all faction skill data.
 function obj(marker){let a=g.indexOf(marker)+marker.length,b=a,d=0,q='',escape=false;for(;b<g.length;b++){let c=g[b];if(q){if(escape)escape=false;else if(c==='\\')escape=true;else if(c===q)q='';continue}if(['"',"'",'`'].includes(c)){q=c;continue}if(c==='{')d++;if(c==='}'&&--d===0)break}return vm.runInNewContext('('+g.slice(a,b+1)+')')}
 const data=obj('window.JX='),w=data.skills;
