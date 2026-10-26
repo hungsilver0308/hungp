@@ -1,0 +1,24 @@
+{
+  "sources": {
+    "jx": "https://jxweb.online/",
+    "htz": "https://play.htz.vn/"
+  },
+  "jxFiles": 66,
+  "htzFiles": 66,
+  "common": 65,
+  "identicalNativeSPR": 29,
+  "equalFrameCounts": 64,
+  "jxMoreFrames": 0,
+  "htzMoreFrames": 1,
+  "frameDifferences": [
+    {
+      "key": "8328204d",
+      "jxFrames": 16,
+      "htzFrames": 17
+    }
+  ],
+  "sameMaxVisibleFrameSize": 38,
+  "jxLarger": 0,
+  "htzLarger": 27,
+  "mixed": 0
+}

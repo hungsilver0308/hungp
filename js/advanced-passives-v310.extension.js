@@ -2,7 +2,7 @@ function advancedDamage310(){const state=j?.advanced120310;return state?.owner==
 (()=>{
  function state(){const id=advancedPassive310(),key=id+':'+(I.sk?.[id]||0)+':'+Ht.key;let value=j.advanced120310;if(!value||value.owner!==I||value.key!==key)value=j.advanced120310={owner:I,key,id,cd:0,until:0,shield:0,kind:''};return value}
  function active(value=state()){return value.until>Pl()}
- function announce(id){if(!j.quiet)rf(N.x,N.y-62,w[id].n,'#bdefff',12)}
+ function announce(id){if(!j.quiet)window.VLI_ADVANCED_SKILLS?.emitPassive(id,N);if(!j.quiet)rf(N.x,N.y-62,w[id].n,'#bdefff',12)}
  function tick(dt){const value=state(),v=advancedValues310(value.id),clock=Pl();
   for(const enemy of j.enemies||[]){const effect=enemy.__advancedRes310;if(effect&&effect.until<=clock){enemy.res.phys+=effect.phys;enemy.res.fire+=effect.fire;delete enemy.__advancedRes310}}
   if(value.until>0&&value.until<=clock){value.until=0;value.shield=0;value.kind='';j.dirty=true}
@@ -41,3 +41,5 @@ function advancedDamage310(){const state=j?.advanced120310;return state?.owner==
  };
  window.VLI_ADVANCED_PASSIVES={state,tick,values:advancedValues310};if(I?.fac)j.dirty=true;
 })();
+
+

@@ -14,26 +14,24 @@ function advancedStats310(attrs,levels){const id=advancedPassive310(),v=advanced
  const extents=new WeakMap(),active=new Set(),packs=new Map();let epoch=0;const stats={casts:0,events:0,draws:0,culled:0,waits:0,passiveProcs:0};
  const now=()=>window.VLI_SKILL_TIMING?.status().simulationTime||0;
  const duration=s=>s?Math.max(.001,s.n*s.ms/1000):0;
- function family(id){const base=ADV310.fx.m[ADV310.fx.f[id]?.c];if(!base)return null;
-  if(id===1065)return {...base,fly:ADV310.custom.thuyAnh.fly,hit:ADV310.custom.thuyAnh.impact};
-  if(id===1093)return {...base,fly:ADV310.custom.thuyAnh.trail};
-  if(id===1071)return {...base,fly:ADV310.custom.canKhon.fly,hit:ADV310.custom.canKhon.impact};
-  if(id===1057||id===1085)return {...base,fly:ADV310.custom.tamGioi.fly,hit:ADV310.custom.tamGioi.impact};return base;
- }
+ function family(id){return ADV310.fx.m[ADV310.fx.f[id]?.c]||null;}
  function filesFor(id){if(packs.has(id))return packs.get(id);const files=new Set,seen=new Set;
   function add(value){if(!value||typeof value!=='object')return;if(value.f)files.add(value.f);for(const v of Object.values(value))if(v&&typeof v==='object')add(v)}
   function visit(key){if(seen.has(key))return;seen.add(key);const spec=ADV310.fx.f[key];if(!spec)return;add(family(key));add(ADV310.fx.c[spec.pre]);for(const next of ['sk','es','ef','ec','ev'])if(spec[next])visit(spec[next])}
-  visit(id);if(id===1063)add(ADV310.custom.bangTuoc.sprites);const list=[...files];packs.set(id,list);return list;
+  visit(id);const list=[...files];packs.set(id,list);return list;
  }
  function image(file,visible=true){const info=ADV_ASSETS310[file];return info&&window.VLI_MONSTER_HQ?.residentImage(file,info[0],info[1],N.x,N.y,visible)}
  function prepare(attack){if(j.quiet||window.JXAFK||document.hidden)return true;if(advancedSkill310(attack?.id)?.tier!==150)return true;let ready=true;for(const file of filesFor(attack.id))if(!image(file))ready=false;if(!ready)stats.waits++;return ready}
  function visible(x,y,sprite,scale){let size=extents.get(sprite);if(size===undefined){size=Math.max(sprite?.w||0,sprite?.h||0);if(sprite?.rects)for(let i=0;i<sprite.rects.length;i+=6)size=Math.max(size,sprite.rects[i+2],sprite.rects[i+3]);extents.set(sprite,size)}const extent=size*scale;return x+extent>V.x-160&&x-extent<V.x+M.w+160&&y+extent>V.y-160&&y-extent<V.y+M.h+160}
  function sprite(sprite,dir,time,x,y,loop,scale){
-  if(!sprite||time<0)return false;if(!visible(x,y,sprite,scale)){stats.culled++;return true}
+  if(!sprite||time<0)return false;
+  // Native atlas pixels: remove the inherited 1.4x zoom for all advanced FX layers.
+  scale*=5/7*(Number.isFinite(sprite.scale)&&sprite.scale>0?sprite.scale:1);
+  if(!visible(x,y,sprite,scale)){stats.culled++;return true}
   const im=image(sprite.f);if(!im)return false;
   const frame=loop?Math.floor(time*1000/sprite.ms)%sprite.n:Math.min(sprite.n-1,Math.floor(time*1000/sprite.ms)),direction=sprite.d>1?Math.round(dir*sprite.d/16)%sprite.d:0;
   let sx,sy,sw,sh,ax,ay;if(sprite.rects)[sx,sy,sw,sh,ax,ay]=sprite.rects.slice((direction*sprite.n+frame)*6,(direction*sprite.n+frame+1)*6);else{const cols=sprite.cols||sprite.n;sx=frame%cols*sprite.w;sy=(Math.floor(frame/cols)+direction*Math.ceil(sprite.n/cols))*sprite.h;sw=sprite.w;sh=sprite.h;ax=sprite.ax;ay=sprite.ay}
-  if(!(sw>0&&sh>0))return false;R.save();R.globalCompositeOperation=sprite.blend||'source-over';if(R.imageSmoothingEnabled)R.imageSmoothingQuality='high';R.drawImage(im,sx,sy,sw,sh,x-ax*scale,y-ay*scale,sw*scale,sh*scale);R.restore();stats.draws++;return true;
+  if(!(sw>0&&sh>0))return true;R.save();R.globalCompositeOperation=sprite.blend||'source-over';if(R.imageSmoothingEnabled)R.imageSmoothingQuality='high';R.drawImage(im,sx,sy,sw,sh,x-ax*scale,y-ay*scale,sw*scale,sh*scale);R.restore();stats.draws++;return true;
  }
  function push(event){if(j.quiet||j.fx.length>cf||active.size>=240)return null;event.__advanced310={last:now(),epoch};j.fx.push(event);active.add(event);stats.events++;return event}
  function burst(sprites,x,y,delay=0,scale=sf,dir=0){const layers=sprites.filter(Boolean);if(!layers.length)return;return push({k:'adv310-static',sprites:layers,x,y,t:-delay,life:Math.max(...layers.map(duration)),dir,scale})}
@@ -58,20 +56,9 @@ function advancedStats310(attrs,levels){const id=advancedPassive310(),v=advanced
    else if(i<6)launch(from,to,i*.09,target);
   }
  }
- function emitBang(from,target){const data=ADV310.custom.bangTuoc,angle=Math.atan2(target.y-14-from.y,target.x-from.x);burst([data.sprites.precast],from.x,from.y+14,0,1);for(let i=0;i<data.main.count;i++){
-  const a=angle+(i-(data.main.count-1)/2)*data.main.fanStep*Math.PI/32;push({k:'adv310-bird',x:from.x,y:from.y,t:0,life:data.main.range/data.main.speed,dir:ff(Math.cos(a),Math.sin(a)),angle:a,speed:data.main.speed,primary:true,sprites:data.sprites,targets:j.enemies.slice(),seen:new WeakSet,scale:1});
- }}
  function step(event){const clock=now(),record=event.__advanced310;if(record.last===clock)return record.alive??true;const dt=Math.max(0,clock-record.last);record.last=clock;const before=event.t;event.t+=dt;if(event.t<0)return record.alive=true;
   if(event.k==='adv310-static')return record.alive=event.t<event.life;
   const elapsed=Math.min(Math.max(0,event.life-Math.max(0,before)),Math.max(0,Math.min(dt,event.t)));
-  if(event.k==='adv310-bird'){
-   const data=ADV310.custom.bangTuoc,oldX=event.x,oldY=event.y;event.x+=Math.cos(event.angle)*event.speed*elapsed;event.y+=Math.sin(event.angle)*event.speed*elapsed;
-   for(const enemy of event.targets){if(enemy.dead||enemy.hp<=0||event.seen.has(enemy))continue;const dx=event.x-oldX,dy=event.y-oldY,len=dx*dx+dy*dy,k=len?Math.max(0,Math.min(1,((enemy.x-oldX)*dx+(enemy.y-14-oldY)*dy)/len)):0;if(Math.hypot(enemy.x-oldX-dx*k,enemy.y-14-oldY-dy*k)>44)continue;
-    event.seen.add(enemy);burst([event.sprites[event.primary?'impact':'shardImpact']],enemy.x,enemy.y-14,0,1);
-    if(event.primary){for(let i=0;i<data.child.count;i++){const a=event.angle+(i-(data.child.count-1)/2)*data.child.fanStep*Math.PI/32;push({...event,__advanced310:undefined,x:enemy.x,y:enemy.y-14,t:0,life:data.child.life,angle:a,dir:ff(Math.cos(a),Math.sin(a)),speed:data.child.speed,primary:false,seen:new WeakSet})}return record.alive=false}
-   }
-   return record.alive=event.t<event.life;
-  }
   const r=Math.max(0,Math.min(1,event.t/event.life)),meta=event.meta,rule=event.spec;
   if(meta.mk===5&&event.target&&!event.target.dead){event.x2=event.target.x;event.y2=event.target.y-14}
   event.x=event.x1+(event.x2-event.x1)*r;event.y=event.y1+(event.y2-event.y1)*r;
@@ -85,14 +72,13 @@ function advancedStats310(attrs,levels){const id=advancedPassive310(),v=advanced
  }
  function draw(event){if(event.t<0)return false;
   if(event.k==='adv310-static'){let drawn=false;for(const s of event.sprites)drawn=sprite(s,event.dir,event.t,event.x,event.y,false,event.scale)||drawn;return drawn}
-  if(event.k==='adv310-bird')return sprite(event.sprites[event.primary?'fly':'shard'],event.dir,event.t,event.x,event.y-(event.primary?ADV310.custom.bangTuoc.main.height:ADV310.custom.bangTuoc.child.height),true,1);
   let drawn=false;for(const s of [event.meta.flyb,event.meta.fly])drawn=sprite(s,event.dir,event.t,event.x,event.y,true,event.scale)||drawn;return drawn;
  }
  const oldEmit=vf,oldStrike=Zc,oldStep=Cf,oldDraw=wf,oldTravel=tc,oldInfo=Wr;let cast=null;
  vf=function(from,target,skill){if(advancedSkill310(skill?.id)?.tier!==150)return oldEmit.apply(this,arguments);if(cast?.id===skill.id&&cast.emitted)return; if(cast)cast.emitted=true;stats.casts++;
-  if(j.quiet)return;const spec=ADV310.fx.f[skill.id],scale=skill.id===1061?.7:sf,pre=skill.id===1065?ADV310.custom.thuyAnh.precast:ADV310.fx.c[spec?.pre];
-  if(skill.id===1063){emitBang({x:from.x,y:from.y-20},target);return}
-  burst([pre],from.x,from.y-6,0,scale);emitNode(skill.id,{x:from.x,y:from.y-20},{x:target.x,y:target.y-14},0,0,target,scale);
+  if(j.quiet)return;const spec=ADV310.fx.f[skill.id],scale=sf,pre=ADV310.fx.c[spec?.pre];
+  
+  if(spec?.pre&&!pre&&advancedSkill310(skill.id)?.f==='tianren'&&B.c[5]){const legacy=B.c[5];j.fx.push({k:'boom',s:legacy,x:from.x,y:from.y-6,t:0,life:duration(legacy),dir:0,scale:sf*5/7,__legacyAdvancedPrecast313:true});}burst([pre],from.x,from.y-6,0,scale);emitNode(skill.id,{x:from.x,y:from.y-20},{x:target.x,y:target.y-14},0,0,target,scale);
  };
  Zc=function(skill){if(advancedSkill310(skill?.id)?.tier!==150)return oldStrike.apply(this,arguments);const previous=cast;cast={id:skill.id,emitted:false};try{return oldStrike.apply(this,arguments)}finally{cast=previous}};
  tc=function(from,target,skill){if(advancedSkill310(skill?.id)?.tier!==150)return oldTravel.apply(this,arguments);const spec=ADV310.fx.f[skill.id],meta=family(spec?.sk||skill.id),distance=Math.hypot(target.x-from.x,target.y-14-(from.y-20));return spec?.form>=6?Math.min(.35,meta?.life||.2):Math.max(.12,Math.min(.9,distance/Math.max(60,meta?.spd||600)))};
@@ -101,5 +87,7 @@ function advancedStats310(attrs,levels){const id=advancedPassive310(),v=advanced
  wf=function(event){return event.__advanced310?draw(event):oldDraw.apply(this,arguments)};
  const after=window.VLI_RUNTIME_PERF.afterTick;
  window.VLI_RUNTIME_PERF.afterTick=function(){const result=after.apply(this,arguments);if(active.size){epoch++;j.fx=window.VLI_RUNTIME_PERF.compact(j.fx,event=>{if(!event.__advanced310)return true;event.__advanced310.epoch=epoch;const alive=step(event);if(!alive)active.delete(event);return alive});for(const event of active)if(event.__advanced310.epoch!==epoch)active.delete(event)}return result};
- window.VLI_ADVANCED_SKILLS={version:'310',data:ADV310,prepare,filesFor,drawSprite:sprite,emitNode,status:()=>({skills:Object.keys(ADV310.skills).length,active:active.size,...stats})};
+ window.VLI_ADVANCED_SKILLS={version:'313',visualScale:5/7,source:'play.htz.vn',data:ADV310,prepare,filesFor,drawSprite:sprite,emitNode,emitPassive(id,from){const pre=ADV310.fx.c[ADV310.fx.f[id]?.pre];if(pre)burst([pre],from.x,from.y-6,0,sf);},status:()=>({skills:Object.keys(ADV310.skills).length,active:active.size,...stats})};
 })();
+
+
