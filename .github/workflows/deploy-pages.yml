@@ -44,6 +44,7 @@ jobs:
           node tools/verify-weather-v302.cjs
           node tools/verify-advanced-v310.cjs
           node tools/verify-advanced-size-v313.cjs
+          node tools/verify-ai-skills-v314.cjs
 
       - name: Publish version information
         run: node tools/write-version-manifest.cjs

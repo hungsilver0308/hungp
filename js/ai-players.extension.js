@@ -33,13 +33,19 @@
     out.res||={}; out.add||={}; out.enh||={}; out.statusRes||={}; out.resIgnore||={};
     return {stats:out,factor};
   }
+  // Choose once per spawn: equal chance per unlocked attack tier, then per skill.
+  function aiChooseAttack314(attacks){
+    const tiers=new Map();
+    for(const skill of attacks){let group=tiers.get(skill.req);if(!group)tiers.set(skill.req,group=[]);group.push(skill);}
+    return aiPick(aiPick([...tiers.values()]))||null;
+  }
   function aiRecommendedBuild(fac,level){
     const old={lvl:I.lvl,skPts:I.skPts};
     try{
       I.lvl=level;
       const faction=C[fac],all=(faction&&faction.skills||[]).map(id=>w[id]).filter(skill=>skill&&skill.req<=level);
       const attacks=all.filter(skill=>Qe(skill)&&Al(skill)==="attack").sort((a,b)=>a.req-b.req||a.id-b.id);
-      const main=attacks[attacks.length-1]||null,learned=Object.values(I.sk||{}).reduce((sum,n)=>sum+(Number(n)||0),0);
+      const main=aiChooseAttack314(attacks),learned=Object.values(I.sk||{}).reduce((sum,n)=>sum+(Number(n)||0),0);
       const playerBudget=learned+Math.max(0,Number(I.skPts)||0),levelRatio=level/Math.max(1,old.lvl);
       const budget=Math.max(all.length,Math.floor(playerBudget*levelRatio)),allocation={};
       for(const skill of all)if(skill!==main&&(Al(skill)==="passive"||Qe(skill)&&Al(skill)==="attack"))allocation[skill.id]=1;
@@ -147,12 +153,8 @@
   function aiSkill(fac,stats,factor,build){
     const eligible=build.attacks;
     if(!eligible.length)return Kr(stats);
-    eligible.sort((a,b)=>a.req-b.req||a.id-b.id);
-    const primary=build.main||eligible[eligible.length-1];
-    const recommended=build.allocation[primary.id]||1;
-    const choices=eligible.filter(skill=>skill.req>=primary.req-20);
-    const chosen=aiPick(choices)||primary;
-    const chosenLevel=Math.max(1,Math.min(_i(chosen),build.allocation[chosen.id]||recommended));
+    const chosen=build.main||aiChooseAttack314(eligible);
+    const chosenLevel=Math.max(1,Math.min(_i(chosen),build.allocation[chosen.id]||1));
     const attack=Wr(stats,chosen,chosenLevel),playerDps=Number(j.P&&j.P.main&&j.P.main.dps)||0;
     if(playerDps>0&&attack.dps>0){
       const targetDps=playerDps*factor,scale=targetDps/attack.dps;
