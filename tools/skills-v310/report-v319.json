@@ -1,0 +1,1094 @@
+{
+  "version": "20261027-v319",
+  "environment": "Headless Microsoft Edge, synthetic repeated casts; viewport tests are not physical mobile FPS measurements",
+  "balance": {
+    "referenceLevel": 150,
+    "target": 10184.872548874999,
+    "skills": [
+      {
+        "id": 1055,
+        "before": 14584.269982,
+        "after": 10184.898527589792,
+        "factor": 0.6983481888473033
+      },
+      {
+        "id": 1056,
+        "before": 8920.592550000001,
+        "after": 10184.884392815226,
+        "factor": 1.1417273388206959
+      },
+      {
+        "id": 1057,
+        "before": 10015.95,
+        "after": 10184.885211586397,
+        "factor": 1.0168666189014917
+      },
+      {
+        "id": 1058,
+        "before": 10353.795097749999,
+        "after": 10184.85311241323,
+        "factor": 0.9836830858886243
+      },
+      {
+        "id": 1059,
+        "before": 13129.52691375,
+        "after": 10184.893063505553,
+        "factor": 0.7757242991626261
+      },
+      {
+        "id": 1060,
+        "before": 24111.0159108,
+        "after": 10184.88790582368,
+        "factor": 0.42241637364029877
+      },
+      {
+        "id": 1061,
+        "before": 19884.497416875005,
+        "after": 10184.869408974495,
+        "factor": 0.5122015002667903
+      },
+      {
+        "id": 1062,
+        "before": 6339.06,
+        "after": 10184.876928202493,
+        "factor": 1.6163331126868727
+      },
+      {
+        "id": 1063,
+        "before": 33497.467500000006,
+        "after": 10184.843593189784,
+        "factor": 0.30404816702008247
+      },
+      {
+        "id": 1065,
+        "before": 4959.922500000001,
+        "after": 10184.874363325376,
+        "factor": 2.0692221543490885
+      },
+      {
+        "id": 1066,
+        "before": 5743.00125,
+        "after": 10184.865822449568,
+        "factor": 1.7835935302078725
+      },
+      {
+        "id": 1067,
+        "before": 7199.4288400000005,
+        "after": 10184.85996670757,
+        "factor": 1.4146761073768137
+      },
+      {
+        "id": 1069,
+        "before": 12104.283451499998,
+        "after": 10184.878395041198,
+        "factor": 0.8414276182353495
+      },
+      {
+        "id": 1070,
+        "before": 12805.709174999998,
+        "after": 10184.882055480086,
+        "factor": 0.7953391660153866
+      },
+      {
+        "id": 1071,
+        "before": 13715.523694687501,
+        "after": 10184.85866993069,
+        "factor": 0.7425789125263691
+      },
+      {
+        "id": 1073,
+        "before": 7857.337500000001,
+        "after": 10184.880536680364,
+        "factor": 1.299012478858232
+      },
+      {
+        "id": 1074,
+        "before": 7696.272937500002,
+        "after": 10184.861769277528,
+        "factor": 1.3233498671352866
+      },
+      {
+        "id": 1075,
+        "before": 26568.99256375,
+        "after": 10184.835679061744,
+        "factor": 0.3833354108035565
+      },
+      {
+        "id": 1076,
+        "before": 4552.0650000000005,
+        "after": 10184.87720379318,
+        "factor": 2.264993173748255
+      },
+      {
+        "id": 1078,
+        "before": 1358.91,
+        "after": 10184.873332503621,
+        "factor": 8.006484424680473
+      },
+      {
+        "id": 1079,
+        "before": 12731.1686649,
+        "after": 10184.8946835963,
+        "factor": 0.7999968385994434
+      },
+      {
+        "id": 1080,
+        "before": 11092.456618749999,
+        "after": 10184.893366542465,
+        "factor": 0.9181819426119329
+      },
+      {
+        "id": 1081,
+        "before": 1563.9750000000001,
+        "after": 10184.872498478186,
+        "factor": 6.8855760358274
+      },
+      {
+        "id": 1114,
+        "before": 3039.75,
+        "after": 10184.871413434314,
+        "factor": 3.439024206668139
+      }
+    ],
+    "actualCasts": [
+      {
+        "id": 1055,
+        "n": "Đại Lực Kim Cang Chưởng",
+        "queued": 1,
+        "damage": 101.46705877780914,
+        "poison": 0,
+        "factor": 0.6983481888473033
+      },
+      {
+        "id": 1056,
+        "n": "Vi Đà Hiến Xử",
+        "queued": 1,
+        "damage": 117.48781061172485,
+        "poison": 0,
+        "factor": 1.1417273388206959
+      },
+      {
+        "id": 1057,
+        "n": "Tam Giới Quy Thiền",
+        "queued": 1,
+        "damage": 101.61929452419281,
+        "poison": 0,
+        "factor": 1.0168666189014917
+      },
+      {
+        "id": 1058,
+        "n": "Hào Hùng Trảm",
+        "queued": 1,
+        "damage": 189.25064134597778,
+        "poison": 0,
+        "factor": 0.9836830858886243
+      },
+      {
+        "id": 1059,
+        "n": "Tung Hoành Bát Hoang",
+        "queued": 1,
+        "damage": 164.01786589622498,
+        "poison": 0,
+        "factor": 0.7757242991626261
+      },
+      {
+        "id": 1060,
+        "n": "Bá Vương Tạm Kim",
+        "queued": 1,
+        "damage": 90.1196608543396,
+        "poison": 0,
+        "factor": 0.42241637364029877
+      },
+      {
+        "id": 1061,
+        "n": "Kiếm Hoa Vãn Tinh",
+        "queued": 1,
+        "damage": 90.1577080488205,
+        "poison": 0,
+        "factor": 0.5122015002667903
+      },
+      {
+        "id": 1062,
+        "n": "Băng Vũ Lạc Tinh",
+        "queued": 1,
+        "damage": 1381.1158120632172,
+        "poison": 0,
+        "factor": 1.6163331126868727
+      },
+      {
+        "id": 1063,
+        "n": "Băng Tước Hoạt Kỳ",
+        "queued": 1,
+        "damage": 296.3044402599335,
+        "poison": 0,
+        "factor": 0.30404816702008247
+      },
+      {
+        "id": 1065,
+        "n": "Thủy Anh Man Tú",
+        "queued": 1,
+        "damage": 1610.9644612073898,
+        "poison": 0,
+        "factor": 2.0692221543490885
+      },
+      {
+        "id": 1066,
+        "n": "Hình Tiêu Cốt Lập",
+        "queued": 1,
+        "damage": 0,
+        "poison": 1441.1472837300971,
+        "factor": 1.7835935302078725
+      },
+      {
+        "id": 1067,
+        "n": "U Hồn Phệ Ảnh",
+        "queued": 1,
+        "damage": 43.13630390167236,
+        "poison": 763.9250979834793,
+        "factor": 1.4146761073768137
+      },
+      {
+        "id": 1069,
+        "n": "Vô Ảnh Xuyên",
+        "queued": 1,
+        "damage": 68.7180472612381,
+        "poison": 215.02682784004355,
+        "factor": 0.8414276182353495
+      },
+      {
+        "id": 1070,
+        "n": "Thiết Liên Tứ Sát",
+        "queued": 1,
+        "damage": 87.546799659729,
+        "poison": 133.71639728633687,
+        "factor": 0.7953391660153866
+      },
+      {
+        "id": 1071,
+        "n": "Càn Khôn Nhất Trịch",
+        "queued": 1,
+        "damage": 59.98604440689087,
+        "poison": 179.77835472263396,
+        "factor": 0.7425789125263691
+      },
+      {
+        "id": 1073,
+        "n": "Thời Thặng Lục Long",
+        "queued": 1,
+        "damage": 3654.1270406246185,
+        "poison": 0,
+        "factor": 1.299012478858232
+      },
+      {
+        "id": 1074,
+        "n": "Bổng Huýnh Lược Địa",
+        "queued": 1,
+        "damage": 637.9720832109451,
+        "poison": 0,
+        "factor": 1.3233498671352866
+      },
+      {
+        "id": 1075,
+        "n": "Giang Hải Nộ Lan",
+        "queued": 1,
+        "damage": 319.25711143016815,
+        "poison": 0,
+        "factor": 0.3833354108035565
+      },
+      {
+        "id": 1076,
+        "n": "Tật Hỏa Liệu Nguyên",
+        "queued": 1,
+        "damage": 2836.82307100296,
+        "poison": 0,
+        "factor": 2.264993173748255
+      },
+      {
+        "id": 1078,
+        "n": "Tạo Hóa Thái Thanh",
+        "queued": 1,
+        "damage": 629.1874710321426,
+        "poison": 0,
+        "factor": 8.006484424680473
+      },
+      {
+        "id": 1079,
+        "n": "Kiếm Thùy Tinh Hà",
+        "queued": 1,
+        "damage": 58.06921052932739,
+        "poison": 0,
+        "factor": 0.7999968385994434
+      },
+      {
+        "id": 1080,
+        "n": "Cửu Thiên Cương Phong",
+        "queued": 1,
+        "damage": 818.076880812645,
+        "poison": 0,
+        "factor": 0.9181819426119329
+      },
+      {
+        "id": 1081,
+        "n": "Thiên Lôi Chấn Nhạc",
+        "queued": 1,
+        "damage": 1863.3627417087555,
+        "poison": 0,
+        "factor": 6.8855760358274
+      },
+      {
+        "id": 1114,
+        "n": "Ngọc Tuyền Tâm Kinh",
+        "queued": 1,
+        "damage": 1242.0487143993378,
+        "poison": 0,
+        "factor": 3.439024206668139
+      }
+    ]
+  },
+  "pixelIdenticalRepackedFrames": true,
+  "pages": {
+    "removed": [
+      "fx/htz-v313/06cafcf4.webp",
+      "fx/htz-v313/65e0d8c7.webp",
+      "fx/htz-v313/1173ee0f.webp",
+      "fx/htz-v313/3459eb13.webp",
+      "fx/htz-v313/78f96094.webp"
+    ],
+    "added": [
+      "fx/htz-v313/06cafcf4-v319-0.webp",
+      "fx/htz-v313/06cafcf4-v319-1.webp",
+      "fx/htz-v313/65e0d8c7-v319-0.webp",
+      "fx/htz-v313/65e0d8c7-v319-1.webp",
+      "fx/htz-v313/1173ee0f-v319-0.webp",
+      "fx/htz-v313/1173ee0f-v319-1.webp",
+      "fx/htz-v313/1173ee0f-v319-2.webp",
+      "fx/htz-v313/1173ee0f-v319-3.webp",
+      "fx/htz-v313/3459eb13-v319-0.webp",
+      "fx/htz-v313/3459eb13-v319-1.webp",
+      "fx/htz-v313/78f96094-v319-0.webp",
+      "fx/htz-v313/78f96094-v319-1.webp",
+      "fx/htz-v313/78f96094-v319-2.webp",
+      "fx/htz-v313/78f96094-v319-3.webp",
+      "fx/htz-v313/78f96094-v319-4.webp",
+      "fx/htz-v313/78f96094-v319-5.webp",
+      "fx/htz-v313/78f96094-v319-6.webp",
+      "fx/htz-v313/78f96094-v319-7.webp"
+    ],
+    "maxPagePixels": 969696
+  },
+  "transitionBefore": [
+    {
+      "id": 1080,
+      "peak": 45,
+      "switched": 0.5,
+      "max": 14.5,
+      "p95": 1.0999999046325684,
+      "left": 0,
+      "loads": 2,
+      "evictions": 0,
+      "bytes": 18064696
+    },
+    {
+      "id": 1081,
+      "peak": 54,
+      "switched": 0.40000009536743164,
+      "max": 158.90000009536743,
+      "p95": 13.400000095367432,
+      "left": 0,
+      "loads": 1,
+      "evictions": 0,
+      "bytes": 71007032
+    }
+  ],
+  "transitionAfter": [
+    {
+      "id": 1080,
+      "peak": 45,
+      "switched": 0.39999985694885254,
+      "outliers": [
+        {
+          "frame": 0,
+          "tick": 10.900000095367432,
+          "hit": 0,
+          "draw": 7.400000095367432
+        }
+      ],
+      "max": 18.300000190734863,
+      "p95": 0.7000000476837158,
+      "slow": [],
+      "left": 0,
+      "loads": 2,
+      "evictions": 0,
+      "bytes": 18064696
+    },
+    {
+      "id": 1081,
+      "peak": 46,
+      "switched": 0.40000009536743164,
+      "outliers": [],
+      "max": 2.799999952316284,
+      "p95": 0.5999999046325684,
+      "slow": [],
+      "left": 0,
+      "loads": 1,
+      "evictions": 0,
+      "bytes": 63374500
+    }
+  ],
+  "lowMemoryTransition": [
+    {
+      "id": 1080,
+      "peak": 45,
+      "switched": 0.40000009536743164,
+      "outliers": [],
+      "max": 12.399999856948853,
+      "p95": 1,
+      "slow": [],
+      "left": 0,
+      "loads": 2,
+      "evictions": 0,
+      "bytes": 18064696
+    },
+    {
+      "id": 1081,
+      "peak": 46,
+      "switched": 0.2999999523162842,
+      "outliers": [],
+      "max": 3.200000047683716,
+      "p95": 0.7999999523162842,
+      "slow": [],
+      "left": 0,
+      "loads": 1,
+      "evictions": 0,
+      "bytes": 63374500
+    }
+  ],
+  "allSkillsBefore": [
+    {
+      "id": 1055,
+      "name": "Đại Lực Kim Cang Chưởng",
+      "peak": 17,
+      "events": 53,
+      "draws": 1228,
+      "renderP95": 0.6,
+      "renderMax": 5.5,
+      "updateP95": 0.2,
+      "reloads": 2,
+      "evictions": 0,
+      "bytes": 21993608
+    },
+    {
+      "id": 1056,
+      "name": "Vi Đà Hiến Xử",
+      "peak": 12,
+      "events": 40,
+      "draws": 1221,
+      "renderP95": 0.8,
+      "renderMax": 15.6,
+      "updateP95": 0.2,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 29922392
+    },
+    {
+      "id": 1057,
+      "name": "Tam Giới Quy Thiền",
+      "peak": 30,
+      "events": 162,
+      "draws": 2052,
+      "renderP95": 1,
+      "renderMax": 3.1,
+      "updateP95": 0.2,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 27772728
+    },
+    {
+      "id": 1058,
+      "name": "Hào Hùng Trảm",
+      "peak": 14,
+      "events": 129,
+      "draws": 1970,
+      "renderP95": 0.7,
+      "renderMax": 1.6,
+      "updateP95": 0.2,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 33973496
+    },
+    {
+      "id": 1059,
+      "name": "Tung Hoành Bát Hoang",
+      "peak": 30,
+      "events": 135,
+      "draws": 4560,
+      "renderP95": 0.9,
+      "renderMax": 2.1,
+      "updateP95": 0.1,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 44156248
+    },
+    {
+      "id": 1060,
+      "name": "Bá Vương Tạm Kim",
+      "peak": 48,
+      "events": 243,
+      "draws": 2442,
+      "renderP95": 1,
+      "renderMax": 1.7,
+      "updateP95": 0.2,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 46595464
+    },
+    {
+      "id": 1061,
+      "name": "Kiếm Hoa Vãn Tinh",
+      "peak": 170,
+      "events": 518,
+      "draws": 14564,
+      "renderP95": 2.7,
+      "renderMax": 8,
+      "updateP95": 0.2,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 52972608
+    },
+    {
+      "id": 1062,
+      "name": "Băng Vũ Lạc Tinh",
+      "peak": 17,
+      "events": 30,
+      "draws": 1182,
+      "renderP95": 0.4,
+      "renderMax": 0.6,
+      "updateP95": 0.1,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 60530368
+    },
+    {
+      "id": 1063,
+      "name": "Băng Tước Hoạt Kỳ",
+      "peak": 70,
+      "events": 441,
+      "draws": 7323,
+      "renderP95": 0.9,
+      "renderMax": 1.5,
+      "updateP95": 0.2,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 65567912
+    },
+    {
+      "id": 1065,
+      "name": "Thủy Anh Man Tú",
+      "peak": 21,
+      "events": 79,
+      "draws": 1977,
+      "renderP95": 0.5,
+      "renderMax": 0.8,
+      "updateP95": 0.1,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 68916520
+    },
+    {
+      "id": 1066,
+      "name": "Hình Tiêu Cốt Lập",
+      "peak": 47,
+      "events": 75,
+      "draws": 3270,
+      "renderP95": 0.7,
+      "renderMax": 0.9,
+      "updateP95": 0.1,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 80381544
+    },
+    {
+      "id": 1067,
+      "name": "U Hồn Phệ Ảnh",
+      "peak": 19,
+      "events": 54,
+      "draws": 1450,
+      "renderP95": 0.5,
+      "renderMax": 0.6,
+      "updateP95": 0.1,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 91169736
+    },
+    {
+      "id": 1069,
+      "name": "Vô Ảnh Xuyên",
+      "peak": 12,
+      "events": 27,
+      "draws": 934,
+      "renderP95": 0.5,
+      "renderMax": 0.7,
+      "updateP95": 0.1,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 94048232
+    },
+    {
+      "id": 1070,
+      "name": "Thiết Liên Tứ Sát",
+      "peak": 132,
+      "events": 263,
+      "draws": 7080,
+      "renderP95": 1.1,
+      "renderMax": 2.3,
+      "updateP95": 0.2,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 94882444
+    },
+    {
+      "id": 1071,
+      "name": "Càn Khôn Nhất Trịch",
+      "peak": 40,
+      "events": 135,
+      "draws": 3310,
+      "renderP95": 0.6,
+      "renderMax": 1.1,
+      "updateP95": 0.1,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 98284332
+    },
+    {
+      "id": 1073,
+      "name": "Thời Thặng Lục Long",
+      "peak": 30,
+      "events": 94,
+      "draws": 2713,
+      "renderP95": 0.7,
+      "renderMax": 1,
+      "updateP95": 0.1,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 105300492
+    },
+    {
+      "id": 1074,
+      "name": "Bổng Huýnh Lược Địa",
+      "peak": 28,
+      "events": 96,
+      "draws": 2124,
+      "renderP95": 0.7,
+      "renderMax": 1.7,
+      "updateP95": 0.2,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 109504556
+    },
+    {
+      "id": 1075,
+      "name": "Giang Hải Nộ Lan",
+      "peak": 10,
+      "events": 54,
+      "draws": 708,
+      "renderP95": 0.5,
+      "renderMax": 1.7,
+      "updateP95": 0.1,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 59965692
+    },
+    {
+      "id": 1076,
+      "name": "Tật Hỏa Liệu Nguyên",
+      "peak": 19,
+      "events": 33,
+      "draws": 1200,
+      "renderP95": 0.5,
+      "renderMax": 0.6,
+      "updateP95": 0.1,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 83667468
+    },
+    {
+      "id": 1078,
+      "name": "Tạo Hóa Thái Thanh",
+      "peak": 18,
+      "events": 30,
+      "draws": 1302,
+      "renderP95": 0.5,
+      "renderMax": 0.8,
+      "updateP95": 0.1,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 94213796
+    },
+    {
+      "id": 1079,
+      "name": "Kiếm Thùy Tinh Hà",
+      "peak": 24,
+      "events": 45,
+      "draws": 1728,
+      "renderP95": 0.5,
+      "renderMax": 2.2,
+      "updateP95": 0.1,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 103648196
+    },
+    {
+      "id": 1080,
+      "name": "Cửu Thiên Cương Phong",
+      "peak": 15,
+      "events": 42,
+      "draws": 1134,
+      "renderP95": 0.5,
+      "renderMax": 1.3,
+      "updateP95": 0.1,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 108617956
+    },
+    {
+      "id": 1081,
+      "name": "Thiên Lôi Chấn Nhạc",
+      "peak": 20,
+      "events": 37,
+      "draws": 1368,
+      "renderP95": 0.8,
+      "renderMax": 144.9,
+      "updateP95": 0.1,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 128359732
+    },
+    {
+      "id": 1114,
+      "name": "Ngọc Tuyền Tâm Kinh",
+      "peak": 8,
+      "events": 15,
+      "draws": 654,
+      "renderP95": 0.4,
+      "renderMax": 1.2,
+      "updateP95": 0.1,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 134211892
+    }
+  ],
+  "allSkillsAfter": [
+    {
+      "id": 1055,
+      "name": "Đại Lực Kim Cang Chưởng",
+      "peak": 17,
+      "events": 53,
+      "draws": 1228,
+      "renderP95": 0.8,
+      "renderMax": 7.4,
+      "updateP95": 0.2,
+      "reloads": 2,
+      "evictions": 0,
+      "bytes": 20327160
+    },
+    {
+      "id": 1056,
+      "name": "Vi Đà Hiến Xử",
+      "peak": 12,
+      "events": 40,
+      "draws": 1221,
+      "renderP95": 0.6,
+      "renderMax": 17.3,
+      "updateP95": 0.2,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 28255944
+    },
+    {
+      "id": 1057,
+      "name": "Tam Giới Quy Thiền",
+      "peak": 30,
+      "events": 162,
+      "draws": 2052,
+      "renderP95": 0.5,
+      "renderMax": 1.3,
+      "updateP95": 0.1,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 31442952
+    },
+    {
+      "id": 1058,
+      "name": "Hào Hùng Trảm",
+      "peak": 14,
+      "events": 129,
+      "draws": 1838,
+      "renderP95": 0.5,
+      "renderMax": 1,
+      "updateP95": 0.1,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 28428264
+    },
+    {
+      "id": 1059,
+      "name": "Tung Hoành Bát Hoang",
+      "peak": 30,
+      "events": 135,
+      "draws": 3870,
+      "renderP95": 0.7,
+      "renderMax": 1,
+      "updateP95": 0.2,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 38611016
+    },
+    {
+      "id": 1060,
+      "name": "Bá Vương Tạm Kim",
+      "peak": 48,
+      "events": 243,
+      "draws": 2442,
+      "renderP95": 0.5,
+      "renderMax": 0.9,
+      "updateP95": 0.1,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 41050232
+    },
+    {
+      "id": 1061,
+      "name": "Kiếm Hoa Vãn Tinh",
+      "peak": 138,
+      "events": 422,
+      "draws": 10628,
+      "renderP95": 0.8,
+      "renderMax": 1.1,
+      "updateP95": 0.1,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 47427376
+    },
+    {
+      "id": 1062,
+      "name": "Băng Vũ Lạc Tinh",
+      "peak": 17,
+      "events": 30,
+      "draws": 1182,
+      "renderP95": 0.7,
+      "renderMax": 0.8,
+      "updateP95": 0.2,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 54985136
+    },
+    {
+      "id": 1063,
+      "name": "Băng Tước Hoạt Kỳ",
+      "peak": 70,
+      "events": 441,
+      "draws": 7323,
+      "renderP95": 0.5,
+      "renderMax": 0.8,
+      "updateP95": 0.1,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 60022680
+    },
+    {
+      "id": 1065,
+      "name": "Thủy Anh Man Tú",
+      "peak": 16,
+      "events": 61,
+      "draws": 1393,
+      "renderP95": 0.3,
+      "renderMax": 0.9,
+      "updateP95": 0.1,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 63371288
+    },
+    {
+      "id": 1066,
+      "name": "Hình Tiêu Cốt Lập",
+      "peak": 27,
+      "events": 47,
+      "draws": 1866,
+      "renderP95": 0.6,
+      "renderMax": 1.1,
+      "updateP95": 0.1,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 74836312
+    },
+    {
+      "id": 1067,
+      "name": "U Hồn Phệ Ảnh",
+      "peak": 10,
+      "events": 36,
+      "draws": 536,
+      "renderP95": 0.4,
+      "renderMax": 0.6,
+      "updateP95": 0.1,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 85624504
+    },
+    {
+      "id": 1069,
+      "name": "Vô Ảnh Xuyên",
+      "peak": 6,
+      "events": 19,
+      "draws": 366,
+      "renderP95": 0.4,
+      "renderMax": 0.5,
+      "updateP95": 0.1,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 88503000
+    },
+    {
+      "id": 1070,
+      "name": "Thiết Liên Tứ Sát",
+      "peak": 132,
+      "events": 263,
+      "draws": 7080,
+      "renderP95": 0.6,
+      "renderMax": 0.8,
+      "updateP95": 0.2,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 73304660
+    },
+    {
+      "id": 1071,
+      "name": "Càn Khôn Nhất Trịch",
+      "peak": 40,
+      "events": 135,
+      "draws": 3310,
+      "renderP95": 0.5,
+      "renderMax": 0.7,
+      "updateP95": 0.1,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 76706548
+    },
+    {
+      "id": 1073,
+      "name": "Thời Thặng Lục Long",
+      "peak": 25,
+      "events": 76,
+      "draws": 2115,
+      "renderP95": 0.6,
+      "renderMax": 1.6,
+      "updateP95": 0.1,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 83722708
+    },
+    {
+      "id": 1074,
+      "name": "Bổng Huýnh Lược Địa",
+      "peak": 28,
+      "events": 96,
+      "draws": 2124,
+      "renderP95": 0.5,
+      "renderMax": 0.9,
+      "updateP95": 0.1,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 87926772
+    },
+    {
+      "id": 1075,
+      "name": "Giang Hải Nộ Lan",
+      "peak": 10,
+      "events": 54,
+      "draws": 708,
+      "renderP95": 0.5,
+      "renderMax": 2.2,
+      "updateP95": 0.1,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 92522172
+    },
+    {
+      "id": 1076,
+      "name": "Tật Hỏa Liệu Nguyên",
+      "peak": 19,
+      "events": 32,
+      "draws": 1197,
+      "renderP95": 0.3,
+      "renderMax": 0.5,
+      "updateP95": 0.1,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 110872936
+    },
+    {
+      "id": 1078,
+      "name": "Tạo Hóa Thái Thanh",
+      "peak": 18,
+      "events": 30,
+      "draws": 1302,
+      "renderP95": 0.5,
+      "renderMax": 1.4,
+      "updateP95": 0.1,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 119595616
+    },
+    {
+      "id": 1079,
+      "name": "Kiếm Thùy Tinh Hà",
+      "peak": 13,
+      "events": 34,
+      "draws": 1008,
+      "renderP95": 0.5,
+      "renderMax": 0.9,
+      "updateP95": 0.1,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 129030016
+    },
+    {
+      "id": 1080,
+      "name": "Cửu Thiên Cương Phong",
+      "peak": 15,
+      "events": 42,
+      "draws": 1134,
+      "renderP95": 0.3,
+      "renderMax": 1,
+      "updateP95": 0.1,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 133999776
+    },
+    {
+      "id": 1081,
+      "name": "Thiên Lôi Chấn Nhạc",
+      "peak": 16,
+      "events": 32,
+      "draws": 1208,
+      "renderP95": 0.3,
+      "renderMax": 0.4,
+      "updateP95": 0.1,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 129655500
+    },
+    {
+      "id": 1114,
+      "name": "Ngọc Tuyền Tâm Kinh",
+      "peak": 8,
+      "events": 15,
+      "draws": 654,
+      "renderP95": 0.3,
+      "renderMax": 0.5,
+      "updateP95": 0.1,
+      "reloads": 0,
+      "evictions": 0,
+      "bytes": 132499028
+    }
+  ]
+}

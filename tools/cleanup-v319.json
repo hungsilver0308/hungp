@@ -1,0 +1,31 @@
+{
+  "version": "20261027-v319",
+  "reason": "Large atlases replaced by lossless pages; native frames, anchors and timings preserved",
+  "removed": [
+    {
+      "p": "fx/htz-v313/06cafcf4.webp",
+      "h": "b5d5486f543a128679ec0b1f8523ce1f5067b5eb",
+      "s": 118198
+    },
+    {
+      "p": "fx/htz-v313/65e0d8c7.webp",
+      "h": "aae7e6d86090b04125cae8e6f1d486b5d8f9117d",
+      "s": 741078
+    },
+    {
+      "p": "fx/htz-v313/1173ee0f.webp",
+      "h": "231aa2b1defa1b829dcc50a60cd48cdcb58642e7",
+      "s": 1060622
+    },
+    {
+      "p": "fx/htz-v313/3459eb13.webp",
+      "h": "89de59e4b505680fbab838337b635c2131f28995",
+      "s": 585486
+    },
+    {
+      "p": "fx/htz-v313/78f96094.webp",
+      "h": "edc23937df7172d1b27e276b0cf1b51f304a915f",
+      "s": 1226572
+    }
+  ]
+}

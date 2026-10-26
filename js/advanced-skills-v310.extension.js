@@ -16,11 +16,34 @@ function advancedStats310(attrs,levels){const id=advancedPassive310(),v=advanced
  const duration=s=>s?Math.max(.001,s.n*s.ms/1000):0;
  function family(id){return ADV310.fx.m[ADV310.fx.f[id]?.c]||null;}
  function filesFor(id){if(packs.has(id))return packs.get(id);const files=new Set,seen=new Set;
-  function add(value){if(!value||typeof value!=='object')return;if(value.f)files.add(value.f);for(const v of Object.values(value))if(v&&typeof v==='object')add(v)}
+  function add(value){if(!value||typeof value!=='object')return;if(value.f)files.add(value.f);if(value.pages)for(const file of value.pages)files.add(file);for(const v of Object.values(value))if(v&&typeof v==='object')add(v)}
   function visit(key){if(seen.has(key))return;seen.add(key);const spec=ADV310.fx.f[key];if(!spec)return;add(family(key));add(ADV310.fx.c[spec.pre]);for(const next of ['sk','es','ef','ec','ev'])if(spec[next])visit(spec[next])}
   visit(id);const list=[...files];packs.set(id,list);return list;
  }
- function image(file,visible=true){const info=ADV_ASSETS310[file];return info&&window.VLI_MONSTER_HQ?.residentImage(file,info[0],info[1],N.x,N.y,visible)}
+ // Decode complete atlases away from the synchronous draw call, two at a time.
+ const decodedImages=new WeakMap(),frameImages=new Map(),decodeQueue=[];let decoding=0,imageClock=-1,imageStamp=0;
+ Object.assign(stats,{decodes:0,decodeFallbacks:0,imagePoolReads:0,imageCacheHits:0});
+ function pumpDecode(){
+  while(decoding<2&&decodeQueue.length){
+   const job=decodeQueue.shift(),im=job.im,state=job.state;
+   if(im.src!==state.src||!im.naturalWidth)continue;
+   decoding++;
+   Promise.resolve().then(()=>im.decode?.()).then(()=>{if(im.src===state.src&&im.naturalWidth){state.ready=true;stats.decodes++}})
+    .catch(()=>{if(im.src===state.src&&im.complete&&im.naturalWidth){state.ready=true;stats.decodeFallbacks++}})
+    .finally(()=>{decoding--;pumpDecode()});
+  }
+ }
+ function image(file,visible=true){
+  const info=ADV_ASSETS310[file];if(!info)return null;
+  const clock=now(),stamp=performance.now();
+  if(clock!==imageClock||stamp-imageStamp>16){frameImages.clear();imageClock=clock;imageStamp=stamp}
+  let im;if(frameImages.has(file)){im=frameImages.get(file);stats.imageCacheHits++}
+  else{stats.imagePoolReads++;im=window.VLI_MONSTER_HQ?.residentImage(file,info[0],info[1],N.x,N.y,visible);frameImages.set(file,im)}
+  if(!im||!im.complete||!im.naturalWidth)return null;
+  let state=decodedImages.get(im);
+  if(!state||state.src!==im.src){state={src:im.src,ready:false};decodedImages.set(im,state);decodeQueue.push({im,state});pumpDecode()}
+  return state.ready?im:null;
+ }
  function prepare(attack){if(j.quiet||window.JXAFK||document.hidden)return true;if(advancedSkill310(attack?.id)?.tier!==150)return true;let ready=true;for(const file of filesFor(attack.id))if(!image(file))ready=false;if(!ready)stats.waits++;return ready}
  function visible(x,y,sprite,scale){let size=extents.get(sprite);if(size===undefined){size=Math.max(sprite?.w||0,sprite?.h||0);if(sprite?.rects)for(let i=0;i<sprite.rects.length;i+=6)size=Math.max(size,sprite.rects[i+2],sprite.rects[i+3]);extents.set(sprite,size)}const extent=size*scale;return x+extent>V.x-160&&x-extent<V.x+M.w+160&&y+extent>V.y-160&&y-extent<V.y+M.h+160}
  function sprite(sprite,dir,time,x,y,loop,scale){
@@ -28,9 +51,10 @@ function advancedStats310(attrs,levels){const id=advancedPassive310(),v=advanced
   // Native atlas pixels: remove the inherited 1.4x zoom for all advanced FX layers.
   scale*=5/7*(Number.isFinite(sprite.scale)&&sprite.scale>0?sprite.scale:1);
   if(!visible(x,y,sprite,scale)){stats.culled++;return true}
-  const im=image(sprite.f);if(!im)return false;
+  
   const frame=loop?Math.floor(time*1000/sprite.ms)%sprite.n:Math.min(sprite.n-1,Math.floor(time*1000/sprite.ms)),direction=sprite.d>1?Math.round(dir*sprite.d/16)%sprite.d:0;
-  let sx,sy,sw,sh,ax,ay;if(sprite.rects)[sx,sy,sw,sh,ax,ay]=sprite.rects.slice((direction*sprite.n+frame)*6,(direction*sprite.n+frame+1)*6);else{const cols=sprite.cols||sprite.n;sx=frame%cols*sprite.w;sy=(Math.floor(frame/cols)+direction*Math.ceil(sprite.n/cols))*sprite.h;sw=sprite.w;sh=sprite.h;ax=sprite.ax;ay=sprite.ay}
+  const im=image(sprite.pages?.[sprite.page[direction*sprite.n+frame]]||sprite.f);if(!im)return false;
+  let sx,sy,sw,sh,ax,ay;if(sprite.rects){const rects=sprite.rects,at=(direction*sprite.n+frame)*6;sx=rects[at];sy=rects[at+1];sw=rects[at+2];sh=rects[at+3];ax=rects[at+4];ay=rects[at+5]}else{const cols=sprite.cols||sprite.n;sx=frame%cols*sprite.w;sy=(Math.floor(frame/cols)+direction*Math.ceil(sprite.n/cols))*sprite.h;sw=sprite.w;sh=sprite.h;ax=sprite.ax;ay=sprite.ay}
   if(!(sw>0&&sh>0))return true;R.save();R.globalCompositeOperation=sprite.blend||'source-over';if(R.imageSmoothingEnabled)R.imageSmoothingQuality='high';R.drawImage(im,sx,sy,sw,sh,x-ax*scale,y-ay*scale,sw*scale,sh*scale);R.restore();stats.draws++;return true;
  }
  function push(event){if(j.quiet||j.fx.length>cf||active.size>=240)return null;event.__advanced310={last:now(),epoch};j.fx.push(event);active.add(event);stats.events++;return event}
@@ -43,6 +67,8 @@ function advancedStats310(attrs,levels){const id=advancedPassive310(),v=advanced
   const dx=to.x-from.x,dy=to.y-from.y,distance=Math.hypot(dx,dy)||1,angle=Math.atan2(dy,dx),count=Math.min(16,Math.max(1,rule.num||1)),form=rule.form??1;
   const launch=(start,end,wait=0,victim=null)=>{
    const still=Math.hypot(end.x-start.x,end.y-start.y)<.01;
+   // Two complete copies retain the authored animation without stacking identical stationary trails.
+   if(still&&depth>0){let copies=0;for(const event of active)if(event.k==='adv310-flight'&&event.still&&event.id===id&&event.target===victim&&Math.hypot(event.x1-start.x,event.y1-start.y)<24&&++copies>=2){stats.coalesced=(stats.coalesced||0)+1;return}}
    if(!meta.fly&&!meta.flyb){burst([meta.hit,meta.hitb,meta.van,meta.vanb],end.x,end.y,delay+wait,scale);for(const key of ['ec','ev'])if(rule[key])emitNode(rule[key],end,end,delay+wait+.05,depth+1,victim,scale);return}
    const life=still?Math.max(meta.life||.6,duration(meta.fly),duration(meta.flyb)):Math.max(.12,Math.min(Math.max(.2,meta.life||.9),Math.hypot(end.x-start.x,end.y-start.y)/Math.max(60,meta.spd||300)));
    return push({k:'adv310-flight',spec:rule,meta,id,x1:start.x,y1:start.y,x2:end.x,y2:end.y,x:start.x,y:start.y,t:-(delay+wait),life,still,target:victim,depth,dir:ff(end.x-start.x,end.y-start.y),scale,trail:0,trailCount:0});
@@ -71,8 +97,8 @@ function advancedStats310(attrs,levels){const id=advancedPassive310(),v=advanced
   return record.alive=false;
  }
  function draw(event){if(event.t<0)return false;
-  if(event.k==='adv310-static'){let drawn=false;for(const s of event.sprites)drawn=sprite(s,event.dir,event.t,event.x,event.y,false,event.scale)||drawn;return drawn}
-  let drawn=false;for(const s of [event.meta.flyb,event.meta.fly])drawn=sprite(s,event.dir,event.t,event.x,event.y,true,event.scale)||drawn;return drawn;
+  if(event.k==='adv310-static'){let drawn=false;for(const s of event.sprites)if(event.t<duration(s))drawn=sprite(s,event.dir,event.t,event.x,event.y,false,event.scale)||drawn;return drawn}
+  const back=event.meta.flyb,front=event.meta.fly;let drawn=false;if(back)drawn=sprite(back,event.dir,event.t,event.x,event.y,true,event.scale);if(front)drawn=sprite(front,event.dir,event.t,event.x,event.y,true,event.scale)||drawn;return drawn;
  }
  const oldEmit=vf,oldStrike=Zc,oldStep=Cf,oldDraw=wf,oldTravel=tc,oldInfo=Wr;let cast=null;
  vf=function(from,target,skill){if(advancedSkill310(skill?.id)?.tier!==150)return oldEmit.apply(this,arguments);if(cast?.id===skill.id&&cast.emitted)return; if(cast)cast.emitted=true;stats.casts++;
@@ -82,12 +108,20 @@ function advancedStats310(attrs,levels){const id=advancedPassive310(),v=advanced
  };
  Zc=function(skill){if(advancedSkill310(skill?.id)?.tier!==150)return oldStrike.apply(this,arguments);const previous=cast;cast={id:skill.id,emitted:false};try{return oldStrike.apply(this,arguments)}finally{cast=previous}};
  tc=function(from,target,skill){if(advancedSkill310(skill?.id)?.tier!==150)return oldTravel.apply(this,arguments);const spec=ADV310.fx.f[skill.id],meta=family(spec?.sk||skill.id),distance=Math.hypot(target.x-from.x,target.y-14-(from.y-20));return spec?.form>=6?Math.min(.35,meta?.life||.2):Math.max(.12,Math.min(.9,distance/Math.max(60,meta?.spd||600)))};
- Wr=function(P,skill,level){const out=oldInfo.apply(this,arguments);if(advancedSkill310(skill?.id)?.tier===150){const rule=ADV310.fx.f[skill.id];out.targets=Math.max(out.targets,Math.min(8,rule?.num||1));}return out};
+ Wr=function(P,skill,level){const out=oldInfo.apply(this,arguments);if(advancedSkill310(skill?.id)?.tier===150){const rule=ADV310.fx.f[skill.id];const weight=xi(out);out.targets=Math.max(out.targets,Math.min(8,rule?.num||1));out.dps*=xi(out)/weight;}return out};
+
+ // Apply the same reference-build principle as Oi to the imported tier, once at startup.
+ // Use live DPS (crit, poison, attack speed and AoE included), shared by damage and combat power.
+ const balanceSkills=Object.values(ADV310.skills).filter(s=>s.tier===150).map(s=>w[s.id]);
+ const referenceScore=skill=>Math.max(...[0,1].map(build=>Wr(Ci(150,skill.fac,build),skill,20).dps));
+ const originals=balanceSkills.map(skill=>({skill,score:referenceScore(skill)}));
+ const sorted=originals.map(r=>r.score).sort((a,b)=>a-b),balanceTarget=(sorted[11]+sorted[12])/2;
+ const balanceAudit=[];
+ for(const record of originals){const skill=record.skill;let lo=.001,hi=64;for(let i=0;i<24;i++){skill.norm=(lo+hi)/2;if(referenceScore(skill)<balanceTarget)lo=skill.norm;else hi=skill.norm}skill.norm=(lo+hi)/2;balanceAudit.push({id:skill.id,before:record.score,after:referenceScore(skill),factor:skill.norm})}
+ if(j.P)j.dirty=true;
  Cf=function(event){return event.__advanced310?step(event):oldStep.apply(this,arguments)};
  wf=function(event){return event.__advanced310?draw(event):oldDraw.apply(this,arguments)};
  const after=window.VLI_RUNTIME_PERF.afterTick;
  window.VLI_RUNTIME_PERF.afterTick=function(){const result=after.apply(this,arguments);if(active.size){epoch++;j.fx=window.VLI_RUNTIME_PERF.compact(j.fx,event=>{if(!event.__advanced310)return true;event.__advanced310.epoch=epoch;const alive=step(event);if(!alive)active.delete(event);return alive});for(const event of active)if(event.__advanced310.epoch!==epoch)active.delete(event)}return result};
- window.VLI_ADVANCED_SKILLS={version:'313',visualScale:5/7,source:'play.htz.vn',data:ADV310,prepare,filesFor,drawSprite:sprite,emitNode,emitPassive(id,from){const pre=ADV310.fx.c[ADV310.fx.f[id]?.pre];if(pre)burst([pre],from.x,from.y-6,0,sf);},status:()=>({skills:Object.keys(ADV310.skills).length,active:active.size,...stats})};
+ window.VLI_ADVANCED_SKILLS={version:'313',performanceVersion:'319',balance:{referenceLevel:150,target:balanceTarget,skills:balanceAudit},readySprite:s=>!!image(s.f),visualScale:5/7,source:'play.htz.vn',data:ADV310,prepare,filesFor,drawSprite:sprite,emitNode,emitPassive(id,from){const pre=ADV310.fx.c[ADV310.fx.f[id]?.pre];if(pre)burst([pre],from.x,from.y-6,0,sf);},status:()=>({skills:Object.keys(ADV310.skills).length,active:active.size,pendingDecode:decoding+decodeQueue.length,...stats})};
 })();
-
-

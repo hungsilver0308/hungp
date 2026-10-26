@@ -26,6 +26,7 @@ if(require.main===module){
  if(!fs.existsSync(path.join(out,'404.html')))fs.writeFileSync(path.join(out,'404.html'),'<!doctype html><html lang="vi"><meta charset="utf-8"><title>Không tìm thấy</title><p>Không tìm thấy trang hoặc tài nguyên.</p><a href="/">Về game</a></html>');
  const selectedSet=new Set(selected),cleanup=JSON.parse(fs.readFileSync(path.join(root,'tools/cleanup-v318.json'),'utf8'));
  const retired=[...files.filter(p=>!selectedSet.has(p)),...cleanup.removed.map(f=>f.p)];
+ const recent=path.join(root,'tools/cleanup-v319.json');if(fs.existsSync(recent))retired.push(...JSON.parse(fs.readFileSync(recent,'utf8')).removed.map(f=>f.p));
  const worker=guard(fs.readFileSync(path.join(root,'_worker.js'),'utf8'),retired);fs.writeFileSync(path.join(out,'_worker.js'),worker);
  console.log(JSON.stringify({files:selected.length,bytes,blockedRetiredPaths:new Set(retired).size,output:'.pages-dist',scripts:selected.filter(p=>p.endsWith('.js'))}));
 }

@@ -1,15 +1,5 @@
 [
   {
-    "url": "https://play.htz.vn/res/06/06cafcf4.bin",
-    "path": "fx/htz-v313/06cafcf4.webp",
-    "width": 1904,
-    "height": 1735,
-    "frames": 37,
-    "bytes": 118198,
-    "sha256": "99f1c56f370909922ff90a718fab841a12d47f042a00c7c38c003cb3b7a26bc6",
-    "sourceHash": "0416839a1cf0a9e715598a21f83664c99b4f37e110434fe44371df50e0b6e428"
-  },
-  {
     "url": "https://play.htz.vn/res/ba/ba2e8dfe.bin",
     "path": "fx/htz-v313/ba2e8dfe.webp",
     "width": 1806,
@@ -28,16 +18,6 @@
     "bytes": 137380,
     "sha256": "1e59dd3a904c69e459d0e99b38db69156d1bcc7ac9497970614999ed4f7d6292",
     "sourceHash": "fc317601751f08450d93390456993ad6e9f4cbb69b077e8b920eeb4d40be5d32"
-  },
-  {
-    "url": "https://play.htz.vn/res/65/65e0d8c7.bin",
-    "path": "fx/htz-v313/65e0d8c7.webp",
-    "width": 2014,
-    "height": 1022,
-    "frames": 128,
-    "bytes": 741078,
-    "sha256": "bf646bf74312571d6823dc35803add4b1522919d3fc77ef6f50495b6e639c0f3",
-    "sourceHash": "30cec144b318ed60ab21a329b5a68d9b0a81504e20e48383b9843f51946d7476"
   },
   {
     "url": "https://play.htz.vn/res/e5/e5cd3974.bin",
@@ -560,26 +540,6 @@
     "sourceHash": "e335f1f8332bcf34b21bb78e5a8bfd5fcf2b688cb99dc95ef25a7902290f606b"
   },
   {
-    "url": "https://play.htz.vn/res/11/1173ee0f.bin",
-    "path": "fx/htz-v313/1173ee0f.webp",
-    "width": 1725,
-    "height": 2716,
-    "frames": 35,
-    "bytes": 1060622,
-    "sha256": "a7e814b8c1f6005de1696b449a5b908df0222efccfa3791f10f1ed7afc1753e0",
-    "sourceHash": "6cbc9dc7e1ae2d00e7ea5b0e92165638d8282ac62aa002adf30a57c15cc78d8b"
-  },
-  {
-    "url": "https://play.htz.vn/res/34/3459eb13.bin",
-    "path": "fx/htz-v313/3459eb13.webp",
-    "width": 1998,
-    "height": 1124,
-    "frames": 35,
-    "bytes": 585486,
-    "sha256": "f2976c708772e948d4a0f3863243c9516ade1b6946c19837fd8c794ee38ef378",
-    "sourceHash": "cfc2668626ede5e81fa7cbf75c8d5e875958a162b39d48dd78d7e52a3972b49e"
-  },
-  {
     "url": "https://play.htz.vn/res/de/ded1ca09.bin",
     "path": "fx/htz-v313/ded1ca09.webp",
     "width": 1782,
@@ -650,13 +610,219 @@
     "sourceHash": "c1555b55f939b9ca713cbb8e3ab9ac5046afcbda513f689b364557d476a29c1e"
   },
   {
+    "url": "https://play.htz.vn/res/06/06cafcf4.bin",
+    "path": "fx/htz-v313/06cafcf4-v319-0.webp",
+    "width": 1018,
+    "height": 821,
+    "frames": 37,
+    "bytes": 65030,
+    "sha256": "daa0e9365e1a0f348afff10d96cadb961ccc06be92f512fb896565b7d45ef1f2",
+    "sourceHash": "0416839a1cf0a9e715598a21f83664c99b4f37e110434fe44371df50e0b6e428",
+    "pageOf": "fx/htz-v313/06cafcf4.webp",
+    "page": 0
+  },
+  {
+    "url": "https://play.htz.vn/res/06/06cafcf4.bin",
+    "path": "fx/htz-v313/06cafcf4-v319-1.webp",
+    "width": 912,
+    "height": 914,
+    "frames": 37,
+    "bytes": 52218,
+    "sha256": "7f434cb163d4338f6fae212b749f71e29838b919d4600b81fef9b20f41963757",
+    "sourceHash": "0416839a1cf0a9e715598a21f83664c99b4f37e110434fe44371df50e0b6e428",
+    "pageOf": "fx/htz-v313/06cafcf4.webp",
+    "page": 1
+  },
+  {
+    "url": "https://play.htz.vn/res/65/65e0d8c7.bin",
+    "path": "fx/htz-v313/65e0d8c7-v319-0.webp",
+    "width": 1008,
+    "height": 962,
+    "frames": 128,
+    "bytes": 426958,
+    "sha256": "854bbd776df3d123951cc7e02dc78add02c813a96b366c342cb2d2032f88d4bd",
+    "sourceHash": "30cec144b318ed60ab21a329b5a68d9b0a81504e20e48383b9843f51946d7476",
+    "pageOf": "fx/htz-v313/65e0d8c7.webp",
+    "page": 0
+  },
+  {
+    "url": "https://play.htz.vn/res/65/65e0d8c7.bin",
+    "path": "fx/htz-v313/65e0d8c7-v319-1.webp",
+    "width": 1000,
+    "height": 672,
+    "frames": 128,
+    "bytes": 270702,
+    "sha256": "3167a27b3681cf720a35294d03568060c398af36bf9a41f0316cc9058ddf66eb",
+    "sourceHash": "30cec144b318ed60ab21a329b5a68d9b0a81504e20e48383b9843f51946d7476",
+    "pageOf": "fx/htz-v313/65e0d8c7.webp",
+    "page": 1
+  },
+  {
+    "url": "https://play.htz.vn/res/11/1173ee0f.bin",
+    "path": "fx/htz-v313/1173ee0f-v319-0.webp",
+    "width": 1020,
+    "height": 901,
+    "frames": 35,
+    "bytes": 270538,
+    "sha256": "5f48e13d52e4e97550b4c8c610a290727558b010dc3fab2645848d92e1329fd8",
+    "sourceHash": "6cbc9dc7e1ae2d00e7ea5b0e92165638d8282ac62aa002adf30a57c15cc78d8b",
+    "pageOf": "fx/htz-v313/1173ee0f.webp",
+    "page": 0
+  },
+  {
+    "url": "https://play.htz.vn/res/11/1173ee0f.bin",
+    "path": "fx/htz-v313/1173ee0f-v319-1.webp",
+    "width": 999,
+    "height": 764,
+    "frames": 35,
+    "bytes": 288596,
+    "sha256": "6e6a50dbb5b3d5a06171ea4014cd9cad6827786b0ea013d5c1c9c97b9c5f4bd0",
+    "sourceHash": "6cbc9dc7e1ae2d00e7ea5b0e92165638d8282ac62aa002adf30a57c15cc78d8b",
+    "pageOf": "fx/htz-v313/1173ee0f.webp",
+    "page": 1
+  },
+  {
+    "url": "https://play.htz.vn/res/11/1173ee0f.bin",
+    "path": "fx/htz-v313/1173ee0f-v319-2.webp",
+    "width": 1001,
+    "height": 759,
+    "frames": 35,
+    "bytes": 258304,
+    "sha256": "6554040ff8f691afaed70038293c8f4bc39bfa280b108e11e556232451276f3d",
+    "sourceHash": "6cbc9dc7e1ae2d00e7ea5b0e92165638d8282ac62aa002adf30a57c15cc78d8b",
+    "pageOf": "fx/htz-v313/1173ee0f.webp",
+    "page": 2
+  },
+  {
+    "url": "https://play.htz.vn/res/11/1173ee0f.bin",
+    "path": "fx/htz-v313/1173ee0f-v319-3.webp",
+    "width": 956,
+    "height": 947,
+    "frames": 35,
+    "bytes": 187262,
+    "sha256": "59d508e2ca8ead2ad752d546d8557803216122e12088e140245456784a2a761b",
+    "sourceHash": "6cbc9dc7e1ae2d00e7ea5b0e92165638d8282ac62aa002adf30a57c15cc78d8b",
+    "pageOf": "fx/htz-v313/1173ee0f.webp",
+    "page": 3
+  },
+  {
+    "url": "https://play.htz.vn/res/34/3459eb13.bin",
+    "path": "fx/htz-v313/3459eb13-v319-0.webp",
+    "width": 976,
+    "height": 925,
+    "frames": 35,
+    "bytes": 303480,
+    "sha256": "4260d7382558e714d621fac84d64fa30be7ea4a19bda80c8dfb7431e9e6f9765",
+    "sourceHash": "cfc2668626ede5e81fa7cbf75c8d5e875958a162b39d48dd78d7e52a3972b49e",
+    "pageOf": "fx/htz-v313/3459eb13.webp",
+    "page": 0
+  },
+  {
+    "url": "https://play.htz.vn/res/34/3459eb13.bin",
+    "path": "fx/htz-v313/3459eb13-v319-1.webp",
+    "width": 960,
+    "height": 924,
+    "frames": 35,
+    "bytes": 297154,
+    "sha256": "68d73ad47184fb1181284e2e301a6144d1ba5eac5730853f8708cf213daceaff",
+    "sourceHash": "cfc2668626ede5e81fa7cbf75c8d5e875958a162b39d48dd78d7e52a3972b49e",
+    "pageOf": "fx/htz-v313/3459eb13.webp",
+    "page": 1
+  },
+  {
     "url": "https://play.htz.vn/res/78/78f96094.bin",
-    "path": "fx/htz-v313/78f96094.webp",
-    "width": 1904,
-    "height": 4005,
+    "path": "fx/htz-v313/78f96094-v319-0.webp",
+    "width": 964,
+    "height": 635,
     "frames": 60,
-    "bytes": 1226572,
-    "sha256": "b4910a185b276fd81c53f8807fe24ea3f31eaeb355baaa36cb5ca396b2ff1d2f",
-    "sourceHash": "18792d462131ead454b22b6f6348af7edbcbcec95ffd74945050c051702fc0fa"
+    "bytes": 127944,
+    "sha256": "0548d3c8d910b4898afde49f0842538ce6b666e05fda494783dac8a32b5f9ec7",
+    "sourceHash": "18792d462131ead454b22b6f6348af7edbcbcec95ffd74945050c051702fc0fa",
+    "pageOf": "fx/htz-v313/78f96094.webp",
+    "page": 0
+  },
+  {
+    "url": "https://play.htz.vn/res/78/78f96094.bin",
+    "path": "fx/htz-v313/78f96094-v319-1.webp",
+    "width": 981,
+    "height": 818,
+    "frames": 60,
+    "bytes": 173520,
+    "sha256": "414e48df407c7cbd476220c018b0ccbf0a4f534b219bfc4dc7312481296c5d61",
+    "sourceHash": "18792d462131ead454b22b6f6348af7edbcbcec95ffd74945050c051702fc0fa",
+    "pageOf": "fx/htz-v313/78f96094.webp",
+    "page": 1
+  },
+  {
+    "url": "https://play.htz.vn/res/78/78f96094.bin",
+    "path": "fx/htz-v313/78f96094-v319-2.webp",
+    "width": 810,
+    "height": 885,
+    "frames": 60,
+    "bytes": 202190,
+    "sha256": "905a4389661fe8bd083e71598cf6899ec35301003d785d45d3ab606199bd4557",
+    "sourceHash": "18792d462131ead454b22b6f6348af7edbcbcec95ffd74945050c051702fc0fa",
+    "pageOf": "fx/htz-v313/78f96094.webp",
+    "page": 2
+  },
+  {
+    "url": "https://play.htz.vn/res/78/78f96094.bin",
+    "path": "fx/htz-v313/78f96094-v319-3.webp",
+    "width": 915,
+    "height": 940,
+    "frames": 60,
+    "bytes": 112568,
+    "sha256": "7cb15348ac1ca60b396ffc942178206bd303f90f1601acb5eaac71688757c3cb",
+    "sourceHash": "18792d462131ead454b22b6f6348af7edbcbcec95ffd74945050c051702fc0fa",
+    "pageOf": "fx/htz-v313/78f96094.webp",
+    "page": 3
+  },
+  {
+    "url": "https://play.htz.vn/res/78/78f96094.bin",
+    "path": "fx/htz-v313/78f96094-v319-4.webp",
+    "width": 965,
+    "height": 801,
+    "frames": 60,
+    "bytes": 169922,
+    "sha256": "affbaa00fbbf331bb97c36a41acf273ca855aa370ca9cb207513394b724b12d1",
+    "sourceHash": "18792d462131ead454b22b6f6348af7edbcbcec95ffd74945050c051702fc0fa",
+    "pageOf": "fx/htz-v313/78f96094.webp",
+    "page": 4
+  },
+  {
+    "url": "https://play.htz.vn/res/78/78f96094.bin",
+    "path": "fx/htz-v313/78f96094-v319-5.webp",
+    "width": 981,
+    "height": 824,
+    "frames": 60,
+    "bytes": 193786,
+    "sha256": "6e1a6392732492a9d3657a9cf1ebcfcf5d37af2ea2af55c8fd4188c2664347cf",
+    "sourceHash": "18792d462131ead454b22b6f6348af7edbcbcec95ffd74945050c051702fc0fa",
+    "pageOf": "fx/htz-v313/78f96094.webp",
+    "page": 5
+  },
+  {
+    "url": "https://play.htz.vn/res/78/78f96094.bin",
+    "path": "fx/htz-v313/78f96094-v319-6.webp",
+    "width": 810,
+    "height": 885,
+    "frames": 60,
+    "bytes": 188480,
+    "sha256": "0e1f7c2252436bcd94b3620d6db13dcd6fa1786d65965a167de6ff716ddede1d",
+    "sourceHash": "18792d462131ead454b22b6f6348af7edbcbcec95ffd74945050c051702fc0fa",
+    "pageOf": "fx/htz-v313/78f96094.webp",
+    "page": 6
+  },
+  {
+    "url": "https://play.htz.vn/res/78/78f96094.bin",
+    "path": "fx/htz-v313/78f96094-v319-7.webp",
+    "width": 810,
+    "height": 528,
+    "frames": 60,
+    "bytes": 48546,
+    "sha256": "56ccc7c6b6c67700832eda5dc8f658f9f43aa130bcc572d7a10add7ebb334709",
+    "sourceHash": "18792d462131ead454b22b6f6348af7edbcbcec95ffd74945050c051702fc0fa",
+    "pageOf": "fx/htz-v313/78f96094.webp",
+    "page": 7
   }
 ]

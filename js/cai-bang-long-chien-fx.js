@@ -2,7 +2,7 @@
 (function(){
  'use strict';
  if(window.VLI_LONG_CHIEN_FX)return;
- const VERSION='20261027-v318',SIZES={'fx/htz-v313/70d46004.webp':[1976,308],'fx/htz-v313/377228dc.webp':[1940,374]};
+ const VERSION='20261027-v319',SIZES={'fx/htz-v313/70d46004.webp':[1976,308],'fx/htz-v313/377228dc.webp':[1940,374]};
  let installed=false,enabled=true,attempts=0,phiLongCasts=0,procEffects=0,errors=0,lastCast=null,labelGroup=null;
  function sprites(){
   const fx=window.VLI_ADVANCED_SKILLS?.data?.fx,spec=fx?.f?.[1073],family=fx?.m?.[spec?.c];
@@ -19,7 +19,7 @@
  }
  function ready(){
   const s=sprites(),pool=window.VLI_MONSTER_HQ;if(!s||!pool)return false;
-  let ok=true;for(const sprite of [s.cast,s.fly]){const size=SIZES[sprite.f];if(!size||!pool.residentImage(sprite.f,size[0],size[1],window.H?.x||0,window.H?.y||0,true))ok=false}
+  let ok=true;for(const sprite of [s.cast,s.fly]){const size=SIZES[sprite.f],api=window.VLI_ADVANCED_SKILLS;if(!size||!(api.readySprite?api.readySprite(sprite):pool.residentImage(sprite.f,size[0],size[1],window.H?.x||0,window.H?.y||0,true)))ok=false}
   return ok;
  }
  function install(){
