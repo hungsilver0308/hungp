@@ -3,7 +3,7 @@
   'use strict';
   if (window.VLI_KHANG_LONG_PIERCE) return;
 
-  const VERSION = '24.29.0-khang-long-impact';
+  const VERSION = '299-free-flight-half';
   const SKILL_ID = 128;
   const DRAGON_COUNT = 18;
   const FAN_DEGREES = 160;
@@ -70,7 +70,10 @@
     const distance = Math.hypot(dx, dy);
     if (distance < 1) return null;
     const centerAngle = Math.atan2(dy, dx);
-    const range = Math.min(MAX_RANGE, Math.max(220, Number(skill && skill.rad) || 448, distance + 160));
+    const flightScale = Number(skill && skill.rangeScale296) === .5 ? .5 : 1;
+    const originalRadius = Number(skill && skill.rad) / (skill && skill.__fullVisual298 ? 1 : flightScale);
+    const originalRange = Math.min(MAX_RANGE, Math.max(220, originalRadius || 448, distance + 160));
+    const range = originalRange * flightScale;
     const hits = new Map();
     const rays = [];
 
@@ -100,7 +103,7 @@
       if (along <= range) hits.set(primary, { enemy: primary, along, angle: centerAngle });
     }
     const line = [...hits.values()].sort((a, b) => a.along - b.along);
-    return { sx, sy, centerAngle, distance, range, rays, line };
+    return { sx, sy, centerAngle, distance, range, originalRange, flightScale, rays, line };
   }
   function emitDragons(from, target, skill) {
     const dragon = getAtlas();
@@ -121,7 +124,7 @@
     for (const ray of shape.rays) {
       const x2 = shape.sx + ray.ux * shape.range;
       const y2 = shape.sy + ray.uy * shape.range;
-      const life = Math.min(1.2, slowedFlightTime(x2 - shape.sx, y2 - shape.sy, skill));
+      const life = Math.min(1.2, slowedFlightTime(ray.ux * shape.originalRange, ray.uy * shape.originalRange, skill)) * shape.flightScale;
       runtime.fx.push({
         ...template,
         k: 'mis', s: dragon,
@@ -138,14 +141,14 @@
     const runtime = window.R;
     const allEnemies = runtime && Array.isArray(runtime.enemies) ? runtime.enemies : [];
     const shape = geometry(primary, allEnemies, skill);
-    if (!shape || !shape.line.length) return originalStrikeTargets.apply(this, arguments);
+    if (!shape) return originalStrikeTargets.apply(this, arguments);
 
     // Each enemy touched by at least one ray takes one normal hit; ray overlaps do not multiply damage.
     const attack = window.snapshotCombatAttack(skill);
     attack.strikes = 1;
     const offense = window.snapshotCombatOffense();
     for (const item of shape.line) {
-      const flight = Math.min(1.2, slowedFlightTime(Math.cos(item.angle) * shape.range, Math.sin(item.angle) * shape.range, skill));
+      const flight = Math.min(1.2, slowedFlightTime(Math.cos(item.angle) * shape.originalRange, Math.sin(item.angle) * shape.originalRange, skill)) * shape.flightScale;
       const delay = flight * Math.max(0, Math.min(1, item.along / shape.range));
       window.queueSkillHit({ attack, target: item.enemy, P: offense, __khangLongImpact: true }, delay);
     }
