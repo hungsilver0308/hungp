@@ -40,6 +40,7 @@ jobs:
           node tools/verify-v293.cjs
           node tools/verify-v294.cjs
           node tools/verify-v296.cjs
+          node tools/verify-auto-v305.cjs
           node tools/verify-weather-v302.cjs
 
       - name: Deploy to Cloudflare Pages
