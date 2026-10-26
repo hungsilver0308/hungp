@@ -11,7 +11,8 @@ function climate(world){
  const cfg=window.VLI_WEATHER_MAPS?.[world.climateId??world.id];
  // Unknown scenes and enclosed instances can have night, but never precipitation.
  const indoor=world.indoor??cfg?.indoor??true;
- return {indoor,rain:!indoor,snow:!indoor?'mix':false};
+ const snowOnly=!indoor&&cfg?.snow==='only';
+ return {indoor,rain:!indoor&&!snowOnly,snow:!indoor?(snowOnly?'only':'mix'):false};
 }
 var __jxMobile75=null;function __jxMobileDevice49(){if(__jxMobile75===null){__jxMobile75=!!(window.matchMedia?.('(pointer: coarse)').matches||window.innerWidth<700);if(!window.__jxMobile75Bound){window.__jxMobile75Bound=true;window.addEventListener('resize',()=>{__jxMobile75=null},{passive:true});}}return __jxMobile75;}
 
@@ -23,6 +24,7 @@ window.__jxWeatherForce=function(kind){__jxWeather61Force=/^(rain|snow|dark|stor
 function __jxWeatherPick61(cfg){
  const roll=Math.random();
  if(cfg.indoor)return roll<.5?'clear':'dark';
+ if(cfg.snow==='only')return roll<1/3?'clear':roll<2/3?'snow':'dark';
  return roll<.25?'clear':roll<.5?'rain':roll<.75?'snow':'dark';
 }
 function __jxWeatherState59(world,cfg,now){
@@ -145,7 +147,7 @@ function __jxWeatherParticles61(ctx,state,profile,mobile,fade,now){
 
 
 window.VLI_WEATHER={
- version:'20261026-v302',
+ version:'20261026-v303',
  source:'jxhungp world88 (ported)',
  install(bridge){runtime=bridge;},
  draw(ctx){if(!runtime)return;syncFrame();__jxWeather59(ctx);},
