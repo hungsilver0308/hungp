@@ -1,4 +1,4 @@
-const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),path=require('path');const g=fs.readFileSync(process.argv[2]||path.join(__dirname,'../assets/game.hungp-v287.js'),'utf8');
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),path=require('path');const g=fs.readFileSync(process.argv[2]||path.join(__dirname,'../assets/game.hungp-v288.js'),'utf8');
 const section=(a,b)=>{const i=g.indexOf(a),j=g.indexOf(b,i+a.length);assert(i>=0&&j>i,a);return g.slice(i,j)};
 let clock=0,foot=[],mounts=0;const deaths=new WeakMap,ctx={window:{},I:{showEnemyStatusColor:false},N:{y:0},j:{aiPlayers:[],jx:{hero:true},P:{hero:true}},aiDrawOrder:[],Jd:1.35,nm:{},performance:{now:()=>clock},vliMountedDeaths276:deaths,gd:(avatar,act)=>avatar.sex?1.2:1,Yf:()=>.8,Ud:()=>true,Ed(...args){foot.push({sex:args[8].sex,scale:args[6],act:args[3]});return 50},xm(){mounts++;return 70},Qf:()=>50,dp(){}};
 vm.createContext(ctx);vm.runInContext(section('function __aiDeathDuration288(','/* Ephemeral')+section('window.__drawAIPlayers=','try{Object.defineProperty(window,"AI_PLAYERS"'),ctx);

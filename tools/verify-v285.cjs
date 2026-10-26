@@ -1,5 +1,5 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),path=require('path');
-const local=process.argv[2],g=fs.readFileSync(local||path.join(__dirname,'../assets/game.hungp-v287.js'),'utf8');
+const local=process.argv[2],g=fs.readFileSync(local||path.join(__dirname,'../assets/game.hungp-v288.js'),'utf8');
 const section=(a,b)=>{const i=g.indexOf(a),j=g.indexOf(b,i+a.length);assert(i>=0&&j>i,a);return g.slice(i,j)};
 const u=(x,a,b)=>Math.min(b,Math.max(a,x));
 // Shared cap, XP boundary, AI spawn, and duel builder.

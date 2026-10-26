@@ -1,11 +1,11 @@
 // v278 regression checks (no browser): navigation data, scenery layers, runtime patches, weather.
 const fs=require('fs'),path=require('path'),assert=require('assert'),vm=require('vm');
 const root=path.resolve(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8');
-const g=read('assets/game.hungp-v287.js'),index=read('index.html');
+const g=read('assets/game.hungp-v288.js'),index=read('index.html');
 // index
-assert.ok(index.includes('content="20261026-v308"')&&index.includes('assets/game.hungp-v287.js')&&index.includes('js/nav-v278.js')&&index.includes('js/weather-v282.js'));
+assert.ok(index.includes('content="20261026-v309"')&&index.includes('assets/game.hungp-v288.js')&&index.includes('js/nav-v278.js')&&index.includes('js/weather-v282.js'));
 assert.strictEqual((index.match(/riding-v276\.js/g)||[]).length,1,'riding runtime loaded once');
-assert.ok(index.indexOf('nav-v278.js')<index.indexOf('game.hungp-v287.js'),'nav data before the game module');
+assert.ok(index.indexOf('nav-v278.js')<index.indexOf('game.hungp-v288.js'),'nav data before the game module');
 // runtime patches present
 for(const s of ['function Wt0(e)','__nav278Decode','__jxPathPool75','__repath278','(i>>2)+`,`+(a>>2)','Bk=(typeof matchMedia','__sv278Run','__jxRunSliced83','Math.ceil(I.attrPts/12)','maxCount=__nav278Mobile()?1500:4000','__occ278Begin(t,n.ai||n)','__occ278End(__H)','__mini278(o)','if(n.native&&i>240)continue;','desynchronized:false','__str280In(e)&&Ws(e)','__str280Tick(e)','__warm281Hero','__jxl282Draw(paint274,e,key','__str283Forget(e)','function __str280Margin(){return 250;}','__ai283Park(ai)','__ai283Point(avoid)','__str280.aiReuse++'])assert.ok(g.includes(s),'patch '+s);
 assert.ok(!g.includes('20261025-v277')&&!g.includes('desynchronized:true'),'version strings');
@@ -31,6 +31,6 @@ const w=read('js/weather-v282.js');assert.ok(w.includes('const t=now/1000;')&&!w
  for(const f of P.pages)assert.ok(fs.existsSync(path.join(root,'img/jxpack-v282/'+f)),'page '+f);
  assert.ok(!g.includes('`https://volamidle.pages.dev/img/jx/`+u'),'volamidle url in runtime');}
 // one origin: no runtime file loads anything from another host (zalo.me is a community link opened by the player)
-{const files=['assets/game.hungp-v287.js','index.html','js/weather-v282.js','js/nav-v278.js','js/jxpack-v282.js','js/weather-maps-v271.js','js/doll-data.js','js/multiplayer_bridge.js','js/cai-bang-long-chien-fx.js','js/phi-long-return.js','js/khang-long-pierce.js','js/thien-ha-vo-cau-return.js','assets/game.hungp-v79.css','assets/account-tabs-v247.css','jxlook.js'];
+{const files=['assets/game.hungp-v288.js','index.html','js/weather-v282.js','js/nav-v278.js','js/jxpack-v282.js','js/weather-maps-v271.js','js/doll-data.js','js/multiplayer_bridge.js','js/cai-bang-long-chien-fx.js','js/phi-long-return.js','js/khang-long-pierce.js','js/thien-ha-vo-cau-return.js','assets/game.hungp-v79.css','assets/account-tabs-v247.css','jxlook.js'];
  for(const f of files){const hosts=new Set((read(f).match(/https?:\/\/[a-z0-9.-]+/gi)||[]).map(u=>u.toLowerCase()));for(const h of hosts)assert.ok(['https://zalo.me','http://www.w3.org'].includes(h),f+' loads from '+h);}}
 console.log('PASS v278-v284: '+maps+' maps navigation, scenery layers, runtime patches, weather');
