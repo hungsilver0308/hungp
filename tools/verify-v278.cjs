@@ -3,7 +3,7 @@ const fs=require('fs'),path=require('path'),assert=require('assert'),vm=require(
 const root=path.resolve(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8');
 const g=read('assets/game.hungp-v284.js'),index=read('index.html');
 // index
-assert.ok(index.includes('content="20261026-v299"')&&index.includes('assets/game.hungp-v284.js')&&index.includes('js/nav-v278.js')&&index.includes('js/weather-v282.js'));
+assert.ok(index.includes('content="20261026-v300"')&&index.includes('assets/game.hungp-v284.js')&&index.includes('js/nav-v278.js')&&index.includes('js/weather-v282.js'));
 assert.strictEqual((index.match(/riding-v276\.js/g)||[]).length,1,'riding runtime loaded once');
 assert.ok(index.indexOf('nav-v278.js')<index.indexOf('game.hungp-v284.js'),'nav data before the game module');
 // runtime patches present
