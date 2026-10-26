@@ -1,4 +1,4 @@
-const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),path=require('path');const g=fs.readFileSync(process.argv[2]||path.join(__dirname,'../assets/game.hungp-v284.js'),'utf8');
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict'),path=require('path');const g=fs.readFileSync(process.argv[2]||path.join(__dirname,'../assets/game.hungp-v285.js'),'utf8');
 const part=(a,b)=>{const i=g.indexOf(a),j=g.indexOf(b,i+a.length);assert(i>=0&&j>i,a);return g.slice(i,j)};
 const normal={hp:100,dead:false,aggro:true,x:10,y:10},boss={hp:500,cls:'boss'},gold={hp:700,cls:'boss',goldBoss:true};let resets=0;
 const field={I:{fac:'f',autoAtk:false,stage:10,wave:2},N:{x:10,y:10},j:{sweepT:-1e9,P:{life:100,mana:100,regen:0,manaRegen:0},life:100,mana:100,field:{quest:{kills:0,target:6,boss:null}},enemies:[normal,boss,gold],ground:[],atkT:0,stall:0},an(){},u:(n,a,b)=>Math.min(b,Math.max(a,n)),Ic(){},ly(){},sb(){},Xc(){},qs(){},T_:()=>false,ja:()=>false,Rc:()=>[normal],ll(){},gl(){},Sc(){resets++},P(){},G(){},hc:()=>45};
