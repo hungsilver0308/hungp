@@ -57,7 +57,7 @@ jobs:
           node tools/verify-item-speed-v331.cjs
           node tools/verify-ranged-range-v332.cjs
           node tools/verify-companion-fx-v333.cjs
-          node tools/verify-flight-speed-v336.cjs
+          node tools/verify-flight-speed-v334.cjs
           node tools/verify-ai-skills-v314.cjs
           node tools/verify-long-chien-v315.cjs
           node tools/verify-pages-v318.cjs
