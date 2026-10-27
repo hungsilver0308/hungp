@@ -1,4 +1,4 @@
 {
-  "version": "20261027-v323",
-  "message": "Có bản mới: tự chuyển map luyện công chỉ khi đủ cấp tối thiểu của map kế tiếp; chưa đủ cấp sẽ tiếp tục luyện ở map cũ."
+  "version": "20261027-v324",
+  "message": "Có bản mới: joystick mobile đơn giản, chỉ hiện khi kéo tay để di chuyển và ẩn ngay khi thả tay."
 }
