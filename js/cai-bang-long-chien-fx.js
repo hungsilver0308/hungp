@@ -2,7 +2,7 @@
 (function(){
  'use strict';
  if(window.VLI_LONG_CHIEN_FX)return;
- const VERSION='20261027-v319',SIZES={'fx/htz-v313/70d46004.webp':[1976,308],'fx/htz-v313/377228dc.webp':[1940,374]};
+ const VERSION='20261027-v329',TARGET_SCALE=.7,SIZES={'fx/htz-v313/70d46004.webp':[1976,308],'fx/htz-v313/377228dc.webp':[1940,374]};
  let installed=false,enabled=true,attempts=0,phiLongCasts=0,procEffects=0,errors=0,lastCast=null,labelGroup=null;
  function sprites(){
   const fx=window.VLI_ADVANCED_SKILLS?.data?.fx,spec=fx?.f?.[1073],family=fx?.m?.[spec?.c];
@@ -54,7 +54,7 @@
    const api=window.VLI_ADVANCED_SKILLS,ctx=window.CX,x=event.x,y=event.y-160*Math.min(1,event.t/event.life),before=api.status?.().draws;
    let result;
    ctx.save();ctx.translate(x,y);if(event.flipX)ctx.scale(-1,1);ctx.rotate(-Math.PI/2);ctx.translate(-x,-y);
-   try{result=api.drawSprite(centeredHead(event.s),12,event.t,x,y,true,1.4)}finally{ctx.restore()}
+   try{result=api.drawSprite(centeredHead(event.s),12,event.t,x,y,true,TARGET_SCALE)}finally{ctx.restore()}
    const group=event.label;
    if(result&&group&&!group.shown&&(before===undefined||api.status().draws>before)&&typeof window.addText==='function'){
     const texts=window.R.txt,count=texts?.length;
@@ -68,7 +68,7 @@
   window.drawFx=function(event){
    if(!event.__longChien315)return oldDraw.apply(this,arguments);
    if(event.t<0||!ready())return false;
-   if(event.k==='boom')return window.VLI_ADVANCED_SKILLS.drawSprite(event.s,0,event.t,event.x,event.y,false,1.4);
+   if(event.k==='boom')return window.VLI_ADVANCED_SKILLS.drawSprite(event.s,0,event.t,event.x,event.y,false,TARGET_SCALE);
    heads.add(event);return true;
   };
   overlay.draw=function(){
@@ -79,7 +79,7 @@
   installed=true;return true;
  }
  window.VLI_LONG_CHIEN_FX={
-  version:VERSION,status(){return {version:VERSION,installed,enabled,quality:'native',assetsReady:ready()?2:0,assetsTotal:2,phiLongCasts,procEffects,errors,mappedSkill:{parent:{h5:357,name:'Phi Long Tai Thien',preservedNativeProjectiles:4},palette:'Thoi Thang Luc Long native',proc:{name:'Long Chien Vu Da',visualSource:'Thoi Thang Luc Long 1073 / HTZ',castOrigin:'target-ground',headDirection:'ground-to-sky',headAnchor:'frame-center',headScale:1,headRotation:-90,spriteDirection:12,headFlipX:'target-left-of-caster'}}}},
+  version:VERSION,status(){return {version:VERSION,installed,enabled,quality:'native',assetsReady:ready()?2:0,assetsTotal:2,phiLongCasts,procEffects,errors,mappedSkill:{parent:{h5:357,name:'Phi Long Tai Thien',preservedNativeProjectiles:4},palette:'Thoi Thang Luc Long native',proc:{name:'Long Chien Vu Da',visualSource:'Thoi Thang Luc Long 1073 / HTZ',castOrigin:'target-ground',headDirection:'ground-to-sky',headAnchor:'frame-center',headScale:.5,castScale:.5,headRotation:-90,spriteDirection:12,headFlipX:'target-left-of-caster'}}}},
   setEnabled(value){enabled=!!value;return enabled},
   setQuality(value){return value==='fit'||value==='native'?'native':false},
   async verifyImages(){const s=sprites();if(!s)return [];return Promise.all(Object.entries(s).map(([role,sprite])=>new Promise(resolve=>{const image=new Image(),size=SIZES[sprite.f];image.onload=()=>resolve({role,ok:image.naturalWidth===size[0]&&image.naturalHeight===size[1],width:image.naturalWidth,height:image.naturalHeight});image.onerror=()=>resolve({role,ok:false});image.src=sprite.f})))}
