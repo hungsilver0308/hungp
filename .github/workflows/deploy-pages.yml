@@ -48,6 +48,7 @@ jobs:
           node tools/verify-mounted-cloak-v320.cjs
           node tools/verify-actor-stream-v321.cjs
           node tools/verify-manual-cast-v322.cjs
+          node tools/verify-training-map-level-v323.cjs
           node tools/verify-ai-skills-v314.cjs
           node tools/verify-long-chien-v315.cjs
           node tools/verify-pages-v318.cjs

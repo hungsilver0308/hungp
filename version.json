@@ -1,4 +1,4 @@
 {
-  "version": "20261027-v322",
-  "message": "Có bản mới: bấm chiêu thủ công một lần, tự tiến gần và giữ lệnh đến khi xuất chiêu; sửa cả skill 150."
+  "version": "20261027-v323",
+  "message": "Có bản mới: tự chuyển map luyện công chỉ khi đủ cấp tối thiểu của map kế tiếp; chưa đủ cấp sẽ tiếp tục luyện ở map cũ."
 }
