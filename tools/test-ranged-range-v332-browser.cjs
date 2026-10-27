@@ -10,13 +10,13 @@ const {chromium}=require(path.resolve(path.dirname(process.execPath),'../node_mo
   let ranged=0,melee=0;const factions={};
   for(const [name,fac]of Object.entries(FAC)){S.fac=name;const P=calc();let count=0;for(const id of fac.skills){const skill=SK[id];if(!skill?.enemy)continue;const a=activeInfo(P,skill,20),original=SKILL_CAST[id]?.radius||skVal(skill,'skill_attackradius',20)?.[0]||skill.radius||60;if(a.melee){if(a.rad!==original)throw Error('Melee changed '+id);melee++}else{if(Math.abs(a.rad-original*.75)>1e-9)throw Error('Bad range '+id+': '+a.rad+' / '+original);if(a.rangeScale296!==.75)throw Error('Bad scale '+id);ranged++;count++}}factions[name]=count}
   return{ranged,melee,factions,scale:VLI_RANGED_RANGE.status(),version:document.querySelector('meta[name="game-version"]').content};
- });assert.equal(audit.version,'20261027-v332');assert.equal(Object.keys(audit.factions).length,10);assert(audit.ranged>70);
+ });assert.equal(audit.version,'20261027-v333');assert.equal(Object.keys(audit.factions).length,10);assert(audit.ranged>70);
  const casts=[];
  for(const id of [1073,128,125]){
   await page.evaluate(id=>{
    stopGameLoop();closeModal(true);S=newSave();S.fac='gaibang';S.lvl=200;S.sk[id]=20;S.main=id;S.mainLock=true;S.slots=[id,0,0,0];S.autoAtk=false;S.autoFind=true;S.autoTownHp=false;S.autoHpPotion=false;S.autoMpPotion=false;S.ctrl='manual';R.P=calc();R.life=R.P.life;R.mana=R.P.mana;R.deadT=0;R.town=false;R.field=R.dg=R.tower=R.tk=R.tyvo=null;R.fx=[];R.txt=[];R.hitSeq=[];R.aiPlayers=[];R.ground=[];R.atkT=0;R.jx=null;R.manualCast296=null;OBS.g=null;CAM.x=CAM.y=0;AR.w=1200;AR.h=700;H.x=200;H.y=350;H.act='st';H.dir=2;H.actT=0;INPUT.active=false;INPUT.keys={};INPUT.target=null;
    const make=(name,x,y)=>{const e=makeEnemy(Object.keys(MON)[0],1,'normal',x,y);e.hp=e.max=1e9;e.stun=9999;e.res={phys:0,fire:0,cold:0,light:0,poison:0};e.test332=name;return e};
-   const primary=make('primary',id===1073?530:500,350),angle=Math.atan2(6,primary.x-200),side=angle+(id===1073?Math.PI/12:0),extra=id===1073?370:320;
+   const primary=make('primary',id===1073?530:500,350),angle=Math.atan2(6,primary.x-200),side=angle+(id===1073?Math.PI/6:0),extra=id===1073?370:320;
    const secondary=make('newReach',id===1073?200+Math.cos(side)*extra:250+Math.cos(side)*extra,id===1073?344+Math.sin(side)*extra:344+Math.sin(side)*extra);
    // Radial staffs start at the caster; put their second monster outside the former 224 px reach.
    if(id===125){primary.x=470;primary.y=350;const lane=Math.atan2(6,270)+Math.PI/6;secondary.x=H.x+Math.cos(lane)*350;secondary.y=H.y-6+Math.sin(lane)*350;}
@@ -34,7 +34,7 @@ const {chromium}=require(path.resolve(path.dirname(process.execPath),'../node_mo
    return{id,castRange:R.P.main.rad,moved,casts:(R.castSerial322||0)-f.serial,damaged:R.enemies.filter(e=>e.hp<e.max).map(e=>e.test332),events:f.events,impacts:[...f.impacts],earlyDamage,error:loopLast};
   },id);
   assert.equal(result.casts,1);assert.equal(result.moved,0,'New-range target should cast without approach '+id);assert.equal(result.earlyDamage,false);assert(result.damaged.includes('primary'),JSON.stringify(result));assert(result.damaged.includes('newReach'),JSON.stringify(result));assert(!result.damaged.includes('beyond'));if(id!==125)assert(!result.damaged.includes('behind'));assert.equal(result.error,'');
-  const expectedCount=id===1073?4:id===128?18:24;assert.equal(result.events.length,expectedCount);
+  const expectedCount=id===1073?3:id===128?18:24;assert.equal(result.events.length,expectedCount);
   for(const e of result.events){assert(e.length>300&&e.length<490);assert(e.life>0&&Number.isFinite(e.life));}
   casts.push({...result,events:{count:result.events.length,length:result.events[0].length,life:result.events[0].life}});
  }
