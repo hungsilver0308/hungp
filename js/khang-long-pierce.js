@@ -3,7 +3,7 @@
   'use strict';
   if (window.VLI_KHANG_LONG_PIERCE) return;
 
-  const VERSION = '299-free-flight-half';
+  const VERSION = '332-free-flight-three-quarters';
   const SKILL_ID = 128;
   const DRAGON_COUNT = 18;
   const FAN_DEGREES = 160;
@@ -70,7 +70,8 @@
     const distance = Math.hypot(dx, dy);
     if (distance < 1) return null;
     const centerAngle = Math.atan2(dy, dx);
-    const flightScale = Number(skill && skill.rangeScale296) === .5 ? .5 : 1;
+    const requestedScale = Number(skill && skill.rangeScale296);
+    const flightScale = requestedScale > 0 && requestedScale < 1 ? requestedScale : 1;
     const originalRadius = Number(skill && skill.rad) / (skill && skill.__fullVisual298 ? 1 : flightScale);
     const originalRange = Math.min(MAX_RANGE, Math.max(220, originalRadius || 448, distance + 160));
     const range = originalRange * flightScale;
