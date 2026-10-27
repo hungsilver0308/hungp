@@ -3,7 +3,7 @@
   'use strict';
   if (window.VLI_KHANG_LONG_PIERCE) return;
 
-  const VERSION = '340-free-flight-sixty-percent';
+  const VERSION = '339-free-flight-sixty-five-percent';
   const SKILL_ID = 128;
   const DRAGON_COUNT = 18;
   const FAN_DEGREES = 160;
