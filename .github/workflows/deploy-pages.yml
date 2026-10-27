@@ -54,6 +54,7 @@ jobs:
           node tools/verify-mobile-image-queue-v327.cjs
           node tools/verify-priority-loading-v328.cjs
           node tools/verify-skill-fx-v330.cjs
+          node tools/verify-item-speed-v331.cjs
           node tools/verify-ai-skills-v314.cjs
           node tools/verify-long-chien-v315.cjs
           node tools/verify-pages-v318.cjs
