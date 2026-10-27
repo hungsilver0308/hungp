@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   if (window.VLI_THIEN_HA_VO_CAU) return;
-  const SPEED_BOOST = 1.2;
+  const SPEED_BOOST = 1.25;
   const ID = 359, SPACING = 30, OVERSHOOT = 96, COUNT = 3, SPEED_FACTOR = .8 * SPEED_BOOST, PARALLEL_RATIO = .5, LUNGE_START = .8;
   let installed = false, casts = 0;
   const CAST_FRAME_MS = 56, CAST_ATLAS = 'fx/pc-hq-v194/3CAE8F47_c5.webp';
@@ -125,7 +125,7 @@
     installed = true;
     return true;
   }
-  window.VLI_THIEN_HA_VO_CAU = { plan, status: () => ({ version: '334', installed, staffs: COUNT,
+  window.VLI_THIEN_HA_VO_CAU = { plan, status: () => ({ version: '338', installed, staffs: COUNT,
     spacing: SPACING, speedFactor: SPEED_FACTOR, parallelRatio: PARALLEL_RATIO, lungeStart: LUNGE_START,
     convergesOnPrimary: true, overshoot: OVERSHOOT, passes: 2, casts }) };
   if (!install()) {

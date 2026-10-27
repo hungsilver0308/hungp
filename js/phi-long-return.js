@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   if (window.VLI_PHI_LONG_RETURN) return;
-  const SPEED_BOOST = 1.2, SPEED_FACTOR = .65 * SPEED_BOOST, EXIT_DISTANCE = 96;
+  const SPEED_BOOST = 1.25, SPEED_FACTOR = .65 * SPEED_BOOST, EXIT_DISTANCE = 96;
   const NATIVE_FLY = { f: 'fx/phi-long/A31B9F04_native.webp', n: 5, d: 16,
     w: 297, h: 164, ax: 150, ay: 117, ms: 50, renderScale: 187 / 297 };
   let installed = false;
@@ -139,7 +139,7 @@
     installed = true;
     return true;
   }
-  window.VLI_PHI_LONG_RETURN = { version: '334', plan,
+  window.VLI_PHI_LONG_RETURN = { version: '338', plan,
     status: () => ({ installed, speedFactor: SPEED_FACTOR, exitDistance: EXIT_DISTANCE, passes: 2,
       casts, capRecoveries, nativeReady: !!(nativeImage && nativeImage.complete && nativeImage.naturalWidth === 1485 && nativeImage.naturalHeight === 2624),
       dragonAtlas: sprite({ id: 357 })?.fly?.f }) };
