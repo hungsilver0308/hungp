@@ -1,0 +1,9 @@
+const fs=require('fs'),path=require('path'),assert=require('node:assert/strict'),vm=require('vm'),root=path.resolve(__dirname,'..');
+const index=fs.readFileSync(path.join(root,'index.html'),'utf8'),modulePath=index.match(/src="\.\/([^"?]*game\.hungp[^"?]*\.js)/)[1],bundle=fs.readFileSync(path.join(root,modulePath),'utf8');
+assert(bundle.includes('vm(f.sx,m,vliMountedSortDir320(f,t),0)'));assert(bundle.includes('S=vm(f.sx,m,vliMountedSortDir320(f,t),'));const ctx={window:{},nm:{foot:[96,114],tabs:{m:{'躯体':{21:{st:'body'}}}},sheets:{'m/body':[0,0,0,0,14,8,1,1]}},cm:(sex,ref)=>sex+'/'+ref};vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(root,'js/mounted-cloak-seat-v320.extension.js'),'utf8'),ctx);
+const input=['马后','躯体','肩膀','左手','右手','右手武器','头部','发型'].map(part=>[null,null,part]),cfg={ride:true,sx:'m',rows:{armor:21,horse:0},asc:{st:'st'}};
+for(let dir=0;dir<8;dir++){
+ assert.equal(ctx.vliMountedSortDir320(cfg,dir),dir);assert.equal(ctx.vliMountedSortDir320({...cfg,ride:false},dir),dir*2);
+ const out=ctx.vliMountedLayers308(cfg,input,dir,false);assert.equal(out.length,input.length);assert.equal(new Set(out).size,input.length);assert.equal(out.filter(l=>l[2]==='躯体').length,1);const cape=out.findIndex(l=>l[2]==='肩膀'),body=out.findIndex(l=>l[2]==='躯体');assert(dir>=3&&dir<=5?cape>body:cape<body);if(dir>=3&&dir<=5)assert(cape>out.findIndex(l=>l[2]==='右手武器'));assert.equal(ctx.vliMountedLayers308(cfg,input,dir,true),input);assert.equal(ctx.vliMountedLayers308({...cfg,ride:false},input,dir,false),input);
+}
+assert(Math.abs(ctx.vliMountedRiderOffset308({...cfg,rows:{horse:31}},1)-(114-90)*.2)<1e-9);assert(Math.abs(ctx.vliMountedRiderOffset308({...cfg,rows:{horse:32}},1)-(114-90)*.25)<1e-9);console.log('PASS v320: native source direction sort, one body layer, front chest and rear cape ordering, legacy/walking/death preservation, special mount seats');
