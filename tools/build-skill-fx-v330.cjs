@@ -1,0 +1,8 @@
+const fs=require('fs'),cp=require('child_process'),file='assets/game.hungp-v294.js';let s=fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n');
+const start=s.indexOf('/* Advanced tier renderer v310 */'),end=s.indexOf('\n})();',start)+6;if(start<0||end<start)throw Error('Advanced renderer marker changed');
+let renderer=fs.readFileSync('js/advanced-renderer-v330.extension.js','utf8').replace(/\r\n/g,'\n');const incStart=renderer.indexOf(' // One combat group owns all four rays'),incEnd=renderer.indexOf(' function minimumFPS330(){',incStart);if(incStart<0||incEnd<incStart)throw Error('Piercing helper marker changed');renderer=renderer.slice(0,incStart)+fs.readFileSync('js/thoi-thang-pierce-v330.inc.js','utf8').replace(/\r\n/g,'\n')+'\n'+renderer.slice(incEnd);fs.writeFileSync('js/advanced-renderer-v330.extension.js',renderer);
+s=s.slice(0,start)+renderer.trimEnd()+s.slice(end);
+const before='function Xk(){let e=Nk();return e.saver?Ok?15:30:e.superFrames?120:Ok?30:60}',after='function Xk(){let e=Nk(),base=e.saver?Ok?15:30:e.superFrames?120:Ok?30:60;return Math.max(base,window.VLI_ADVANCED_SKILLS?.minimumFPS?.()||0)}';if(s.includes(before))s=s.replace(before,after);else if(!s.includes(after))throw Error('Render FPS marker changed');
+cp.execFileSync(process.execPath,['--input-type=module','--check'],{input:s});fs.writeFileSync(file,s);
+fs.writeFileSync('index.html',fs.readFileSync('index.html','utf8').replaceAll('20261027-v329','20261027-v330'));
+fs.writeFileSync('version.json',JSON.stringify({version:'20261027-v330',message:'Có bản mới: Thiên Lôi Chấn Nhạc x2, Long Chiến Vu Dã còn 80% gốc, Thời Thặng Lục Long xuyên quái và có hiệu ứng va chạm.'},null,2)+'\n');

@@ -1518,7 +1518,7 @@ function __aiDeathTick288(ai,dt){
 })();
 
 
-function Gk(e){if(__jxBusy83)return;Hk+=e*Wk();let t=0;for(;Hk>=zk&&t<Bk;){for(let e of Uk())e._px=e.x,e._py=e.y;$.on?dk(zk):ul(zk),Hk-=zk,t++}t===Bk&&(Hk=0)}var __camera293Real=0;function Kk(e,cameraDt=e){let t=Hk/zk,n=Uk().filter(e=>e._px!==void 0&&Math.hypot(e.x-e._px,e.y-e._py)<Vk);for(let e of n)e._cx=e.x,e._cy=e.y,e.x=e._px+(e.x-e._px)*t,e.y=e._py+(e.y-e._py)*t;try{$.on?vk(e):vp(e,cameraDt),gp()}finally{for(let e of n)e.x=e._cx,e.y=e._cy}}var qk=0,Jk=``;function Yk(e,t){try{t(),qk=Math.max(0,qk-.02)}catch(t){qk++;let n=e+`: `+(t&&t.message);if(n!==Jk&&(Jk=n,console.error(`[loi vong lap]`,e,t)),qk>30){if(j.dg)try{KC(`Trận đấu bị gián đoạn`)}catch{j.dg=null,j.dgBefore=null,j.zoneShown=null}if(qk=0,j.fx=[],j.txt=[],typeof P==`function`&&P(),j.enemies=[],j.field=null,$!==void 0&&$.on)try{kO()}catch{$.on=!1}j.spawnT=.5,j.deadT=0,Hk=0,j.quiet=!1,J(!0);try{typeof K==`function`&&K(`Có lỗi lặp lại: đã dọn trạng thái chiến đấu để game tiếp tục.`)}catch{}typeof G==`function`&&G(`<span class="dim">Phát hiện lỗi lặp lại — đã dọn quái và hiệu ứng để game chạy tiếp.</span>`)}}}function Xk(){let e=Nk();return e.saver?Ok?15:30:e.superFrames?120:Ok?30:60}function Zk(e,t,n){return t+(Math.floor(Math.max(0,e-t+.01)/n)+1)*n}function Qk(){document.hidden||wk||(xk=Tk=Ek=performance.now(),Dk=__camera293Real=0,wk=requestAnimationFrame(eA))}function $k(){wk&&cancelAnimationFrame(wk),wk=0,Dk=0}function eA(e){if(wk=0,document.hidden)return;wk=requestAnimationFrame(eA);let t=Xk(),n=1e3/Math.max(60,t);if(e+.01<Tk)return;Tk=Zk(e,Tk,n);let r=Math.min(.25,(e-xk)/1e3);xk=e,Yk(`tay cam`,L_);let i=r*Wk();if(I.fac){if(Yk(`mo phong`,()=>Gk(r)),window.JXAFK)Dk=__camera293Real=0,Ek=e;else if(Dk+=i,__camera293Real+=r,e+.01>=Ek){Ek=Zk(e,Ek,1e3/t);let n=Dk,real=__camera293Real;Dk=__camera293Real=0,Yk(`ve`,()=>Kk(n,real))}}else Dk=__camera293Real=0,Ek=e;Ck+=r,Ck>.1&&I.fac&&(Ck=0,Yk(`giao dien`,()=>{i_(),Z_(),j.logDirty&&Lm===`log`&&(j.logDirty=!1,gg()),W&&Lm===`inv`?Kg():W&&Lm===`auto`&&Bg()})),Sk+=r,Sk>10&&I.fac&&Yk(`luu`,()=>{Sk=0,Jv(),sy(),aC(),Cb();let e=j.activeT||0;e>30&&(I.kps=j.kills/e,hu()),L()})}function tA(e){if(!e)return;let t=Math.floor(e.secs/3600),n=Math.floor(e.secs%3600/60);q(`<h3>Chào mừng trở lại!</h3><p class="desc">Vắng mặt ${t?t+` giờ `:``}${n} phút, nhân vật vẫn luyện công tại ${y(ic(Math.min(I.stage,ct)).n)}.</p>
+function Gk(e){if(__jxBusy83)return;Hk+=e*Wk();let t=0;for(;Hk>=zk&&t<Bk;){for(let e of Uk())e._px=e.x,e._py=e.y;$.on?dk(zk):ul(zk),Hk-=zk,t++}t===Bk&&(Hk=0)}var __camera293Real=0;function Kk(e,cameraDt=e){let t=Hk/zk,n=Uk().filter(e=>e._px!==void 0&&Math.hypot(e.x-e._px,e.y-e._py)<Vk);for(let e of n)e._cx=e.x,e._cy=e.y,e.x=e._px+(e.x-e._px)*t,e.y=e._py+(e.y-e._py)*t;try{$.on?vk(e):vp(e,cameraDt),gp()}finally{for(let e of n)e.x=e._cx,e.y=e._cy}}var qk=0,Jk=``;function Yk(e,t){try{t(),qk=Math.max(0,qk-.02)}catch(t){qk++;let n=e+`: `+(t&&t.message);if(n!==Jk&&(Jk=n,console.error(`[loi vong lap]`,e,t)),qk>30){if(j.dg)try{KC(`Trận đấu bị gián đoạn`)}catch{j.dg=null,j.dgBefore=null,j.zoneShown=null}if(qk=0,j.fx=[],j.txt=[],typeof P==`function`&&P(),j.enemies=[],j.field=null,$!==void 0&&$.on)try{kO()}catch{$.on=!1}j.spawnT=.5,j.deadT=0,Hk=0,j.quiet=!1,J(!0);try{typeof K==`function`&&K(`Có lỗi lặp lại: đã dọn trạng thái chiến đấu để game tiếp tục.`)}catch{}typeof G==`function`&&G(`<span class="dim">Phát hiện lỗi lặp lại — đã dọn quái và hiệu ứng để game chạy tiếp.</span>`)}}}function Xk(){let e=Nk(),base=e.saver?Ok?15:30:e.superFrames?120:Ok?30:60;return Math.max(base,window.VLI_ADVANCED_SKILLS?.minimumFPS?.()||0)}function Zk(e,t,n){return t+(Math.floor(Math.max(0,e-t+.01)/n)+1)*n}function Qk(){document.hidden||wk||(xk=Tk=Ek=performance.now(),Dk=__camera293Real=0,wk=requestAnimationFrame(eA))}function $k(){wk&&cancelAnimationFrame(wk),wk=0,Dk=0}function eA(e){if(wk=0,document.hidden)return;wk=requestAnimationFrame(eA);let t=Xk(),n=1e3/Math.max(60,t);if(e+.01<Tk)return;Tk=Zk(e,Tk,n);let r=Math.min(.25,(e-xk)/1e3);xk=e,Yk(`tay cam`,L_);let i=r*Wk();if(I.fac){if(Yk(`mo phong`,()=>Gk(r)),window.JXAFK)Dk=__camera293Real=0,Ek=e;else if(Dk+=i,__camera293Real+=r,e+.01>=Ek){Ek=Zk(e,Ek,1e3/t);let n=Dk,real=__camera293Real;Dk=__camera293Real=0,Yk(`ve`,()=>Kk(n,real))}}else Dk=__camera293Real=0,Ek=e;Ck+=r,Ck>.1&&I.fac&&(Ck=0,Yk(`giao dien`,()=>{i_(),Z_(),j.logDirty&&Lm===`log`&&(j.logDirty=!1,gg()),W&&Lm===`inv`?Kg():W&&Lm===`auto`&&Bg()})),Sk+=r,Sk>10&&I.fac&&Yk(`luu`,()=>{Sk=0,Jv(),sy(),aC(),Cb();let e=j.activeT||0;e>30&&(I.kps=j.kills/e,hu()),L()})}function tA(e){if(!e)return;let t=Math.floor(e.secs/3600),n=Math.floor(e.secs%3600/60);q(`<h3>Chào mừng trở lại!</h3><p class="desc">Vắng mặt ${t?t+` giờ `:``}${n} phút, nhân vật vẫn luyện công tại ${y(ic(Math.min(I.stage,ct)).n)}.</p>
     <div class="card stats"><span>Quái bị hạ</span><span>${d(e.kills)}</span><span>Kinh nghiệm</span><span>${d(e.xp)}</span>
     <span>Ngân lượng</span><span>${d(e.gold)}</span><span>Cấp</span><span>${e.lv0} → ${e.lv1}</span><span>Vật phẩm</span><span>${e.got}${e.sold?` (+${e.sold} bán)`:``}</span>
     <span>Rương tu luyện</span><span>${e.chests||0} / 3 mốc (1 · 4 · 8 giờ)</span></div>
@@ -2973,7 +2973,7 @@ window.VLI_MANUAL_CAST={version:'322',queue:__manual296Queue,step:__manual296Ste
   if(!state||state.src!==im.src){state={src:im.src,ready:false};decodedImages.set(im,state);decodeQueue.push({im,state});pumpDecode()}
   return state.ready?im:null;
  }
- function prepare(attack){if(j.quiet||window.JXAFK||document.hidden)return true;if(advancedSkill310(attack?.id)?.tier!==150)return true;let ready=true;for(const file of filesFor(attack.id))if(!image(file))ready=false;if(!ready)stats.waits++;return ready}
+ function prepare(attack){if(j.quiet||window.JXAFK||document.hidden)return true;if(advancedSkill310(attack?.id)?.tier!==150)return true;let ready=true;for(const file of filesFor(attack.id))if(!image(file))ready=false;if(attack?.id===1073){const hit=thoiImpact330();if(hit){const im=z(hit.f);if(im)im.fetchPriority='high';if(!nf(im))ready=false;}}if(!ready)stats.waits++;return ready}
  function visible(x,y,sprite,scale){let size=extents.get(sprite);if(size===undefined){size=Math.max(sprite?.w||0,sprite?.h||0);if(sprite?.rects)for(let i=0;i<sprite.rects.length;i+=6)size=Math.max(size,sprite.rects[i+2],sprite.rects[i+3]);extents.set(sprite,size)}const extent=size*scale;return x+extent>V.x-160&&x-extent<V.x+M.w+160&&y+extent>V.y-160&&y-extent<V.y+M.h+160}
  function sprite(sprite,dir,time,x,y,loop,scale){
   if(!sprite||time<0)return false;
@@ -2988,21 +2988,21 @@ window.VLI_MANUAL_CAST={version:'322',queue:__manual296Queue,step:__manual296Ste
  }
  function push(event){if(j.quiet||j.fx.length>cf||active.size>=240)return null;event.__advanced310={last:now(),epoch};j.fx.push(event);active.add(event);stats.events++;return event}
  function burst(sprites,x,y,delay=0,scale=sf,dir=0,rate=1){const layers=sprites.filter(Boolean);if(!layers.length)return;return push({k:'adv310-static',sprites:layers,x,y,t:-delay,life:Math.max(...layers.map(duration)),dir,scale,rate})}
- function emitNode(id,from,to,delay=0,depth=0,target=null,scale=sf,rate=1){
+ function emitNode(id,from,to,delay=0,depth=0,target=null,scale=sf,rate=1,pierce=null){
   if(depth>5||active.size>=240)return;const sourceRule=ADV310.fx.f[id];if(!sourceRule)return;
   // Visual counts are local to this emitter; keep combat metadata and balancing intact.
   const rule=id===1073?{...sourceRule,form:2,num:4,fanAngle:Math.PI/2}:id===1074?{...sourceRule,num:6}:sourceRule;
   if(rule.es)emitNode(rule.es,from,to,delay,depth+1,target,scale,rate);
   if(rule.sk)for(let i=0;i<Math.min(3,rule.num||1);i++)emitNode(rule.sk,from,to,delay+i*.12,depth+1,target,scale,rate);
   const meta=family(id);if(!meta)return;
-  const dx=to.x-from.x,dy=to.y-from.y,distance=Math.hypot(dx,dy)||1,angle=Math.atan2(dy,dx),count=Math.min(16,Math.max(1,rule.num||1)),form=rule.form??1;
-  const launch=(start,end,wait=0,victim=null)=>{
+  const dx=to.x-from.x,dy=to.y-from.y,distance=id===1073&&pierce?pierce.range:Math.hypot(dx,dy)||1,angle=Math.atan2(dy,dx),count=Math.min(16,Math.max(1,rule.num||1)),form=rule.form??1;
+  let rayIndex=0;const launch=(start,end,wait=0,victim=null)=>{
    const still=Math.hypot(end.x-start.x,end.y-start.y)<.01;
    // Two complete copies retain the authored animation without stacking identical stationary trails.
    if(still&&depth>0){let copies=0;for(const event of active)if(event.k==='adv310-flight'&&event.still&&event.id===id&&event.target===victim&&Math.hypot(event.x1-start.x,event.y1-start.y)<24&&++copies>=2){stats.coalesced=(stats.coalesced||0)+1;return}}
    if(!meta.fly&&!meta.flyb){burst([meta.hit,meta.hitb,meta.van,meta.vanb],end.x,end.y,delay+wait,scale,0,rate);for(const key of ['ec','ev'])if(rule[key])emitNode(rule[key],end,end,delay+wait+.05,depth+1,victim,scale,rate);return}
-   const life=still?Math.max(meta.life||.6,duration(meta.fly),duration(meta.flyb)):Math.max(.12,Math.min(Math.max(.2,meta.life||.9),Math.hypot(end.x-start.x,end.y-start.y)/Math.max(60,meta.spd||300)));
-   return push({k:'adv310-flight',spec:rule,meta,id,x1:start.x,y1:start.y,x2:end.x,y2:end.y,x:start.x,y:start.y,t:-(delay+wait),life,still,target:victim,depth,dir:ff(end.x-start.x,end.y-start.y),scale,rate,trail:0,trailCount:0});
+   const life=id===1073&&!still?Math.hypot(end.x-start.x,end.y-start.y)/Math.max(60,meta.spd||540):still?Math.max(meta.life||.6,duration(meta.fly),duration(meta.flyb)):Math.max(.12,Math.min(Math.max(.2,meta.life||.9),Math.hypot(end.x-start.x,end.y-start.y)/Math.max(60,meta.spd||300)));
+   const event=push({k:'adv310-flight',spec:rule,meta,id,x1:start.x,y1:start.y,x2:end.x,y2:end.y,x:start.x,y:start.y,t:-(delay+wait),life,still,target:victim,depth,dir:ff(end.x-start.x,end.y-start.y),scale,rate,trail:0,trailCount:0});if(id===1073&&pierce?.rays?.[rayIndex])pierce.rays[rayIndex].visual=event;if(id===1073&&rayIndex===0&&pierce?.primaryRay)pierce.primaryRay.visual=event;rayIndex++;return event;
   };
   if(form===6||form>=8){for(let i=0;i<Math.min(count,6);i++){const p={x:to.x+(i?(i%3-1)*35:0),y:to.y+(i?(Math.floor(i/3)-.5)*25:0)};launch(p,p,i*.08,i?null:target)}}
   else if(form===7)launch(from,from,0,target);
@@ -3031,13 +3031,54 @@ window.VLI_MANUAL_CAST={version:'322',queue:__manual296Queue,step:__manual296Ste
   if(event.k==='adv310-static'){let drawn=false;for(const s of event.sprites)if(event.t<duration(s))drawn=sprite(s,event.dir,event.t,event.x,event.y,false,event.scale)||drawn;return drawn}
   const back=event.meta.flyb,front=event.meta.fly;let drawn=false;if(back)drawn=sprite(back,event.dir,event.t,event.x,event.y,true,event.scale);if(front)drawn=sprite(front,event.dir,event.t,event.x,event.y,true,event.scale)||drawn;return drawn;
  }
+ // One combat group owns all four rays, independently of visual effect budgets.
+ const thoiFlights330=new Set();
+ function thoiImpact330(){const fx=window.JFX;return fx?.m?.[fx.f?.[128]?.c||fx.s?.[128]]?.hit||null;}
+ function thoiRange330(skill){const half=skill.rangeScale296===.5?.5:1,original=(Number(skill.rad)||448)/(skill.__fullVisual298?1:half);return Math.min(650,Math.max(220,original))*half;}
+ function thoiPlan330(from,to,skill,primary=null){
+  const angle=Math.atan2(to.y-from.y,to.x-from.x),range=thoiRange330(skill),speed=Math.max(60,family(1073)?.spd||540),rays=[];
+  for(let i=0;i<4;i++){const direction=angle+(i/3-.5)*Math.PI/2,dx=Math.cos(direction)*range,dy=Math.sin(direction)*range;rays.push({x1:from.x,y1:from.y,x2:from.x+dx,y2:from.y+dy,x:from.x,y:from.y,t:0,life:range/speed,length:range,ux:dx/range,uy:dy/range,visual:null});}
+  // The existing central auxiliary flame guarantees the selected target, as Kháng Long does.
+  let primaryRay=null;const distance=Math.hypot(to.x-from.x,to.y-from.y);
+  if(primary&&distance>0&&distance<=range+1e-6){primaryRay={x1:from.x,y1:from.y,x2:to.x,y2:to.y,x:from.x,y:from.y,t:0,life:distance/speed,length:distance,ux:(to.x-from.x)/distance,uy:(to.y-from.y)/distance,only:primary,visual:null};rays.push(primaryRay);}
+  return {range,rays,primaryRay,hits:new Set(),last:now(),map:Ht.key};
+ }
+ function stepThoi330(){
+  if(j.quiet){thoiFlights330.clear();return;}
+  for(const group of thoiFlights330){
+   if(group.map!==Ht.key){thoiFlights330.delete(group);continue;}
+   const clock=now(),dt=Math.max(0,clock-group.last);group.last=clock;if(!dt)continue;let alive=false;
+   for(const ray of group.rays){
+    ray.t=ray.visual&&active.has(ray.visual)?ray.visual.t:ray.t+dt;if(ray.t<ray.life)alive=true;if(ray.t<0)continue;
+    const ratio=Math.min(1,ray.t/ray.life),x=ray.x1+(ray.x2-ray.x1)*ratio,y=ray.y1+(ray.y2-ray.y1)*ratio,dx=x-ray.x,dy=y-ray.y,len2=dx*dx+dy*dy;
+    for(const enemy of j.enemies||[]){
+     if(!enemy||enemy.dead||!(enemy.hp>0)||enemy.isPlayer||ray.only&&ray.only!==enemy||group.hits.has(enemy))continue;
+     const ex=enemy.x,ey=enemy.y-14,radius=Number(enemy.r)||18,along=(ex-ray.x1)*ray.ux+(ey-ray.y1)*ray.uy;
+     if(along<0||along>ray.length)continue;
+     const t=len2?Math.max(0,Math.min(1,((ex-ray.x)*dx+(ey-ray.y)*dy)/len2)):0;
+     // The native head is roughly 150 px across: include its visible width, not just its centerline.
+     if((ex-ray.x-dx*t)**2+(ey-ray.y-dy*t)**2>(72+radius)**2)continue;
+     group.hits.add(enemy);Yc({attack:group.attack,target:enemy,P:group.offense,__thoiThangPierce330:true},0);stats.pierceHits=(stats.pierceHits||0)+1;
+     const hit=thoiImpact330();if(hit&&j.fx.length<cf)j.fx.push({k:'boom',s:hit,x:enemy.x,y:enemy.y-14,t:0,life:hit.n*hit.ms/1000,dir:0,__thoiThangImpact330:true});
+    }
+    ray.x=x;ray.y=y;
+   }
+   if(!alive)thoiFlights330.delete(group);
+  }
+ }
+
+ function minimumFPS330(){
+  if(j.quiet||window.JXAFK||document.hidden)return 0;
+  for(const event of active){if(event.rate!==2||event.t<0)continue;const s=event.meta?.fly||event.meta?.flyb||event.sprites?.[0];if(s&&visible(event.x??event.x1,event.y??event.y1,s,event.scale||sf))return 60;}
+  return 0;
+ }
  const oldEmit=vf,oldStrike=Zc,oldStep=Cf,oldDraw=wf,oldTravel=tc,oldInfo=Wr;let cast=null;
  vf=function(from,target,skill){if(advancedSkill310(skill?.id)?.tier!==150)return oldEmit.apply(this,arguments);if(cast?.id===skill.id&&cast.emitted)return; if(cast)cast.emitted=true;stats.casts++;
-  if(j.quiet)return;const spec=ADV310.fx.f[skill.id],scale=sf,rate=skill.id===1081?1.5:1,pre=ADV310.fx.c[spec?.pre];
+  if(j.quiet)return;const spec=ADV310.fx.f[skill.id],scale=sf,rate=skill.id===1081?2:1,pre=ADV310.fx.c[spec?.pre];
   
-  if(spec?.pre&&!pre&&advancedSkill310(skill.id)?.f==='tianren'&&B.c[5]){const legacy=B.c[5];j.fx.push({k:'boom',s:legacy,x:from.x,y:from.y-6,t:0,life:duration(legacy),dir:0,scale:sf*5/7,__legacyAdvancedPrecast313:true});}burst([pre],from.x,from.y-6,0,scale,0,rate);emitNode(skill.id,{x:from.x,y:from.y-20},{x:target.x,y:target.y-14},0,0,target,scale,rate);
+  if(spec?.pre&&!pre&&advancedSkill310(skill.id)?.f==='tianren'&&B.c[5]){const legacy=B.c[5];j.fx.push({k:'boom',s:legacy,x:from.x,y:from.y-6,t:0,life:duration(legacy),dir:0,scale:sf*5/7,__legacyAdvancedPrecast313:true});}burst([pre],from.x,from.y-6,0,scale,0,rate);emitNode(skill.id,{x:from.x,y:from.y-20},{x:target.x,y:target.y-14},0,0,target,scale,rate,skill.id===1073?(cast?.pierce||{range:thoiRange330(skill)}):null);
  };
- Zc=function(skill){if(advancedSkill310(skill?.id)?.tier!==150)return oldStrike.apply(this,arguments);const previous=cast;cast={id:skill.id,emitted:false};try{return oldStrike.apply(this,arguments)}finally{cast=previous}};
+ Zc=function(skill,targets,primary=targets?.[0]){if(advancedSkill310(skill?.id)?.tier!==150)return oldStrike.apply(this,arguments);const previous=cast;cast={id:skill.id,emitted:false};try{if(skill.id===1073&&primary&&!j.quiet){const from={x:N.x,y:N.y-20},to={x:primary.x,y:primary.y-14},group=thoiPlan330(from,to,skill,primary);group.attack=Kc(skill);group.attack.strikes=1;group.offense=qc();cast.pierce=group;thoiFlights330.add(group);vf(N,primary,skill);return;}return oldStrike.apply(this,arguments)}finally{cast=previous}};
  tc=function(from,target,skill){if(advancedSkill310(skill?.id)?.tier!==150)return oldTravel.apply(this,arguments);const spec=ADV310.fx.f[skill.id],meta=family(spec?.sk||skill.id),distance=Math.hypot(target.x-from.x,target.y-14-(from.y-20));return spec?.form>=6?Math.min(.35,meta?.life||.2):Math.max(.12,Math.min(.9,distance/Math.max(60,meta?.spd||600)))};
  Wr=function(P,skill,level){const out=oldInfo.apply(this,arguments);if(advancedSkill310(skill?.id)?.tier===150){const rule=ADV310.fx.f[skill.id];const weight=xi(out);out.targets=Math.max(out.targets,Math.min(8,rule?.num||1));out.dps*=xi(out)/weight;}return out};
 
@@ -3053,8 +3094,8 @@ window.VLI_MANUAL_CAST={version:'322',queue:__manual296Queue,step:__manual296Ste
  Cf=function(event){return event.__advanced310?step(event):oldStep.apply(this,arguments)};
  wf=function(event){return event.__advanced310?draw(event):oldDraw.apply(this,arguments)};
  const after=window.VLI_RUNTIME_PERF.afterTick;
- window.VLI_RUNTIME_PERF.afterTick=function(){const result=after.apply(this,arguments);if(active.size){epoch++;j.fx=window.VLI_RUNTIME_PERF.compact(j.fx,event=>{if(!event.__advanced310)return true;event.__advanced310.epoch=epoch;const alive=step(event);if(!alive)active.delete(event);return alive});for(const event of active)if(event.__advanced310.epoch!==epoch)active.delete(event)}return result};
- window.VLI_ADVANCED_SKILLS={version:'313',performanceVersion:'319',balance:{referenceLevel:150,target:balanceTarget,skills:balanceAudit},readySprite:s=>!!image(s.f),visualScale:5/7,tuning329:{kunlunSwordRate:1.5,dragonRays:4,dragonFanDegrees:90,staffCount:6},source:'play.htz.vn',data:ADV310,prepare,filesFor,drawSprite:sprite,emitNode,emitPassive(id,from){const pre=ADV310.fx.c[ADV310.fx.f[id]?.pre];if(pre)burst([pre],from.x,from.y-6,0,sf);},status:()=>({skills:Object.keys(ADV310.skills).length,active:active.size,pendingDecode:decoding+decodeQueue.length,...stats})};
+ window.VLI_RUNTIME_PERF.afterTick=function(){const result=after.apply(this,arguments);if(active.size){epoch++;j.fx=window.VLI_RUNTIME_PERF.compact(j.fx,event=>{if(!event.__advanced310)return true;event.__advanced310.epoch=epoch;const alive=step(event);if(!alive)active.delete(event);return alive});for(const event of active)if(event.__advanced310.epoch!==epoch)active.delete(event)}stepThoi330();return result};
+ window.VLI_ADVANCED_SKILLS={version:'313',performanceVersion:'319',balance:{referenceLevel:150,target:balanceTarget,skills:balanceAudit},readySprite:s=>!!image(s.f),visualScale:5/7,minimumFPS:minimumFPS330,tuning329:{kunlunSwordRate:2,dragonRays:4,dragonFanDegrees:90,staffCount:6,thoiThangPiercing:true},source:'play.htz.vn',data:ADV310,prepare,filesFor,drawSprite:sprite,emitNode,emitPassive(id,from){const pre=ADV310.fx.c[ADV310.fx.f[id]?.pre];if(pre)burst([pre],from.x,from.y-6,0,sf);},status:()=>({skills:Object.keys(ADV310.skills).length,active:active.size,piercingGroups:thoiFlights330.size,pendingDecode:decoding+decodeQueue.length,...stats})};
 })();
 
 

@@ -2,7 +2,7 @@
 (function(){
  'use strict';
  if(window.VLI_LONG_CHIEN_FX)return;
- const VERSION='20261027-v329',TARGET_SCALE=.7,SIZES={'fx/htz-v313/70d46004.webp':[1976,308],'fx/htz-v313/377228dc.webp':[1940,374]};
+ const VERSION='20261027-v330',TARGET_SCALE=1.12,SIZES={'fx/htz-v313/70d46004.webp':[1976,308],'fx/htz-v313/377228dc.webp':[1940,374]};
  let installed=false,enabled=true,attempts=0,phiLongCasts=0,procEffects=0,errors=0,lastCast=null,labelGroup=null;
  function sprites(){
   const fx=window.VLI_ADVANCED_SKILLS?.data?.fx,spec=fx?.f?.[1073],family=fx?.m?.[spec?.c];
@@ -79,7 +79,7 @@
   installed=true;return true;
  }
  window.VLI_LONG_CHIEN_FX={
-  version:VERSION,status(){return {version:VERSION,installed,enabled,quality:'native',assetsReady:ready()?2:0,assetsTotal:2,phiLongCasts,procEffects,errors,mappedSkill:{parent:{h5:357,name:'Phi Long Tai Thien',preservedNativeProjectiles:4},palette:'Thoi Thang Luc Long native',proc:{name:'Long Chien Vu Da',visualSource:'Thoi Thang Luc Long 1073 / HTZ',castOrigin:'target-ground',headDirection:'ground-to-sky',headAnchor:'frame-center',headScale:.5,castScale:.5,headRotation:-90,spriteDirection:12,headFlipX:'target-left-of-caster'}}}},
+  version:VERSION,status(){return {version:VERSION,installed,enabled,quality:'native',assetsReady:ready()?2:0,assetsTotal:2,phiLongCasts,procEffects,errors,mappedSkill:{parent:{h5:357,name:'Phi Long Tai Thien',preservedNativeProjectiles:4},palette:'Thoi Thang Luc Long native',proc:{name:'Long Chien Vu Da',visualSource:'Thoi Thang Luc Long 1073 / HTZ',castOrigin:'target-ground',headDirection:'ground-to-sky',headAnchor:'frame-center',headScale:.8,castScale:.8,headRotation:-90,spriteDirection:12,headFlipX:'target-left-of-caster'}}}},
   setEnabled(value){enabled=!!value;return enabled},
   setQuality(value){return value==='fit'||value==='native'?'native':false},
   async verifyImages(){const s=sprites();if(!s)return [];return Promise.all(Object.entries(s).map(([role,sprite])=>new Promise(resolve=>{const image=new Image(),size=SIZES[sprite.f];image.onload=()=>resolve({role,ok:image.naturalWidth===size[0]&&image.naturalHeight===size[1],width:image.naturalWidth,height:image.naturalHeight});image.onerror=()=>resolve({role,ok:false});image.src=sprite.f})))}

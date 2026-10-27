@@ -1,0 +1,11 @@
+# v330: timing and target-proc size
+
+Thiên Lôi Chấn Nhạc (1081) and its second-stage 1109 now use a 2× animation clock relative to the original source. Keep all 10 cast, 21 primary and 60 second-stage frames and native atlas crops. Request at least 60 render FPS only while one of these accelerated effects is visible, then restore the user's normal FPS target. This allows the 36–40 animation frames per second to be presented on mobile's usual 30-FPS profile without globally increasing its idle rendering target. Hidden/off-camera/AFK effects do not request the temporary target.
+
+Long Chiến Vu Dã's target-ground cast and rising head use a draw scale of 1.12 instead of the original 1.4: 80% of the original dimensions (a 20% reduction), replacing v329's 50%. Anchors, travel height, labels and the shared dragon atlas remain intact. The four 90-degree rays and six staffs introduced in v329 remain unchanged, as do skill damage coefficients, costs and cooldowns.
+
+Thời Thặng Lục Long (1073) now pierces monsters across its full existing flight range. Sweep each live projectile segment against current monster positions to catch movement and avoid tunneling during a long tick. Share one hit set across the four rays, matching Kháng Long Hữu Hối's one normal hit per monster per cast. The existing central auxiliary flame guarantees the selected target when it falls between the four head rays. Emit the same native impact sprite used by Kháng Long at each collision. Snapshot offense at cast time; native damage resolution handles the hit. Combat flight groups remain independent of visual-effect caps, and are cleared on map transitions/completion. Quiet/offline simulation retains the original native hit path. Resource preparation reuses the existing impact asset.
+
+Build: `node tools/build-skill-fx-v330.cjs`. Validate with `node tools/verify-skill-fx-v330.cjs` and `node tools/test-skill-fx-v329-browser.cjs --v330` (add `--mobile` / `--live` as needed).
+
+Piercing end-to-end check: `node tools/test-thoi-thang-pierce-v330-browser.cjs` (add `--live`). One actual slot press must hit three monsters in flight order, once each, with three impact FX; monsters behind the caster, outside the fan and beyond range remain unharmed. Also verify moving targets, large ticks, visual-cap independence and map cleanup in the unit test.
