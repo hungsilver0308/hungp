@@ -2,8 +2,7 @@
 (function () {
   'use strict';
   if (window.VLI_THIEN_HA_VO_CAU) return;
-  const SPEED_BOOST = 1.2;
-  const ID = 359, SPACING = 30, OVERSHOOT = 96, COUNT = 3, SPEED_FACTOR = .8 * SPEED_BOOST, PARALLEL_RATIO = .5, LUNGE_START = .8;
+  const ID = 359, SPACING = 30, OVERSHOOT = 96, COUNT = 3, SPEED_FACTOR = 1.5, PARALLEL_RATIO = .5, LUNGE_START = .8;
   let installed = false, casts = 0;
   const CAST_FRAME_MS = 56, CAST_ATLAS = 'fx/pc-hq-v194/3CAE8F47_c5.webp';
   function effect() {
@@ -24,7 +23,7 @@
       const lane = (index - 1) * SPACING;
       const start = { x: x - uy * lane, y: y + ux * lane };
       const hit = { x: tx, y: ty };
-      const incoming = Math.max(.08 / SPEED_BOOST, distance / speed);
+      const incoming = Math.max(.08 / SPEED_FACTOR, distance / speed);
       const turnStart = Math.max(PARALLEL_RATIO, LUNGE_START);
       const segments = [];
       let previous = start;
@@ -125,7 +124,7 @@
     installed = true;
     return true;
   }
-  window.VLI_THIEN_HA_VO_CAU = { plan, status: () => ({ version: '334', installed, staffs: COUNT,
+  window.VLI_THIEN_HA_VO_CAU = { plan, status: () => ({ version: '335', installed, staffs: COUNT,
     spacing: SPACING, speedFactor: SPEED_FACTOR, parallelRatio: PARALLEL_RATIO, lungeStart: LUNGE_START,
     convergesOnPrimary: true, overshoot: OVERSHOOT, passes: 2, casts }) };
   if (!install()) {

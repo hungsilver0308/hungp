@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   if (window.VLI_PHI_LONG_RETURN) return;
-  const SPEED_BOOST = 1.2, SPEED_FACTOR = .65 * SPEED_BOOST, EXIT_DISTANCE = 96;
+  const SPEED_FACTOR = 1.5, EXIT_DISTANCE = 96;
   const NATIVE_FLY = { f: 'fx/phi-long/A31B9F04_native.webp', n: 5, d: 16,
     w: 297, h: 164, ax: 150, ay: 117, ms: 50, renderScale: 187 / 297 };
   let installed = false;
@@ -37,7 +37,7 @@
       let previous = start;
       // Fly in parallel for the first half, keep formation while closing in,
       // then make all dragons converge during the same final 20% of flight.
-      const incoming = Math.max(.08 / SPEED_BOOST, pathLength / speed);
+      const incoming = Math.max(.08 / SPEED_FACTOR, pathLength / speed);
       for (let step = 1; step <= 10; step++) {
         const progress = step / 10;
         const turn = Math.max(0, Math.min(1, (progress - .8) / .2));
@@ -114,7 +114,7 @@
       return nativeStep(event, 0);
     };
     window.skillMissileTravel = function (id, dx, dy, speed) {
-      return Number(id) === 357 ? Math.max(.08 / SPEED_BOOST, Math.hypot(dx, dy) / ((speed || 520) * SPEED_FACTOR))
+      return Number(id) === 357 ? Math.max(.08 / SPEED_FACTOR, Math.hypot(dx, dy) / ((speed || 520) * SPEED_FACTOR))
         : nativeTravel.apply(this, arguments);
     };
     window.skillFx = function (from, target, skill) {
@@ -139,7 +139,7 @@
     installed = true;
     return true;
   }
-  window.VLI_PHI_LONG_RETURN = { version: '334', plan,
+  window.VLI_PHI_LONG_RETURN = { version: '335', plan,
     status: () => ({ installed, speedFactor: SPEED_FACTOR, exitDistance: EXIT_DISTANCE, passes: 2,
       casts, capRecoveries, nativeReady: !!(nativeImage && nativeImage.complete && nativeImage.naturalWidth === 1485 && nativeImage.naturalHeight === 2624),
       dragonAtlas: sprite({ id: 357 })?.fly?.f }) };
