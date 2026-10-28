@@ -1,0 +1,10 @@
+const fs=require('fs');
+let source=fs.readFileSync('js/advanced-renderer-v330.extension.js','utf8').replace(/\r\n/g,'\n');
+const start=source.indexOf(' // One combat group owns all '),end=source.indexOf(' function minimumFPS330(){',start);
+if(start<0||end<start)throw Error('Piercing helper markers');
+source=source.slice(0,start)+fs.readFileSync('js/advanced-pierce-v342.inc.js','utf8').replace(/\r\n/g,'\n')+'\n'+source.slice(end);
+if(!source.includes("terminalImpactVersion:'343'"))source=source.replace("performanceVersion:'342',", "performanceVersion:'342',terminalImpactVersion:'343',");
+fs.writeFileSync('js/advanced-renderer-v330.extension.js',source);
+const file='assets/game.hungp-v294.js';let code=fs.readFileSync(file,'utf8');const a=code.indexOf('/* Advanced tier renderer v310 */'),b=code.indexOf('\n})();',a)+6;if(a<0||b<a)throw Error('Renderer missing');code=code.slice(0,a)+source.trimEnd()+code.slice(b);fs.writeFileSync(file,code);
+fs.writeFileSync('index.html',fs.readFileSync('index.html','utf8').replaceAll('20261028-v342','20261028-v343'));
+fs.writeFileSync('version.json',JSON.stringify({version:'20261028-v343',message:'Chiêu 150 xuyên quái: hiệu ứng kết thúc gắn lên quái trúng chiêu, không nổ ở cuối đường bay.'},null,2)+'\n');

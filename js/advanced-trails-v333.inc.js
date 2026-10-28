@@ -30,6 +30,6 @@
   for(let i=index;i<j.fx.length;i++){
    const child=j.fx[i];
    if(child.id!==id||child.k!=='adv310-flight')continue;
-   child.life=event.life;child.t=event.t;child.__companion333={parent:event.id,dir:event.dir};
+   child.life=event.life;child.t=event.t;child.__companion333={parent:event.id,dir:event.dir};if(event.__piercingFlight343){child.__piercingFlight343=true;}
   }
  }
