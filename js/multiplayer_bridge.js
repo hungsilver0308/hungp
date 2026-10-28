@@ -262,7 +262,7 @@
             if (emptyCloud) useCloud = false;
             // Never replace a character on this browser silently: ask when both exist and differ.
             if (cloud && local && !emptyCloud && previous !== savedStr) {
-              useCloud = confirm(`Trình duyệt này đang có nhân vật "${local.name}" cấp ${local.lvl}.\nTrên máy chủ là "${cloud.name}" cấp ${cloud.lvl}.\n\nOK: dùng nhân vật trên máy chủ (nhân vật hiện tại được giữ bản sao lưu).\nHủy: giữ nhân vật hiện tại trên trình duyệt này (không đăng nhập, nhân vật trên máy chủ giữ nguyên).`);
+              useCloud = confirm(`Trình duyệt này đang có nhân vật "${local.name}" cấp ${local.lvl}.\nTrên máy chủ là "${cloud.name}" cấp ${cloud.lvl}.\n\nOK: dùng nhân vật trên máy chủ (nhân vật hiện tại được giữ bản sao lưu).\nHủy: giữ nhân vật hiện tại trên trình duyệt này (sẽ hỏi có đưa nó lên máy chủ không).`);
             }
             if (useCloud && savedStr) {
               // A copy the game never overwrites (its own _bak is replaced on every save).
@@ -274,7 +274,11 @@
               location.reload();
               return;
             }
+            let uploadLocal = false;
             if (cloud && local && !useCloud && !emptyCloud) {
+              uploadLocal = confirm(`Đưa nhân vật "${local.name}" cấp ${local.lvl} của trình duyệt này lên máy chủ, thay cho "${cloud.name}" cấp ${cloud.lvl}?\n\nOK: thay nhân vật trên máy chủ bằng nhân vật này.\nHủy: không đăng nhập, giữ nguyên cả hai.`);
+            }
+            if (cloud && local && !useCloud && !emptyCloud && !uploadLocal) {
               // Keep this browser's character and stay signed out, so nothing here overwrites the cloud one.
               token = ''; currentUser = '';
               localStorage.removeItem('volam_token'); localStorage.removeItem('volam_username');
