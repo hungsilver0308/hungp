@@ -1,7 +1,9 @@
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const backend = (env.BACKEND_URL || 'https://volamcuttay.onrender.com').replace(/\/+$/, '');
+    // Backend: the jxhungp game server on Render (the former volamcuttay server is no longer reachable).
+    const configured = env.BACKEND_URL && !/volamcuttay\.onrender\.com/i.test(env.BACKEND_URL) ? env.BACKEND_URL : '';
+    const backend = (configured || 'https://jxhungp-api.onrender.com').replace(/\/+$/, '');
 
     // 1. Chuyển tiếp toàn bộ API và kết nối WebSocket về máy chủ backend Node.js (MongoDB Atlas + WebSocket Server)
     if (url.pathname.startsWith('/api/') || request.headers.get('Upgrade') === 'websocket') {
