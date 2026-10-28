@@ -2643,7 +2643,7 @@ window.VLI_FULL_HIT_DAMAGE={version:"221",basis:"pre-FX-collision",fullDamagePer
   j.fx.push({k:'boom',s:sprite,x:enemy.x,y:enemy.y-14,t:0,life:xf(sprite),dir:0,__fanImpact:true,__fanSkill:cast.id});stats.impacts++;
  }
  function sweep(event,before,after,segment){
-  const record=event.__fanPierce,cast=record.cast;if(!cast.attack||after<0)return;
+  const record=event.__fanPierce,cast=record.cast;if(!cast.attack||after<0||cast.native356)return;
   const point=time=>{const t=Math.max(0,Math.min(1,time/event.life));return [event.x1+(event.x2-event.x1)*t,event.y1+(event.y2-event.y1)*t]},a=segment?segment[0]:point(before),b=segment?segment[1]:point(after),returning=record.phase==='return',seen=returning?cast.returnSeen:cast.seen;
   contacts.length=0;
   for(const enemy of candidates(a[0],a[1],b[0],b[1])){
@@ -2701,7 +2701,8 @@ window.VLI_FULL_HIT_DAMAGE={version:"221",basis:"pre-FX-collision",fullDamagePer
   Zc=function(skill,targets,primary=targets?.[0]){
    if(!IDS.has(Number(skill?.id))||!primary||primary.isPlayer)return strike.apply(this,arguments);
    const previous=context;context={id:Number(skill.id),attack:Kc(skill),strikes:Math.max(1,Number(skill.strikes)||1),offense:qc(),source:j.aiCastSource,quiet:j.quiet,seen:new WeakSet(),returnSeen:new WeakSet()};context.attack.strikes=1;
-   try{stats.casts++;return vf(N,primary,skill)}finally{context=previous}
+   window.__fanContext356=context;
+   try{stats.casts++;return vf(N,primary,skill)}finally{context=previous;window.__fanContext356=previous}
   };
   Cf=function(event,dt){
    const record=event.__fanPierce;if(!record||event.k!=='mis')return step.apply(this,arguments);
@@ -3263,7 +3264,8 @@ window.VLI_MANUAL_CAST={version:'322',queue:__manual296Queue,step:__manual296Ste
    const event=push({k:'adv310-flight',spec:{},meta:flightMeta,id:node.id,x1:pos.x,y1:pos.y,x2:end.x,y2:end.y,x:pos.x,y:pos.y,t:-visualStart,life,still,target:hit?.enemy||null,depth,dir:dir16,scale:ctx.scale,rate:ctx.rate,flightScale:ctx.flightScale,trail:0,trailCount:0,__native150:true});
    if(event&&ray){ray.visual=event;event.__piercingFlight343=ray}
    if(event&&dynamic)dynRec=event.__dyn354={node,level,ctx,depth,dir,dir16,meta,mid:node.child,colVan:!!mis.colVan,hits:new Set,flies:[],prev:null};
-   if(event&&ctx.returnTo)event.__return354={caster:ctx.returnTo,speed:length/Math.max(.01,life)};}
+   if(event&&ctx.returnTo)event.__return354={caster:ctx.returnTo,speed:length/Math.max(.01,life)};
+   if(event&&ctx.pierce356)event.__pierce356={...ctx.pierce356,prev:null};}
   else if(meta)burst([meta.van,meta.vanb],end.x,end.y,visualStart+life,ctx.scale,dir16,ctx.rate);
   if(meta&&!pierce&&(meta.hit||meta.hitb))for(const c of contacts.slice(0,8))n150Impact(c.enemy,[meta.hit,meta.hitb],visualStart+(still?0:c.t*life),ctx.scale,dir16,ctx.rate);
   }
@@ -3285,11 +3287,15 @@ window.VLI_MANUAL_CAST={version:'322',queue:__manual296Queue,step:__manual296Ste
    if(d.colVan){const r=Math.max(0,Math.min(1,event.t/event.life));event.x=event.x2=point.x;event.y=event.y2=point.y;event.life=Math.max(0,event.t);
     for(const fly of d.flies)if(fly.r>r)for(const e of fly.events)if(e)e.__cancel354=true;break}}}
  function n354DynEnd(event){const d=event.__dyn354;if(d.ended)return;d.ended=true;const ctx=d.ctx,node=d.node;if(ctx.sound)n351Missile(d.mid,'van',0);
-  if(node.ev.vanish)n150Cast(node.ev.vanish,node.evLevel||d.level,{...ctx,primary:false,parent:{x:event.x2,y:event.y2,dir:d.dir}},0,0,d.depth+1)}
+  if(node.ev.vanish&&d.hits.size)n150Cast(node.ev.vanish,node.evLevel||d.level,{...ctx,primary:false,parent:{x:event.x2,y:event.y2,dir:d.dir}},0,0,d.depth+1)}
+ function n356Pierce(event,back){const p=event.__pierce356,prev=p.prev||{x:event.x1,y:event.y1},cur={x:event.x,y:event.y};p.prev=cur;const seen=back?p.back:p.seen,f=p.fan;
+  for(const c of n150Contacts(prev.x,prev.y,cur.x,cur.y,28)){const m=c.enemy;if(seen.has(m))continue;seen.add(m);
+   for(let k=0;k<(back?1:f.strikes||1)&&!m.dead&&m.hp>0;k++)Jc({attack:f.attack,target:m,P:f.offense,source:f.source});
+   if(p.impact&&!j.quiet)j.fx.push({k:'boom',s:p.impact,x:m.x,y:m.y-14,t:0,life:xf(p.impact),dir:0})}}
  // v354: Cửu Cung Phi Tinh's knives come back to the caster after their full flight (the handler deals the return hit).
  function n354Return(event,dt){const r=event.__return354,c=r.caster;if(!r.phase){r.phase=1;r.x=event.x2;r.y=event.y2}
   const tx=c.x,ty=c.y-20,dx=tx-r.x,dy=ty-r.y,dist=Math.hypot(dx,dy),step=r.speed*dt;if(!(dist>step+.5)||(r.age=(r.age||0)+dt)>5)return false;
-  r.x+=dx/dist*step;r.y+=dy/dist*step;event.x=event.x1=event.x2=r.x;event.y=event.y1=event.y2=r.y;event.dir=Math.round(n150Dir(dx,dy)/4)%16;return true}
+  r.x+=dx/dist*step;r.y+=dy/dist*step;event.x=event.x1=event.x2=r.x;event.y=event.y1=event.y2=r.y;event.dir=Math.round(n150Dir(dx,dy)/4)%16;if(event.__pierce356)n356Pierce(event,true);return true}
  // Original cast animation (PreCastSpr) of a routed legacy skill, drawn at the caster.
  // Every atlas a skill graph can draw (all levels), for loading before the cast is released.
  function n150Files(id){const files=new Set,seen=new Set,add=v=>{if(v&&typeof v==='object'){if(v.f)files.add(v.f);for(const k of ['fly','flyb','hit','hitb','van','vanb'])if(v[k]?.f)files.add(v[k].f)}};
@@ -3306,10 +3312,11 @@ window.VLI_MANUAL_CAST={version:'322',queue:__manual296Queue,step:__manual296Ste
   if(sid===128||sid===342)base.passThrough=true;
   // Kháng Long: the wall reaches as far as the handler's damage fan.
   if(sid===128){const t=window.VLI_KHANG_LONG_PIERCE?.timing?.(target,skill);if(t)base.passRange=t.range+Math.hypot(t.sx-from.x,t.sy-from.y)}
-  // Cửu Cung Phi Tinh: same reach and speed as the handler's (hidden) knives, all knives leave together like them.
-  if(sid===342){let reach=0,speed=0;for(let i=j.fx.length-1,n=0;i>=0&&n<12;i--,n++){const e=j.fx[i];if(e?.__fanPierce?.cast?.id!==342)continue;const len=Math.hypot(e.x2-e.x1,e.y2-e.y1);if(len>reach){reach=len;speed=len/Math.max(.01,e.life)}}
-   if(!reach){reach=Math.min(650,Math.max(220,Number(skill?.rad)||448,Math.hypot(to.x-from.x,to.y-from.y)+160));const legacy=typeof B!=='undefined'?B.m?.[B.f?.[342]?.c||B.s?.[342]]:null;speed=legacy?.spd||0}
-   base.passRange=reach;if(speed>0)base.passSpeed=speed;base.sameStart=true;if(hero)base.returnTo=hero}
+  // v356: Cửu Cung Phi Tinh keeps its original (v351) flight: five knives fanned and released in turn, full original
+  // reach; they pierce, then fly back to the caster. The knives deal the damage themselves (the fan handler's hidden
+  // rays stop dealing it): every monster once on the way out (skill strikes), once on the way back.
+  if(sid===342){if(hero)base.returnTo=hero;const fan=window.__fanContext356,legacy=typeof B!=='undefined'?B.m?.[B.f?.[342]?.c||B.s?.[342]]:null;
+   if(fan?.attack&&fan.id===342){fan.native356=true;base.pierce356={fan,seen:new Set,back:new Set,impact:legacy?.hit||null}}}
   // v354: Bổng Đả Ác Cẩu: each original staff deals the skill damage to the first monster it meets (as the v349 volley).
   if(sid===125&&window.__bongDaDamage354?.attack&&!window.__bongDaDamage354.emitted){const v=window.__bongDaDamage354;v.emitted=true;stats.bongDaCasts354=(stats.bongDaCasts354||0)+1;
    base.damage=enemy=>{if(enemy.dead||!(enemy.hp>0))return;Jc({attack:v.attack,target:enemy,P:v.offense,source:v.source});stats.bongDaHits354=(stats.bongDaHits354||0)+1}}
@@ -3340,12 +3347,14 @@ window.VLI_MANUAL_CAST={version:'322',queue:__manual296Queue,step:__manual296Ste
  const n352Seen=new WeakSet,n352Follow=new Set;
  // v354: hit effects of the earlier engines stay on a moving monster: impact sprites ('boom', up to 1.6 s) placed on or
  // around a live monster (body y-14 or feet, within 20 px) and projectiles ('mis') aimed at a monster move with it.
- function n352FollowHits(){const fx=j.fx||[],enemies=j.enemies||[],now=j.clock||0;
+ function n352FollowHits(){const fx=j.fx||[],enemies=j.enemies||[],now=j.clock||0;const bolt375=typeof B!=='undefined'?B.m?.[B.f?.[375]?.c||B.s?.[375]]?.fly:null;
   for(let i=fx.length-1;i>=0;i--){const e=fx[i];if(!e||typeof e!=='object')continue;if(n352Seen.has(e))break;n352Seen.add(e);if(e.__advanced310||e.__noFollow352||e.__follow353||e.__longChienFx||e.__fanPierce||e.__bongDaVolley)continue;
+   // v356: Lôi Động Cửu Thiên's lightning bolts strike the ground where they fall (no follow).
+   if(e.k==='boom'&&bolt375&&e.s&&(e.s===bolt375||e.s.f===bolt375.f))continue;
    if(e.k==='boom'&&Number.isFinite(e.x)&&Number.isFinite(e.y)&&!(e.life>1.6)){let best=null,score=Infinity;
     for(const m of enemies){if(!m||m.isPlayer||m.dead)continue;const dx=Math.abs(m.x-e.x);if(dx>20)continue;const body=Math.abs(m.y-14-e.y),feet=Math.abs(m.y-e.y);if(body>14&&feet>4)continue;const d=dx+Math.min(body,feet);if(d<score){score=d;best=m}}
     if(best){e.__follow352={m:best,x:best.x,y:best.y,until:now+Math.max(0,-(e.t||0))+(e.life||1)+.1};n352Follow.add(e)}}
-   else if(e.k==='mis'&&Number.isFinite(e.x2)&&Number.isFinite(e.y2)){for(const m of enemies)if(m&&!m.isPlayer&&!m.dead&&Math.abs(m.x-e.x2)<.5&&(Math.abs(m.y-14-e.y2)<.5||Math.abs(m.y-e.y2)<.5)){e.__follow352={m,x:m.x,y:m.y,until:now+Math.max(0,-(e.t||0))+(e.life||1)+1.5,end:true};n352Follow.add(e);break}}}
+   else if(e.k==='mis'&&Number.isFinite(e.x2)&&Number.isFinite(e.y2)){for(const m of enemies)if(m&&!m.isPlayer&&!m.dead&&Math.abs(m.x-e.x2)<.5&&(Math.abs(m.y-14-e.y2)<.5||Math.abs(m.y-e.y2)<.5)){e.__follow352={m,x:m.x,y:m.y,until:now+Math.max(0,-(e.t||0))+(e.life||1)+1.5,end:true};n352Follow.add(e);break}if(e.hit&&!e.__follow352&&!enemies.some(m=>m&&!m.isPlayer&&!m.dead&&Math.abs(m.x-e.x2)<=20&&Math.abs(m.y-14-e.y2)<=20))e.hit=undefined}}
   for(const e of n352Follow){const f=e.__follow352;if(now>f.until||f.m.dead){n352Follow.delete(e);continue}const dx=f.m.x-f.x,dy=f.m.y-f.y;if(!dx&&!dy)continue;
    if(f.end&&e.k==='mis'){e.x2+=dx;e.y2+=dy}else{e.x+=dx;e.y+=dy;if(f.end&&Number.isFinite(e.x2)){e.x2+=dx;e.y2+=dy}}f.x=f.m.x;f.y=f.m.y}
   if(n352Follow.size>300)n352Follow.clear()}
@@ -3443,10 +3452,14 @@ window.VLI_MANUAL_CAST={version:'322',queue:__manual296Queue,step:__manual296Ste
   else if(event.target&&!event.__piercingFlight343&&!event.__dyn354&&!event.__native150){const v=event.target;if(!v.dead){const h=event.__home354||(event.__home354={x:v.x,y:v.y}),dx=v.x-h.x,dy=v.y-h.y;if(dx||dy){if(event.still){event.x1+=dx;event.y1+=dy}event.x2+=dx;event.y2+=dy;h.x=v.x;h.y=v.y}}}
   flightPoint333(event,event.t,event);
   if(event.__dyn354)n354Dyn(event);
+  if(event.__pierce356)n356Pierce(event,false);
   emitTrails333(event);
   if(event.t+1e-9<event.life)return record.alive=true;
   if(event.__return354){n354Return(event,0);return record.alive=true}
   if(event.__dyn354)n354DynEnd(event);
+  // v356: a moving flight that ends without meeting a monster shows no collision / vanish effect at its end.
+  const onMonster=event.__dyn354?event.__dyn354.hits.size>0&&event.__dyn354.colVan:event.target&&!event.target.dead&&(event.meta.mk===5||event.__home354);
+  if(!event.still&&!onMonster)return record.alive=false;
   if(!event.__piercingFlight343||event.__piercingFlight343.keepEndpoint345)finishFlight343(event,event.__home354&&event.target&&!event.target.dead?event.target:null);
   return record.alive=false;
  }

@@ -2,7 +2,7 @@
 // SPR art (see docs/native-skills-v350.md). Inputs: tools/skills-v350/native.json, tools/skills-v350/assets.json,
 // js/native-skills-v350.fragment.js. Re-runnable on a renderer that already carries the v349 fragment.
 const fs=require('fs');
-const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/202610(28|29)-v3(49|50|51|52|53|54)/g,TO='20261029-v355';
+const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/202610(28|29)-v3(49|50|51|52|53|54|55)/g,TO='20261029-v356';
 const data=JSON.parse(fs.readFileSync('tools/skills-v350/native.json','utf8'));
 // v352 (on request): these skills are drawn as in v349 again (dedicated handlers / earlier renderer):
 // Bổng Huýnh Lược Địa, Phi Long Tại Thiên, Thiên Hạ Vô Cẩu, Bổng Đả Ác Cẩu and every Đường Môn skill.
@@ -65,11 +65,15 @@ if(!code.includes(hide6)&&!code.includes(hide5)&&!code.includes(hide4)){for(cons
 // v354: Bổng Đả Ác Cẩu's damage context reaches the original graph (its staffs deal the damage).
 {const z0='volley.attack.strikes=1;\n  try{return vf(N,primary,skill)}finally{volley=previous}',z1='volley.attack.strikes=1;window.__bongDaDamage354=volley;\n  try{return vf(N,primary,skill)}finally{volley=previous;window.__bongDaDamage354=null}';
  if(!code.includes(z1)){if(code.split(z0).length!==2)throw Error('bong da anchor');code=code.replace(z0,z1)}}
+// v356: Cửu Cung Phi Tinh's damage moves to the original knives (fan handler context exposed, its sweep skipped).
+for(const [z0,z1] of [['const record=event.__fanPierce,cast=record.cast;if(!cast.attack||after<0)return;','const record=event.__fanPierce,cast=record.cast;if(!cast.attack||after<0||cast.native356)return;'],
+ ['   try{stats.casts++;return vf(N,primary,skill)}finally{context=previous}','   window.__fanContext356=context;\n   try{stats.casts++;return vf(N,primary,skill)}finally{context=previous;window.__fanContext356=previous}']])
+ if(!code.includes(z1)){if(code.split(z0).length!==2)throw Error('fan anchor '+z0.slice(0,30));code=code.replace(z0,z1)}
 // v353: the white blast of Lôi Động Cửu Thiên stays where it struck (it does not follow the monster).
 {const blast0="if(t.id===375&&v){j.fx.push({k:`boom`,s:v,x:e.x,y:e.y-14,t:-.12,life:xf(v),dir:0,scale:.98}",blast1=blast0.slice(0,-1)+',__noFollow352:!0}';
  if(!code.includes(blast1)){if(code.split(blast0).length!==2)throw Error('375 blast anchor');code=code.replace(blast0,blast1)}}
 fs.writeFileSync(file,code);
 fs.writeFileSync('index.html',fs.readFileSync('index.html','utf8').replace(FROM,TO));
-fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Hiệu ứng va chạm bám theo quái đang di chuyển; Bổng Đả Ác Cẩu gây sát thương lại; Kháng Long xuyên quái có hiệu ứng trúng; Cửu Cung Phi Tinh xuyên quái rồi bay về.'},null,2)+'\n');
+fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Long Chiến Vu Dã và tia sét Lôi Động không đi theo quái; bỏ hiệu ứng va chạm khi chiêu kết thúc mà không trúng quái; Cửu Cung Phi Tinh bay như v351 rồi bay về.'},null,2)+'\n');
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('native skills v350 built',{nodes:Object.keys(data.nodes).length,missiles:Object.keys(data.missiles).length,legacy:data.legacy.length,roots:data.roots.length,assets:Object.keys(assets).length});

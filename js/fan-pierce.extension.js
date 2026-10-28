@@ -44,7 +44,7 @@
   j.fx.push({k:'boom',s:sprite,x:enemy.x,y:enemy.y-14,t:0,life:xf(sprite),dir:0,__fanImpact:true,__fanSkill:cast.id});stats.impacts++;
  }
  function sweep(event,before,after,segment){
-  const record=event.__fanPierce,cast=record.cast;if(!cast.attack||after<0)return;
+  const record=event.__fanPierce,cast=record.cast;if(!cast.attack||after<0||cast.native356)return; // v356: the original knives deal Cửu Cung Phi Tinh's damage
   const point=time=>{const t=Math.max(0,Math.min(1,time/event.life));return [event.x1+(event.x2-event.x1)*t,event.y1+(event.y2-event.y1)*t]},a=segment?segment[0]:point(before),b=segment?segment[1]:point(after),returning=record.phase==='return',seen=returning?cast.returnSeen:cast.seen;
   contacts.length=0;
   for(const enemy of candidates(a[0],a[1],b[0],b[1])){
@@ -102,7 +102,8 @@
   Zc=function(skill,targets,primary=targets?.[0]){
    if(!IDS.has(Number(skill?.id))||!primary||primary.isPlayer)return strike.apply(this,arguments);
    const previous=context;context={id:Number(skill.id),attack:Kc(skill),strikes:Math.max(1,Number(skill.strikes)||1),offense:qc(),source:j.aiCastSource,quiet:j.quiet,seen:new WeakSet(),returnSeen:new WeakSet()};context.attack.strikes=1;
-   try{stats.casts++;return vf(N,primary,skill)}finally{context=previous}
+   window.__fanContext356=context;
+   try{stats.casts++;return vf(N,primary,skill)}finally{context=previous;window.__fanContext356=previous}
   };
   Cf=function(event,dt){
    const record=event.__fanPierce;if(!record||event.k!=='mis')return step.apply(this,arguments);
