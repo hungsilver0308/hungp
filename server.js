@@ -385,6 +385,12 @@ function getMaxAllowedDamage(lvl) {
 function sanitizeAndValidateState(serverState, incomingState, username) {
   if (!serverState) return incomingState;
   if (!incomingState || typeof incomingState !== 'object') return serverState;
+  // A character that never uploaded progress (fresh account, level 1, no exp) takes the client's save as its
+  // starting point: this is how an existing local character is moved to a new account.
+  if ((Number(serverState.lvl) || 1) <= 1 && !(Number(serverState.xp) > 0) && !serverState.imported) {
+    incomingState.imported = true;
+    return incomingState;
+  }
 
   // 1. Cấp độ & Kinh nghiệm: Cho phép lên cấp bình thường (kể cả lên nhiều cấp 1 lúc), chỉ chặn hack vọt > 20 cấp
   const currentSrvLvl = Math.max(1, Math.min(200, Number(serverState.lvl) || 1));
@@ -798,7 +804,8 @@ const server = http.createServer((req, res) => {
 
         const heroName = String(data.heroName || data.username).trim().slice(0, 20);
         const fac = String(data.fac || 'shaolin');
-        const initialHero = createInitialHeroState(heroName, fac);
+        const imported = data.state && typeof data.state === 'object' && data.state.fac && ('lvl' in data.state);
+        const initialHero = imported ? Object.assign({}, data.state, { imported: true }) : createInitialHeroState(heroName, fac);
         const token = generateToken();
 
         const newUser = {
@@ -807,6 +814,7 @@ const server = http.createServer((req, res) => {
           heroName: heroName,
           fac: fac,
           state: initialHero,
+          raw: typeof data.raw === 'string' && data.raw.length < 4 * 1024 * 1024 ? data.raw : '',
           token: token,
           createdAt: Date.now(),
           lastLogin: Date.now()
@@ -867,7 +875,8 @@ const server = http.createServer((req, res) => {
             heroName: u.heroName,
             fac: u.fac
           },
-          state: u.state
+          state: u.state,
+          raw: u.raw || ''
         });
       });
       return;
@@ -907,6 +916,9 @@ const server = http.createServer((req, res) => {
           session.user.state = sanitizeAndValidateState(session.user.state, data.state, session.username);
           if (session.user.state.name) session.user.heroName = session.user.state.name;
           if (session.user.state.fac) session.user.fac = session.user.state.fac;
+          // The complete save string of the game (every field, signed by the client) restores the character as
+          // it was; the checked state above feeds rankings and the anti-cheat baseline.
+          if (typeof data.raw === 'string' && data.raw.length < 4 * 1024 * 1024) session.user.raw = data.raw;
           session.user.lastSave = Date.now();
           await persistUser(session.user);
           return sendJson(res, 200, {
