@@ -60,6 +60,9 @@ jobs:
           node tools/verify-support-range-v339.cjs
           node tools/verify-companion-fx-v333.cjs
           node tools/verify-flight-speed-v338.cjs
+          node tools/verify-auto-v342.cjs
+          node tools/verify-combat-mobility-v342.cjs
+          node tools/verify-khinh-art-v342.cjs
           node tools/verify-ai-skills-v314.cjs
           node tools/verify-long-chien-v315.cjs
           node tools/verify-pages-v318.cjs

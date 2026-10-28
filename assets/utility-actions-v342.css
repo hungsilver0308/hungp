@@ -1,0 +1,17 @@
+#pad .pbtn.khinh-cong{color:#e5f6ff;background:url('./khinh-cong-world44.webp') 50% 3px/22px 22px no-repeat,radial-gradient(circle at 45% 30%,#487b86,#0b222e);border-color:#b7e2ec;flex:0 0 48px;width:48px;height:48px;overflow:visible}
+#pad .khinh-cong span{font:700 7px/1 var(--font, sans-serif);white-space:nowrap;z-index:2;pointer-events:none;position:absolute;inset:auto 0 13px}
+#pad .khinh-cong .charges{text-align:center;color:#cfe8ff;z-index:3;pointer-events:none;font-size:10px;inset:-8px 0 auto}
+#pad .khinh-cong .timer{z-index:2;pointer-events:none;font-size:7px;position:absolute;inset:auto 0 3px}
+#pad .khinh-cong .cd{pointer-events:none;border-radius:50%}
+#pad .khinh-cong:disabled{opacity:.6}
+body.mobile-landscape #pad .pbtn.khinh-cong{position:absolute;bottom:4px;left:-54px}
+
+/* All three utility buttons use the Return-to-town footprint. */
+#pad{--utility-size:38px;--utility-top:6px}
+#pad #bKhinhCong,#pad #bRide,#pad #bTp{box-sizing:border-box;width:var(--utility-size);height:var(--utility-size);min-width:var(--utility-size);min-height:var(--utility-size);max-width:var(--utility-size);max-height:var(--utility-size);flex:0 0 var(--utility-size);margin:var(--utility-top) 0 0;padding:0;border-width:2px}
+#pad #bRide img{width:24px;height:24px}
+#pad #bKhinhCong{background-size:18px 18px,auto;background-position:50% 2px,50% 50%}
+#pad #bKhinhCong span{font-size:6px;bottom:11px}
+#pad #bKhinhCong .timer{font-size:6px;bottom:3px}
+body.mobile-landscape #pad{--utility-size:40px;--utility-top:0px}
+body.mobile-landscape #pad #bKhinhCong{left:-46px;bottom:5px}

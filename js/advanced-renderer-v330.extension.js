@@ -85,7 +85,7 @@
  }
 
  function emitNode(id,from,to,delay=0,depth=0,target=null,scale=sf,rate=1,pierce=null,flightScale=1){
-  if(depth>5||active.size>=240)return;const sourceRule=ADV310.fx.f[id];if(!sourceRule)return;
+  if(depth>5||active.size>=240&&!cast?.group339)return;const sourceRule=ADV310.fx.f[id];if(!sourceRule)return;
   // Visual counts are local to this emitter; keep combat metadata and balancing intact.
   const rule=id===1073?{...sourceRule,form:2,num:3,fanAngle:Math.PI/3}:id===1074?{...sourceRule,num:6}:sourceRule;
   if(rule.es&&id!==1073)emitNode(rule.es,from,to,delay,depth+1,target,scale,rate,null,flightScale);
@@ -93,12 +93,12 @@
   const meta=family(id);if(!meta)return;
   const dx=to.x-from.x,dy=to.y-from.y,distance=id===1073&&pierce?pierce.range:Math.hypot(dx,dy)||1,angle=Math.atan2(dy,dx),count=Math.min(16,Math.max(1,rule.num||1)),form=rule.form??1;
   let rayIndex=0;const launch=(start,end,wait=0,victim=null)=>{
-   const still=Math.hypot(end.x-start.x,end.y-start.y)<.01;
+   const group339=cast?.group339;let length339=Math.hypot(end.x-start.x,end.y-start.y);if(group339?.nodes.has(id)&&length339>.01){end={x:start.x+(end.x-start.x)/length339*group339.range,y:start.y+(end.y-start.y)/length339*group339.range};}const still=Math.hypot(end.x-start.x,end.y-start.y)<.01;
    // Two complete copies retain the authored animation without stacking identical stationary trails.
    if(still&&depth>0){let copies=0;for(const event of active)if(event.k==='adv310-flight'&&event.still&&event.id===id&&event.target===victim&&Math.hypot(event.x1-start.x,event.y1-start.y)<24&&++copies>=2){stats.coalesced=(stats.coalesced||0)+1;return}}
    if(!meta.fly&&!meta.flyb){burst([meta.hit,meta.hitb,meta.van,meta.vanb],end.x,end.y,delay+wait,scale,0,rate);for(const key of ['ec','ev'])if(rule[key])emitNode(rule[key],end,end,delay+wait+.05,depth+1,victim,scale,rate,null,flightScale);return}
    const life=id===1073&&!still?Math.hypot(end.x-start.x,end.y-start.y)/Math.max(60,meta.spd||540):still?Math.max(meta.life||.6,duration(meta.fly),duration(meta.flyb)):Math.max(.12,Math.hypot(end.x-start.x,end.y-start.y)/Math.max(60,meta.spd||300));
-   const event=push({k:'adv310-flight',spec:rule,meta,id,x1:start.x,y1:start.y,x2:end.x,y2:end.y,x:start.x,y:start.y,t:-(delay+wait),life,still,target:victim,depth,dir:ff(end.x-start.x,end.y-start.y),scale,rate,flightScale,trail:0,trailCount:0});if(id===1073&&pierce?.rays?.[rayIndex])pierce.rays[rayIndex].visual=event;if(id===1073&&rayIndex===0&&pierce?.primaryRay)pierce.primaryRay.visual=event;rayIndex++;if(event&&id===1073&&rule.es)companion333(event,rule.es,start,end,delay+wait);return event;
+   const ray339=registerForward339(group339,id,start,end,life,delay+wait,meta,ff(end.x-start.x,end.y-start.y));const event=push({k:'adv310-flight',spec:rule,meta,id,x1:start.x,y1:start.y,x2:end.x,y2:end.y,x:start.x,y:start.y,t:-(delay+wait),life,still,target:victim,depth,dir:ff(end.x-start.x,end.y-start.y),scale,rate,flightScale,trail:0,trailCount:0});if(ray339)ray339.visual=event;rayIndex++;if(event&&id===1073&&rule.es)companion333(event,rule.es,start,end,delay+wait);return event;
   };
   if(form===6||form>=8){for(let i=0;i<Math.min(count,6);i++){const p={x:to.x+(i?(i%3-1)*35:0),y:to.y+(i?(Math.floor(i/3)-.5)*25:0)};launch(p,p,i*.08,i?null:target)}}
   else if(form===7)launch(from,from,0,target);
@@ -124,17 +124,43 @@
   if(event.k==='adv310-static'){let drawn=false;for(const s of event.sprites)if(event.t<duration(s))drawn=sprite(s,event.dir,event.t,event.x,event.y,false,event.scale)||drawn;return drawn}
   const back=event.meta.flyb,front=event.meta.fly;let drawn=false;if(back)drawn=sprite(back,event.dir,event.t,event.x,event.y,true,event.scale);if(front)drawn=sprite(front,event.dir,event.t,event.x,event.y,true,event.scale)||drawn;return drawn;
  }
- // One combat group owns all three rays, independently of visual effect budgets.
- const thoiFlights330=new Set();
+ // One combat group owns all forward tier-150 rays independently of visual budgets.
+ const thoiFlights330=new Set(),forwardCache339=new Map(),pierceCells339=new Map(),pierceBuckets339=[],pierceScratch339=[];
+ let pierceClock339=-1,pierceEnemies339=null,pierceCount339=-1;
  function thoiImpact330(){const fx=window.JFX;return fx?.m?.[fx.f?.[128]?.c||fx.s?.[128]]?.hit||null;}
  function thoiRange330(skill){const scale=skill.rangeScale296>0&&skill.rangeScale296<1?skill.rangeScale296:1,original=(Number(skill.rad)||448)/(skill.__fullVisual298?1:scale);return Math.min(650,Math.max(220,original))*scale;}
- function thoiPlan330(from,to,skill,primary=null){
-  const angle=Math.atan2(to.y-from.y,to.x-from.x),range=thoiRange330(skill),speed=Math.max(60,family(1073)?.spd||540),rays=[];
-  for(let i=0;i<3;i++){const direction=angle+(i/2-.5)*Math.PI/3,dx=Math.cos(direction)*range,dy=Math.sin(direction)*range;rays.push({x1:from.x,y1:from.y,x2:from.x+dx,y2:from.y+dy,x:from.x,y:from.y,t:0,life:range/speed,length:range,ux:dx/range,uy:dy/range,visual:null});}
-  // The existing central auxiliary flame guarantees the selected target, as Kháng Long does.
-  let primaryRay=null;const distance=Math.hypot(to.x-from.x,to.y-from.y);
-  if(primary&&distance>0&&distance<=range+(Number(primary.r)||18)){primaryRay={x1:from.x,y1:from.y,x2:to.x,y2:to.y,x:from.x,y:from.y,t:0,life:distance/speed,length:distance,ux:(to.x-from.x)/distance,uy:(to.y-from.y)/distance,only:primary,visual:null};rays.push(primaryRay);}
-  return {range,rays,primaryRay,hits:new Set(),last:now(),map:Ht.key};
+ function forwardNodes339(id){
+  if(forwardCache339.has(id))return forwardCache339.get(id);
+  const nodes=new Set,seen=new Set;
+  function visit(key){if(seen.has(key))return;seen.add(key);const rule=ADV310.fx.f[key],meta=family(key);if(!rule)return;
+   if(meta&&(meta.fly||meta.flyb)&&meta.spd>0&&[0,1,2].includes(rule.form??1))nodes.add(Number(key));
+   if(rule.sk)visit(rule.sk);if(rule.es&&key!==1073)visit(rule.es);
+  }visit(id);forwardCache339.set(id,nodes);return nodes;
+ }
+ function forwardGroup339(from,skill){
+  const scale=skill.rangeScale296>0&&skill.rangeScale296<1?skill.rangeScale296:1;
+  return {id:Number(skill.id),range:skill.id===1073?thoiRange330(skill):Math.min(650,Math.max(60,(Number(skill.rad)||448)*(skill.__fullVisual298?scale:1))),
+   nodes:forwardNodes339(Number(skill.id)),rays:[],hits:new Set,last:now(),map:Ht.key,from:{x:from.x,y:from.y-20},
+   release:window.VLI_ATTACK_RELEASE?.releaseDelay?.(skill)||0,attack:Kc(skill),offense:qc()};
+ }
+ function registerForward339(group,id,start,end,life,delay,meta,dir){
+  if(!group||!group.nodes.has(id)||Math.hypot(end.x-start.x,end.y-start.y)<.01)return null;
+  const ray={id,x:start.x,y:start.y,t:-delay-group.release,life,visual:null,width:id===1073?72:Math.min(72,Math.max(16,(meta.fly?.w||meta.flyb?.w||48)*.35)),
+   virtual:{x1:start.x,y1:start.y,x2:end.x,y2:end.y,life,meta,still:false},dir,meta};group.rays.push(ray);return ray;
+ }
+ function pierceCandidates339(x1,y1,x2,y2){
+  const enemies=j.enemies||[],clock=now();
+  if(clock!==pierceClock339||enemies!==pierceEnemies339||enemies.length!==pierceCount339){
+   pierceClock339=clock;pierceEnemies339=enemies;pierceCount339=enemies.length;pierceCells339.clear();let used=0;
+   for(const enemy of enemies){if(!enemy||enemy.dead||!(enemy.hp>0)||enemy.isPlayer)continue;const key=Math.floor(enemy.x/128)+','+Math.floor((enemy.y-14)/128);let bucket=pierceCells339.get(key);if(!bucket){bucket=pierceBuckets339[used]||(pierceBuckets339[used]=[]);used++;bucket.length=0;pierceCells339.set(key,bucket)}bucket.push(enemy)}
+   for(let i=used;i<pierceBuckets339.length;i++)pierceBuckets339[i].length=0;
+  }
+   const list=pierceScratch339;list.length=0;for(let x=Math.floor((Math.min(x1,x2)-128)/128);x<=Math.floor((Math.max(x1,x2)+128)/128);x++)for(let y=Math.floor((Math.min(y1,y2)-128)/128);y<=Math.floor((Math.max(y1,y2)+128)/128);y++){const bucket=pierceCells339.get(x+','+y);if(bucket)for(const e of bucket)list.push(e)}return list;
+ }
+ function impact339(group,ray){
+  if(ray.meta.hit||ray.meta.hitb)return ray.meta.hit||ray.meta.hitb;
+  if(typeof B==='object'){const fac=advancedSkill310(group.id)?.f;for(const id of typeof C==='object'?C[fac]?.skills||[]:[]){const meta=B.m?.[B.f?.[id]?.c||B.s?.[id]];if(meta?.hit)return meta.hit}}
+  return thoiImpact330();
  }
  function stepThoi330(){
   if(j.quiet){thoiFlights330.clear();return;}
@@ -143,21 +169,21 @@
    const clock=now(),dt=Math.max(0,clock-group.last);group.last=clock;if(!dt)continue;let alive=false;
    for(const ray of group.rays){
     ray.t=ray.visual&&active.has(ray.visual)?ray.visual.t:ray.t+dt;if(ray.t<ray.life)alive=true;if(ray.t<0)continue;
-    const ratio=Math.min(1,ray.t/ray.life),x=ray.x1+(ray.x2-ray.x1)*ratio,y=ray.y1+(ray.y2-ray.y1)*ratio,dx=x-ray.x,dy=y-ray.y,len2=dx*dx+dy*dy;
-    for(const enemy of j.enemies||[]){
-     if(!enemy||enemy.dead||!(enemy.hp>0)||enemy.isPlayer||ray.only&&ray.only!==enemy||group.hits.has(enemy))continue;
-     const ex=enemy.x,ey=enemy.y-14,radius=Number(enemy.r)||18,along=(ex-ray.x1)*ray.ux+(ey-ray.y1)*ray.uy;
-     if(along<0||along>ray.length+radius)continue;
+    if(ray.visual&&ray.meta.mk===5){ray.virtual.x2=ray.visual.x2;ray.virtual.y2=ray.visual.y2;}
+    const point=flightPoint333(ray.virtual,ray.t,ray.point||(ray.point={x:0,y:0})),dx=point.x-ray.x,dy=point.y-ray.y,len2=dx*dx+dy*dy;
+    for(const enemy of pierceCandidates339(ray.x,ray.y,point.x,point.y)){
+     if(enemy.dead||!(enemy.hp>0)||enemy.isPlayer||group.hits.has(enemy))continue;
+     const ex=enemy.x,ey=enemy.y-14,radius=Number(enemy.r)||18,vx=ray.virtual.x2-ray.virtual.x1,vy=ray.virtual.y2-ray.virtual.y1,length=Math.hypot(vx,vy)||1;
+     const along=((ex-ray.virtual.x1)*vx+(ey-ray.virtual.y1)*vy)/length;if(along<0||along>length+radius)continue;
      const t=len2?Math.max(0,Math.min(1,((ex-ray.x)*dx+(ey-ray.y)*dy)/len2)):0;
-     // The native head is roughly 150 px across: include its visible width, not just its centerline.
-     if((ex-ray.x-dx*t)**2+(ey-ray.y-dy*t)**2>(72+radius)**2)continue;
-     group.hits.add(enemy);Yc({attack:group.attack,target:enemy,P:group.offense,__thoiThangPierce330:true},0);stats.pierceHits=(stats.pierceHits||0)+1;
-     const hit=thoiImpact330();if(hit&&j.fx.length<cf)j.fx.push({k:'boom',s:hit,x:enemy.x,y:enemy.y-14,t:0,life:hit.n*hit.ms/1000,dir:0,__thoiThangImpact330:true});
-    }
-    ray.x=x;ray.y=y;
+     if((ex-ray.x-dx*t)**2+(ey-ray.y-dy*t)**2>(ray.width+radius)**2)continue;
+     group.hits.add(enemy);Yc({attack:group.attack,target:enemy,P:group.offense,__thoiThangPierce330:group.id===1073,__advancedPierce339:true},0);stats.pierceHits=(stats.pierceHits||0)+1;
+     const hit=impact339(group,ray);if(hit&&j.fx.length<cf)j.fx.push({k:'boom',s:hit,x:enemy.x,y:enemy.y-14,t:0,life:hit.n*hit.ms/1000,dir:0,__thoiThangImpact330:group.id===1073,__advancedImpact339:group.id});
+    }ray.x=point.x;ray.y=point.y;
    }
    if(!alive)thoiFlights330.delete(group);
   }
+  if(!thoiFlights330.size){pierceCells339.clear();for(const bucket of pierceBuckets339)bucket.length=0;pierceScratch339.length=0;pierceEnemies339=null;pierceClock339=-1;}
  }
 
  function minimumFPS330(){
@@ -171,7 +197,7 @@
   
   if(spec?.pre&&!pre&&advancedSkill310(skill.id)?.f==='tianren'&&B.c[5]){const legacy=B.c[5];j.fx.push({k:'boom',s:legacy,x:from.x,y:from.y-6,t:0,life:duration(legacy),dir:0,scale:sf*5/7,__legacyAdvancedPrecast313:true});}burst([pre],from.x,from.y-6,0,scale,0,rate);emitNode(skill.id,{x:from.x,y:from.y-20},{x:target.x,y:target.y-14},0,0,target,scale,rate,skill.id===1073?(cast?.pierce||{range:thoiRange330(skill)}):null,skill.rangeScale296||1);
  };
- Zc=function(skill,targets,primary=targets?.[0]){if(advancedSkill310(skill?.id)?.tier!==150)return oldStrike.apply(this,arguments);const previous=cast;cast={id:skill.id,emitted:false};try{if(skill.id===1073&&primary&&!j.quiet){const from={x:N.x,y:N.y-20},to={x:primary.x,y:primary.y-14},group=thoiPlan330(from,to,skill,primary);group.attack=Kc(skill);group.attack.strikes=1;group.offense=qc();cast.pierce=group;thoiFlights330.add(group);vf(N,primary,skill);return;}return oldStrike.apply(this,arguments)}finally{cast=previous}};
+ Zc=function(skill,targets,primary=targets?.[0]){if(advancedSkill310(skill?.id)?.tier!==150)return oldStrike.apply(this,arguments);if(!primary||primary.isPlayer||j.quiet||!forwardNodes339(Number(skill.id)).size)return oldStrike.apply(this,arguments);const previous=cast,group=forwardGroup339(N,skill);group.attack.strikes=1;cast={id:skill.id,emitted:false,group339:group,pierce:skill.id===1073?group:null};thoiFlights330.add(group);try{return vf(N,primary,skill)}finally{cast=previous}};
  tc=function(from,target,skill){if(advancedSkill310(skill?.id)?.tier!==150)return oldTravel.apply(this,arguments);const spec=ADV310.fx.f[skill.id],meta=family(spec?.sk||skill.id),distance=Math.hypot(target.x-from.x,target.y-14-(from.y-20));return spec?.form>=6?Math.min(.35,meta?.life||.2):Math.max(.12,distance/Math.max(60,meta?.spd||300))};
  Wr=function(P,skill,level){const out=oldInfo.apply(this,arguments);if(advancedSkill310(skill?.id)?.tier===150){const rule=ADV310.fx.f[skill.id];const weight=xi(out);out.targets=Math.max(out.targets,Math.min(8,rule?.num||1));out.dps*=xi(out)/weight;}return out};
 
@@ -188,5 +214,5 @@
  wf=function(event){return event.__advanced310?draw(event):oldDraw.apply(this,arguments)};
  const after=window.VLI_RUNTIME_PERF.afterTick;
  window.VLI_RUNTIME_PERF.afterTick=function(){const result=after.apply(this,arguments);if(active.size){epoch++;j.fx=window.VLI_RUNTIME_PERF.compact(j.fx,event=>{if(!event.__advanced310)return true;event.__advanced310.epoch=epoch;const alive=step(event);if(!alive)active.delete(event);return alive});for(const event of active)if(event.__advanced310.epoch!==epoch)active.delete(event)}stepThoi330();return result};
- window.VLI_ADVANCED_SKILLS={version:'313',performanceVersion:'333',balance:{referenceLevel:150,target:balanceTarget,skills:balanceAudit},readySprite:s=>!!image(s.f),visualScale:5/7,minimumFPS:minimumFPS330,tuning329:{kunlunSwordRate:2,dragonRays:3,dragonFanDegrees:60,staffCount:6,thoiThangPiercing:true},source:'play.htz.vn',data:ADV310,prepare,filesFor,drawSprite:sprite,emitNode,emitPassive(id,from){const pre=ADV310.fx.c[ADV310.fx.f[id]?.pre];if(pre)burst([pre],from.x,from.y-6,0,sf);},status:()=>({skills:Object.keys(ADV310.skills).length,active:active.size,piercingGroups:thoiFlights330.size,pendingDecode:decoding+decodeQueue.length,...stats})};
+ window.VLI_ADVANCED_SKILLS={version:'313',performanceVersion:'342',balance:{referenceLevel:150,target:balanceTarget,skills:balanceAudit},readySprite:s=>!!image(s.f),visualScale:5/7,minimumFPS:minimumFPS330,tuning329:{kunlunSwordRate:2,dragonRays:3,dragonFanDegrees:60,staffCount:6,thoiThangPiercing:true,forwardTier150Piercing:true},piercingSkills:()=>Object.values(ADV310.skills).filter(s=>s.tier===150&&s.enemy&&forwardNodes339(s.id).size).map(s=>s.id),source:'play.htz.vn',data:ADV310,prepare,filesFor,drawSprite:sprite,emitNode,emitPassive(id,from){const pre=ADV310.fx.c[ADV310.fx.f[id]?.pre];if(pre)burst([pre],from.x,from.y-6,0,sf);},status:()=>({skills:Object.keys(ADV310.skills).length,active:active.size,piercingGroups:thoiFlights330.size,pendingDecode:decoding+decodeQueue.length,...stats})};
 })();
