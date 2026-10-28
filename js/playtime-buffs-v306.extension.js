@@ -13,7 +13,7 @@ function __buff306Sync(state=I){
   buff.until=now+buff.remaining;
  }
 }
-function __buff306Day(now=Date.now()){return new Date(now+7*3600000).toISOString().slice(0,10)}
+var __buff349Day={from:1,to:0,value:''};function __buff306Day(now=Date.now()){const c=__buff349Day;if(now>=c.from&&now<c.to)return c.value;const local=now+7*3600000,start=local-local%86400000;c.from=start-7*3600000;c.to=c.from+86400000;c.value=new Date(local).toISOString().slice(0,10);return c.value}
 function __buff306Daily(){
  if(!I?.fac||__buff306Paused)return false;
  const day=__buff306Day();if(I.dailyTienThaoDay===day)return false;

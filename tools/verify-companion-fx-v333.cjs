@@ -28,7 +28,9 @@ const dist=(e,x=100,y=100)=>Math.hypot(e.x1-x,e.y1-y);
  assert(fires.length<=3*48);assert(peak<100);assert.equal(f.c.j.fx.length,0);assert.equal(f.api.status().active,0);
 }
 // Each trail-bearing node, including internal child skills, reaches its own endpoint.
-const trailNodes=Object.entries(data.fx.f).filter(([,r])=>r.ef&&data.fx.m[r.c]);
+// v349: roots that follow the original client's fly events are checked by verify-native150-v349.cjs.
+const nativeRoots349=new Set(JSON.parse(fs.readFileSync('tools/skills-v349/native150.json','utf8')).roots.map(String));
+const trailNodes=Object.entries(data.fx.f).filter(([id,r])=>r.ef&&data.fx.m[r.c]&&!nativeRoots349.has(id));
 for(const [id,rule]of trailNodes){
  const childRule=data.fx.f[rule.ef],childMeta=data.fx.m[childRule?.c];
  if(!childMeta||!['fly','flyb','hit','hitb','van','vanb'].some(key=>childMeta[key]))continue;
@@ -40,7 +42,7 @@ for(const [id,rule]of trailNodes){
 }
 // Slow frames must sample separate positions instead of piling all missed births at the head.
 {
- const f=fixture();f.api.emitNode(1065,{x:100,y:100},{x:700,y:100},0,0,null,1.4,1,null,.75);f.tick(.8);
+ const f=fixture();f.api.emitNode(1084,{x:100,y:100},{x:700,y:100},0,0,null,1.4,1,null,.75);f.tick(.8); // v349: 1065 now uses native fly events; sample the shared trail mechanism on 1084
  const points=f.c.j.fx.filter(e=>e.__trail333).map(e=>e.__trail333.x);assert(new Set(points.map(x=>Math.round(x))).size>=6);
  f.tick(1);assert(f.c.j.fx.some(e=>e.__trail333?.end));
 }
