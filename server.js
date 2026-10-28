@@ -382,6 +382,13 @@ function getMaxAllowedDamage(lvl) {
   return Math.max(500, Math.round((70 + L * 95 + Math.pow(L, 1.85) * 18) * 3.5));
 }
 
+// The game's complete save is {d, h}: d is the character as JSON. The checked state is read from it.
+const RAW_LIMIT = 10 * 1024 * 1024;
+function stateFromRaw(raw) {
+  if (typeof raw !== 'string' || !raw || raw.length > RAW_LIMIT) return null;
+  try { const p = JSON.parse(raw); const st = p && typeof p.d === 'string' ? JSON.parse(p.d) : null; return st && typeof st === 'object' ? st : null; } catch (e) { return null; }
+}
+
 function sanitizeAndValidateState(serverState, incomingState, username) {
   if (!serverState) return incomingState;
   if (!incomingState || typeof incomingState !== 'object') return serverState;
@@ -499,7 +506,7 @@ function parseJsonBody(req, callback) {
   let body = '';
   req.on('data', chunk => {
     body += chunk;
-    if (body.length > 5 * 1024 * 1024) req.destroy(); // tối đa 5MB cho save file
+    if (body.length > 12 * 1024 * 1024) req.destroy(); // tối đa 12MB cho save file
   });
   req.on('end', () => {
     try {
@@ -804,6 +811,7 @@ const server = http.createServer((req, res) => {
 
         const heroName = String(data.heroName || data.username).trim().slice(0, 20);
         const fac = String(data.fac || 'shaolin');
+        if (!data.state && data.raw) data.state = stateFromRaw(data.raw);
         const imported = data.state && typeof data.state === 'object' && data.state.fac && ('lvl' in data.state);
         const initialHero = imported ? Object.assign({}, data.state, { imported: true }) : createInitialHeroState(heroName, fac);
         const token = generateToken();
@@ -814,7 +822,7 @@ const server = http.createServer((req, res) => {
           heroName: heroName,
           fac: fac,
           state: initialHero,
-          raw: typeof data.raw === 'string' && data.raw.length < 4 * 1024 * 1024 ? data.raw : '',
+          raw: stateFromRaw(data.raw) ? data.raw : '',
           token: token,
           createdAt: Date.now(),
           lastLogin: Date.now()
@@ -875,7 +883,7 @@ const server = http.createServer((req, res) => {
             heroName: u.heroName,
             fac: u.fac
           },
-          state: u.state,
+          state: u.raw ? null : u.state,
           raw: u.raw || ''
         });
       });
@@ -909,6 +917,7 @@ const server = http.createServer((req, res) => {
         }
 
         parseJsonBody(req, async (err, data) => {
+          if (data && !data.state && data.raw) data.state = stateFromRaw(data.raw);
           if (err || !data || !data.state) {
             return sendJson(res, 400, { ok: false, error: 'Dữ liệu không hợp lệ!' });
           }
@@ -918,13 +927,13 @@ const server = http.createServer((req, res) => {
           if (session.user.state.fac) session.user.fac = session.user.state.fac;
           // The complete save string of the game (every field, signed by the client) restores the character as
           // it was; the checked state above feeds rankings and the anti-cheat baseline.
-          if (typeof data.raw === 'string' && data.raw.length < 4 * 1024 * 1024) session.user.raw = data.raw;
+          if (stateFromRaw(data.raw)) session.user.raw = data.raw;
           session.user.lastSave = Date.now();
           await persistUser(session.user);
           return sendJson(res, 200, {
             ok: true,
             msg: 'Đã lưu đám mây thành công',
-            state: session.user.state
+            lvl: session.user.state && session.user.state.lvl
           });
         });
       });
