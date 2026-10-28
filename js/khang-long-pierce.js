@@ -168,7 +168,7 @@
       const result=nativeResolve.apply(this,arguments);
       if(impact&&!runtime.quiet){
         const sprite=window.JFX.m[(window.JFX.f[SKILL_ID]||{}).c||window.JFX.s[SKILL_ID]]?.hit;
-        if(sprite)runtime.fx.push({k:'boom',s:sprite,x:target.x,y:target.y-14,t:0,life:sprite.n*sprite.ms/1000,dir:0,__khangLongImpactFx:true});
+        if(sprite)runtime.fx.push({k:'boom',s:sprite,x:target.x,y:target.y-14,t:0,life:sprite.n*sprite.ms/1000,dir:0,__khangLongImpact354:true});
       }
       return result;
     };

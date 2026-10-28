@@ -11,7 +11,7 @@ const reverted=[1074,357,359,1069,1071,341,302,58,339,45,47,50,54,303,343,345,34
 for(const id of reverted)assert(!shipped.roots.includes(id)&&!shipped.legacy.includes(id)&&!shipped.custom.includes(id),'reverted skill still routed '+id);
 const kept=[128,336,165,111];for(const id of kept)assert(shipped.custom.includes(id),'custom skill not drawn natively '+id);
 for(const id of [1073,1080])assert(shipped.roots.includes(id),'tier-150 root '+id);
-assert(bundle.includes('!t.__native351Hidden&&!t.__khangLongImpactFx&&!(t.__fanImpact&&(t.__fanSkill===336||t.__fanSkill===342))&&wf(t)'),'custom handler artwork hidden');assert(bundle.includes('n351WrapCustom'),'custom wrapper');
+assert(bundle.includes('!t.__native351Hidden&&!(t.__fanImpact&&t.__fanSkill===336)&&wf(t)'),'custom handler artwork hidden (v355: Kháng Long and Cửu Cung Phi Tinh impacts shown)');assert(bundle.includes('n351WrapCustom'),'custom wrapper');
 assert(shipped.legacy.length>=55,'legacy coverage '+shipped.legacy.length);
 // Every atlas exists, is registered for residency, and every frame rectangle lies inside it.
 let rects=0;const sizeOf=f=>assets[f];
@@ -34,4 +34,6 @@ assert.equal(count(1073,e=>e.id===1073&&e.k==='adv310-flight'),3,'Thời Thặng
 assert(bundle.includes('const N352Collide=new Set([])'),'v354: Vô Ảnh Xuyên as v349');
 assert(bundle.includes('scale:.98,__noFollow352:!0}')&&bundle.includes('e.__noFollow352'),'Lôi Động blast fixed');
 assert(bundle.includes('k=len/wall.life/540')&&fs.readFileSync('js/khang-long-pierce.js','utf8').includes('THOI_THANG_SPEED = 540')&&fs.readFileSync('js/phi-long-return.js','utf8').includes('THOI_THANG_SPEED = 540'),'dragon speed');
+// v355: moving original missiles collide while flying; pass-through 128/342; 342 returns; Bổng Đả deals damage; legacy hits follow monsters.
+for(const hook of ['function n354Dyn(event)','if(event.__dyn354)n354Dyn(event)','if(event.__return354?.phase)return record.alive=n354Return','if(sid===128||sid===342)base.passThrough=true','window.__bongDaDamage354=volley','base.damage=enemy=>','e.k===\'mis\'&&Number.isFinite(e.x2)','__longChienFollow'])assert(bundle.includes(hook)||fs.readFileSync('js/cai-bang-long-chien-fx.js','utf8').includes(hook),'v355 hook '+hook);
 console.log(JSON.stringify({version:350,legacyRouted:shipped.legacy.length,tier150Routed:shipped.roots.length,kept,atlasFrames:rects,emitted:audit}));
