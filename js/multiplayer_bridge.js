@@ -16,6 +16,7 @@
   let lastMoveSent = 0;
   let saveTimer = null;
   let isSaving = false;
+  let restoreLock = false;
 
   // Save slot and signature exactly like the game (iu/du in the bundle): slot 0 is "jxidle", slot n is
   // "jxidle_<n+1>", and a save is {d, h} where h is the salted hash of d. A save written with a wrong h is
@@ -32,6 +33,17 @@
     n = Math.imul(n ^ n >>> 16, 2246822507) ^ Math.imul(t ^ t >>> 13, 3266489909);
     return (4294967296 * (2097151 & n) + (t >>> 0)).toString(36);
   }
+  // The active character's complete signed save, written by the game itself (exportSave saves first).
+  function currentRaw() {
+    try {
+      if (typeof window.exportSave === 'function' && window.S && window.S.fac) {
+        const text = decodeURIComponent(escape(atob(window.exportSave())));
+        const p = JSON.parse(text);
+        if (p && typeof p.d === 'string') return text;
+      }
+    } catch (e) {}
+    return localStorage.getItem(slotKey());
+  }
   function signedSave(state) {
     if (typeof state === 'string') {
       try { const p = JSON.parse(state); if (p && typeof p.d === 'string') return JSON.stringify({ d: p.d, h: saveHash(p.d) }); state = p; } catch (e) { return null; }
@@ -44,7 +56,7 @@
   // 1. Quản lý Đăng nhập & Đăng ký & Cloud Save
   async function triggerCloudSave() {
     if (!token || !currentUser || isSaving) return;
-    const raw = localStorage.getItem(slotKey());
+    const raw = currentRaw();
     if (!raw) return;
 
     isSaving = true;
@@ -64,7 +76,8 @@
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${token}`
         },
-        body: JSON.stringify({ state: stateObj, raw: typeof raw === 'string' ? raw : '' })
+        // The server reads the character from the complete save, so it is sent once.
+        body: JSON.stringify(typeof raw === 'string' && raw.charAt(0) === '{' ? { raw } : { state: stateObj })
       });
       const d = await res.json();
       if (d.ok) {
@@ -89,6 +102,9 @@
   try {
     const origSetItem = localStorage.setItem.bind(localStorage);
     localStorage.setItem = function (k, v) {
+      // While a cloud character is being loaded, the game must not save the character it still has in memory
+      // over it (it saves on page hide/unload).
+      if (restoreLock && /^jxidle(_\d+)?(_bak)?$|^jxidle_slot$/.test(k)) return;
       origSetItem(k, v);
       if (/^jxidle(_\d+)?$/.test(k) || k === 'jxidle_slot') {
         queueCloudSave();
@@ -211,14 +227,8 @@
           const endpoint = isRegMode ? '/api/register' : '/api/login';
           const bodyData = { username: u, password: p };
           if (isRegMode) {
-            const raw = localStorage.getItem(slotKey());
-            try {
-              const parsed = JSON.parse(raw);
-              bodyData.state = parsed && parsed.d ? JSON.parse(parsed.d) : parsed;
-              if (typeof raw === 'string') bodyData.raw = raw;
-            } catch (e) {
-              bodyData.state = null;
-            }
+            const raw = currentRaw();
+            if (raw) bodyData.raw = raw;
           }
           const res = await fetch(endpoint, {
             method: 'POST',
@@ -244,19 +254,33 @@
             // The complete save the game wrote (all fields); the checked state is the fallback.
             const savedStr = (d.raw && signedSave(d.raw)) || signedSave(d.state);
             const key = slotKey(), previous = localStorage.getItem(key);
-            const info = text => { try { const p = JSON.parse(text); const st = p && typeof p.d === 'string' ? JSON.parse(p.d) : p; return st && st.fac ? { name: st.name || '', lvl: Number(st.lvl) || 1 } : null; } catch (e) { return null; } };
+            const info = text => { try { const p = JSON.parse(text); const st = p && typeof p.d === 'string' ? JSON.parse(p.d) : p; return st && st.fac ? { name: st.name || '', lvl: Number(st.lvl) || 1, xp: Number(st.xp) || 0 } : null; } catch (e) { return null; } };
             const local = previous && info(previous), cloud = savedStr && info(savedStr);
             let useCloud = !!cloud;
+            // A new account that never received a character (level 1, no exp) takes this browser's character.
+            const emptyCloud = cloud && local && cloud.lvl <= 1 && !(cloud.xp > 0);
+            if (emptyCloud) useCloud = false;
             // Never replace a character on this browser silently: ask when both exist and differ.
-            if (cloud && local && previous !== savedStr) {
-              useCloud = confirm(`Trình duyệt này đang có nhân vật "${local.name}" cấp ${local.lvl}.\nTrên máy chủ là "${cloud.name}" cấp ${cloud.lvl}.\n\nOK: dùng nhân vật trên máy chủ (nhân vật hiện tại được giữ bản sao lưu).\nHủy: giữ nhân vật hiện tại và lưu nó lên máy chủ.`);
+            if (cloud && local && !emptyCloud && previous !== savedStr) {
+              useCloud = confirm(`Trình duyệt này đang có nhân vật "${local.name}" cấp ${local.lvl}.\nTrên máy chủ là "${cloud.name}" cấp ${cloud.lvl}.\n\nOK: dùng nhân vật trên máy chủ (nhân vật hiện tại được giữ bản sao lưu).\nHủy: giữ nhân vật hiện tại trên trình duyệt này (không đăng nhập, nhân vật trên máy chủ giữ nguyên).`);
             }
             if (useCloud && savedStr) {
               // A copy the game never overwrites (its own _bak is replaced on every save).
               if (previous) { try { localStorage.setItem(key + '_cloudprev', previous); } catch (e) {} }
               localStorage.setItem(key, savedStr);
+              localStorage.setItem('jxidle_slot', String(key === 'jxidle' ? 0 : (parseInt(key.slice(7), 10) - 1)));
+              restoreLock = true;
               alert(`Chào mừng ${currentUser}! Đã tải tiến trình nhân vật từ Đám Mây.`);
               location.reload();
+              return;
+            }
+            if (cloud && local && !useCloud && !emptyCloud) {
+              // Keep this browser's character and stay signed out, so nothing here overwrites the cloud one.
+              token = ''; currentUser = '';
+              localStorage.removeItem('volam_token'); localStorage.removeItem('volam_username');
+              updateAuthPill();
+              alert('Đã giữ nhân vật hiện tại trên trình duyệt này và chưa đăng nhập, nhân vật trên máy chủ không bị thay đổi.');
+              modal.style.display = 'none';
               return;
             }
             await triggerCloudSave();
