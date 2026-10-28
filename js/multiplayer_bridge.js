@@ -17,10 +17,34 @@
   let saveTimer = null;
   let isSaving = false;
 
+  // Save slot and signature exactly like the game (iu/du in the bundle): slot 0 is "jxidle", slot n is
+  // "jxidle_<n+1>", and a save is {d, h} where h is the salted hash of d. A save written with a wrong h is
+  // rejected by the game as edited, which is why cloud restores used to show no character.
+  function slotKey() {
+    const n = parseInt(localStorage.getItem('jxidle_slot'), 10) || 0;
+    return n > 0 ? 'jxidle_' + (n + 1) : 'jxidle';
+  }
+  function saveHash(text) {
+    const salt = (typeof window.SAVE_SALT === 'string' && window.SAVE_SALT) || 'jx-idle-v1:';
+    let t = 3735928559, n = 1103547991; const r = salt + text;
+    for (let i = 0; i < r.length; i++) { const c = r.charCodeAt(i); t = Math.imul(t ^ c, 2654435761); n = Math.imul(n ^ c, 1597334677); }
+    t = Math.imul(t ^ t >>> 16, 2246822507) ^ Math.imul(n ^ n >>> 13, 3266489909);
+    n = Math.imul(n ^ n >>> 16, 2246822507) ^ Math.imul(t ^ t >>> 13, 3266489909);
+    return (4294967296 * (2097151 & n) + (t >>> 0)).toString(36);
+  }
+  function signedSave(state) {
+    if (typeof state === 'string') {
+      try { const p = JSON.parse(state); if (p && typeof p.d === 'string') return JSON.stringify({ d: p.d, h: saveHash(p.d) }); state = p; } catch (e) { return null; }
+    }
+    if (!state || typeof state !== 'object') return null;
+    const d = JSON.stringify(state);
+    return JSON.stringify({ d, h: saveHash(d) });
+  }
+
   // 1. Quản lý Đăng nhập & Đăng ký & Cloud Save
   async function triggerCloudSave() {
     if (!token || !currentUser || isSaving) return;
-    const raw = localStorage.getItem('jxidle');
+    const raw = localStorage.getItem(slotKey());
     if (!raw) return;
 
     isSaving = true;
@@ -66,7 +90,7 @@
     const origSetItem = localStorage.setItem.bind(localStorage);
     localStorage.setItem = function (k, v) {
       origSetItem(k, v);
-      if (k === 'jxidle' || k === 'jxidle_slot') {
+      if (/^jxidle(_\d+)?$/.test(k) || k === 'jxidle_slot') {
         queueCloudSave();
       }
     };
@@ -187,7 +211,7 @@
           const endpoint = isRegMode ? '/api/register' : '/api/login';
           const bodyData = { username: u, password: p };
           if (isRegMode) {
-            const raw = localStorage.getItem('jxidle');
+            const raw = localStorage.getItem(slotKey());
             try {
               const parsed = JSON.parse(raw);
               bodyData.state = parsed && parsed.d ? JSON.parse(parsed.d) : parsed;
@@ -216,14 +240,12 @@
 
           // Nếu đăng nhập và trên máy chủ có dữ liệu lưu đám mây
           if (!isRegMode && d.state) {
-            let savedStr = '';
-            if (typeof d.state === 'string') {
-              savedStr = d.state;
-            } else if (typeof d.state === 'object') {
-              savedStr = JSON.stringify({ d: JSON.stringify(d.state), h: '' });
-            }
+            const savedStr = signedSave(d.state);
             if (savedStr) {
-              localStorage.setItem('jxidle', savedStr);
+              const key = slotKey();
+              const previous = localStorage.getItem(key);
+              if (previous) localStorage.setItem(key + '_bak', previous);
+              localStorage.setItem(key, savedStr);
             }
             alert(`Chào mừng ${currentUser}! Đã tải tiến trình nhân vật từ Đám Mây.`);
             location.reload();
