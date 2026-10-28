@@ -136,7 +136,8 @@
  // v351: skills with dedicated piercing / return / radial handlers keep those handlers for damage, but their
  // drawing is replaced by the original graph. Installed after the handlers so it wraps them.
  // v352: original collide event of a skill drawn by the earlier renderer (Vô Ảnh Xuyên), played on the monster.
- const N352Collide=new Set([1069]);
+ // v354: Vô Ảnh Xuyên is drawn as in v349 again, without the original collide chain (the set stays for other skills).
+ const N352Collide=new Set([]);
  // v353: the knife ball stuck in the monster (1097, tm_150_daotang_bz) is not drawn; its Ngân Đao blast (340) still plays.
  const N353Hide=new Set([1097]);
  function n352Collide(id,enemy,dir16){if(!N352Collide.has(Number(id))||!enemy)return false;const root=n150Node(Number(id),Math.max(1,Math.min(25,(typeof I!=='undefined'&&I?.sk?.[id])||20)));const ev=root?.ev?.collide;if(!(ev>0))return false;
