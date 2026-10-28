@@ -9,7 +9,7 @@ for(const id of fixture().api.piercingSkills()){
   for(const e of f.c.j.fx){
    if(e.__advancedImpact339===id){assert(e.__terminalFollow343,'Impact is not attached');targets.add(e.__terminalFollow343.target);seen.add(e);if(!offsets.has(e))offsets.set(e,[e.x-e.__terminalFollow343.target.x,e.y-e.__terminalFollow343.target.y]);const offset=offsets.get(e);if(e.k==='adv310-static'){assert(Math.abs(e.x-e.__terminalFollow343.target.x-offset[0])<1e-6);assert(Math.abs(e.y-e.__terminalFollow343.target.y-offset[1])<1e-6);}assert.equal(e.__terminalFollow343.x,e.__terminalFollow343.target.x);if(e.sprites)for(const s of e.sprites){let set=frames.get(s);if(!set)frames.set(s,set=new Set);set.add(Math.min(s.n-1,Math.floor(e.t*1000/s.ms)));}}
    // Any direct flight ending must be an attached impact, never an endpoint burst.
-   if(e.k==='adv310-static'&&!e.__advancedImpact339){for(const ray of flights)assert(!e.sprites.some(s=>[ray.meta.hit,ray.meta.hitb,ray.meta.van,ray.meta.vanb].includes(s)),'Endpoint ending remains '+id);}
+   if(e.k==='adv310-static'&&!e.__advancedImpact339&&!e.__advancedEndpoint345){for(const ray of flights)assert(!e.sprites.some(s=>[ray.meta.hit,ray.meta.hitb,ray.meta.van,ray.meta.vanb].includes(s)),'Endpoint ending remains '+id);}
   }
   if(i===30){near.x+=5;near.y+=7;far.x+=5;far.y+=7;}
   f.tick(1/120);
@@ -19,7 +19,7 @@ for(const id of fixture().api.piercingSkills()){
 // Empty flights never create their own ending, including Thoi Thang's companion.
 for(const id of fixture().api.piercingSkills()){
  const f=fixture(),target={x:300,y:294,hp:1000};f.c.Zc({id,rad:384,parts:{}},[target],target);const endings=new Set;for(const e of f.c.j.fx.filter(e=>e.__piercingFlight343))for(const k of ['hit','hitb','van','vanb'])if(e.meta[k])endings.add(e.meta[k]);
- for(let i=0;i<360;i++){for(const e of f.c.j.fx)if(e.k==='adv310-static')assert(!e.sprites.some(s=>endings.has(s)),'Empty-flight ending '+id);f.tick(1/120);}assert.equal(f.hits.length,0);assert.equal(f.api.status().active,0);
+ for(let i=0;i<360;i++){for(const e of f.c.j.fx)if(e.k==='adv310-static'&&!e.__advancedEndpoint345)assert(!e.sprites.some(s=>endings.has(s)),'Empty-flight ending '+id);f.tick(1/120);}assert.equal(f.hits.length,0);assert.equal(f.api.status().active,0);
 }
 // Keep all authored front/back layers, directions and 5 frames / 280ms.
 {

@@ -60,6 +60,7 @@ jobs:
           node tools/verify-companion-fx-v333.cjs
           node tools/verify-flight-speed-v338.cjs
           node tools/verify-auto-v342.cjs
+          node tools/verify-dual-endings-v345.cjs
           node tools/verify-thunder-beats-v344.cjs
           node tools/verify-terminal-impact-v343.cjs
           node tools/verify-combat-mobility-v342.cjs

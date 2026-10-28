@@ -3124,8 +3124,8 @@ window.VLI_MANUAL_CAST={version:'322',queue:__manual296Queue,step:__manual296Ste
   let sx,sy,sw,sh,ax,ay;if(sprite.rects){const rects=sprite.rects,at=(direction*sprite.n+frame)*6;sx=rects[at];sy=rects[at+1];sw=rects[at+2];sh=rects[at+3];ax=rects[at+4];ay=rects[at+5]}else{const cols=sprite.cols||sprite.n;sx=frame%cols*sprite.w;sy=(Math.floor(frame/cols)+direction*Math.ceil(sprite.n/cols))*sprite.h;sw=sprite.w;sh=sprite.h;ax=sprite.ax;ay=sprite.ay}
   if(!(sw>0&&sh>0))return true;R.save();R.globalCompositeOperation=sprite.blend||'source-over';if(R.imageSmoothingEnabled)R.imageSmoothingQuality='high';R.drawImage(im,sx,sy,sw,sh,x-ax*scale,y-ay*scale,sw*scale,sh*scale);R.restore();stats.draws++;return true;
  }
- let terminalTarget343=null,terminalSkill343=0;
- function push(event){if(j.quiet||j.fx.length>cf||active.size>=240)return null;if(terminalTarget343){event.__terminalFollow343={target:terminalTarget343,x:terminalTarget343.x,y:terminalTarget343.y};event.__advancedImpact339=terminalSkill343;}event.__advanced310={last:now(),epoch};j.fx.push(event);active.add(event);stats.events++;return event}
+ let terminalTarget343=null,terminalSkill343=0,terminalEnd345=0;
+ function push(event){if(j.quiet||j.fx.length>cf||active.size>=240)return null;if(terminalTarget343){event.__terminalFollow343={target:terminalTarget343,x:terminalTarget343.x,y:terminalTarget343.y};event.__advancedImpact339=terminalSkill343;}if(terminalEnd345)event.__advancedEndpoint345=terminalEnd345;event.__advanced310={last:now(),epoch};j.fx.push(event);active.add(event);stats.events++;return event}
  function burst(sprites,x,y,delay=0,scale=sf,dir=0,rate=1){const layers=sprites.filter(Boolean);if(!layers.length)return;return push({k:'adv310-static',sprites:layers,x,y,t:-delay,life:Math.max(...layers.map(duration)),dir,scale,rate})}
  // Sample trails along the entire flight, including its endpoint. A longer path
  // increases the lifetime of the stream, not the duration of each fire/smoke sprite.
@@ -3159,7 +3159,7 @@ window.VLI_MANUAL_CAST={version:'322',queue:__manual296Queue,step:__manual296Ste
   for(let i=index;i<j.fx.length;i++){
    const child=j.fx[i];
    if(child.id!==id||child.k!=='adv310-flight')continue;
-   child.life=event.life;child.t=event.t;child.__companion333={parent:event.id,dir:event.dir};if(event.__piercingFlight343){child.__piercingFlight343=true;}
+   child.life=event.life;child.t=event.t;child.__companion333={parent:event.id,dir:event.dir};if(event.__piercingFlight343){child.__piercingFlight343=event.__piercingFlight343;}
   }
  }
 
@@ -3177,7 +3177,7 @@ window.VLI_MANUAL_CAST={version:'322',queue:__manual296Queue,step:__manual296Ste
    if(still&&depth>0){let copies=0;for(const event of active)if(event.k==='adv310-flight'&&event.still&&event.id===id&&event.target===victim&&Math.hypot(event.x1-start.x,event.y1-start.y)<24&&++copies>=2){stats.coalesced=(stats.coalesced||0)+1;return}}
    if(!meta.fly&&!meta.flyb){burst([meta.hit,meta.hitb,meta.van,meta.vanb],end.x,end.y,delay+wait,scale,0,rate);for(const key of ['ec','ev'])if(rule[key])emitNode(rule[key],end,end,delay+wait+.05,depth+1,victim,scale,rate,null,flightScale);return}
    const life=id===1073&&!still?Math.hypot(end.x-start.x,end.y-start.y)/Math.max(60,meta.spd||540):still?Math.max(meta.life||.6,duration(meta.fly),duration(meta.flyb)):Math.max(.12,Math.hypot(end.x-start.x,end.y-start.y)/Math.max(60,meta.spd||300));
-   const ray339=registerForward339(group339,id,start,end,life,delay+wait,meta,ff(end.x-start.x,end.y-start.y));const event=push({k:'adv310-flight',spec:rule,meta,id,x1:start.x,y1:start.y,x2:end.x,y2:end.y,x:start.x,y:start.y,t:-(delay+wait),life,still,target:victim,depth,dir:ff(end.x-start.x,end.y-start.y),scale,rate,flightScale,trail:0,trailCount:0});if(ray339){ray339.visual=event;group339.endings.set(id,{spec:rule,meta,id,depth,dir:ray339.dir,scale,rate,flightScale});if(id===1073&&rule.es&&family(rule.es))group339.endings.set(rule.es,{spec:ADV310.fx.f[rule.es],meta:family(rule.es),id:rule.es,depth:depth+1,dir:ray339.dir,scale,rate,flightScale});if(event)event.__piercingFlight343=ray339;}rayIndex++;if(event&&id===1073&&rule.es)companion333(event,rule.es,start,end,delay+wait);return event;
+   const ray339=registerForward339(group339,id,start,end,life,delay+wait,meta,ff(end.x-start.x,end.y-start.y));const event=push({k:'adv310-flight',spec:rule,meta,id,x1:start.x,y1:start.y,x2:end.x,y2:end.y,x:start.x,y:start.y,t:-(delay+wait),life,still,target:victim,depth,dir:ff(end.x-start.x,end.y-start.y),scale,rate,flightScale,trail:0,trailCount:0});if(ray339){ray339.rootSkill345=group339.id;ray339.keepEndpoint345=[1071,1073,1074].includes(group339.id);ray339.visual=event;group339.endings.set(id,{spec:rule,meta,id,depth,dir:ray339.dir,scale,rate,flightScale});if(id===1073&&rule.es&&family(rule.es))group339.endings.set(rule.es,{spec:ADV310.fx.f[rule.es],meta:family(rule.es),id:rule.es,depth:depth+1,dir:ray339.dir,scale,rate,flightScale});if(event)event.__piercingFlight343=ray339;}rayIndex++;if(event&&id===1073&&rule.es)companion333(event,rule.es,start,end,delay+wait);return event;
   };
   if(form===6||form>=8){for(let i=0;i<Math.min(count,6);i++){const p={x:to.x+(i?(i%3-1)*35:0),y:to.y+(i?(Math.floor(i/3)-.5)*25:0)};launch(p,p,i*.08,i?null:target)}}
   else if(form===7)launch(from,from,0,target);
@@ -3189,9 +3189,9 @@ window.VLI_MANUAL_CAST={version:'322',queue:__manual296Queue,step:__manual296Ste
   }
  }
  function finishFlight343(event,target=null,skill=0){
-  const oldTarget=terminalTarget343,oldSkill=terminalSkill343;terminalTarget343=target||event.__terminalFollow343?.target||null;terminalSkill343=skill||event.__advancedImpact339||0;
+  const oldTarget=terminalTarget343,oldSkill=terminalSkill343,oldEnd=terminalEnd345;terminalTarget343=target||event.__terminalFollow343?.target||null;terminalSkill343=skill||event.__advancedImpact339||0;terminalEnd345=terminalTarget343?0:event.__piercingFlight343?.rootSkill345||event.__advancedEndpoint345||0;
   const point=target?{x:target.x,y:target.y-14}:event,meta=event.meta,rule=event.spec;
-  try{burst([meta.hit,meta.hitb,meta.van,meta.vanb],point.x,point.y,0,event.scale,event.dir,event.rate||1);for(const key of ['ec','ev'])if(rule[key])emitNode(rule[key],point,point,0,event.depth+1,target||event.target,event.scale,event.rate||1,null,event.flightScale||1);}finally{terminalTarget343=oldTarget;terminalSkill343=oldSkill;}
+  try{burst([meta.hit,meta.hitb,meta.van,meta.vanb],point.x,point.y,0,event.scale,event.dir,event.rate||1);for(const key of ['ec','ev'])if(rule[key])emitNode(rule[key],point,point,0,event.depth+1,target||event.target,event.scale,event.rate||1,null,event.flightScale||1);}finally{terminalTarget343=oldTarget;terminalSkill343=oldSkill;terminalEnd345=oldEnd;}
  }
  function step(event){const clock=now(),record=event.__advanced310;if(record.last===clock)return record.alive??true;const dt=Math.max(0,clock-record.last);record.last=clock;const follow=event.__terminalFollow343;if(follow){const dx=follow.target.x-follow.x,dy=follow.target.y-follow.y;for(const key of ['x','x1','x2'])if(Number.isFinite(event[key]))event[key]+=dx;for(const key of ['y','y1','y2'])if(Number.isFinite(event[key]))event[key]+=dy;follow.x=follow.target.x;follow.y=follow.target.y;}const pending=Math.max(0,-event.t),wait=Math.min(dt,pending),elapsedClock=wait+(dt-wait)*(event.rate||1);event.t+=elapsedClock;if(event.t<0)return record.alive=true;
   if(event.k==='adv310-static')return record.alive=event.t<event.life;
@@ -3200,7 +3200,7 @@ window.VLI_MANUAL_CAST={version:'322',queue:__manual296Queue,step:__manual296Ste
   flightPoint333(event,event.t,event);
   emitTrails333(event);
   if(event.t+1e-9<event.life)return record.alive=true;
-  if(!event.__piercingFlight343)finishFlight343(event);
+  if(!event.__piercingFlight343||event.__piercingFlight343.keepEndpoint345)finishFlight343(event);
   return record.alive=false;
  }
  function draw(event){if(event.t<0)return false;
@@ -3299,7 +3299,7 @@ window.VLI_MANUAL_CAST={version:'322',queue:__manual296Queue,step:__manual296Ste
  wf=function(event){return event.__advanced310?draw(event):oldDraw.apply(this,arguments)};
  const after=window.VLI_RUNTIME_PERF.afterTick;
  window.VLI_RUNTIME_PERF.afterTick=function(){const result=after.apply(this,arguments);if(active.size){epoch++;j.fx=window.VLI_RUNTIME_PERF.compact(j.fx,event=>{if(!event.__advanced310)return true;event.__advanced310.epoch=epoch;const alive=step(event);if(!alive)active.delete(event);return alive});for(const event of active)if(event.__advanced310.epoch!==epoch)active.delete(event)}stepThoi330();return result};
- window.VLI_ADVANCED_SKILLS={version:'313',performanceVersion:'342',terminalImpactVersion:'343',thunderDamageVersion:'344',thunderBeats:thunderBeats344,balance:{referenceLevel:150,target:balanceTarget,skills:balanceAudit},readySprite:s=>!!image(s.f),visualScale:5/7,minimumFPS:minimumFPS330,tuning329:{kunlunSwordRate:2,dragonRays:3,dragonFanDegrees:60,staffCount:6,thoiThangPiercing:true,forwardTier150Piercing:true},piercingSkills:()=>Object.values(ADV310.skills).filter(s=>s.tier===150&&s.enemy&&forwardNodes339(s.id).size).map(s=>s.id),source:'play.htz.vn',data:ADV310,prepare,filesFor,drawSprite:sprite,emitNode,emitPassive(id,from){const pre=ADV310.fx.c[ADV310.fx.f[id]?.pre];if(pre)burst([pre],from.x,from.y-6,0,sf);},status:()=>({skills:Object.keys(ADV310.skills).length,active:active.size,piercingGroups:thoiFlights330.size,pendingDecode:decoding+decodeQueue.length,...stats})};
+ window.VLI_ADVANCED_SKILLS={version:'313',performanceVersion:'342',terminalImpactVersion:'343',thunderDamageVersion:'344',endpointVersion:'345',endpointSkills:()=>[1071,1073,1074],thunderBeats:thunderBeats344,balance:{referenceLevel:150,target:balanceTarget,skills:balanceAudit},readySprite:s=>!!image(s.f),visualScale:5/7,minimumFPS:minimumFPS330,tuning329:{kunlunSwordRate:2,dragonRays:3,dragonFanDegrees:60,staffCount:6,thoiThangPiercing:true,forwardTier150Piercing:true},piercingSkills:()=>Object.values(ADV310.skills).filter(s=>s.tier===150&&s.enemy&&forwardNodes339(s.id).size).map(s=>s.id),source:'play.htz.vn',data:ADV310,prepare,filesFor,drawSprite:sprite,emitNode,emitPassive(id,from){const pre=ADV310.fx.c[ADV310.fx.f[id]?.pre];if(pre)burst([pre],from.x,from.y-6,0,sf);},status:()=>({skills:Object.keys(ADV310.skills).length,active:active.size,piercingGroups:thoiFlights330.size,pendingDecode:decoding+decodeQueue.length,...stats})};
 })();
 
 
