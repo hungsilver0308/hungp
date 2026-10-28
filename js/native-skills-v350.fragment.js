@@ -5,12 +5,12 @@
  // repeats, collision vanish and events spawned from the missile's position and heading. Damage is unchanged.
  // v350: missiles show their original collision animation on every monster they touch (once per monster and
  // missile; missiles that vanish on contact stop at the first one), attached to the monster.
- const N150=NATIVE150_DATA,N150roots=new Set(N150.roots),N150legacy=new Set(N150.legacy||[]),N150F=18;
+ const N150=NATIVE150_DATA,N150roots=new Set(N150.roots),N150legacy=new Set(N150.legacy||[]),N150custom=new Set(N150.custom||[]),N150F=18;
  function n150Meta(mid){return ADV310.fx.m['htz-'+mid]||N150.missiles[mid]?.fx||null}
  function n150Node(id,level){const n=N150.nodes[id];if(!n)return null;const l=n.lv[Math.max(0,Math.min(n.lv.length-1,level-1))];return {...n,...l}}
  function n150Unit(d){const a=d*Math.PI/32;return {x:-Math.sin(a),y:Math.cos(a)}}
  function n150Dir(dx,dy){return ((Math.round(Math.atan2(-dx,dy)/(Math.PI/32))%64)+64)%64}
- function n150Gen(node,k){const w=node.wait||0,g=node.genData||0,r=n=>n>0?Math.floor(Math.random()*n):0;
+ function n150Gen(node,k,fixed=false){const w=node.wait||0,g=node.genData||0,r=n=>fixed||!(n>0)?0:Math.floor(Math.random()*n);
   switch(node.gen){case 1:return w+g;case 2:return w+k*g;case 3:return r(2)===1?w+k*g+r(g):w+k*g-r(Math.trunc(g/2));case 4:return w+r(g);case 5:return node.num>1?w+g*Math.abs(k-Math.trunc(node.num/2)):w;default:return w}}
  function n150Enemies(){return (j.enemies||[]).filter(e=>e&&!e.dead&&e.hp>0&&!e.isPlayer)}
  // First enemy met along a straight flight (for missiles that vanish on contact / raise a collide event).
@@ -41,7 +41,7 @@
   else if(node.form===3){const c=!ctx.parent&&p1?{x:ctx.to.x,y:ctx.to.y}:origin,step=Math.trunc(64/num);for(let k=0;k<num;k++){const d=aim+k*step,u=n150Unit(d);add(c.x+u.x*p2,c.y+u.y*p2,d,k)}}
   else if(node.form>=5&&node.form<=7){const c=node.form===6&&!ctx.parent?{x:ctx.to.x,y:ctx.to.y}:origin,h=num>1?Math.trunc(num*32/2):0,mid=Math.trunc(num/2);
    for(let f=0;f<num;f++)for(let r=0;r<num;r++){if(p1===1&&num>1&&(r-mid)**2+(f-mid)**2>Math.trunc(num*num/4))continue;add(c.x-h+r*32,c.y-h+f*32,aim,r+f*num)}}
-  for(const s of spawns){const start=at+wait+n150Gen(node,s.k);
+  for(const s of spawns){const start=at+wait+n150Gen(node,s.k,ctx.fixedGen);
    if(node.base)n150Missile(node,level,{x:s.x,y:s.y},s.d,start,ctx,depth);
    else if(node.child>0)n150Cast(node.child,node.childLvl===-1?level:node.childLvl,{...ctx,parent:{x:s.x,y:s.y,dir:s.d}},start,0,depth+1)}
   if(node.ev.start)n150Cast(node.ev.start,node.evLevel||level,ctx,at,0,depth+1);
@@ -58,18 +58,22 @@
   else if(mis.mk!==0&&speed>0){end={x:pos.x+u.x*speed*lifeF*(ctx.flightScale||1),y:pos.y+u.y*speed*lifeF*(ctx.flightScale||1)};
    contacts=n150Contacts(pos.x,pos.y,end.x,end.y,12);if(mis.colVan&&contacts.length){contacts.length=1;hit=contacts[0];end={x:pos.x+(end.x-pos.x)*hit.t,y:pos.y+(end.y-pos.y)*hit.t}}else if(contacts.length)hit=contacts[0]}
   else if(mis.mk===0){contacts=n150Contacts(pos.x,pos.y,pos.x,pos.y,30);if(mis.colVan&&contacts.length){contacts.length=1;hit=contacts[0]}}
-  const length=Math.hypot(end.x-pos.x,end.y-pos.y),still=length<.01,visualStart=start/N150F,dir16=Math.round(dir/4)%16;
+  const length=Math.hypot(end.x-pos.x,end.y-pos.y),still=length<.01,visualStart=start/N150F/(ctx.rate||1),dir16=Math.round(dir/4)%16;
   const trapped=mis.mk===0&&mis.colVan&&hit;
   const life=still?Math.max(.05,(trapped?Math.min(lifeF,6):lifeF)/N150F):Math.max(.12,length/Math.max(60,meta?.spd||speed*N150F||300)),frames=life*N150F;
   if(meta&&(meta.fly||meta.flyb)){
    // The flight ends with its vanish layers; collision layers play on the monsters it touches.
    const flightMeta=pierce||!(meta.hit||meta.hitb)?meta:(meta.__n150End||(meta.__n150End={...meta,hit:null,hitb:null}));
-   const event=push({k:'adv310-flight',spec:{},meta:flightMeta,id:node.id,x1:pos.x,y1:pos.y,x2:end.x,y2:end.y,x:pos.x,y:pos.y,t:-visualStart,life,still,target:hit?.enemy||null,depth,dir:dir16,scale:ctx.scale,rate:ctx.rate,flightScale:ctx.flightScale,trail:0,trailCount:0,__native150:true});
-   if(event&&pierce){const ray=registerForward339(group,node.id,pos,end,life,visualStart,meta,dir16);if(ray){ray.visual=event;ray.rootSkill345=group.id;ray.keepEndpoint345=[1071,1073,1074].includes(group.id);event.__piercingFlight343=ray;
+   // The combat ray is registered even when the visual budget drops the flight (damage never depends on drawing).
+   const ray=pierce?registerForward339(group,node.id,pos,end,life,visualStart,meta,dir16):null;
+   if(ray){ray.rootSkill345=group.id;ray.keepEndpoint345=[1071,1073,1074].includes(group.id);
      group.endings.set(node.id,{spec:{},meta,id:node.id,depth,dir:dir16,scale:ctx.scale,rate:ctx.rate,flightScale:ctx.flightScale,
-      n150End:node.ev.collide?(point,target,ending)=>n150Cast(node.ev.collide,node.evLevel||level,{...ctx,primary:false,target,parent:{x:point.x,y:point.y,dir}},0,0,depth+1):null});}}}
+      n150End:node.ev.collide?(point,target,ending)=>n150Cast(node.ev.collide,node.evLevel||level,{...ctx,primary:false,target,parent:{x:point.x,y:point.y,dir}},0,0,depth+1):null});}
+   const event=push({k:'adv310-flight',spec:{},meta:flightMeta,id:node.id,x1:pos.x,y1:pos.y,x2:end.x,y2:end.y,x:pos.x,y:pos.y,t:-visualStart,life,still,target:hit?.enemy||null,depth,dir:dir16,scale:ctx.scale,rate:ctx.rate,flightScale:ctx.flightScale,trail:0,trailCount:0,__native150:true});
+   if(event&&ray){ray.visual=event;event.__piercingFlight343=ray}}
   else if(meta)burst([meta.van,meta.vanb],end.x,end.y,visualStart+life,ctx.scale,dir16,ctx.rate);
   if(meta&&!pierce&&(meta.hit||meta.hitb))for(const c of contacts.slice(0,8))n150Impact(c.enemy,[meta.hit,meta.hitb],visualStart+(still?0:c.t*life),ctx.scale,dir16,ctx.rate);
+  if(ctx.sound){n351Missile(node.child,'fly',visualStart);const first=pierce?n150Contacts(pos.x,pos.y,end.x,end.y,12)[0]:contacts[0];if(first)n351Missile(node.child,'hit',visualStart+(still?0:first.t*life));n351Missile(node.child,'van',visualStart+life)}
   if(node.ev.fly&&node.flyT>0)for(let f=node.flyT;f<frames;f+=node.flyT){const r=still?0:f/frames;n150Cast(node.ev.fly,node.evLevel||level,{...ctx,primary:false,parent:{x:pos.x+(end.x-pos.x)*r,y:pos.y+(end.y-pos.y)*r,dir}},start+f,0,depth+1)}
   if(node.ev.collide&&hit&&!pierce){const r=mis.colVan?1:hit.t;n150Cast(node.ev.collide,node.evLevel||level,{...ctx,primary:false,target:hit.enemy,parent:{x:pos.x+(end.x-pos.x)*r,y:pos.y+(end.y-pos.y)*r,dir}},start+Math.round(frames*r),0,depth+1)}
   if(node.ev.vanish)n150Cast(node.ev.vanish,node.evLevel||level,{...ctx,primary:false,parent:{x:end.x,y:end.y,dir}},start+Math.round(frames),0,depth+1);
@@ -83,5 +87,56 @@
  function n150Emit(id,from,to,target,scale,rate,flightScale,given=0){
   const caster=j.aiCastSource||null,level=Math.max(1,Math.min(25,given||(caster?caster.sk?.[id]:(typeof I!=='undefined'?I:null)?.sk?.[id])||20));
   stats.native150=(stats.native150||0)+1;
-  n150Cast(Number(id),level,{from,to,target,scale,rate,flightScale,group:cast?.group339||null,primary:true,parent:null},0,0,0);
+  n150Cast(Number(id),level,{from,to,target,scale,rate,flightScale,group:cast?.group339||null,primary:true,parent:null,fixedGen:Number(id)===1081,sound:!caster&&!j.quiet},0,0,0); // 1081: damage beats are scheduled from the same timeline
  }
+
+ // v351: original sounds of play.htz.vn. A skill plays its PreCast sound (Skills.txt ManCastSnd / FMCastSnd), every
+ // missile of the graph its own fly, collide and vanish sounds (Missles.txt SndFile2/3/4, back layer as fallback), and
+ // the hero the action sounds of 主角动作声音表 (attack swing, mounted attack, wound, death).
+ const N351S=NATIVE351_SOUND,n351Queue=[];let n351Serial=-1,n351Hurt=-9,n351Act='',n351WarmKey='';
+ function n351Url(name){return name?'snd/htz/'+name+'.mp3':''}
+ function n351Play(name,vol){if(name&&typeof jm==='function')jm(n351Url(name),vol)}
+ function n351At(delay,name,vol){if(!name)return;if(!(delay>.016))return n351Play(name,vol);if(n351Queue.length<96)n351Queue.push({at:(j.clock||0)+delay,name,vol})}
+ function n351Missile(mid,kind,delay){const s=N351S.missile[mid];if(s)n351At(delay,s[kind]||s[kind+'b'],kind==='fly'?.4:.45)}
+ function n351Cast(id){const c=N351S.cast[id];if(!c)return false;n351Play((typeof I!=='undefined'&&I?.sex&&c.f)||c.m,.5);return true}
+ function n351Action(id){if(typeof I==='undefined'||!I)return;const sk=(typeof SK!=='undefined'&&SK[id])||{},f=!!I.sex,ride=!!j.jx?.ride;let n='';
+  if(sk.phys&&sk.melee)n=ride?(f?'sound_m34':'sound_m15'):!I.eq?.weapon?(f?'sound_m22':'sound_m03'):I.fac==='cuiyan'?(f?'sound_m27':'sound_m08'):(f?'sound_m24':'sound_m05');
+  else if(sk.phys)n=ride?(f?'sound_m35':'sound_m16'):(f?'sound_m29':'sound_m10');
+  n351Play(n,.38)}
+ function n351Warm(){if(typeof Am!=='function'||typeof I==='undefined'||!I?.sk||!U?.ctx)return;const key=Object.keys(I.sk).join(',')+'|'+I.sex;if(key===n351WarmKey)return;n351WarmKey=key;const names=new Set;
+  for(const id of Object.keys(I.sk)){const c=N351S.cast[id];if(c)names.add((I.sex&&c.f)||c.m);const seen=new Set;(function visit(n){if(seen.has(n))return;seen.add(n);const node=N150.nodes[n];if(!node)return;if(node.base){const m=N351S.missile[node.child];if(m)for(const v of Object.values(m))names.add(v)}else if(node.child>0)visit(node.child);for(const l of node.lv)for(const k in l.ev)visit(l.ev[k])})(Number(id))}
+  for(const n of ['sound_m01','sound_m02','sound_m03','sound_m05','sound_m08','sound_m10','sound_m15','sound_m16','sound_m20','sound_m21','sound_m22','sound_m24','sound_m27','sound_m29','sound_m34','sound_m35'])names.add(n);
+  for(const n of names)if(n)Am(n351Url(n))}
+ function n351Tick(){const now=j.clock||0;for(let i=n351Queue.length-1;i>=0;i--)if(n351Queue[i].at<=now){const q=n351Queue[i];n351Queue.splice(i,1);n351Play(q.name,q.vol)}
+  if(typeof N!=='undefined'&&N){if(N.act==='die'&&n351Act!=='die')n351Play(typeof I!=='undefined'&&I?.sex?'sound_m21':'sound_m02',.5);n351Act=N.act}
+  if(((now*4)|0)%8===0)n351Warm()}
+ function n351InstallSound(){if(window.__n351Sound)return true;if(typeof Nm==='undefined'||typeof Xl!=='function'||typeof Dc!=='function')return false;window.__n351Sound=true;
+  const oldCast=Nm,oldTick=Xl,oldDamage=Dc;
+  Nm=function(id){const hero=j.castSerial322!==n351Serial;n351Serial=j.castSerial322;if(hero&&!j.aiCastSource)n351Action(id);if(n351Cast(id))return;return oldCast.apply(this,arguments)};
+  Xl=function(){const result=oldTick.apply(this,arguments);try{n351Tick()}catch(e){}return result};
+  Dc=function(damage){const result=oldDamage.apply(this,arguments);const now=j.clock||0;if(damage>0&&!j.quiet&&now-n351Hurt>1.2){n351Hurt=now;n351Play(typeof I!=='undefined'&&I?.sex?'sound_m20':'sound_m01',.32)}return result};
+  return true}
+ if(typeof window!=='undefined'&&typeof setInterval==='function'&&!n351InstallSound()){const timer=setInterval(()=>{if(n351InstallSound())clearInterval(timer)},100)}
+
+ // v351: skills with dedicated piercing / return / radial handlers keep those handlers for damage, but their
+ // drawing is replaced by the original graph. Installed after the handlers so it wraps them.
+ function n351WrapCustom(){
+  const ready=window.VLI_KHANG_LONG_PIERCE&&window.VLI_PHI_LONG_RETURN&&window.VLI_FAN_PIERCE&&window.VLI_THIEN_HA_VO_CAU;
+  if(!ready)return false;if(window.skillFx?.__n351)return true;
+  // Always the outermost wrapper (handlers installed later are wrapped again; inner copies pass through).
+  const prev=window.skillFx;let active=false;
+  const wrapped=function(from,target,skill){const id=Number(skill?.id);
+   if(active||window.__n351Active||!N150custom.has(id)||!target||j.quiet||(id===111&&!skill.radial))return prev.apply(this,arguments);
+   window.__n351Active=active=true;const start=j.fx.length;let result;
+   try{result=prev.apply(this,arguments)}finally{window.__n351Active=active=false}
+   for(let i=start;i<j.fx.length;i++){const e=j.fx[i];if(e&&!e.__advanced310){e.__native351Hidden=true;if(e.__thienHaLegs)for(const leg of e.__thienHaLegs)leg.__native351Hidden=true}}
+   stats.customNative351=(stats.customNative351||0)+1;n150Pre(id,from,sf,1);
+   // The handler releases its projectiles (and damage) right away, so the graph starts with its first missile
+   // instead of after the original WaitTime: the artwork reaches each monster when its damage lands.
+   const mark=j.fx.length,queued=n351Queue.length;n150Emit(id,{x:from.x,y:from.y-20},{x:target.x,y:target.y-14},target,sf,1,skill.rangeScale296||1,skill.L||0);
+   let lead=Infinity;for(let i=mark;i<j.fx.length;i++){const e=j.fx[i];if(e?.__native150&&e.t<0)lead=Math.min(lead,-e.t)}
+   if(lead>.02&&lead<5){for(let i=mark;i<j.fx.length;i++){const e=j.fx[i];if(e&&e.t<0)e.t=Math.min(0,e.t+lead)}for(let i=queued;i<n351Queue.length;i++)n351Queue[i].at-=lead}
+   return result};
+  wrapped.__n351=true;window.skillFx=wrapped;window.__n351Wrapped=true;return true;
+ }
+ if(typeof window!=='undefined'&&typeof setInterval==='function'){n351WrapCustom();let checks=0;const timer=setInterval(()=>{n351WrapCustom();if(++checks>600)clearInterval(timer)},100)}

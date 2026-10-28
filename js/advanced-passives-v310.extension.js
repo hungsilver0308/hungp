@@ -37,7 +37,8 @@ function advancedDamage310(){const state=j?.advanced120310;return state?.owner==
  const oldHero=Ep;Ep=function(){const value=state();
   if(value.id===710&&active(value)&&value.kind==='ghost'){const echo=[...arguments];echo[4]+=(N.face<0?28:-28);echo[5]-=4;echo[7]=(echo[7]??1)*.4;oldHero.apply(this,echo)}
   const hide=value.id===713&&active(value);if(!hide)return oldHero.apply(this,arguments);
-  R.save();const filter=R.filter;R.filter=(filter&&filter!=='none'?filter+' ':'')+'opacity(35%)';try{return oldHero.apply(this,arguments)}finally{R.restore()}
+  // v351: a canvas CSS filter forces an offscreen layer for every hero draw (Thúy Yên dropped to ~30 fps); the hero alpha argument looks the same.
+  const faded=[...arguments];faded[7]=(faded[7]??1)*.35;return oldHero.apply(this,faded)
  };
  window.VLI_ADVANCED_PASSIVES={state,tick,values:advancedValues310};if(I?.fac)j.dirty=true;
 })();

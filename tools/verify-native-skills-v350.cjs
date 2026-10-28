@@ -4,8 +4,10 @@ const t=fs.readFileSync('tools/verify-native150-v349.cjs','utf8');
 const {fixture,data}=new Function('require',t.slice(0,t.indexOf('const angle='))+';return {fixture,data};')(require);
 const native=JSON.parse(fs.readFileSync('tools/skills-v350/native.json','utf8')),assets=JSON.parse(fs.readFileSync('tools/skills-v350/assets.json','utf8'));
 const bundle=fs.readFileSync('assets/game.hungp-v294.js','utf8');
-// Custom piercing / return / three-ray skills keep their dedicated handlers.
-const kept=[128,357,359,341,342,336,165,1073,1074,1080,1081];for(const id of kept){assert(!native.legacy.includes(id)&&!native.roots.includes(id),'custom skill routed '+id)}
+// v351: custom handlers keep damage (pierce / return) but are drawn with the original graph; 1073/1074/1080/1081 are native roots.
+const kept=[128,357,359,341,342,336,165,111];for(const id of kept)assert(native.custom.includes(id),'custom skill not drawn natively '+id);
+for(const id of [1073,1074,1080,1081])assert(native.roots.includes(id),'tier-150 root '+id);
+assert(bundle.includes('!t.__native351Hidden&&!t.__khangLongImpactFx&&!t.__fanImpact&&wf(t)'),'custom handler artwork hidden');assert(bundle.includes('n351WrapCustom'),'custom wrapper');
 assert(native.legacy.length>=100,'legacy coverage '+native.legacy.length);
 // Every atlas exists, is registered for residency, and every frame rectangle lies inside it.
 let rects=0;const sizeOf=f=>assets[f];

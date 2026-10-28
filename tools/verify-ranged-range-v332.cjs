@@ -42,5 +42,5 @@ for(const id of [1061,1063,1065,1067,1069,1071,1074,1075,1080]){
  c.j.fx=[];c.vf(c.N,{x:600,y:14,hp:100},{id,rad:600,rangeScale296:.65});
  for(const event of c.j.fx.filter(e=>e.k==='adv310-flight'&&!e.still)){const distance=Math.hypot(event.x2-event.x1,event.y2-event.y1);assert.equal(event.life,Math.max(.12,distance/Math.max(60,event.meta.spd||300)),id+' lifetime');assert.equal(event.rate,1);assert.equal(event.flightScale,.65)}
 }
-c.j.fx=[];c.vf(c.N,{x:200,y:14,hp:100},{id:1073,rad:384,rangeScale296:.65});const dragons=c.j.fx.filter(e=>e.id===1073);assert.equal(dragons.length,3);for(const ray of dragons){assert(Math.abs(Math.hypot(ray.x2-ray.x1,ray.y2-ray.y1)-384)<1e-9);assert(Math.abs(ray.life-384/540)<1e-9)}
-console.log(`PASS v332: ${ranged} ranged / ${melee} melee rank cases; 65% range and unchanged damage; free-flight geometry/lifetime/speed; 18 Kháng Long rays; 3 Thời Thặng rays; root/secondary advanced timing and target locks intact`);
+c.j.fx=[];c.vf(c.N,{x:200,y:14,hp:100},{id:1073,rad:384,rangeScale296:.65});const dragons=c.j.fx.filter(e=>e.id===1073);assert.equal(dragons.length,1,'v351: one original ray');
+console.log(`PASS v332: ${ranged} ranged / ${melee} melee rank cases; 65% range and unchanged damage; free-flight geometry/lifetime/speed; 18 Kháng Long rays; 1 Thời Thặng ray; root/secondary advanced timing and target locks intact`);

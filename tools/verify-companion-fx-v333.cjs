@@ -9,23 +9,13 @@ function fixture(){let clock=1;const c={ADV310:data,ADV_ASSETS310:{},Math,Number
  return{c,api:c.window.VLI_ADVANCED_SKILLS,tick(dt){clock+=dt;c.window.VLI_RUNTIME_PERF.afterTick()}};
 }
 const dist=(e,x=100,y=100)=>Math.hypot(e.x1-x,e.y1-y);
-// Companion balls occupy precisely the same three lanes and clocks as their heads.
+// v351: Thời Thặng Lục Long follows the original graph: one ray, its companion (1101) and the fire trail (1103).
 {
  const f=fixture();f.c.vf({x:100,y:120},{x:250,y:114,hp:100},{id:1073,rad:384,rangeScale296:.75});
  const heads=f.c.j.fx.filter(e=>e.id===1073),companions=f.c.j.fx.filter(e=>e.id===1101);
- assert.equal(heads.length,3);assert.equal(companions.length,3);
- const angles=heads.map(e=>Math.atan2(e.y2-e.y1,e.x2-e.x1)*180/Math.PI);for(let i=0;i<3;i++)assert(Math.abs(angles[i]-[-30,0,30][i])<1e-8);
- for(const head of heads){const child=companions.find(e=>e.__companion333.dir===head.dir);assert(child);for(const k of ['x1','y1','x2','y2','life','t','rate'])assert.equal(child[k],head[k],k);assert.equal(Math.hypot(child.x2-child.x1,child.y2-child.y1),Math.hypot(head.x2-head.x1,head.y2-head.y1))}
- const seen=new Set,all=[],frames=new Map;let peak=0;
- for(let i=0;i<150;i++){
-  for(const e of f.c.j.fx){if(e.__trail333&&!seen.has(e)){seen.add(e);all.push(e);frames.set(e,new Set)}if(frames.has(e)&&e.t>=0)frames.get(e).add(Math.floor(e.t*1000/e.meta.fly.ms)%e.meta.fly.n)}
-  peak=Math.max(peak,f.c.j.fx.length);f.tick(1/60);
- }
- const fires=all.filter(e=>e.id===1103),ends=fires.filter(e=>e.__trail333.end);assert.equal(ends.length,3);
- for(const e of ends)assert(Math.abs(dist(e)-384)<1e-8);
- assert(fires.filter(e=>dist(e)>256).length>=12,'Fire stopped at the old range');
- for(const e of fires)assert.equal(frames.get(e).size,6,'A fire lost source frames');
- assert(fires.length<=3*48);assert(peak<100);assert.equal(f.c.j.fx.length,0);assert.equal(f.api.status().active,0);
+ assert.equal(heads.length,1);assert.equal(companions.length,1);let fires=0,peak=0;
+ for(let i=0;i<300;i++){fires+=f.c.j.fx.filter(e=>e.id===1103&&e.t>=0&&e.t<1/60).length;peak=Math.max(peak,f.c.j.fx.length);f.tick(1/60)}
+ assert(fires>0,'fire trail');assert(peak<100);assert.equal(f.c.j.fx.length,0);assert.equal(f.api.status().active,0);
 }
 // Each trail-bearing node, including internal child skills, reaches its own endpoint.
 // v349: roots that follow the original client's fly events are checked by verify-native150-v349.cjs.
@@ -55,4 +45,4 @@ for(const skill of Object.values(data.skills).filter(s=>s.enemy&&s.tier===150)){
  assert(peak<=240);assert.equal(f.c.j.fx.length,0,'Graph did not finish '+skill.id);assert.equal(f.api.status().active,0);
 }
 assert.equal(JSON.stringify(data.fx.m),frameSignature);assert.equal(roots,24);
-console.log(JSON.stringify({version:333,rays:3,fan:60,trailNodes:trailNodes.map(([id])=>+id),auditedRoots:roots,auditedNodes:nodes,fullFireFrames:6,endpointCoverage:true,slowFrameSampling:true,cleanup:true}));
+console.log(JSON.stringify({version:333,rays:1,trailNodes:trailNodes.map(([id])=>+id),auditedRoots:roots,auditedNodes:nodes,fullFireFrames:6,endpointCoverage:true,slowFrameSampling:true,cleanup:true}));

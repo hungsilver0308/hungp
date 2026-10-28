@@ -65,6 +65,7 @@ jobs:
           node tools/verify-dual-endings-v345.cjs
           node tools/verify-native150-v349.cjs
           node tools/verify-native-skills-v350.cjs
+          node tools/verify-v351.cjs
           node tools/verify-thunder-beats-v344.cjs
           node tools/verify-terminal-impact-v343.cjs
           node tools/verify-combat-mobility-v342.cjs
