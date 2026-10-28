@@ -43,6 +43,7 @@ jobs:
           node tools/verify-auto-v305.cjs
           node tools/verify-weather-v302.cjs
           node tools/verify-weather-hit-v346.cjs
+          node tools/verify-accuracy-v347.cjs
           node tools/verify-advanced-v310.cjs
           node tools/verify-advanced-size-v313.cjs
           node tools/verify-skills-v319.cjs
