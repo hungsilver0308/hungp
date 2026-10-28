@@ -29,7 +29,7 @@ const dist=(e,x=100,y=100)=>Math.hypot(e.x1-x,e.y1-y);
 }
 // Each trail-bearing node, including internal child skills, reaches its own endpoint.
 // v349: roots that follow the original client's fly events are checked by verify-native150-v349.cjs.
-const nativeRoots349=new Set(JSON.parse(fs.readFileSync('tools/skills-v349/native150.json','utf8')).roots.map(String));
+const nativeRoots349=new Set(JSON.parse(fs.readFileSync('tools/skills-v350/native.json','utf8')).roots.map(String));
 const trailNodes=Object.entries(data.fx.f).filter(([id,r])=>r.ef&&data.fx.m[r.c]&&!nativeRoots349.has(id));
 for(const [id,rule]of trailNodes){
  const childRule=data.fx.f[rule.ef],childMeta=data.fx.m[childRule?.c];
