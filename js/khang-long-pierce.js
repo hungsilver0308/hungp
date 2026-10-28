@@ -201,6 +201,13 @@
 
   const api = window.VLI_KHANG_LONG_PIERCE = {
     version: VERSION,
+    // v352: damage clock of a cast (the original wall artwork is drawn on it).
+    timing(primary, skill) {
+      const shape = geometry(primary, [], skill);
+      if (!shape) return null;
+      const flight = Math.min(1.2, slowedFlightTime(Math.cos(shape.centerAngle) * shape.originalRange, Math.sin(shape.centerAngle) * shape.originalRange, skill)) * shape.flightScale;
+      return { sx: shape.sx, sy: shape.sy, range: shape.range, flight, speed: shape.range / flight };
+    },
     status: () => ({
       version: VERSION, installed, skillId: SKILL_ID, dragons: DRAGON_COUNT, fanDegrees: FAN_DEGREES, spawnForward: SPAWN_FORWARD,
       atlasReady: !!getAtlas(), atlas: DRAGON.f,

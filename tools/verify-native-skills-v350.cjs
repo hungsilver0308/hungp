@@ -5,10 +5,14 @@ const {fixture,data}=new Function('require',t.slice(0,t.indexOf('const angle='))
 const native=JSON.parse(fs.readFileSync('tools/skills-v350/native.json','utf8')),assets=JSON.parse(fs.readFileSync('tools/skills-v350/assets.json','utf8'));
 const bundle=fs.readFileSync('assets/game.hungp-v294.js','utf8');
 // v351: custom handlers keep damage (pierce / return) but are drawn with the original graph; 1073/1074/1080/1081 are native roots.
-const kept=[128,357,359,341,342,336,165,111];for(const id of kept)assert(native.custom.includes(id),'custom skill not drawn natively '+id);
-for(const id of [1073,1074,1080,1081])assert(native.roots.includes(id),'tier-150 root '+id);
-assert(bundle.includes('!t.__native351Hidden&&!t.__khangLongImpactFx&&!t.__fanImpact&&wf(t)'),'custom handler artwork hidden');assert(bundle.includes('n351WrapCustom'),'custom wrapper');
-assert(native.legacy.length>=100,'legacy coverage '+native.legacy.length);
+// Routing as shipped (v352: Bổng Huýnh, Phi Long, Thiên Hạ, Bổng Đả Ác Cẩu and Đường Môn back to their v349 drawing).
+const shipped=JSON.parse('{'+bundle.match(/const N150=\{("roots":\[[^\]]*\],"legacy":\[[^\]]*\],"custom":\[[^\]]*\])/)[1]+'}');
+const reverted=[1074,357,359,125,1069,1070,1071,341,342,339,45,47,50,54,58,302,303,343,345,347,349,351,249,135,136,145,137,138,140,364,143,142,148,361,362,391,169,179,392,174,393,175,181,90,176,182,372,375,394,1081,1078,1079,365];for(const id of [172])assert(shipped.legacy.includes(id),'kept Côn Lôn '+id);for(const id of [141,1075,1076])assert(shipped.legacy.includes(id)||shipped.roots.includes(id),'kept Thiên Nhẫn '+id);
+for(const id of reverted)assert(!shipped.roots.includes(id)&&!shipped.legacy.includes(id)&&!shipped.custom.includes(id),'reverted skill still routed '+id);
+const kept=[128,336,165,111];for(const id of kept)assert(shipped.custom.includes(id),'custom skill not drawn natively '+id);
+for(const id of [1073,1080])assert(shipped.roots.includes(id),'tier-150 root '+id);
+assert(bundle.includes('!t.__native351Hidden&&!t.__khangLongImpactFx&&!(t.__fanImpact&&t.__fanSkill===336)&&wf(t)'),'custom handler artwork hidden');assert(bundle.includes('n351WrapCustom'),'custom wrapper');
+assert(shipped.legacy.length>=55,'legacy coverage '+shipped.legacy.length);
 // Every atlas exists, is registered for residency, and every frame rectangle lies inside it.
 let rects=0;const sizeOf=f=>assets[f];
 function check(s){if(!s||!s.f)return;assert(fs.existsSync(s.f),'missing '+s.f);if(!s.f.includes('/n350-'))return;const [w,h]=sizeOf(s.f);assert(bundle.includes(JSON.stringify(s.f)+':['+w+','+h+']'),'residency '+s.f);assert.equal(s.rects.length,s.n*s.d*6,'rects '+s.f);
@@ -24,4 +28,4 @@ const count=(id,pred)=>{const f=fixture(20),target={x:520,y:314,r:18,hp:1e9};f.c
 assert.equal(count(102,e=>e.id===398),native.nodes[398].lv[19].num,'Phong Quyển Tàn Tuyết snow line');
 assert.equal(count(141,e=>e.id===141),16,'Liệt Hỏa Tình Thiên ring');
 assert.equal(count(323,e=>e.k==='adv310-static'),5,'Truy Tinh Trục Nguyệt five thrusts');
-console.log(JSON.stringify({version:350,legacyRouted:native.legacy.length,tier150Routed:native.roots.length,kept,atlasFrames:rects,emitted:audit}));
+console.log(JSON.stringify({version:350,legacyRouted:shipped.legacy.length,tier150Routed:shipped.roots.length,kept,atlasFrames:rects,emitted:audit}));

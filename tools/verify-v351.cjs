@@ -10,7 +10,7 @@ assert(Object.keys(sound.cast).length>=120&&Object.keys(sound.missile).length>=8
 // Ngự Tuyết Ẩn: the hidden hero is faded with the draw alpha, never a canvas filter (an offscreen layer per draw).
 assert(!bundle.includes("'opacity(35%)'")&&bundle.includes('faded[7]=(faded[7]??1)*.35'),'hide fade');
 // Mounts: rows 33-84 of the original part tables, every frame inside its atlas page.
-global.window={};require('../js/riding-v276.js');const before=Object.keys(window.JX_RIDING33.sheets).length;require('../js/riding-extra-v351.js');const d=window.JX_RIDING33;
+global.window={};require('../js/riding-v276.js');const before=Object.keys(window.JX_RIDING33.sheets).length;{const timer=global.setInterval;global.setInterval=()=>0;try{require('../js/riding-extra-v351.js')}finally{global.setInterval=timer}}const d=window.JX_RIDING33;
 const tabs=JSON.parse(fs.readFileSync('tools/mounts-v351/tabs.json','utf8')),{items,kinds}=JSON.parse(fs.readFileSync('tools/mounts-v351/items.json','utf8'));
 const decode=key=>{const b=Buffer.from(d.frames[key],'base64'),a=new Uint16Array(b.buffer,b.byteOffset,b.length/2),n=a.length/7,out=[];for(let i=0;i<n;i++)out.push([0,0,0,0,0,0,0]);for(let j=0;j<7;j++){let p=0;for(let i=0;i<n;i++){p=(p+a[j*n+i])&65535;out[i][j]=p}}return out.map(f=>f[0]===65535?null:f)};
 let rows=0,frames=0;for(const row of Object.keys(tabs['马前'])){for(const part of ['马前','马中','马后'])for(const sx of ['m','f']){const states=d.tabs[sx][part][row];assert(states,'row '+sx+part+row);

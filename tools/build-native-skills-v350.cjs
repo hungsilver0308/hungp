@@ -2,9 +2,20 @@
 // SPR art (see docs/native-skills-v350.md). Inputs: tools/skills-v350/native.json, tools/skills-v350/assets.json,
 // js/native-skills-v350.fragment.js. Re-runnable on a renderer that already carries the v349 fragment.
 const fs=require('fs');
-const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/20261028-v3(49|50)/g,TO='20261028-v351';
-const data=JSON.parse(fs.readFileSync('tools/skills-v350/native.json','utf8')),assets=JSON.parse(fs.readFileSync('tools/skills-v350/assets.json','utf8'));
-const fragment=fs.readFileSync('js/native-skills-v350.fragment.js','utf8').replace(/\r\n/g,'\n').replace('NATIVE351_SOUND',fs.readFileSync('tools/skills-v350/sound.json','utf8').trim()).replace('NATIVE150_DATA',JSON.stringify({roots:data.roots,legacy:data.legacy,custom:data.custom,nodes:data.nodes,missiles:data.missiles,pre:data.pre}));
+const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/20261028-v3(49|50|51)/g,TO='20261028-v352';
+const data=JSON.parse(fs.readFileSync('tools/skills-v350/native.json','utf8'));
+// v352 (on request): these skills are drawn as in v349 again (dedicated handlers / earlier renderer):
+// Bổng Huýnh Lược Địa, Phi Long Tại Thiên, Thiên Hạ Vô Cẩu, Bổng Đả Ác Cẩu and every Đường Môn skill.
+// Thiên Nhẫn too, except Liệt Hỏa Tình Thiên (141) and Giang Hải Nộ Lan (1075); Tật Hỏa Liệu Nguyên (1076) already
+// followed the original graph in v349 and stays on it.
+const REVERT352=new Set([1074,357,359,125,43,45,347,303,47,50,54,343,345,349,48,58,249,341,302,339,342,351,710,1069,1070,1071,
+ 135,136,145,137,138,140,364,143,142,148,361,362,391,
+ // Côn Lôn except Thiên Tế Tấn Lôi (172) and Cửu Thiên Cương Phong (1080); Võ Đang: Tạo Hóa Thái Thanh, Kiếm Thùy Tinh Hà, Thiên Địa Vô Cực.
+ 169,179,392,174,393,175,181,90,176,182,372,375,394,1081,1078,1079,365]);
+for(const k of ['roots','legacy','custom'])data[k]=data[k].filter(id=>!REVERT352.has(Number(id)));
+data.soundOnly=[...REVERT352].filter(id=>data.nodes[id]); // their v351 sounds stay
+const assets=JSON.parse(fs.readFileSync('tools/skills-v350/assets.json','utf8'));
+const fragment=fs.readFileSync('js/native-skills-v350.fragment.js','utf8').replace(/\r\n/g,'\n').replace('NATIVE351_SOUND',fs.readFileSync('tools/skills-v350/sound.json','utf8').trim()).replace('NATIVE150_DATA',JSON.stringify({roots:data.roots,legacy:data.legacy,custom:data.custom,soundOnly:data.soundOnly,nodes:data.nodes,missiles:data.missiles,pre:data.pre}));
 let renderer=fs.readFileSync(rendererFile,'utf8').replace(/\r\n/g,'\n');
 const anchor=' function emitNode(id,from,to,delay=0,depth=0,target=null,scale=sf,rate=1,pierce=null,flightScale=1){\n';
 const a=renderer.indexOf(' // v349'),b=renderer.indexOf(anchor);if(a<0||b<a)throw Error('v349 fragment not found');
@@ -12,6 +23,16 @@ renderer=renderer.slice(0,a)+fragment.trimEnd()+'\n'+renderer.slice(b);
 const hook='vf=function(from,target,skill){if(advancedSkill310(skill?.id)?.tier!==150)return oldEmit.apply(this,arguments);';
 const routed='vf=function(from,target,skill){if(advancedSkill310(skill?.id)?.tier!==150){if(N150legacy.has(Number(skill?.id))&&!skill.radial&&target){if(j.quiet)return;stats.legacyNative350=(stats.legacyNative350||0)+1;n150Pre(Number(skill.id),from,sf,1);n150Emit(skill.id,{x:from.x,y:from.y-20},{x:target.x,y:target.y-14},target,sf,1,skill.rangeScale296||1,skill.L||0);return}return oldEmit.apply(this,arguments)}';
 if(!renderer.includes(routed)){if(renderer.split(hook).length!==2)throw Error('vf hook');renderer=renderer.replace(hook,routed)}
+// v352: monsters crossed by a piercing ray show the original collide event of the skill (Thời Thặng: Ngự Diệu Càn
+// Khôn; Vô Ảnh Xuyên, drawn as in v349: Truy Tâm Đoạt Mệnh and its Ngân Đao explosion).
+const hit0="let hasEnding=false;for(const ending of group.endings.values()){const meta=ending.meta,rule=ending.spec;if(meta.hit||meta.hitb||meta.van||meta.vanb||rule.ec||rule.ev){",hit1="let hasEnding=n352Collide(group.id,enemy,ray.dir);if(!hasEnding)for(const ending of group.endings.values()){const meta=ending.meta,rule=ending.spec;if(meta.hit||meta.hitb||meta.van||meta.vanb||rule.ec||rule.ev||ending.n150End){",hitV1="if(meta.hit||meta.hitb||meta.van||meta.vanb||rule.ec||rule.ev||ending.n150End){hasEnding=true;finishFlight343({...ending,dir:ray.dir},enemy,group.id);}}if(!hasEnding&&n352Collide(group.id,enemy,ray.dir))hasEnding=true;";
+if(renderer.includes(hitV1))renderer=renderer.replace(hitV1,"if(meta.hit||meta.hitb||meta.van||meta.vanb||rule.ec||rule.ev){hasEnding=true;finishFlight343({...ending,dir:ray.dir},enemy,group.id);}}");
+if(!renderer.includes(hit1)){if(renderer.split(hit0).length!==2)throw Error('pierce hit anchor');renderer=renderer.replace(hit0,hit1)}
+// v352: the collide event of a piercing ray (n150End) is attached to the monster like the other impacts.
+const end0="event.flightScale||1);}finally{terminalTarget343=oldTarget;terminalSkill343=oldSkill;terminalEnd345=oldEnd;}\n  if(event.n150End&&target)event.n150End(point,target,event);",end1="event.flightScale||1);if(event.n150End&&target)event.n150End(point,target,event);}finally{terminalTarget343=oldTarget;terminalSkill343=oldSkill;terminalEnd345=oldEnd;}";
+if(!renderer.includes(end1)){if(renderer.split(end0).length!==2)throw Error('n150End anchor');renderer=renderer.replace(end0,end1)}
+// v352: impacts attached to a monster use its feet as the anchor, as the original client does (npcPaintPos).
+for(const [a,b] of [["const point=target?{x:target.x,y:target.y-14}:event","const point=target?{x:target.x,y:target.y}:event"],["try{const event=burst([hit],enemy.x,enemy.y-14,0,sf,ray.dir)","try{const event=burst([hit],enemy.x,enemy.y,0,sf,ray.dir)"]])if(!renderer.includes(b)){if(renderer.split(a).length!==2)throw Error('feet anchor '+a);renderer=renderer.replace(a,b)}
 const files0='visit(id);const list=[...files];packs.set(id,list);return list;',files1='visit(id);if(N150legacy.has(Number(id))||N150roots.has(Number(id)))for(const f of n150Files(Number(id)))files.add(f);const list=[...files];packs.set(id,list);return list;';
 const files2=files1.replace('N150legacy.has(Number(id))||','N150legacy.has(Number(id))||N150custom.has(Number(id))||');
 if(!renderer.includes(files2)){if(renderer.includes(files1))renderer=renderer.replace(files1,files2);else{if(renderer.split(files0).length!==2)throw Error('filesFor');renderer=renderer.replace(files0,files2)}}
@@ -20,7 +41,8 @@ const prep2=prep1.replace('&&!N150legacy.has(Number(attack?.id))','&&!N150legacy
 if(!renderer.includes(prep2)){if(renderer.includes(prep1))renderer=renderer.replace(prep1,prep2);else{if(renderer.split(prep0).length!==2)throw Error('prepare');renderer=renderer.replace(prep0,prep2)}}
 const beats0=" function thunderBeats344(){const root=family(1081),child=family(1109),rate=2,rootLife=Math.max(root.life||.6,duration(root.fly),duration(root.flyb));return [{node:1081,frame:1,at:(root.fly||root.flyb).ms/1000/rate},{node:1109,frame:16,at:(rootLife+16*(child.fly||child.flyb).ms/1000)/rate},{node:1109,frame:46,at:(rootLife+46*(child.fly||child.flyb).ms/1000)/rate}];}";
 const beats1=" // v351: damage beats follow the original timing (WaitTime, missile lifetime, vanish event) of Thiên Lôi Chấn Nhạc.\n function thunderBeats344(){const rate=2,level=Math.max(1,Math.min(25,(typeof I!=='undefined'&&I?.sk?.[1081])||20)),root=n150Node(1081,level),child=n150Node(1109,level),rootMis=N150.missiles[root.child],childMis=N150.missiles[child.child],rootMeta=n150Meta(root.child),childMeta=n150Meta(child.child),rootMs=(rootMeta.fly||rootMeta.flyb).ms/1000,childMs=(childMeta.fly||childMeta.flyb).ms/1000,rootStart=n150Gen(root,0,true)/N150F/rate,childStart=rootStart+(root.life??rootMis.life)/N150F/rate+n150Gen(child,0,true)/N150F/rate,last=Math.max(2,Math.round((child.life??childMis.life)*1000/N150F/(childMs*1000))-1),third=Math.min(46,last);return [{node:1081,frame:1,at:rootStart+rootMs/rate},{node:1109,frame:16,at:childStart+16*childMs/rate},{node:1109,frame:third,at:childStart+third*childMs/rate}];}";
-if(!renderer.includes('v351: damage beats')||true){renderer=renderer.replace(/ \/\/ v351: damage beats[^\n]*\n function thunderBeats344\(\)\{[^\n]*\n/,beats0+'\n');if(renderer.split(beats0).length!==2)throw Error('beats anchor');renderer=renderer.replace(beats0,beats1)}
+// Thiên Lôi Chấn Nhạc is drawn as in v349 again (v352), so its damage beats return to the v344 timing.
+renderer=renderer.replace(/ \/\/ v351: damage beats[^\n]*\n function thunderBeats344\(\)\{[^\n]*\n/,beats0+'\n');if(renderer.split(beats0).length!==2)throw Error('beats anchor');
 fs.writeFileSync(rendererFile,renderer);
 let code=fs.readFileSync(file,'utf8');
 const s=code.indexOf('/* Advanced tier renderer v310 */'),e=code.indexOf('\n})();',s)+6;if(s<0||e<s)throw Error('Renderer missing');
@@ -31,10 +53,12 @@ const add=Object.entries(assets).filter(([f])=>!code.includes('"'+f+'":[')).map(
 if(add)code=code.slice(0,m+marker.length)+add+','+code.slice(m+marker.length);
 const hide0='return n&&!t.__aiCastOverlay&&wf(t),n',hide1='return n&&!t.__aiCastOverlay&&!t.__native351Hidden&&wf(t),n';
 // Impacts the custom handlers add at hit time (Kháng Long, fan pierce) are drawn by the original graph too.
-const hide2='return n&&!t.__aiCastOverlay&&!t.__native351Hidden&&!t.__khangLongImpactFx&&!t.__fanImpact&&wf(t),n';
-if(!code.includes(hide2)){if(code.includes(hide1))code=code.replace(hide1,hide2);else{if(code.split(hide0).length!==2)throw Error('draw hide anchor');code=code.replace(hide0,hide2)}}
+const hide2='return n&&!t.__aiCastOverlay&&!t.__native351Hidden&&!t.__khangLongImpactFx&&!t.__fanImpact&&wf(t),n',hide3='return n&&!t.__aiCastOverlay&&!t.__native351Hidden&&!t.__khangLongImpactFx&&!(t.__fanImpact&&(t.__fanSkill===336||t.__fanSkill===165))&&wf(t),n',hide4='return n&&!t.__aiCastOverlay&&!t.__native351Hidden&&!t.__khangLongImpactFx&&!(t.__fanImpact&&t.__fanSkill===336)&&wf(t),n';
+// v352: Vô Ngã Vô Kiếm shows the fan-pierce hit effect on every monster its swords cross (the original has none).
+if(!code.includes(hide4)){for(const h of [hide3,hide2,hide1])if(code.includes(h))code=code.replace(h,hide4);if(!code.includes(hide4)){if(code.split(hide0).length!==2)throw Error('draw hide anchor');code=code.replace(hide0,hide4)}}
+if(!code.includes(hide4)){for(const h of [hide2,hide1])if(code.includes(h))code=code.replace(h,hide3);if(!code.includes(hide3)){if(code.split(hide0).length!==2)throw Error('draw hide anchor');code=code.replace(hide0,hide3)}}
 fs.writeFileSync(file,code);
 fs.writeFileSync('index.html',fs.readFileSync('index.html','utf8').replace(FROM,TO));
-fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Mọi chiêu thức theo hình ảnh gốc, thêm âm thanh chiêu thức và thú cưỡi của bản gốc, Thúy Yên mượt hơn.'},null,2)+'\n');
+fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Đường Môn, Thiên Nhẫn, Côn Lôn, một số chiêu Cái Bang và Võ Đang trở lại như v349; hiệu ứng trúng quái đặt đúng chân quái và bám theo quái; Kháng Long khớp sát thương; sửa thú cưỡi mới.'},null,2)+'\n');
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('native skills v350 built',{nodes:Object.keys(data.nodes).length,missiles:Object.keys(data.missiles).length,legacy:data.legacy.length,roots:data.roots.length,assets:Object.keys(assets).length});

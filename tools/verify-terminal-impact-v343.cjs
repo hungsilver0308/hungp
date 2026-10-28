@@ -21,5 +21,12 @@ for(const id of fixture().api.piercingSkills()){
  const f=fixture(),target={x:300,y:294,hp:1000};f.c.Zc({id,rad:384,parts:{}},[target],target);const endings=new Set;for(const e of f.c.j.fx.filter(e=>e.__piercingFlight343))for(const k of ['hit','hitb','van','vanb'])if(e.meta[k])endings.add(e.meta[k]);
  for(let i=0;i<360;i++){for(const e of f.c.j.fx)if(e.k==='adv310-static'&&!e.__advancedEndpoint345)assert(!e.sprites.some(s=>endings.has(s)),'Empty-flight ending '+id);f.tick(1/120);}assert.equal(f.hits.length,0);assert.equal(f.api.status().active,0);
 }
-// v351: tier-150 skills draw their endings from the native missile graph (see verify-native-skills-v350).
+// Keep all authored front/back layers, directions and 5 frames / 280ms.
+{
+ const f=fixture(),rule=data.fx.f[1074],meta=data.fx.m[rule.c],saved={...meta},oldEC=rule.ec,oldEV=rule.ev;
+ try{const front={f:'front.webp',n:5,ms:56},back={f:'back.webp',n:5,ms:56};meta.hit=front;meta.hitb=back;meta.van=meta.vanb=null;rule.ec=1064;rule.ev=1095;
+ const target={x:290,y:294,r:18,hp:1000};f.c.j.enemies=[target];f.c.Zc({id:1074,rad:384,parts:{}},[target],target);let ending,layered=false;const frames=new Set;
+ for(let i=0;i<240;i++){for(const e of f.c.j.fx.filter(e=>e.__advancedImpact339===1074)){if(e.sprites?.includes(front)){ending=e;assert(e.sprites.includes(back));if(e.t<.28)frames.add(Math.floor(e.t*1000/56));}else layered=true;}if(ending&&i%10===0){target.x+=1;target.y+=1;}f.tick(1/120);}assert.deepEqual([...frames],[0,1,2,3,4]);assert(layered,'Missing ec/ev secondary ending');assert.equal(f.hits.length,1);assert.equal(f.api.status().active,0);
+ }finally{Object.assign(meta,saved);rule.ec=oldEC;rule.ev=oldEV;}
+}
 console.log(JSON.stringify({version:343,audit,effects,emptyFlightEndings:false,targetFollowing:true,frontBackAndSecondary:true,frames5in280ms:true,damageUnchanged:true,cleanup:true}));
