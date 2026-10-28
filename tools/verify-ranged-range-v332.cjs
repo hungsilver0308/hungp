@@ -32,7 +32,7 @@ const window={H:{x:0,y:20},R:{fx:[],enemies:[],quiet:false},JFX:{f:{128:{c:'drag
 vm.runInNewContext(khang,{window,Math,Number,Map,Set});
 const target={x:200,y:14,hp:100},emit=scale=>{window.R.fx=[];window.skillFx(window.H,target,{id:128,rad:448*scale,rangeScale296:scale});return window.R.fx.filter(e=>e.__khangLongPierce)};
 const old=emit(.5),current=emit(.65);assert.equal(current.length,18);
-for(let n=0;n<18;n++){const a=old[n],b=current[n];assert(Math.abs(Math.hypot(b.x2-b.x1,b.y2-b.y1)/Math.hypot(a.x2-a.x1,a.y2-a.y1)-1.3)<1e-12);assert.equal(b.life,a.life*1.3);assert.equal(b.dir,a.dir)}
+for(let n=0;n<18;n++){const a=old[n],b=current[n];assert(Math.abs(Math.hypot(b.x2-b.x1,b.y2-b.y1)/Math.hypot(a.x2-a.x1,a.y2-a.y1)-1.3)<1e-12);assert(Math.abs(b.life-a.life*1.3)<1e-12);assert.equal(b.dir,a.dir)}
 // Full advanced renderer: moving root and secondary layers derive lifetime from their path.
 const source=fs.readFileSync('js/advanced-renderer-v330.extension.js','utf8').replace(/\r\n/g,'\n');assert(code.includes(source.trimEnd()));
 const start=source.indexOf(' const balanceSkills='),end=source.indexOf(' Cf=function(event)',start),isolated=source.slice(0,start)+' const balanceTarget=1,balanceAudit=[];\n'+source.slice(end);
@@ -40,7 +40,7 @@ const c={B:{c:{}},ADV310:advanced,ADV_ASSETS310:{},Math,Number,WeakMap,Map,Set,d
 c.window={VLI_SKILL_TIMING:{status:()=>({simulationTime:1})},VLI_RUNTIME_PERF:{afterTick(){},compact:(a,keep)=>a.filter(keep)}};vm.createContext(c);vm.runInContext(isolated,c);
 for(const id of [1061,1063,1065,1067,1069,1071,1074,1075,1080]){
  c.j.fx=[];c.vf(c.N,{x:600,y:14,hp:100},{id,rad:600,rangeScale296:.65});
- for(const event of c.j.fx.filter(e=>e.k==='adv310-flight'&&!e.still)){const distance=Math.hypot(event.x2-event.x1,event.y2-event.y1);assert.equal(event.life,Math.max(.12,distance/Math.max(60,event.meta.spd||300)),id+' lifetime');assert.equal(event.rate,1);assert.equal(event.flightScale,.65)}
+ for(const event of c.j.fx.filter(e=>e.k==='adv310-flight'&&!e.still)){const distance=Math.hypot(event.x2-event.x1,event.y2-event.y1);assert(Math.abs(event.life-Math.max(.12,distance/Math.max(60,event.meta.spd||300)))<1e-9,id+' lifetime');assert.equal(event.rate,1);assert.equal(event.flightScale,.65)}
 }
-c.j.fx=[];c.vf(c.N,{x:200,y:14,hp:100},{id:1073,rad:384,rangeScale296:.65});const dragons=c.j.fx.filter(e=>e.id===1073);assert.equal(dragons.length,1,'v351: one original ray');
-console.log(`PASS v332: ${ranged} ranged / ${melee} melee rank cases; 65% range and unchanged damage; free-flight geometry/lifetime/speed; 18 Kháng Long rays; 1 Thời Thặng ray; root/secondary advanced timing and target locks intact`);
+c.j.fx=[];c.vf(c.N,{x:200,y:14,hp:100},{id:1073,rad:384,rangeScale296:.65});const dragons=c.j.fx.filter(e=>e.id===1073);assert.equal(dragons.length,3,'v353: three rays');{const deg=dragons.map(e=>Math.atan2(e.y2-e.y1,e.x2-e.x1)*180/Math.PI).sort((a,b)=>a-b);assert(Math.abs(deg[1]-deg[0]-30)<.01&&Math.abs(deg[2]-deg[1]-30)<.01,'v353: 60 degree fan '+deg)}
+console.log(`PASS v332: ${ranged} ranged / ${melee} melee rank cases; 65% range and unchanged damage; free-flight geometry/lifetime/speed; 18 Kháng Long rays; 3 Thời Thặng rays over 60°; root/secondary advanced timing and target locks intact`);

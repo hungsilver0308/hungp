@@ -93,6 +93,7 @@
         ];
         const staff = legs.shift();
         staff.__thienHaLegs = legs;
+        staff.__follow353 = { target, x: Number(target.x), y: Number(target.y) };
         runtime.fx.push(staff);
         if (fx.hit) runtime.fx.push({ k: 'boom', s: fx.hit, x: route.hit.x, y: route.hit.y,
           t: -route.incoming, life: Math.min(3.2, fx.hit.n * fx.hit.ms / 1000), dir: 0 });
@@ -103,6 +104,16 @@
     window.stepFx = function (event, dt) {
       if (!event.__thienHaReturn || event.k !== 'mis') return originalStep.apply(this, arguments);
       event.t += dt;
+      // v353: the route follows the monster it converges on, so the strike and its impact land on its body.
+      const followed = event.__follow353;
+      if (followed && followed.target && !followed.target.dead) {
+        const dx = followed.target.x - followed.x, dy = followed.target.y - followed.y;
+        if (dx || dy) {
+          event.x2 += dx; event.y2 += dy;
+          for (const next of event.__thienHaLegs) { next.x1 += dx; next.y1 += dy; next.x2 += dx; next.y2 += dy; }
+          followed.x = followed.target.x; followed.y = followed.target.y;
+        }
+      }
       while (event.t >= event.life && event.__thienHaLegs.length) {
         const remainder = event.t - event.life;
         Object.assign(event, event.__thienHaLegs.shift(), { t: remainder });

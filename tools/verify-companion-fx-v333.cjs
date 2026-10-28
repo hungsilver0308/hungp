@@ -13,7 +13,7 @@ const dist=(e,x=100,y=100)=>Math.hypot(e.x1-x,e.y1-y);
 {
  const f=fixture();f.c.vf({x:100,y:120},{x:250,y:114,hp:100},{id:1073,rad:384,rangeScale296:.75});
  const heads=f.c.j.fx.filter(e=>e.id===1073),companions=f.c.j.fx.filter(e=>e.id===1101);
- assert.equal(heads.length,1);assert.equal(companions.length,1);let fires=0,peak=0;
+ assert.equal(heads.length,3,'v353: three dragon heads');assert.equal(companions.length,1,'v353: one companion for the fan');let fires=0,peak=0;
  for(let i=0;i<300;i++){fires+=f.c.j.fx.filter(e=>e.id===1103&&e.t>=0&&e.t<1/60).length;peak=Math.max(peak,f.c.j.fx.length);f.tick(1/60)}
  assert(fires>0,'fire trail');assert(peak<100);assert.equal(f.c.j.fx.length,0);assert.equal(f.api.status().active,0);
 }
@@ -45,4 +45,4 @@ for(const skill of Object.values(data.skills).filter(s=>s.enemy&&s.tier===150)){
  assert(peak<=240);assert.equal(f.c.j.fx.length,0,'Graph did not finish '+skill.id);assert.equal(f.api.status().active,0);
 }
 assert.equal(JSON.stringify(data.fx.m),frameSignature);assert.equal(roots,24);
-console.log(JSON.stringify({version:333,rays:1,trailNodes:trailNodes.map(([id])=>+id),auditedRoots:roots,auditedNodes:nodes,fullFireFrames:6,endpointCoverage:true,slowFrameSampling:true,cleanup:true}));
+console.log(JSON.stringify({version:333,rays:3,trailNodes:trailNodes.map(([id])=>+id),auditedRoots:roots,auditedNodes:nodes,fullFireFrames:6,endpointCoverage:true,slowFrameSampling:true,cleanup:true}));

@@ -3,12 +3,12 @@
   'use strict';
   if (window.VLI_KHANG_LONG_PIERCE) return;
 
-  const VERSION = '339-free-flight-sixty-five-percent';
+  const VERSION = '353-thoi-thang-speed';
   const SKILL_ID = 128;
   const DRAGON_COUNT = 18;
   const FAN_DEGREES = 160;
   const SPAWN_FORWARD = 50;
-  const SPEED_MULTIPLIER = .5;
+  const THOI_THANG_SPEED = 540;
   const RAY_HALF_WIDTH = 28;
   const MAX_RANGE = 650;
   const DRAGON = {
@@ -38,19 +38,9 @@
     return (Math.round(Math.atan2(-dx, dy) / (Math.PI / 8)) % 16 + 16) % 16;
   }
 
-  function originalMissileSpeed(skill) {
-    const fx = window.JFX;
-    const meta = fx && fx.m && fx.m[(fx.f[skill.id] || {}).c || fx.s[skill.id]];
-    return Math.max(1, Number(meta && meta.spd) || 520);
-  }
-
+  // v353: the dragons (and so the damage clock) fly at Thời Thặng Lục Long's speed (540 px/s), on every distance.
   function slowedFlightTime(dx, dy, skill) {
-    const speed = originalMissileSpeed(skill);
-    const nativeTime = typeof window.skillMissileTravel === 'function'
-      ? Number(window.skillMissileTravel(SKILL_ID, dx, dy, speed))
-      : Math.hypot(dx, dy) / speed;
-    const fallback = Math.hypot(dx, dy) / speed;
-    return Math.max(.02, (nativeTime > 0 ? nativeTime : fallback) / SPEED_MULTIPLIER);
+    return Math.max(.02, Math.hypot(dx, dy) / THOI_THANG_SPEED);
   }
 
   function geometry(primary, enemies, skill) {
@@ -125,7 +115,7 @@
     for (const ray of shape.rays) {
       const x2 = shape.sx + ray.ux * shape.range;
       const y2 = shape.sy + ray.uy * shape.range;
-      const life = Math.min(1.2, slowedFlightTime(ray.ux * shape.originalRange, ray.uy * shape.originalRange, skill)) * shape.flightScale;
+      const life = Math.min(1.25, slowedFlightTime(ray.ux * shape.originalRange, ray.uy * shape.originalRange, skill)) * shape.flightScale;
       runtime.fx.push({
         ...template,
         k: 'mis', s: dragon,
@@ -149,7 +139,7 @@
     attack.strikes = 1;
     const offense = window.snapshotCombatOffense();
     for (const item of shape.line) {
-      const flight = Math.min(1.2, slowedFlightTime(Math.cos(item.angle) * shape.originalRange, Math.sin(item.angle) * shape.originalRange, skill)) * shape.flightScale;
+      const flight = Math.min(1.25, slowedFlightTime(Math.cos(item.angle) * shape.originalRange, Math.sin(item.angle) * shape.originalRange, skill)) * shape.flightScale;
       const delay = flight * Math.max(0, Math.min(1, item.along / shape.range));
       window.queueSkillHit({ attack, target: item.enemy, P: offense, __khangLongImpact: true }, delay);
     }
@@ -205,7 +195,7 @@
     timing(primary, skill) {
       const shape = geometry(primary, [], skill);
       if (!shape) return null;
-      const flight = Math.min(1.2, slowedFlightTime(Math.cos(shape.centerAngle) * shape.originalRange, Math.sin(shape.centerAngle) * shape.originalRange, skill)) * shape.flightScale;
+      const flight = Math.min(1.25, slowedFlightTime(Math.cos(shape.centerAngle) * shape.originalRange, Math.sin(shape.centerAngle) * shape.originalRange, skill)) * shape.flightScale;
       return { sx: shape.sx, sy: shape.sy, range: shape.range, flight, speed: shape.range / flight };
     },
     status: () => ({

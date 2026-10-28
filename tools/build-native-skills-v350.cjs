@@ -2,13 +2,14 @@
 // SPR art (see docs/native-skills-v350.md). Inputs: tools/skills-v350/native.json, tools/skills-v350/assets.json,
 // js/native-skills-v350.fragment.js. Re-runnable on a renderer that already carries the v349 fragment.
 const fs=require('fs');
-const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/20261028-v3(49|50|51)/g,TO='20261028-v352';
+const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/202610(28|29)-v3(49|50|51|52)/g,TO='20261029-v353';
 const data=JSON.parse(fs.readFileSync('tools/skills-v350/native.json','utf8'));
 // v352 (on request): these skills are drawn as in v349 again (dedicated handlers / earlier renderer):
 // Bổng Huýnh Lược Địa, Phi Long Tại Thiên, Thiên Hạ Vô Cẩu, Bổng Đả Ác Cẩu and every Đường Môn skill.
 // Thiên Nhẫn too, except Liệt Hỏa Tình Thiên (141) and Giang Hải Nộ Lan (1075); Tật Hỏa Liệu Nguyên (1076) already
 // followed the original graph in v349 and stays on it.
-const REVERT352=new Set([1074,357,359,125,43,45,347,303,47,50,54,343,345,349,48,58,249,341,302,339,342,351,710,1069,1070,1071,
+// v353: Bạo Vũ Lê Hoa (302), Thiết Liên Tứ Sát (1070), Bổng Đả Ác Cẩu (125) and Thiên La Địa Võng (58) are back on the v350 graph.
+const REVERT352=new Set([1074,357,359,43,45,347,303,47,50,54,343,345,349,48,249,341,339,342,351,710,1069,1071,
  135,136,145,137,138,140,364,143,142,148,361,362,391,
  // Côn Lôn except Thiên Tế Tấn Lôi (172) and Cửu Thiên Cương Phong (1080); Võ Đang: Tạo Hóa Thái Thanh, Kiếm Thùy Tinh Hà, Thiên Địa Vô Cực.
  169,179,392,174,393,175,181,90,176,182,372,375,394,1081,1078,1079,365]);
@@ -57,8 +58,11 @@ const hide2='return n&&!t.__aiCastOverlay&&!t.__native351Hidden&&!t.__khangLongI
 // v352: Vô Ngã Vô Kiếm shows the fan-pierce hit effect on every monster its swords cross (the original has none).
 if(!code.includes(hide4)){for(const h of [hide3,hide2,hide1])if(code.includes(h))code=code.replace(h,hide4);if(!code.includes(hide4)){if(code.split(hide0).length!==2)throw Error('draw hide anchor');code=code.replace(hide0,hide4)}}
 if(!code.includes(hide4)){for(const h of [hide2,hide1])if(code.includes(h))code=code.replace(h,hide3);if(!code.includes(hide3)){if(code.split(hide0).length!==2)throw Error('draw hide anchor');code=code.replace(hide0,hide3)}}
+// v353: the white blast of Lôi Động Cửu Thiên stays where it struck (it does not follow the monster).
+{const blast0="if(t.id===375&&v){j.fx.push({k:`boom`,s:v,x:e.x,y:e.y-14,t:-.12,life:xf(v),dir:0,scale:.98}",blast1=blast0.slice(0,-1)+',__noFollow352:!0}';
+ if(!code.includes(blast1)){if(code.split(blast0).length!==2)throw Error('375 blast anchor');code=code.replace(blast0,blast1)}}
 fs.writeFileSync(file,code);
 fs.writeFileSync('index.html',fs.readFileSync('index.html','utf8').replace(FROM,TO));
-fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Đường Môn, Thiên Nhẫn, Côn Lôn, một số chiêu Cái Bang và Võ Đang trở lại như v349; hiệu ứng trúng quái đặt đúng chân quái và bám theo quái; Kháng Long khớp sát thương; sửa thú cưỡi mới.'},null,2)+'\n');
+fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Bạo Vũ Lê Hoa, Thiết Liên Tứ Sát, Bổng Đả Ác Cẩu, Thiên La Địa Võng trở lại như v350; Thời Thặng Lục Long 3 tia 60 độ; Kháng Long, Phi Long bay theo tốc độ Thời Thặng; Vô Ảnh Xuyên bỏ cầu đao; Thiên Hạ Vô Cẩu trúng đúng quái; nổ trắng Lôi Động và lửa Tật Hỏa Liệu Nguyên đứng yên.'},null,2)+'\n');
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('native skills v350 built',{nodes:Object.keys(data.nodes).length,missiles:Object.keys(data.missiles).length,legacy:data.legacy.length,roots:data.roots.length,assets:Object.keys(assets).length});

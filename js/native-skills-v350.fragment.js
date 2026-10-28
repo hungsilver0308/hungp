@@ -31,7 +31,7 @@
    return}
   if(node.style!==0)return;
   const origin=ctx.parent?{x:ctx.parent.x,y:ctx.parent.y}:{x:ctx.from.x,y:ctx.from.y};
-  const aim=ctx.parent?ctx.parent.dir:n150Dir(ctx.to.x-ctx.from.x,ctx.to.y-ctx.from.y);
+  const aim=ctx.parent?ctx.parent.dir:n150Dir(ctx.to.x-ctx.from.x,ctx.to.y-ctx.from.y)+(ctx.aimOffset||0);
   const num=Math.max(1,node.num|0),p1=node.p1|0,p2=node.p2|0,spawns=[];
   const add=(x,y,d,k)=>spawns.push({x,y,d:((d%64)+64)%64,k});
   if(node.form===0){ // Wall: across the aim, centred on the caster (Param2 high word) or the target point
@@ -45,7 +45,7 @@
   for(const s of spawns){const start=at+wait+n150Gen(node,s.k,ctx.fixedGen);
    if(node.base)n150Missile(node,level,{x:s.x,y:s.y},s.d,start,ctx,depth);
    else if(node.child>0)n150Cast(node.child,node.childLvl===-1?level:node.childLvl,{...ctx,parent:{x:s.x,y:s.y,dir:s.d}},start,0,depth+1)}
-  if(node.ev.start)n150Cast(node.ev.start,node.evLevel||level,ctx,at,0,depth+1);
+  if(node.ev.start&&!ctx.noStart)n150Cast(node.ev.start,node.evLevel||level,ctx,at,0,depth+1);
  }
  function n150Missile(node,level,pos,dir,start,ctx,depth){
   const mis=N150.missiles[node.child];if(!mis)return;const meta=n150Meta(node.child);
@@ -56,13 +56,14 @@
   let end={x:pos.x,y:pos.y},hit=null,contacts=[];
   if(pierce)end={x:pos.x+u.x*group.range,y:pos.y+u.y*group.range};
   else if(mis.mk===5&&ctx.target&&!ctx.target.dead){end={x:ctx.target.x,y:ctx.target.y-14};hit={enemy:ctx.target,t:1};contacts=[hit]}
-  else if(mis.mk!==0&&speed>0){end={x:pos.x+u.x*speed*lifeF*(ctx.flightScale||1),y:pos.y+u.y*speed*lifeF*(ctx.flightScale||1)};
+  // v353: the fire patches of Tật Hỏa Liệu Nguyên (363 in the 1076 graph) burn where they appear instead of drifting.
+  else if(mis.mk!==0&&speed>0&&!(ctx.root===1076&&node.id===363)){end={x:pos.x+u.x*speed*lifeF*(ctx.flightScale||1),y:pos.y+u.y*speed*lifeF*(ctx.flightScale||1)};
    contacts=n150Contacts(pos.x,pos.y,end.x,end.y,12);if(mis.colVan&&contacts.length){contacts.length=1;hit=contacts[0];end={x:pos.x+(end.x-pos.x)*hit.t,y:pos.y+(end.y-pos.y)*hit.t}}else if(contacts.length)hit=contacts[0]}
   else if(mis.mk===0){contacts=n150Contacts(pos.x,pos.y,pos.x,pos.y,30);if(mis.colVan&&contacts.length){contacts.length=1;hit=contacts[0]}else if(contacts.length)hit=contacts[0]}
   const length=Math.hypot(end.x-pos.x,end.y-pos.y),still=length<.01,visualStart=start/N150F/(ctx.rate||1),dir16=Math.round(dir/4)%16;
   const trapped=mis.mk===0&&mis.colVan&&hit;
   const life=still?Math.max(.05,(trapped?Math.min(lifeF,6):lifeF)/N150F):Math.max(.12,length/Math.max(60,meta?.spd||speed*N150F||300)),frames=life*N150F;
-  if(!ctx.soundOnly){
+  if(!ctx.soundOnly&&!ctx.hide?.has(node.id)){
   if(meta&&(meta.fly||meta.flyb)){
    // The flight ends with its vanish layers; collision layers play on the monsters it touches.
    const flightMeta=pierce||!(meta.hit||meta.hitb)?meta:(meta.__n150End||(meta.__n150End={...meta,hit:null,hitb:null}));
@@ -90,7 +91,11 @@
  function n150Emit(id,from,to,target,scale,rate,flightScale,given=0){
   const caster=j.aiCastSource||null,level=Math.max(1,Math.min(25,given||(caster?caster.sk?.[id]:(typeof I!=='undefined'?I:null)?.sk?.[id])||20));
   stats.native150=(stats.native150||0)+1;
-  n150Cast(Number(id),level,{from,to,target,scale,rate,flightScale,group:cast?.group339||null,primary:true,parent:null,fixedGen:Number(id)===1081,sound:!caster&&!j.quiet},0,0,0); // 1081: damage beats are scheduled from the same timeline
+  const base={from,to,target,scale,rate,flightScale,group:cast?.group339||null,primary:true,parent:null,root:Number(id),fixedGen:Number(id)===1081,sound:!caster&&!j.quiet}; // 1081: damage beats are scheduled from the same timeline
+  n150Cast(Number(id),level,base,0,0,0);
+  // v353: Thời Thặng Lục Long fans three dragon-head rays over 60 degrees (+-30 degrees = +-16/3 of the 64 directions);
+  // the side rays reuse the same pierce group (one hit per monster) and skip the start event and the cast sound.
+  if(Number(id)===1073)for(const off of [-16/3,16/3])n150Cast(1073,level,{...base,aimOffset:off,noStart:true,sound:false},0,0,0);
  }
 
  // v351: original sounds of play.htz.vn. A skill plays its PreCast sound (Skills.txt ManCastSnd / FMCastSnd), every
@@ -113,7 +118,7 @@
  // v352: hit effects of the earlier engines ('boom' at a monster) move with the monster, as attached effects do.
  const n352Seen=new WeakSet,n352Follow=new Set;
  function n352FollowHits(){const fx=j.fx||[],enemies=j.enemies||[];
-  for(let i=fx.length-1;i>=0;i--){const e=fx[i];if(!e||typeof e!=='object')continue;if(n352Seen.has(e))break;n352Seen.add(e);if(e.k!=='boom'||e.__advanced310||!Number.isFinite(e.x))continue;
+  for(let i=fx.length-1;i>=0;i--){const e=fx[i];if(!e||typeof e!=='object')continue;if(n352Seen.has(e))break;n352Seen.add(e);if(e.k!=='boom'||e.__advanced310||e.__noFollow352||!Number.isFinite(e.x))continue;
    for(const m of enemies)if(m&&!m.isPlayer&&Math.abs(m.x-e.x)<.5&&Math.abs(m.y-14-e.y)<.5){e.__follow352={m,x:m.x,y:m.y};n352Follow.add(e);break}}
   const now=j.clock||0;for(const e of n352Follow){const f=e.__follow352;f.until??=now+4;if(now>f.until||e.t>=e.life){n352Follow.delete(e);continue}const dx=f.m.x-f.x,dy=f.m.y-f.y;if(dx||dy){e.x+=dx;e.y+=dy;f.x=f.m.x;f.y=f.m.y}}
   if(n352Follow.size>200)n352Follow.clear()}
@@ -132,8 +137,10 @@
  // drawing is replaced by the original graph. Installed after the handlers so it wraps them.
  // v352: original collide event of a skill drawn by the earlier renderer (Vô Ảnh Xuyên), played on the monster.
  const N352Collide=new Set([1069]);
+ // v353: the knife ball stuck in the monster (1097, tm_150_daotang_bz) is not drawn; its Ngân Đao blast (340) still plays.
+ const N353Hide=new Set([1097]);
  function n352Collide(id,enemy,dir16){if(!N352Collide.has(Number(id))||!enemy)return false;const root=n150Node(Number(id),Math.max(1,Math.min(25,(typeof I!=='undefined'&&I?.sk?.[id])||20)));const ev=root?.ev?.collide;if(!(ev>0))return false;
-  const p={x:enemy.x,y:enemy.y},old=terminalTarget343,oldSkill=terminalSkill343;terminalTarget343=enemy;terminalSkill343=Number(id);try{n150Cast(ev,root.evLevel||20,{from:p,to:p,target:enemy,scale:sf,rate:1,flightScale:1,group:null,primary:false,parent:{x:p.x,y:p.y,dir:((dir16|0)*4)%64},sound:!j.aiCastSource&&!j.quiet},0,0,1)}finally{terminalTarget343=old;terminalSkill343=oldSkill}return true}
+  const p={x:enemy.x,y:enemy.y},old=terminalTarget343,oldSkill=terminalSkill343;terminalTarget343=enemy;terminalSkill343=Number(id);try{n150Cast(ev,root.evLevel||20,{from:p,to:p,target:enemy,scale:sf,rate:1,flightScale:1,group:null,primary:false,parent:{x:p.x,y:p.y,dir:((dir16|0)*4)%64},hide:N353Hide,sound:!j.aiCastSource&&!j.quiet},0,0,1)}finally{terminalTarget343=old;terminalSkill343=oldSkill}return true}
  // v352: skills drawn as in v349 keep the original fly / collide / vanish sounds: their graph runs for sound only.
  function n351SoundOnly(id,from,target,skill){stats.soundOnly352=(stats.soundOnly352||0)+1;const level=Math.max(1,Math.min(25,skill?.L||(typeof I!=='undefined'?I:null)?.sk?.[id]||20));
   n150Cast(Number(id),level,{from:{x:from.x,y:from.y-20},to:{x:target.x,y:target.y-14},target,scale:sf,rate:1,flightScale:skill?.rangeScale296||1,group:null,primary:false,parent:null,sound:true,soundOnly:true},0,0,0)}
@@ -155,14 +162,15 @@
    let lead=Infinity;for(let i=mark;i<j.fx.length;i++){const e=j.fx[i];if(e?.__native150&&e.t<0)lead=Math.min(lead,-e.t)}
    if(lead>.02&&lead<5){for(let i=mark;i<j.fx.length;i++){const e=j.fx[i];if(e&&e.t<0)e.t=Math.min(0,e.t+lead)}for(let i=queued;i<n351Queue.length;i++)n351Queue[i].at-=lead}
    // v352: Kháng Long's damage lands when the handler's (hidden) dragons pass each monster; the original wall
-   // keeps its path but moves on that clock (its timeline is compressed by the same factor).
+   // keeps its path and moves on that clock. v353: both fly at Thời Thặng Lục Long's speed (540 px/s), so the wall's
+   // timeline is scaled to that speed on every distance (before, it was fitted per cast and reached ~1700 px/s close in).
    if(id===128){const hit=(j.hitSeq||[]).filter(h=>h.__khangLongImpact&&h.target===target).sort((x,y)=>x.at-y.at)[0],wall=j.fx.slice(mark).find(e=>e?.__native150&&e.k==='adv310-flight'&&e.life>0);
-    const delay=hit?hit.at-(j.hitClock||0):0,along=Math.hypot(target.x-from.x,target.y-from.y);
-    if(wall&&delay>.02&&along>1){const len=Math.hypot(wall.x2-wall.x1,wall.y2-wall.y1),k=len/(along/delay)/wall.life;
+    const delay=hit?hit.at-(j.hitClock||0):0;
+    if(wall){const len=Math.hypot(wall.x2-wall.x1,wall.y2-wall.y1),k=len/wall.life/540;
      if(k>0&&k<4){for(let i=mark;i<j.fx.length;i++){const e=j.fx[i];if(!e?.__advanced310)continue;if(typeof e.t==='number')e.t*=k;if(e.k==='adv310-flight')e.life*=k}for(let i=queued;i<n351Queue.length;i++)n351Queue[i].at=(j.clock||0)+(n351Queue[i].at-(j.clock||0))*k}
      // then the first wall missile that crosses the target arrives exactly with the hit
      let reach=Infinity;const tx=target.x,ty=target.y-14;for(let i=mark;i<j.fx.length;i++){const e=j.fx[i];if(!e?.__native150||e.k!=='adv310-flight')continue;const dx=e.x2-e.x1,dy=e.y2-e.y1,L=Math.hypot(dx,dy);if(L<1)continue;const ex=tx-e.x1,ey=ty-e.y1,a=(ex*dx+ey*dy)/L;if(a<0||a>L||Math.abs(ex*dy-ey*dx)/L>(Number(target.r)||18)+28)continue;reach=Math.min(reach,-e.t+e.life*a/L)}
-     const shift=reach-delay;if(Number.isFinite(shift)&&Math.abs(shift)>.01){for(let i=mark;i<j.fx.length;i++){const e=j.fx[i];if(e?.__advanced310&&typeof e.t==='number')e.t+=shift}for(let i=queued;i<n351Queue.length;i++)n351Queue[i].at-=shift}}}
+     const shift=reach-delay;if(delay>.02&&Number.isFinite(shift)&&Math.abs(shift)>.01){for(let i=mark;i<j.fx.length;i++){const e=j.fx[i];if(e?.__advanced310&&typeof e.t==='number')e.t+=shift}for(let i=queued;i<n351Queue.length;i++)n351Queue[i].at-=shift}}}
    return result};
   wrapped.__n351=true;window.skillFx=wrapped;window.__n351Wrapped=true;return true;
  }

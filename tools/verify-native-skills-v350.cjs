@@ -7,7 +7,7 @@ const bundle=fs.readFileSync('assets/game.hungp-v294.js','utf8');
 // v351: custom handlers keep damage (pierce / return) but are drawn with the original graph; 1073/1074/1080/1081 are native roots.
 // Routing as shipped (v352: Bổng Huýnh, Phi Long, Thiên Hạ, Bổng Đả Ác Cẩu and Đường Môn back to their v349 drawing).
 const shipped=JSON.parse('{'+bundle.match(/const N150=\{("roots":\[[^\]]*\],"legacy":\[[^\]]*\],"custom":\[[^\]]*\])/)[1]+'}');
-const reverted=[1074,357,359,125,1069,1070,1071,341,342,339,45,47,50,54,58,302,303,343,345,347,349,351,249,135,136,145,137,138,140,364,143,142,148,361,362,391,169,179,392,174,393,175,181,90,176,182,372,375,394,1081,1078,1079,365];for(const id of [172])assert(shipped.legacy.includes(id),'kept Côn Lôn '+id);for(const id of [141,1075,1076])assert(shipped.legacy.includes(id)||shipped.roots.includes(id),'kept Thiên Nhẫn '+id);
+const reverted=[1074,357,359,1069,1071,341,342,339,45,47,50,54,303,343,345,347,349,351,249,135,136,145,137,138,140,364,143,142,148,361,362,391,169,179,392,174,393,175,181,90,176,182,372,375,394,1081,1078,1079,365];for(const id of [172,302,125,58])assert(shipped.legacy.includes(id),'v350 graph '+id);assert(shipped.roots.includes(1070),'v350 graph 1070');for(const id of [141,1075,1076])assert(shipped.legacy.includes(id)||shipped.roots.includes(id),'kept Thiên Nhẫn '+id);
 for(const id of reverted)assert(!shipped.roots.includes(id)&&!shipped.legacy.includes(id)&&!shipped.custom.includes(id),'reverted skill still routed '+id);
 const kept=[128,336,165,111];for(const id of kept)assert(shipped.custom.includes(id),'custom skill not drawn natively '+id);
 for(const id of [1073,1080])assert(shipped.roots.includes(id),'tier-150 root '+id);
@@ -28,4 +28,10 @@ const count=(id,pred)=>{const f=fixture(20),target={x:520,y:314,r:18,hp:1e9};f.c
 assert.equal(count(102,e=>e.id===398),native.nodes[398].lv[19].num,'Phong Quyển Tàn Tuyết snow line');
 assert.equal(count(141,e=>e.id===141),16,'Liệt Hỏa Tình Thiên ring');
 assert.equal(count(323,e=>e.k==='adv310-static'),5,'Truy Tinh Trục Nguyệt five thrusts');
+// v353: Thời Thặng fans three rays; 1076's fire patches stay put; Vô Ảnh Xuyên's knife ball is hidden; the 375 blast does not follow; Kháng Long / Phi Long fly at Thời Thặng's speed.
+assert.equal(count(1073,e=>e.id===1073&&e.k==='adv310-flight'),3,'Thời Thặng three rays');
+{const f=fixture(20),target={x:520,y:314,r:18,hp:1e9};f.c.j.enemies=[target];f.c.vf({x:200,y:300},target,{id:1076,rad:400,rangeScale296:1,L:20});const fire=f.c.j.fx.filter(e=>e.id===363);assert(fire.length&&fire.every(e=>e.still&&e.x1===e.x2&&e.y1===e.y2),'Tật Hỏa Liệu Nguyên fixed fire')}
+assert(bundle.includes('const N353Hide=new Set([1097])')&&bundle.includes('hide:N353Hide')&&bundle.includes('!ctx.hide?.has(node.id)'),'Vô Ảnh Xuyên knife ball hidden');
+assert(bundle.includes('scale:.98,__noFollow352:!0}')&&bundle.includes('e.__noFollow352'),'Lôi Động blast fixed');
+assert(bundle.includes('k=len/wall.life/540')&&fs.readFileSync('js/khang-long-pierce.js','utf8').includes('THOI_THANG_SPEED = 540')&&fs.readFileSync('js/phi-long-return.js','utf8').includes('THOI_THANG_SPEED = 540'),'dragon speed');
 console.log(JSON.stringify({version:350,legacyRouted:shipped.legacy.length,tier150Routed:shipped.roots.length,kept,atlasFrames:rects,emitted:audit}));

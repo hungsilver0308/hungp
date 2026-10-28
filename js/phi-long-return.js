@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   if (window.VLI_PHI_LONG_RETURN) return;
-  const SPEED_BOOST = 1.25, SPEED_FACTOR = .65 * SPEED_BOOST, EXIT_DISTANCE = 96;
+  const SPEED_BOOST = 1.25, SPEED_FACTOR = .65 * SPEED_BOOST, THOI_THANG_SPEED = 540, EXIT_DISTANCE = 96;
   const NATIVE_FLY = { f: 'fx/phi-long/A31B9F04_native.webp', n: 5, d: 16,
     w: 297, h: 164, ax: 150, ay: 117, ms: 50, renderScale: 187 / 297 };
   let installed = false;
@@ -26,7 +26,7 @@
     const ux = distance > .001 ? dx / distance : 1;
     const uy = distance > .001 ? dy / distance : 0;
     const count = Math.max(1, Math.min(8, Number(skill.nMis) || 4));
-    const speed = (fx.spd || 520) * SPEED_FACTOR;
+    const speed = Math.min(THOI_THANG_SPEED, (fx.spd || 520) * SPEED_FACTOR);
     return Array.from({ length: count }, (_, index) => {
       const lane = skill.form === 0 ? (index - (count - 1) / 2) * 30 : 0;
       const forward = Math.min(50, distance * .75);
@@ -37,7 +37,9 @@
       let previous = start;
       // Fly in parallel for the first half, keep formation while closing in,
       // then make all dragons converge during the same final 20% of flight.
-      const incoming = Math.max(.08 / SPEED_BOOST, pathLength / speed);
+      // v353: every segment moves at the same speed (lives follow segment lengths), so the closing turn no longer
+      // rushes at up to ~2.5x the flight speed; the dragons never outrun Thời Thặng Lục Long (540 px/s).
+      const points = [];
       for (let step = 1; step <= 10; step++) {
         const progress = step / 10;
         const turn = Math.max(0, Math.min(1, (progress - .8) / .2));
@@ -46,10 +48,16 @@
           x: start.x + ux * pathLength * progress + uy * lane * easedTurn,
           y: start.y + uy * pathLength * progress - ux * lane * easedTurn
         };
-        const life = incoming / 10;
-        segments.push({ from: previous, to: point, life });
+        points.push(point);
+      }
+      for (const point of points) {
+        segments.push({ from: previous, to: point, life: Math.hypot(point.x - previous.x, point.y - previous.y) / speed });
         previous = point;
       }
+      const travelled = segments.reduce((sum, segment) => sum + segment.life, 0);
+      const incoming = Math.max(.08 / SPEED_BOOST, travelled);
+      if (travelled > 0) for (const segment of segments) segment.life *= incoming / travelled;
+      else for (const segment of segments) segment.life = incoming / 10;
       const exit = { x: tx + ux * EXIT_DISTANCE - uy * lane, y: ty + uy * EXIT_DISTANCE + ux * lane };
       const outgoing = Math.hypot(exit.x - tx, exit.y - ty) / speed;
       return { start, hit, exit, segments, incoming, outgoing, finalHit: incoming + outgoing * 2 };
@@ -80,6 +88,7 @@
       // Keep each dragon alive through the parallel lane and eased turn, then retain the original two passes.
       dragon.__phiLongLegs = [...travelLegs, leg(route.hit, route.exit, 0, route.outgoing, false),
         leg(route.exit, route.hit, 0, route.outgoing, true)];
+      dragon.__follow353 = { target, x: Number(target.x), y: Number(target.y) };
       runtime.fx.push(dragon);
       if (fx.hit) runtime.fx.push({ k: 'boom', s: fx.hit, x: route.hit.x, y: route.hit.y,
         t: -route.incoming, life: Math.min(3.2, fx.hit.n * fx.hit.ms / 1000), dir: 0 });
@@ -104,6 +113,16 @@
     window.stepFx = function (event, dt) {
       if (!event.__phiLongReturn || event.k !== 'mis') return nativeStep.apply(this, arguments);
       event.t += dt;
+      // v353: the route follows the monster it converges on, so the strike and its impact land on its body.
+      const followed = event.__follow353;
+      if (followed && followed.target && !followed.target.dead) {
+        const dx = followed.target.x - followed.x, dy = followed.target.y - followed.y;
+        if (dx || dy) {
+          event.x2 += dx; event.y2 += dy;
+          for (const next of event.__phiLongLegs) { next.x1 += dx; next.y1 += dy; next.x2 += dx; next.y2 += dy; }
+          followed.x = followed.target.x; followed.y = followed.target.y;
+        }
+      }
       while (event.t >= event.life && event.__phiLongLegs.length) {
         const remaining = event.t - event.life;
         const next = event.__phiLongLegs.shift();
