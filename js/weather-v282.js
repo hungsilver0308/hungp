@@ -31,7 +31,7 @@ function __jxWeatherState59(world,cfg,now){
  let state=__jxWeather59States.get(world.id);
  if(!state){
   // Pick immediately on first entry; revisiting keeps the current schedule.
-  state={start:now,end:now,next:now,kind:'clear'};
+  state={start:now,end:now,next:now,kind:'clear',randomNext:true};
   if(__jxWeather59States.size>=160)__jxWeather59States.delete(__jxWeather59States.keys().next().value);
   __jxWeather59States.set(world.id,state);
  }
@@ -43,9 +43,11 @@ function __jxWeatherState59(world,cfg,now){
   return state;
  }
  if(now>=state.next){
-  state.kind=__jxWeatherPick61(cfg);
+  state.phase=state.randomNext?'random':'clear';
+  state.kind=state.randomNext?__jxWeatherPick61(cfg):'clear';
+  state.randomNext=!state.randomNext;
   state.start=now;state.end=now+40000+Math.random()*60000;state.wind=(Math.random()<.5?-1:1)*(.08+Math.random()*.22);state.power=.6+Math.random()*.4;
-  // Equal-duration scheduling for every kind; no extra clear-only gap biases the odds.
+  // Every random interval is followed by a full clear interval, even after a clear roll.
   state.next=state.end;
  }
  return state;
@@ -147,11 +149,11 @@ function __jxWeatherParticles61(ctx,state,profile,mobile,fade,now){
 
 
 window.VLI_WEATHER={
- version:'20261026-v303',
+ version:'20261028-v346',
  source:'jxhungp world88 (ported)',
  install(bridge){runtime=bridge;},
  draw(ctx){if(!runtime)return;syncFrame();__jxWeather59(ctx);},
  force:window.__jxWeatherForce,
- status(){const scene=runtime?.scene(),cfg=climate(scene),state=scene&&__jxWeather59States.get(scene.id);return {version:this.version,scene:scene?.id??null,indoor:cfg?.indoor??true,mode:__jxWeather61Force||'auto',kind:state?.kind||'clear',saver:runtime?!!Nk().saver:false,precipitationAllowed:!!(cfg?.rain||cfg?.snow),start:state?.start,end:state?.end,next:state?.next};}
+ status(){const scene=runtime?.scene(),cfg=climate(scene),state=scene&&__jxWeather59States.get(scene.id);return {version:this.version,scene:scene?.id??null,indoor:cfg?.indoor??true,mode:__jxWeather61Force||'auto',kind:state?.kind||'clear',phase:__jxWeather61Force?'forced':state?.phase||'random',saver:runtime?!!Nk().saver:false,precipitationAllowed:!!(cfg?.rain||cfg?.snow),start:state?.start,end:state?.end,next:state?.next};}
 };
 })();
