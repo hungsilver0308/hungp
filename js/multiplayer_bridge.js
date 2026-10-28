@@ -64,7 +64,7 @@
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${token}`
         },
-        body: JSON.stringify({ state: stateObj })
+        body: JSON.stringify({ state: stateObj, raw: typeof raw === 'string' ? raw : '' })
       });
       const d = await res.json();
       if (d.ok) {
@@ -215,6 +215,7 @@
             try {
               const parsed = JSON.parse(raw);
               bodyData.state = parsed && parsed.d ? JSON.parse(parsed.d) : parsed;
+              if (typeof raw === 'string') bodyData.raw = raw;
             } catch (e) {
               bodyData.state = null;
             }
@@ -239,17 +240,27 @@
           sendWsAuth();
 
           // Nếu đăng nhập và trên máy chủ có dữ liệu lưu đám mây
-          if (!isRegMode && d.state) {
-            const savedStr = signedSave(d.state);
-            if (savedStr) {
-              const key = slotKey();
-              const previous = localStorage.getItem(key);
-              if (previous) localStorage.setItem(key + '_bak', previous);
-              localStorage.setItem(key, savedStr);
+          if (!isRegMode && (d.raw || d.state)) {
+            // The complete save the game wrote (all fields); the checked state is the fallback.
+            const savedStr = (d.raw && signedSave(d.raw)) || signedSave(d.state);
+            const key = slotKey(), previous = localStorage.getItem(key);
+            const info = text => { try { const p = JSON.parse(text); const st = p && typeof p.d === 'string' ? JSON.parse(p.d) : p; return st && st.fac ? { name: st.name || '', lvl: Number(st.lvl) || 1 } : null; } catch (e) { return null; } };
+            const local = previous && info(previous), cloud = savedStr && info(savedStr);
+            let useCloud = !!cloud;
+            // Never replace a character on this browser silently: ask when both exist and differ.
+            if (cloud && local && previous !== savedStr) {
+              useCloud = confirm(`Trình duyệt này đang có nhân vật "${local.name}" cấp ${local.lvl}.\nTrên máy chủ là "${cloud.name}" cấp ${cloud.lvl}.\n\nOK: dùng nhân vật trên máy chủ (nhân vật hiện tại được giữ bản sao lưu).\nHủy: giữ nhân vật hiện tại và lưu nó lên máy chủ.`);
             }
-            alert(`Chào mừng ${currentUser}! Đã tải tiến trình nhân vật từ Đám Mây.`);
-            location.reload();
-            return;
+            if (useCloud && savedStr) {
+              // A copy the game never overwrites (its own _bak is replaced on every save).
+              if (previous) { try { localStorage.setItem(key + '_cloudprev', previous); } catch (e) {} }
+              localStorage.setItem(key, savedStr);
+              alert(`Chào mừng ${currentUser}! Đã tải tiến trình nhân vật từ Đám Mây.`);
+              location.reload();
+              return;
+            }
+            await triggerCloudSave();
+            alert(`Chào mừng ${currentUser}! Đã lưu nhân vật hiện tại lên máy chủ.`);
           } else {
             // Lưu dữ liệu hiện tại lên đám mây ngay
             await triggerCloudSave();
