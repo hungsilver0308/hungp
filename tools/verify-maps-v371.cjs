@@ -13,4 +13,12 @@ for(const id of ['167','225']){assert.equal(sha('img/z/'+id+'.jpg'),M[id].backgr
 for(const id of ['167','225','42','226','227','321']){assert.equal(J[id].occ,id,'occlusion id '+id);assert.equal(sha('img/occlusion-v278/'+id+'.json'),M[id].occlusionSha256,'occlusion '+id);const o=JSON.parse(fs.readFileSync('img/occlusion-v278/'+id+'.json','utf8'));assert(o.pages===1&&o.objects.length>50&&fs.existsSync('img/occlusion-v278/'+id+'-0.webp'),'occlusion pages '+id)}
 const bundle=fs.readFileSync('assets/game.hungp-v294.js','utf8'),release=JSON.parse(fs.readFileSync('version.json','utf8')).version;
 assert(bundle.includes("['img/z/167.jpg','"+release+"'],['img/z/225.jpg','"+release+"']")&&bundle.includes("occlusion-v278/'+id+'.json?v="+release),'cache versions');
+// v372: the large areas of Điểm Thương sơn (roads and woods) and Sa Mạc 1 (cave halls) are joined: real A* routes between them.
+{const vm=require('vm'),g=bundle,part=(a,b)=>g.slice(g.indexOf(a),g.indexOf(b,g.indexOf(a)+a.length)),pts=JSON.parse(fs.readFileSync('tools/maps-v371/join-points.json','utf8'));
+ for(const id of ['167','225']){const c={window,atob:s=>Buffer.from(s,'base64').toString('binary'),Math,performance:{now:()=>0},Ht:{key:+id},D:{w:3584,h:3584},N:{x:1800,y:1800},V:{x:0,y:0},M:{w:3584,h:3584},I:{},u:(v,a,b)=>Math.max(a,Math.min(b,v))};vm.createContext(c);vm.runInContext(part('function __nav278Decode(','function Wt('),c);c.Ht.g=c.__nav278Decode(J[id]);vm.runInContext(part('var Gt=','var sn='),c);c.qt=3;
+  assert(c.Ht.g.free>448*448*(id==='167'?.6:.7),'joined walkable area '+id);const G=c.Ht.g,seen=new Uint8Array(448*448),q=[],k0=(pts[id][0][1]>>3)*448+(pts[id][0][0]>>3);seen[k0]=1;q.push(k0);
+  // walking steps of the game's A* (no corner cutting): 4-neighbour connectivity
+  while(q.length){const k=q.pop(),x=k%448,y=k/448|0;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=x+dx,ny=y+dy,n=ny*448+nx;if(nx>=0&&ny>=0&&nx<448&&ny<448&&!seen[n]&&G.ok[n]){seen[n]=1;q.push(n)}}}
+  for(const p of pts[id])assert(seen[(p[1]>>3)*448+(p[0]>>3)],'area joined '+id+' '+p);
+  const s0=c.Yt(...pts[id][0]),near=c.Yt(pts[id][0][0]+300,pts[id][0][1]);assert(c.$t(...s0,...near),'A* inside '+id)}}
 console.log('PASS v371: '+zones.length+' maps on native grids; 167 and 225 new original windows; occlusion for 42, 167, 225, 226, 227, 321');
