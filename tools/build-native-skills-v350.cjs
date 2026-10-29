@@ -2,7 +2,7 @@
 // SPR art (see docs/native-skills-v350.md). Inputs: tools/skills-v350/native.json, tools/skills-v350/assets.json,
 // js/native-skills-v350.fragment.js. Re-runnable on a renderer that already carries the v349 fragment.
 const fs=require('fs');
-const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/202610(28|29)-v3(49|5[0-9]|6[0-9]|7[0-7])/g,TO='20261029-v378';
+const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/202610(28|29)-v3(49|5[0-9]|6[0-9]|7[0-8])/g,TO='20261029-v379';
 const data=JSON.parse(fs.readFileSync('tools/skills-v350/native.json','utf8'));
 // v352 (on request): these skills are drawn as in v349 again (dedicated handlers / earlier renderer):
 // Bổng Huýnh Lược Địa, Phi Long Tại Thiên, Thiên Hạ Vô Cẩu, Bổng Đả Ác Cẩu and every Đường Môn skill.
@@ -77,8 +77,44 @@ for(const [z0,z1] of [['const record=event.__fanPierce,cast=record.cast;if(!cast
  if(!code.includes(c1)){if(code.split(c0).length!==2)throw Error('occ scene anchor');code=code.replace(c0,c1)}
  const d0="const S=__occ278;if(!S.scene)return false;\n const x0=actor.x-half",d1="const S=__occ278;if(!S.scene)return false;\n if(S.scene.clear&&S.scene.clear.some(r=>actor.x>=r[0]&&actor.y>=r[1]&&actor.x<r[0]+r[2]&&actor.y<r[1]+r[3]))return false;\n const x0=actor.x-half";
  if(!code.includes(d1)){if(code.split(d0).length!==2)throw Error('occ behind anchor');code=code.replace(d0,d1)}}
+// v379: on entering a map the player stands in the middle of the walkable ground, away from edges and obstacles.
+{const f0="window.VLI_NAV={version:'20261025-v278'",fn="function __spawn379(x,y){";
+ const f1=`function __clear379(g){if(g.clear379)return g.clear379;const W=g.gw,H=g.gh,d=new Float32Array(W*H),INF=1e9,S=1.4142;
+ for(let k=0;k<W*H;k++)d[k]=g.ok[k]?INF:0;
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=y*W+x;if(!d[k])continue;let v=Math.min(d[k],x&&y?d[k-W-1]+S:1,y?d[k-W]+1:1,x<W-1&&y?d[k-W+1]+S:1,x?d[k-1]+1:1);if(!x||!y||x===W-1)v=Math.min(v,1);d[k]=v}
+ for(let y=H-1;y>=0;y--)for(let x=W-1;x>=0;x--){const k=y*W+x;if(!d[k])continue;let v=Math.min(d[k],x<W-1&&y<H-1?d[k+W+1]+S:1,y<H-1?d[k+W]+1:1,x&&y<H-1?d[k+W-1]+S:1,x<W-1?d[k+1]+1:1);d[k]=v}
+ return g.clear379=d}
+function __spawn379(x,y){const p=kt(x,y),g=Ht!==void 0&&Ht.g;if(!g||!g.ok)return p;try{const W=g.gw,H=g.gh,d=__clear379(g);
+ let s=Math.floor(p[1]/g.ch)*W+Math.floor(p[0]/g.cw);if(!(s>=0&&s<W*H&&g.ok[s]))return p;
+ const want=Math.max(3,Math.min(8,(window.__spawnClear379||8)*8/g.cw)),seen=new Uint8Array(W*H),q=new Int32Array(Math.min(W*H,60000));let h=0,t=0,best=s;q[t++]=s;seen[s]=1;
+ while(h<t){const k=q[h++];if(d[k]>=want){best=k;break}if(d[k]>d[best])best=k;const kx=k%W,ky=k/W|0;
+  for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=kx+dx,ny=ky+dy;if(nx<0||ny<0||nx>=W||ny>=H)continue;const f=ny*W+nx;if(seen[f]||!g.ok[f])continue;seen[f]=1;if(t<q.length)q[t++]=f}}
+ return [(best%W+.5)*g.cw,((best/W|0)+.5)*g.ch]}catch(e){return p}}
+`;
+ if(!code.includes(fn)){if(code.split(f0).length!==2)throw Error('nav anchor');code=code.replace(f0,f1+f0)}
+ const reps=[
+  ["Ht.key!==e.id&&Wt(e.id),[N.x,N.y]=kt(N.x,N.y),Ks()","Ht.key!==e.id?(Wt(e.id),[N.x,N.y]=__spawn379(N.x,N.y)):([N.x,N.y]=kt(N.x,N.y)),Ks()"],
+  ["Wt(`town`),[N.x,N.y]=kt(D.w/2,D.h/2)","Wt(`town`),[N.x,N.y]=__spawn379(D.w/2,D.h/2)"],
+  ["Wt(e.id),[N.x,N.y]=kt(N.x,N.y),jf()}j.tpCd","Wt(e.id),[N.x,N.y]=__spawn379(N.x,N.y),jf()}j.tpCd"],
+  ["Wt(t),[N.x,N.y]=kt(D.w/2,D.h/2),j.bgImg","Wt(t),[N.x,N.y]=__spawn379(D.w/2,D.h/2),j.bgImg"],
+  ["Wt(n.id),[N.x,N.y]=kt(e?.x??D.w/2,e?.y??D.h/2)","Wt(n.id),[N.x,N.y]=__spawn379(e?.x??D.w/2,e?.y??D.h/2)"],
+  ["Ht.g?[N.x,N.y]=kt(D.w/2,D.h/2):(N.x=0,N.y=0)","Ht.g?[N.x,N.y]=__spawn379(D.w/2,D.h/2):(N.x=0,N.y=0)"],
+  ["Wt(e.id)}[N.x,N.y]=kt($.keep?$.keep.x:D.w/2,$.keep?$.keep.y:D.h/2)","Wt(e.id)}[N.x,N.y]=__spawn379($.keep?$.keep.x:D.w/2,$.keep?$.keep.y:D.h/2)"],
+  ["function Ik(e){P(),Wt(e.id),[N.x,N.y]=kt(N.x,N.y);","function Ik(e){let mc379=Ht.key!==e.id||!Ht.g;P(),Wt(e.id),[N.x,N.y]=mc379?__spawn379(N.x,N.y):kt(N.x,N.y);"],
+  ["kf(),[N.x,N.y]=kt(D.w/2,D.h/2),jf(),Pa()","kf(),[N.x,N.y]=__spawn379(D.w/2,D.h/2),jf(),Pa()"],
+  ["Wt(e),[N.x,N.y]=e===mw.map?kt(2150,1130):kt(D.w/2,D.h/2)","Wt(e),[N.x,N.y]=e===mw.map?__spawn379(2150,1130):__spawn379(D.w/2,D.h/2)"]];
+ for(const [a,b] of reps)if(!code.includes(b)){if(code.split(a).length!==2)throw Error('spawn anchor '+a);code=code.replace(a,b)}}
+// v379: a map opens by level too: when the player's level reaches a zone's lowest monster level, the zone's first stage
+// counts as reached (I.maxStage), so the player can travel there without beating the bosses before it.
+{const h0="function hg(){let e=ic(Math.min(I.stage,ct))",fn="function __lvOpen380(";
+ const f1="function __lvOpen380(say){if(!I||!I.fac||!Array.isArray(nt))return;let s=1,z=null;nt.forEach((e,n)=>{if(e&&I.lvl>=e.lo&&n*ot+1>s){s=n*ot+1;z=e}});s=Math.min(s,ct);if(s>(I.maxStage||1)){I.maxStage=s;j.dirty=!0;say&&z&&G(`Đủ cấp ${z.lo}: mở bản đồ <b>${y(z.n)}</b>, có thể dịch chuyển tới ngay.`)}}";
+ if(!code.includes(fn)){if(code.split(h0).length!==2)throw Error('hg anchor');code=code.replace(h0,f1+"function hg(){__lvOpen380(!1);let e=ic(Math.min(I.stage,ct))")}
+ const g0="function _g(e){if(j.dg||j.tower||j.tk||j.tyvo||$.on){K(`Hãy rời trận trước khi đổi bản đồ`);return}if(e=u(e,1,I.maxStage)",g1="function _g(e){if(j.dg||j.tower||j.tk||j.tyvo||$.on){K(`Hãy rời trận trước khi đổi bản đồ`);return}__lvOpen380(!1);if(e=u(e,1,I.maxStage)";
+ if(!code.includes(g1)){if(code.split(g0).length!==2)throw Error('_g anchor');code=code.replace(g0,g1)}
+ const l0="+${we} kỹ năng`),typeof Rk==`function`&&Rk()}",l1="+${we} kỹ năng`),typeof Rk==`function`&&Rk(),__lvOpen380(!0)}";
+ if(!code.includes(l1)){if(code.split(l0).length!==2)throw Error('levelup anchor');code=code.replace(l0,l1)}}
 fs.writeFileSync(file,code);
 fs.writeFileSync('index.html',fs.readFileSync('index.html','utf8').replace(FROM,TO));
-fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Sửa lỗi không kết nối được máy chủ khi lưu tài khoản (báo Mất mạng).'},null,2)+'\n');
+fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Đủ cấp là tự mở bản đồ, dịch chuyển được không cần hạ trùm; vào map luôn đứng giữa vùng đi được.'},null,2)+'\n');
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('native skills v350 built',{nodes:Object.keys(data.nodes).length,missiles:Object.keys(data.missiles).length,legacy:data.legacy.length,roots:data.roots.length,assets:Object.keys(assets).length});
