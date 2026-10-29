@@ -2,7 +2,7 @@
 // SPR art (see docs/native-skills-v350.md). Inputs: tools/skills-v350/native.json, tools/skills-v350/assets.json,
 // js/native-skills-v350.fragment.js. Re-runnable on a renderer that already carries the v349 fragment.
 const fs=require('fs');
-const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/202610(28|29)-v3(49|5[0-9]|6[0-9]|(7[0-9]|80))/g,TO='20261029-v381';
+const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/2026(1028|1029|1030)-v3(49|5[0-9]|6[0-9]|(7[0-9]|8[01]))/g,TO='20261030-v382';
 const data=JSON.parse(fs.readFileSync('tools/skills-v350/native.json','utf8'));
 // v352 (on request): these skills are drawn as in v349 again (dedicated handlers / earlier renderer):
 // Bổng Huýnh Lược Địa, Phi Long Tại Thiên, Thiên Hạ Vô Cẩu, Bổng Đả Ác Cẩu and every Đường Môn skill.
@@ -107,8 +107,11 @@ function __spawn379(x,y){const p=kt(x,y),g=Ht!==void 0&&Ht.g;if(!g||!g.ok)return
 // v379/v380: a map also opens by level (I.lvOpen380, kept apart from the boss progress I.maxStage). The player travels
 // there by hand; the automatic move to the next map still needs the stage cleared (xl / __canAdvanceTraining323).
 {for(const k of ['function __lvOpen380(','function hg(){__lvOpen380(!1);','i=Math.max(I.maxStage,I.lvOpen380||1)>=r;','if(e=u(e,1,__lvOpen380(!1)),','Rk(),__lvOpen380(!0)}'])if(!code.includes(k))throw Error('v380 level-open patch missing: '+k)}
+// v382: new characters (and saves without a difficulty) start on "Dễ".
+for(const [a,b] of [["hpPotionAt:50,autoMpPotion:!0,mpPotionAt:30,autoTownHp:!1,townHpAt:20,diff:1,","hpPotionAt:50,autoMpPotion:!0,mpPotionAt:30,autoTownHp:!1,townHpAt:20,diff:0,"],["t.diff=[0,1,2].includes(+e.diff)?+e.diff:1,","t.diff=[0,1,2].includes(+e.diff)?+e.diff:0,"],["pc=()=>fc[I&&I.chal===`hard`?2:I&&[0,1,2].includes(I.diff)?I.diff:1]","pc=()=>fc[I&&I.chal===`hard`?2:I&&[0,1,2].includes(I.diff)?I.diff:0]"]])
+ if(!code.includes(b)){if(code.split(a).length!==2)throw Error('difficulty anchor '+a);code=code.replace(a,b)}
 fs.writeFileSync(file,code);
 fs.writeFileSync('index.html',fs.readFileSync('index.html','utf8').replace(FROM,TO));
-fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Vào map: nhân vật đứng ở chỗ thoáng cách vật cản khoảng 100 px.'},null,2)+'\n');
+fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Nhân vật mới mặc định độ khó Dễ.'},null,2)+'\n');
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('native skills v350 built',{nodes:Object.keys(data.nodes).length,missiles:Object.keys(data.missiles).length,legacy:data.legacy.length,roots:data.roots.length,assets:Object.keys(assets).length});
