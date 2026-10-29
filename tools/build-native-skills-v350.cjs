@@ -2,7 +2,7 @@
 // SPR art (see docs/native-skills-v350.md). Inputs: tools/skills-v350/native.json, tools/skills-v350/assets.json,
 // js/native-skills-v350.fragment.js. Re-runnable on a renderer that already carries the v349 fragment.
 const fs=require('fs');
-const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/202610(28|29)-v3(49|50|51|52|53|54|55|56)/g,TO='20261029-v357';
+const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/202610(28|29)-v3(49|50|51|52|53|54|55|56|57)/g,TO='20261029-v358';
 const data=JSON.parse(fs.readFileSync('tools/skills-v350/native.json','utf8'));
 // v352 (on request): these skills are drawn as in v349 again (dedicated handlers / earlier renderer):
 // Bổng Huýnh Lược Địa, Phi Long Tại Thiên, Thiên Hạ Vô Cẩu, Bổng Đả Ác Cẩu and every Đường Môn skill.
@@ -74,6 +74,6 @@ for(const [z0,z1] of [['const record=event.__fanPierce,cast=record.cast;if(!cast
  if(!code.includes(blast1)){if(code.split(blast0).length!==2)throw Error('375 blast anchor');code=code.replace(blast0,blast1)}}
 fs.writeFileSync(file,code);
 fs.writeFileSync('index.html',fs.readFileSync('index.html','utf8').replace(FROM,TO));
-fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Lưu đám mây an toàn hơn (không ghi đè nhân vật mới hơn); hiệu ứng tại vị trí quái không đi theo quái; Long Chiến đi theo quái; Bổng Huýnh có hiệu ứng kết thúc; rồng và đồng xu chậm 20%; cầu lửa Thời Thặng gây sát thương, to hơn 50%.'},null,2)+'\n');
+fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Phi Long chậm 10% so với v356; cầu lửa Thời Thặng ở sát miệng rồng; Càn Khôn Nhất Trịch có hiệu ứng cuối chiêu; Cửu Cung Phi Tinh 9 đồng xu, tầm 333.'},null,2)+'\n');
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('native skills v350 built',{nodes:Object.keys(data.nodes).length,missiles:Object.keys(data.missiles).length,legacy:data.legacy.length,roots:data.roots.length,assets:Object.keys(assets).length});

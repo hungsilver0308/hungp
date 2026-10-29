@@ -3220,6 +3220,8 @@ window.VLI_MANUAL_CAST={version:'322',queue:__manual296Queue,step:__manual296Ste
    const d=ctx.parent?aim+16:aim+16,c=ctx.parent||(p2>>>16)?origin:{x:ctx.to.x,y:ctx.to.y},u=n150Unit(d);let m=Math.trunc(p1*num/-2);
    for(let k=0;k<num;k++,m+=p1)add(c.x+u.x*m,c.y+u.y*m,(p2&65535)?d-16:d,k)}
   else if(node.form===1){const u=n150Unit(aim);for(let k=0;k<num;k++)add(origin.x+u.x*p1*(k+1),origin.y+u.y*p1*(k+1),aim,k)}
+  // v358: Cửu Cung Phi Tinh throws nine knives over the same fan (one between each original pair, same release order).
+  else if(node.form===2&&ctx.fan9&&!ctx.parent){const n=num*2-1,half=(n-1)/2;for(let k=0;k<n;k++){const d=aim-(half-k)*p1/2,u=n150Unit(d);add(origin.x+u.x*p2,origin.y+u.y*p2,d,k/2)}}
   else if(node.form===2){let o=Math.trunc(num/2);for(let k=0;k<num;k++,o--){const d=aim-o*p1,u=n150Unit(d);add(origin.x+u.x*p2,origin.y+u.y*p2,d,k)}}
   else if(node.form===3){const c=!ctx.parent&&p1?{x:ctx.to.x,y:ctx.to.y}:origin,step=Math.trunc(64/num);for(let k=0;k<num;k++){const d=aim+k*step,u=n150Unit(d);add(c.x+u.x*p2,c.y+u.y*p2,d,k)}}
   else if(node.form>=5&&node.form<=7){const c=node.form===6&&!ctx.parent?{x:ctx.to.x,y:ctx.to.y}:origin,h=num>1?Math.trunc(num*32/2):0,mid=Math.trunc(num/2);
@@ -3232,6 +3234,8 @@ window.VLI_MANUAL_CAST={version:'322',queue:__manual296Queue,step:__manual296Ste
  function n150Missile(node,level,pos,dir,start,ctx,depth){
   const mis=N150.missiles[node.child];if(!mis)return;const meta=n150Meta(node.child);
   const speed=node.spd??mis.spd,lifeF=Math.max(1,node.life??mis.life),u=n150Unit(dir),group=ctx.group;
+  // v358: Thời Thặng Lục Long's fire ball leaves from the dragon's mouth, just ahead of the head, and flies with it.
+  if(ctx.root===1073&&node.id===1101){const m=(ctx.scale||1);pos={x:pos.x+u.x*36*m,y:pos.y+u.y*36*m+9*m}}
   // Forward rays of a tier-150 cast keep the piercing combat route (full skill reach, one hit per monster,
   // impacts attached to the monsters); everything else moves exactly as the original missile.
   const pierce=!!(group&&ctx.primary&&mis.mk!==0&&group.nodes.has(node.id)&&meta&&(meta.fly||meta.flyb));
@@ -3318,7 +3322,8 @@ window.VLI_MANUAL_CAST={version:'322',queue:__manual296Queue,step:__manual296Ste
   // v356: Cửu Cung Phi Tinh keeps its original (v351) flight: five knives fanned and released in turn, full original
   // reach; they pierce, then fly back to the caster. The knives deal the damage themselves (the fan handler's hidden
   // rays stop dealing it): every monster once on the way out (skill strikes), once on the way back.
-  if(sid===342){if(hero)base.returnTo=hero;const fan=window.__fanContext356,legacy=typeof B!=='undefined'?B.m?.[B.f?.[342]?.c||B.s?.[342]]:null;
+  // v358: its reach is the skill range (333 at level 20), nine knives.
+  if(sid===342){if(hero)base.returnTo=hero;base.passRange=Number(skill?.rad)||333;base.fan9=true;const fan=window.__fanContext356,legacy=typeof B!=='undefined'?B.m?.[B.f?.[342]?.c||B.s?.[342]]:null;
    if(fan?.attack&&fan.id===342){fan.native356=true;base.pierce356={fan,seen:new Set,back:new Set,impact:legacy?.hit||null}}}
   // v354: Bổng Đả Ác Cẩu: each original staff deals the skill damage to the first monster it meets (as the v349 volley).
   if(sid===125&&window.__bongDaDamage354?.attack&&!window.__bongDaDamage354.emitted){const v=window.__bongDaDamage354;v.emitted=true;stats.bongDaCasts354=(stats.bongDaCasts354||0)+1;
@@ -3465,7 +3470,7 @@ window.VLI_MANUAL_CAST={version:'322',queue:__manual296Queue,step:__manual296Ste
   if(event.__dyn354)n354DynEnd(event);
   // v356: a moving flight that ends without meeting a monster shows no collision / vanish effect at its end.
   const onMonster=event.__dyn354?event.__dyn354.hits.size>0&&event.__dyn354.colVan:event.target&&!event.target.dead&&(event.meta.mk===5||event.__home354);
-  if(!event.still&&!onMonster&&event.__piercingFlight343?.rootSkill345!==1074)return record.alive=false; // v357: Bổng Huýnh Lược Địa keeps its ending art
+  if(!event.still&&!onMonster&&![1071,1074].includes(event.__piercingFlight343?.rootSkill345))return record.alive=false; // v357/v358: Bổng Huýnh Lược Địa and Càn Khôn Nhất Trịch keep their ending art
   if(!event.__piercingFlight343||event.__piercingFlight343.keepEndpoint345)finishFlight343(event,event.__home354&&event.target&&!event.target.dead?event.target:null);
   return record.alive=false;
  }
