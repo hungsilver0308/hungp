@@ -2,7 +2,7 @@
 // SPR art (see docs/native-skills-v350.md). Inputs: tools/skills-v350/native.json, tools/skills-v350/assets.json,
 // js/native-skills-v350.fragment.js. Re-runnable on a renderer that already carries the v349 fragment.
 const fs=require('fs');
-const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/202610(28|29)-v3(49|5[0-9]|6[0-9]|7[0-3])/g,TO='20261029-v374';
+const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/202610(28|29)-v3(49|5[0-9]|6[0-9]|7[0-4])/g,TO='20261029-v375';
 const data=JSON.parse(fs.readFileSync('tools/skills-v350/native.json','utf8'));
 // v352 (on request): these skills are drawn as in v349 again (dedicated handlers / earlier renderer):
 // Bổng Huýnh Lược Địa, Phi Long Tại Thiên, Thiên Hạ Vô Cẩu, Bổng Đả Ác Cẩu and every Đường Môn skill.
@@ -72,8 +72,13 @@ for(const [z0,z1] of [['const record=event.__fanPierce,cast=record.cast;if(!cast
 // v353: the white blast of Lôi Động Cửu Thiên stays where it struck (it does not follow the monster).
 {const blast0="if(t.id===375&&v){j.fx.push({k:`boom`,s:v,x:e.x,y:e.y-14,t:-.12,life:xf(v),dir:0,scale:.98}",blast1=blast0.slice(0,-1)+',__noFollow352:!0}';
  if(!code.includes(blast1)){if(code.split(blast0).length!==2)throw Error('375 blast anchor');code=code.replace(blast0,blast1)}}
+// v375: no see-through fade on the open cliff paths of a map (occlusion json "clear": [x,y,w,h] rects where actors stand in front).
+{const c0="S.scene={bins};",c1="S.scene={bins,clear:data.clear||null};";
+ if(!code.includes(c1)){if(code.split(c0).length!==2)throw Error('occ scene anchor');code=code.replace(c0,c1)}
+ const d0="const S=__occ278;if(!S.scene)return false;\n const x0=actor.x-half",d1="const S=__occ278;if(!S.scene)return false;\n if(S.scene.clear&&S.scene.clear.some(r=>actor.x>=r[0]&&actor.y>=r[1]&&actor.x<r[0]+r[2]&&actor.y<r[1]+r[3]))return false;\n const x0=actor.x-half";
+ if(!code.includes(d1)){if(code.split(d0).length!==2)throw Error('occ behind anchor');code=code.replace(d0,d1)}}
 fs.writeFileSync(file,code);
 fs.writeFileSync('index.html',fs.readFileSync('index.html','utf8').replace(FROM,TO));
-fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Sa Mạc 1: lưới đi theo bản gốc, chỉ mở lối qua những đoạn tường mỏng nhất để nối các tầng hang.'},null,2)+'\n');
+fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Sa Mạc 1: vách núi không đi vào được, mở 4 lối qua vách; Điểm Thương sơn: mở rộng lối rừng.'},null,2)+'\n');
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('native skills v350 built',{nodes:Object.keys(data.nodes).length,missiles:Object.keys(data.missiles).length,legacy:data.legacy.length,roots:data.roots.length,assets:Object.keys(assets).length});
