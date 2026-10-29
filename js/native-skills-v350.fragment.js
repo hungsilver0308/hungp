@@ -52,8 +52,8 @@
  function n150Missile(node,level,pos,dir,start,ctx,depth){
   const mis=N150.missiles[node.child];if(!mis)return;const meta=n150Meta(node.child);
   const speed=node.spd??mis.spd,lifeF=Math.max(1,node.life??mis.life),u=n150Unit(dir),group=ctx.group;
-  // v358: Thời Thặng Lục Long's fire ball leaves from the dragon's mouth, just ahead of the head, and flies with it.
-  if(ctx.root===1073&&node.id===1101){const m=(ctx.scale||1);pos={x:pos.x+u.x*36*m,y:pos.y+u.y*36*m+9*m}}
+  // v358: Thời Thặng Lục Long's fire ball flies just ahead of the dragon's mouth with a small gap (v359), at the head's speed.
+  if(ctx.root===1073&&node.id===1101){const m=(ctx.scale||1);pos={x:pos.x+u.x*54*m,y:pos.y+u.y*54*m+9*m}}
   // Forward rays of a tier-150 cast keep the piercing combat route (full skill reach, one hit per monster,
   // impacts attached to the monsters); everything else moves exactly as the original missile.
   const pierce=!!(group&&ctx.primary&&mis.mk!==0&&group.nodes.has(node.id)&&meta&&(meta.fly||meta.flyb));
