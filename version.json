@@ -1,4 +1,4 @@
 {
-  "version": "20261029-v369",
-  "message": "Sửa hồi quy hai góc đen Điểm Thương Sơn: bổ sung nền hiển thị bằng texture gốc, giữ nguyên lưới đi lại 8px và vùng cấm của v368."
+  "version": "20261029-v370",
+  "message": "Sửa đúng lưới Điểm Thương Sơn từ 49 Region_C gốc; mở các ô bị khóa nhầm do mask ảnh, giữ vật cản vách/đá và nền hiển thị đầy đủ."
 }

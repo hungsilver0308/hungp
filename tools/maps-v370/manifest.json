@@ -1,0 +1,13 @@
+{
+  "version": 370,
+  "map": 167,
+  "regions": 49,
+  "openedCells": 14262,
+  "closedCells": 0,
+  "rawWalkable": 171129,
+  "navigationSemanticSha256": "520a23c9c22c8f7c4a1e2d24dff4e169dd3abf70471908aa23b7eb6f1db0d974",
+  "source": "https://jxweb.online/data/map.pak",
+  "note": "Collision is independent of missing artwork. Column-major Region_C obstacles, exact crop [24576,6656]. Missing obstacle section is all-free; source wall/triangle cells remain blocked. Ten user-requested AI trees add local trunk ellipses only.",
+  "originalWalkable": 171204,
+  "treeObstacleCells": 75
+}

@@ -1,0 +1,123 @@
+{
+  "version": 370,
+  "authored": true,
+  "treeAsset": "img/map-ai-v370/tree.webp",
+  "promptFile": "tools/maps-v370/imagegen-prompt.txt",
+  "trees": [
+    {
+      "x": 3176,
+      "y": 274,
+      "rx": 14,
+      "ry": 10,
+      "left": 3093,
+      "top": 25,
+      "w": 166,
+      "h": 249,
+      "atlasX": 0
+    },
+    {
+      "x": 3396,
+      "y": 256,
+      "rx": 14,
+      "ry": 10,
+      "left": 3322,
+      "top": 34,
+      "w": 148,
+      "h": 222,
+      "atlasX": 168
+    },
+    {
+      "x": 3268,
+      "y": 468,
+      "rx": 14,
+      "ry": 10,
+      "left": 3190,
+      "top": 234,
+      "w": 156,
+      "h": 234,
+      "atlasX": 318
+    },
+    {
+      "x": 3492,
+      "y": 452,
+      "rx": 14,
+      "ry": 10,
+      "left": 3406,
+      "top": 194,
+      "w": 172,
+      "h": 258,
+      "atlasX": 476
+    },
+    {
+      "x": 216,
+      "y": 3040,
+      "rx": 14,
+      "ry": 10,
+      "left": 134,
+      "top": 2794,
+      "w": 164,
+      "h": 246,
+      "atlasX": 650
+    },
+    {
+      "x": 408,
+      "y": 3196,
+      "rx": 14,
+      "ry": 10,
+      "left": 331,
+      "top": 2965,
+      "w": 154,
+      "h": 231,
+      "atlasX": 816
+    },
+    {
+      "x": 168,
+      "y": 3412,
+      "rx": 14,
+      "ry": 10,
+      "left": 85,
+      "top": 3163,
+      "w": 166,
+      "h": 249,
+      "atlasX": 972
+    },
+    {
+      "x": 388,
+      "y": 3508,
+      "rx": 14,
+      "ry": 10,
+      "left": 309,
+      "top": 3271,
+      "w": 158,
+      "h": 237,
+      "atlasX": 1140
+    },
+    {
+      "x": 628,
+      "y": 3432,
+      "rx": 14,
+      "ry": 10,
+      "left": 546,
+      "top": 3186,
+      "w": 164,
+      "h": 246,
+      "atlasX": 1300
+    },
+    {
+      "x": 836,
+      "y": 3552,
+      "rx": 14,
+      "ry": 10,
+      "left": 762,
+      "top": 3330,
+      "w": 148,
+      "h": 222,
+      "atlasX": 1466
+    }
+  ],
+  "originalGround": "native terrain texture",
+  "backgroundSha256": "91709ca8cba9ef9ed08fb22dad7a139806e20da31156df48e4e1cfd138064873",
+  "previewSha256": "6b3dfe915aef6e03e3533df135d170905530b2b2e722a34134a5b72ac9ba1bf3",
+  "treeSha256": "e76466907262c26e45714f1c5519a03142e209523968ef84ec0adbc169f58d04",
+  "occlusionAtlasSha256": "5903ca7d7e6fe4023a03a28dcfd04d1eb4d059e51fc32d5392a92b95d3d065d3"
+}
