@@ -120,7 +120,7 @@
         }
         return false;
       }
-      updateCloudStatus('Lỗi lưu');
+      updateCloudStatus(res.ok ? 'Lỗi lưu' : 'Máy chủ lỗi ' + res.status);
     } catch (e) {
       updateCloudStatus('Mất mạng');
     } finally {
@@ -212,7 +212,9 @@
     try {
       const res = await fetch('/api/state', { headers: { 'Authorization': `Bearer ${token}` } });
       if (res.status === 401) { signOutLocal('Phiên đăng nhập đã hết hạn, hãy đăng nhập lại để đồng bộ nhân vật.'); return; }
-      const d = await res.json();
+      const d = await res.json().catch(() => null);
+      // A non-JSON answer is the server (or the Pages gateway) failing, not the player's internet.
+      if (!d) { updateCloudStatus('Máy chủ lỗi ' + res.status); setTimeout(startupSync, 30000); return; }
       if (!d.ok) { updateCloudStatus('Lỗi đồng bộ'); setTimeout(startupSync, 30000); return; }
       // Wait until the game has loaded the character of this browser.
       for (let i = 0; i < 60 && (typeof window.exportSave !== 'function' || (localStorage.getItem(slotKey()) && !(window.S && window.S.fac))); i++) await new Promise(r => setTimeout(r, 500));
@@ -440,7 +442,7 @@
     const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
     const host = location.host || 'localhost:8080';
     try {
-      ws = new WebSocket(`${proto}//${host}`);
+      ws = new WebSocket(window.HUNGP_WS || `${proto}//${host}/api/ws`);
     } catch (e) {
       return;
     }
