@@ -200,16 +200,13 @@ async function findDbUser(uKey) {
         username: { $regex: new RegExp('^' + escapeRegex(key) + '$', 'i') }
       });
       if (doc) {
-        const u = {
-          username: doc.username,
-          passwordHash: doc.passwordHash,
+        // Every stored field, including the complete save (raw) and its revision: a user loaded after a restart
+        // must not lose them (login used to return the reduced checked state instead of the character).
+        const { _id, ...rest } = doc;
+        const u = Object.assign(rest, {
           heroName: doc.heroName || (doc.state && doc.state.name) || doc.username,
-          fac: doc.fac || (doc.state && doc.state.fac) || 'shaolin',
-          createdAt: doc.createdAt,
-          lastLogin: doc.lastLogin,
-          state: doc.state,
-          token: doc.token
-        };
+          fac: doc.fac || (doc.state && doc.state.fac) || 'shaolin'
+        });
         db.users[key] = u;
         if (u.token) sessions.set(u.token, key);
         return u;
@@ -538,16 +535,11 @@ async function getAuthUserAsync(req) {
       const doc = await mongoUsersCol.findOne({ token: token });
       if (doc) {
         uKey = String(doc.username).trim().toLowerCase();
-        user = {
-          username: doc.username,
-          passwordHash: doc.passwordHash,
+        const { _id, ...rest } = doc;
+        user = Object.assign(rest, {
           heroName: doc.heroName || (doc.state && doc.state.name) || doc.username,
-          fac: doc.fac || (doc.state && doc.state.fac) || 'shaolin',
-          createdAt: doc.createdAt,
-          lastLogin: doc.lastLogin,
-          state: doc.state,
-          token: doc.token
-        };
+          fac: doc.fac || (doc.state && doc.state.fac) || 'shaolin'
+        });
         db.users[uKey] = user;
         sessions.set(token, uKey);
       }
@@ -823,6 +815,7 @@ const server = http.createServer((req, res) => {
           fac: fac,
           state: initialHero,
           raw: stateFromRaw(data.raw) ? data.raw : '',
+          rev: 1,
           token: token,
           createdAt: Date.now(),
           lastLogin: Date.now()
@@ -841,7 +834,8 @@ const server = http.createServer((req, res) => {
             heroName: newUser.heroName,
             fac: newUser.fac
           },
-          state: newUser.state
+          state: newUser.state,
+          rev: newUser.rev
         });
       });
       return;
@@ -884,7 +878,8 @@ const server = http.createServer((req, res) => {
             fac: u.fac
           },
           state: u.raw ? null : u.state,
-          raw: u.raw || ''
+          raw: u.raw || '',
+          rev: Number(u.rev) || 0
         });
       });
       return;
@@ -909,6 +904,16 @@ const server = http.createServer((req, res) => {
       return;
     }
 
+    // The account's character as stored (complete save + revision), read by a signed-in browser before it uploads.
+    if (pathname === '/api/state' && req.method === 'GET') {
+      getAuthUserAsync(req).then(session => {
+        if (!session) return sendJson(res, 401, { ok: false, error: 'Chưa đăng nhập hoặc phiên đã hết hạn' });
+        const u = session.user;
+        return sendJson(res, 200, { ok: true, rev: Number(u.rev) || 0, raw: u.raw || '', state: u.raw ? null : u.state });
+      });
+      return;
+    }
+
     // 4. Lưu dữ liệu nhân vật lên máy chủ (Cloud Save)
     if (pathname === '/api/save' && req.method === 'POST') {
       getAuthUserAsync(req).then(session => {
@@ -921,6 +926,13 @@ const server = http.createServer((req, res) => {
           if (err || !data || !data.state) {
             return sendJson(res, 400, { ok: false, error: 'Dữ liệu không hợp lệ!' });
           }
+          // Revision check: a save is accepted only from a browser that holds the latest cloud character (it read
+          // revision baseRev), so an old character left in another browser can never replace a newer one silently.
+          const currentRev = Number(session.user.rev) || 0;
+          if (Number(data.baseRev) !== currentRev) {
+            const u = session.user;
+            return sendJson(res, 409, { ok: false, conflict: true, error: 'Nhân vật trên máy chủ đã thay đổi', rev: currentRev, raw: u.raw || '', state: u.raw ? null : u.state });
+          }
           // Xác thực và chuẩn hóa toàn bộ dữ liệu lưu theo thẩm quyền của Server
           session.user.state = sanitizeAndValidateState(session.user.state, data.state, session.username);
           if (session.user.state.name) session.user.heroName = session.user.state.name;
@@ -929,11 +941,13 @@ const server = http.createServer((req, res) => {
           // it was; the checked state above feeds rankings and the anti-cheat baseline.
           if (stateFromRaw(data.raw)) session.user.raw = data.raw;
           session.user.lastSave = Date.now();
+          session.user.rev = currentRev + 1;
           await persistUser(session.user);
           return sendJson(res, 200, {
             ok: true,
             msg: 'Đã lưu đám mây thành công',
-            lvl: session.user.state && session.user.state.lvl
+            lvl: session.user.state && session.user.state.lvl,
+            rev: session.user.rev
           });
         });
       });
