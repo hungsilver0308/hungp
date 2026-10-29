@@ -21,7 +21,7 @@ for(const [id,v] of Object.entries(NAV)){
   for(const r of o.objects){assert.strictEqual(r.length,11);assert.ok(r[0]<o.pages&&r[3]>0&&r[4]>0&&r[5]<3584&&r[6]<3584&&r[5]+r[3]>0&&r[6]+r[4]>0,'row '+id);}}
  maps++;}
 assert.ok(maps>=39,'maps '+maps);
-assert.strictEqual(NAV['225'].ok,NAV['224'].ok,'Sa Mac 1 walks on the image it shows (224)');
+assert.notStrictEqual(NAV['225'].ok,NAV['224'].ok,'v371: Sa Mạc 1 shows and walks its own original scene');
 // weather: continuous particle clock, cached mist, snow rect for sub-pixel flakes
 const w=read('js/weather-v282.js');assert.ok(w.includes('const t=now/1000;')&&!w.includes('Math.floor(now/1000*fps)/fps')&&w.includes('__mist278')&&w.includes('ctx.globalAlpha=Math.min(1,night)')&&w.includes('Math.sin(Math.PI*cycle/160)'));
 // JX-look pack: every sheet the riding pack does not cover is served locally

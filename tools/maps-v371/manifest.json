@@ -1,0 +1,35 @@
+{
+ "version": "20261029-v371",
+ "maps": {
+  "167": {
+   "off": [
+    23552,
+    6144
+   ],
+   "backgroundSha256": "08718351a52bbf728efb8c0bb7fba259a9a36a657d33f7322656280a069bc162",
+   "previewSha256": "58f43399320fee69d94d5a523fe3b5a879cc619c6e5c7fb73b9842d152511f2b",
+   "occlusionSha256": "10f3041c0a8b5ca5318d1a007111f928da4774faeb7f04419c88ce29a2e35cca"
+  },
+  "225": {
+   "off": [
+    5632,
+    2048
+   ],
+   "backgroundSha256": "866d5583baaaa9a9f4c7f9f94ec39074f2ceff94f374984a12144451652edd49",
+   "previewSha256": "a3d127a38ade9e2c93c67afd5e01b42455ba5f7a166a39cde72566f34698dc8e",
+   "occlusionSha256": "dcadb34327cb3f994036b0997e83551b713ed22fd9c2d13c143370b9838c81f2"
+  },
+  "42": {
+   "occlusionSha256": "675af6f93862bff9cd331b81f0cd11fb264c75115c282ef3ff75b9501ded5ab3"
+  },
+  "226": {
+   "occlusionSha256": "f97fef9af9934353e0e2985d49133823a4d6547250316c2f32ef618823e33e94"
+  },
+  "227": {
+   "occlusionSha256": "85c044bdff54800148e15ee1f64a89f937ccad6a8f9016c3944355a7b0425409"
+  },
+  "321": {
+   "occlusionSha256": "f672453b9bab8c942de07a3d2c2978600027db67aacfd1614bf79efb2f400acc"
+  }
+ }
+}
