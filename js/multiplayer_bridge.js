@@ -17,6 +17,13 @@
   let saveTimer = null;
   let isSaving = false;
   let restoreLock = false;
+  // Cloud revision this browser's character descends from. Saves carry it; the server refuses a save whose
+  // revision is not the latest (another browser saved in between), and the player is asked what to keep.
+  // Until the cloud character has been read (sync), this browser uploads nothing.
+  let synced = false, conflictOpen = false, paused = false;
+  function syncInfo() { try { return JSON.parse(localStorage.getItem('volam_sync') || 'null'); } catch (e) { return null; } }
+  function setSync(rev) { try { localStorage.setItem('volam_sync', JSON.stringify({ user: currentUser.toLowerCase(), rev: Number(rev) || 0, slot: slotKey() })); } catch (e) {} synced = true; }
+  function syncedRev() { const s = syncInfo(); return s && s.user === currentUser.toLowerCase() && s.slot === slotKey() ? s.rev : null; }
 
   // Save slot and signature exactly like the game (iu/du in the bundle): slot 0 is "jxidle", slot n is
   // "jxidle_<n+1>", and a save is {d, h} where h is the salted hash of d. A save written with a wrong h is
@@ -54,41 +61,108 @@
   }
 
   // 1. Quản lý Đăng nhập & Đăng ký & Cloud Save
-  async function triggerCloudSave() {
-    if (!token || !currentUser || isSaving) return;
+  // manual: the player pressed "Lưu ngay" (or chose to upload this character): a refused save then asks what to
+  // keep. An automatic save that is refused (the account was saved from another browser since) pauses cloud saving
+  // on this browser instead, so two open browsers never keep replacing each other.
+  async function triggerCloudSave(manual = false) {
+    if (!token || !currentUser || isSaving || !synced || conflictOpen || restoreLock || (paused && !manual)) return false;
     const raw = currentRaw();
-    if (!raw) return;
+    const baseRev = syncedRev();
+    if (!raw || baseRev === null) return false;
 
     isSaving = true;
     updateCloudStatus('Đang lưu...');
     try {
-      let stateObj = null;
-      try {
-        const parsed = JSON.parse(raw);
-        stateObj = parsed && parsed.d ? JSON.parse(parsed.d) : parsed;
-      } catch (e) {
-        stateObj = raw;
-      }
-
       const res = await fetch('/api/save', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
-        },
-        // The server reads the character from the complete save, so it is sent once.
-        body: JSON.stringify(typeof raw === 'string' && raw.charAt(0) === '{' ? { raw } : { state: stateObj })
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+        body: JSON.stringify({ raw, baseRev })
       });
-      const d = await res.json();
-      if (d.ok) {
-        updateCloudStatus('Mây ✓');
-      } else {
-        updateCloudStatus('Lỗi lưu');
+      const d = await res.json().catch(() => ({}));
+      if (res.status === 401) { signOutLocal('Phiên đăng nhập đã hết hạn, hãy đăng nhập lại.'); return false; }
+      if (d.ok) { paused = false; setSync(d.rev); updateCloudStatus('Mây ✓'); return true; }
+      if (d.conflict) {
+        isSaving = false;
+        if (manual) { paused = false; await reconcile(d, 'save'); return false; }
+        if (!paused) {
+          paused = true;
+          updateCloudStatus('Tạm dừng lưu');
+          alert('Tài khoản vừa được lưu từ trình duyệt hoặc máy khác, nên trình duyệt này tạm dừng lưu đám mây để không ghi đè nhân vật đó.\n\nMuốn chơi tiếp ở đây: tải lại trang (sẽ hỏi chọn nhân vật nào) hoặc bấm "Lưu ngay" trong mục Tài khoản.');
+        }
+        return false;
       }
+      updateCloudStatus('Lỗi lưu');
     } catch (e) {
       updateCloudStatus('Mất mạng');
     } finally {
       isSaving = false;
+    }
+    return false;
+  }
+
+  const info = text => { try { const p = typeof text === 'string' ? JSON.parse(text) : text; const st = p && typeof p.d === 'string' ? JSON.parse(p.d) : p; return st && st.fac ? { name: st.name || '', lvl: Number(st.lvl) || 1, xp: Number(st.xp) || 0, d: p && typeof p.d === 'string' ? p.d : JSON.stringify(st) } : null; } catch (e) { return null; } };
+  function signOutLocal(message) {
+    token = ''; currentUser = ''; synced = false;
+    localStorage.removeItem('volam_token'); localStorage.removeItem('volam_username');
+    updateAuthPill();
+    if (message) alert(message);
+  }
+  // Decide between this browser's character and the cloud one (cloud = {rev, raw, state} from login, /api/state
+  // or a refused save). Nothing is replaced without the player's answer, except: a browser without a character
+  // takes the cloud one, and an account without a character takes this browser's.
+  async function reconcile(cloudData, why) {
+    if (conflictOpen) return 'busy';
+    conflictOpen = true;
+    try {
+      const rev = Number(cloudData.rev) || 0;
+      const savedStr = (cloudData.raw && signedSave(cloudData.raw)) || (cloudData.state && signedSave(cloudData.state)) || null;
+      const key = slotKey(), previous = currentRaw() || localStorage.getItem(key);
+      const local = previous && info(previous), cloud = savedStr && info(savedStr);
+      const emptyCloud = !cloud || (cloud.lvl <= 1 && !(cloud.xp > 0));
+      const useCloudNow = () => {
+        if (previous) { try { localStorage.setItem(key + '_cloudprev', previous); } catch (e) {} }
+        localStorage.setItem(key, savedStr);
+        localStorage.setItem('jxidle_slot', String(key === 'jxidle' ? 0 : (parseInt(key.slice(7), 10) - 1)));
+        setSync(rev);
+        restoreLock = true;
+        alert(`Đã tải nhân vật "${cloud.name}" cấp ${cloud.lvl} từ máy chủ.` + (local ? `\nNhân vật cũ của trình duyệt này ("${local.name}" cấp ${local.lvl}) được giữ bản sao.` : ''));
+        location.reload();
+        return 'cloud';
+      };
+      if (!local && cloud) return useCloudNow();
+      if (!local || emptyCloud) { setSync(rev); conflictOpen = false; if (local) await triggerCloudSave(true); return 'local'; }
+      // The same character, or this browser's character continues the latest cloud revision.
+      // (the save text also holds timers, so the same character is recognised by name, level and experience)
+      if (local.d === cloud.d || (local.name === cloud.name && local.lvl === cloud.lvl && local.xp === cloud.xp) || (why !== 'save' && syncedRev() === rev)) { setSync(rev); return 'same'; }
+      const head = why === 'save' ? 'Nhân vật trên máy chủ vừa được lưu từ nơi khác.\n' : '';
+      if (confirm(`${head}Trình duyệt này đang có nhân vật "${local.name}" cấp ${local.lvl}.\nTrên máy chủ là "${cloud.name}" cấp ${cloud.lvl}.\n\nOK: dùng nhân vật trên máy chủ (nhân vật hiện tại được giữ bản sao).\nHủy: giữ nhân vật hiện tại (sẽ hỏi có đưa nó lên máy chủ không).`)) return useCloudNow();
+      if (confirm(`Đưa nhân vật "${local.name}" cấp ${local.lvl} của trình duyệt này lên máy chủ, thay cho "${cloud.name}" cấp ${cloud.lvl}?\n\nOK: thay nhân vật trên máy chủ bằng nhân vật này.\nHủy: đăng xuất, giữ nguyên cả hai.`)) {
+        setSync(rev); conflictOpen = false; const ok = await triggerCloudSave(true);
+        alert(ok ? `Đã đưa nhân vật "${local.name}" cấp ${local.lvl} lên máy chủ.` : 'Chưa lưu được lên máy chủ, hãy thử lại.');
+        return 'local';
+      }
+      signOutLocal('Đã đăng xuất. Nhân vật trên trình duyệt này và trên máy chủ đều được giữ nguyên.');
+      return 'none';
+    } finally {
+      conflictOpen = false;
+    }
+  }
+  // A browser that was already signed in reads the cloud character before it uploads anything.
+  async function startupSync() {
+    if (!token || !currentUser) return;
+    updateCloudStatus('Đang kiểm tra...');
+    try {
+      const res = await fetch('/api/state', { headers: { 'Authorization': `Bearer ${token}` } });
+      if (res.status === 401) { signOutLocal('Phiên đăng nhập đã hết hạn, hãy đăng nhập lại để đồng bộ nhân vật.'); return; }
+      const d = await res.json();
+      if (!d.ok) { updateCloudStatus('Lỗi đồng bộ'); setTimeout(startupSync, 30000); return; }
+      // Wait until the game has loaded the character of this browser.
+      for (let i = 0; i < 60 && (typeof window.exportSave !== 'function' || (localStorage.getItem(slotKey()) && !(window.S && window.S.fac))); i++) await new Promise(r => setTimeout(r, 500));
+      const result = await reconcile(d, 'startup');
+      if (result !== 'none' && result !== 'cloud') updateCloudStatus('Mây ✓');
+    } catch (e) {
+      updateCloudStatus('Mất mạng');
+      setTimeout(startupSync, 30000);
     }
   }
 
@@ -248,52 +322,19 @@
           localStorage.setItem('volam_username', currentUser);
           updateAuthPill();
           sendWsAuth();
+          modal.style.display = 'none';
 
-          // Nếu đăng nhập và trên máy chủ có dữ liệu lưu đám mây
-          if (!isRegMode && (d.raw || d.state)) {
-            // The complete save the game wrote (all fields); the checked state is the fallback.
-            const savedStr = (d.raw && signedSave(d.raw)) || signedSave(d.state);
-            const key = slotKey(), previous = localStorage.getItem(key);
-            const info = text => { try { const p = JSON.parse(text); const st = p && typeof p.d === 'string' ? JSON.parse(p.d) : p; return st && st.fac ? { name: st.name || '', lvl: Number(st.lvl) || 1, xp: Number(st.xp) || 0 } : null; } catch (e) { return null; } };
-            const local = previous && info(previous), cloud = savedStr && info(savedStr);
-            let useCloud = !!cloud;
-            // A new account that never received a character (level 1, no exp) takes this browser's character.
-            const emptyCloud = cloud && local && cloud.lvl <= 1 && !(cloud.xp > 0);
-            if (emptyCloud) useCloud = false;
-            // Never replace a character on this browser silently: ask when both exist and differ.
-            if (cloud && local && !emptyCloud && previous !== savedStr) {
-              useCloud = confirm(`Trình duyệt này đang có nhân vật "${local.name}" cấp ${local.lvl}.\nTrên máy chủ là "${cloud.name}" cấp ${cloud.lvl}.\n\nOK: dùng nhân vật trên máy chủ (nhân vật hiện tại được giữ bản sao lưu).\nHủy: giữ nhân vật hiện tại trên trình duyệt này (sẽ hỏi có đưa nó lên máy chủ không).`);
-            }
-            if (useCloud && savedStr) {
-              // A copy the game never overwrites (its own _bak is replaced on every save).
-              if (previous) { try { localStorage.setItem(key + '_cloudprev', previous); } catch (e) {} }
-              localStorage.setItem(key, savedStr);
-              localStorage.setItem('jxidle_slot', String(key === 'jxidle' ? 0 : (parseInt(key.slice(7), 10) - 1)));
-              restoreLock = true;
-              alert(`Chào mừng ${currentUser}! Đã tải tiến trình nhân vật từ Đám Mây.`);
-              location.reload();
-              return;
-            }
-            let uploadLocal = false;
-            if (cloud && local && !useCloud && !emptyCloud) {
-              uploadLocal = confirm(`Đưa nhân vật "${local.name}" cấp ${local.lvl} của trình duyệt này lên máy chủ, thay cho "${cloud.name}" cấp ${cloud.lvl}?\n\nOK: thay nhân vật trên máy chủ bằng nhân vật này.\nHủy: không đăng nhập, giữ nguyên cả hai.`);
-            }
-            if (cloud && local && !useCloud && !emptyCloud && !uploadLocal) {
-              // Keep this browser's character and stay signed out, so nothing here overwrites the cloud one.
-              token = ''; currentUser = '';
-              localStorage.removeItem('volam_token'); localStorage.removeItem('volam_username');
-              updateAuthPill();
-              alert('Đã giữ nhân vật hiện tại trên trình duyệt này và chưa đăng nhập, nhân vật trên máy chủ không bị thay đổi.');
-              modal.style.display = 'none';
-              return;
-            }
-            await triggerCloudSave();
-            alert(`Chào mừng ${currentUser}! Đã lưu nhân vật hiện tại lên máy chủ.`);
-          } else {
-            // Lưu dữ liệu hiện tại lên đám mây ngay
-            await triggerCloudSave();
-            alert(`Chào mừng ${currentUser}! Đã kích hoạt lưu đám mây thành công.`);
+          if (isRegMode) {
+            // The new account holds this browser's character as revision 1.
+            setSync(d.rev || 1);
+            alert(`Chào mừng ${currentUser}! Đã tạo tài khoản và lưu nhân vật hiện tại lên máy chủ.`);
+            return;
           }
+          try { localStorage.removeItem('volam_sync'); } catch (e) {}
+          const result = await reconcile({ rev: d.rev, raw: d.raw, state: d.state }, 'login');
+          if (result === 'same') alert(`Chào mừng ${currentUser}! Nhân vật trên trình duyệt này và trên máy chủ giống nhau.`);
+          else if (result === 'local' && !(d.raw || (d.state && d.state.fac && Number(d.state.lvl) > 1))) alert(`Chào mừng ${currentUser}! Đã lưu nhân vật hiện tại lên máy chủ.`);
+          return;
           modal.style.display = 'none';
         } catch (err) {
           msg.style.color = '#ef4444';
@@ -303,14 +344,18 @@
 
       document.getElementById('closeBridgeModal').onclick = () => modal.style.display = 'none';
       document.getElementById('btnManualSaveBridge').onclick = async () => {
-        await triggerCloudSave();
-        alert('Đã đồng bộ tiến trình nhân vật lên máy chủ MongoDB thành công!');
+        if (!synced) { await startupSync(); if (!synced) return; }
+        const ok = await triggerCloudSave(true);
+        if (ok) alert('Đã lưu nhân vật lên máy chủ.');
+        else if (token && !conflictOpen && !restoreLock) alert('Chưa lưu được lên máy chủ, hãy thử lại sau.');
       };
       document.getElementById('btnLogoutBridge').onclick = () => {
         token = '';
         currentUser = '';
+        synced = false;
         localStorage.removeItem('volam_token');
         localStorage.removeItem('volam_username');
+        localStorage.removeItem('volam_sync');
         updateAuthPill();
         modal.style.display = 'none';
         alert('Đã đăng xuất tài khoản.');
@@ -376,5 +421,6 @@
   window.addEventListener('DOMContentLoaded', () => {
     setupAccountUI();
     connectWs();
+    setTimeout(startupSync, 1500);
   });
 })();

@@ -2,7 +2,7 @@
 (function(){
  'use strict';
  if(window.VLI_LONG_CHIEN_FX)return;
- const VERSION='20261029-v356',TARGET_SCALE=1.12,SIZES={'fx/htz-v313/70d46004.webp':[1976,308],'fx/htz-v313/377228dc.webp':[1940,374]};
+ const VERSION='20261029-v357',TARGET_SCALE=1.12,SIZES={'fx/htz-v313/70d46004.webp':[1976,308],'fx/htz-v313/377228dc.webp':[1940,374]};
  let installed=false,enabled=true,attempts=0,phiLongCasts=0,procEffects=0,errors=0,lastCast=null,labelGroup=null;
  function sprites(){
   const fx=window.VLI_ADVANCED_SKILLS?.data?.fx,spec=fx?.f?.[1073],family=fx?.m?.[spec?.c];
@@ -37,8 +37,8 @@
    if(arguments[2]||!labelGroup)labelGroup={name:arguments[2]||'Long Chiến Vu Dã',shown:false};
    try{
     ready();
-    // v356: drawn where the monster is when the hit lands; it does not follow the monster.
-    const common={__longChienFx:true,__longChien315:true,t:0,wait:0,x:target.x,y:target.y};
+    // v357: drawn on the monster when the hit lands and kept on it while it moves.
+    const common={__longChienFx:true,__longChien315:true,t:0,wait:0,x:target.x,y:target.y,__longChienFollow:{target,x:target.x,y:target.y}};
     runtime.fx.push({...common,k:'boom',s:s.cast,life:s.cast.n*s.cast.ms/1000,__longChienBackground:true});
     runtime.fx.push({...common,k:'mis',s:s.fly,x1:target.x,y1:target.y,x2:target.x,y2:target.y-160,life:160/300,label:labelGroup,labelY:target.y-(target.r||0)-26,flipX:!Number.isFinite(cast.x)||target.x<=cast.x});
     procEffects++;
@@ -47,6 +47,7 @@
   window.stepFx=function(event,dt){
    if(!event.__longChien315)return oldStep.apply(this,arguments);
    if(!ready()){event.wait+=dt;return event.wait<2}
+   const follow=event.__longChienFollow;if(follow&&!follow.target.dead){const dx=follow.target.x-follow.x,dy=follow.target.y-follow.y;if(dx||dy){event.x+=dx;event.y+=dy;if(Number.isFinite(event.x1)){event.x1+=dx;event.x2+=dx;event.y1+=dy;event.y2+=dy}if(Number.isFinite(event.labelY))event.labelY+=dy;follow.x=follow.target.x;follow.y=follow.target.y}}
    event.t+=dt;return event.t<event.life;
   };
   // Flush heads after all world FX, before floating text and HUD.

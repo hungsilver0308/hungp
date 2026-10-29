@@ -68,8 +68,10 @@
   else if(mis.mk===0){contacts=n150Contacts(pos.x,pos.y,pos.x,pos.y,30);if(mis.colVan&&contacts.length){contacts.length=1;hit=contacts[0]}else if(contacts.length)hit=contacts[0]}
   const length=Math.hypot(end.x-pos.x,end.y-pos.y),still=length<.01,visualStart=start/N150F/(ctx.rate||1),dir16=Math.round(dir/4)%16;
   const trapped=mis.mk===0&&mis.colVan&&hit;
-  const life=ctx.passSpeed&&ctx.passThrough&&!still?Math.max(.12,length/ctx.passSpeed):still?Math.max(.05,(trapped?Math.min(lifeF,6):lifeF)/N150F):Math.max(.12,length/Math.max(60,meta?.spd||speed*N150F||300)),frames=life*N150F;
+  const life=(ctx.root===342&&!still?1.25:1)*(ctx.passSpeed&&ctx.passThrough&&!still?Math.max(.12,length/ctx.passSpeed):still?Math.max(.05,(trapped?Math.min(lifeF,6):lifeF)/N150F):Math.max(.12,length/Math.max(60,meta?.spd||speed*N150F||300))),frames=life*N150F;
   let dynRec=null;
+  // v357: the fire ball released with Thời Thặng Lục Long (1101) is drawn 50% larger and deals the skill damage.
+  const fireball357=ctx.root===1073&&node.id===1101;
   if(!ctx.soundOnly&&!ctx.hide?.has(node.id)){
   if(meta&&(meta.fly||meta.flyb)){
    // The flight ends with its vanish layers; collision layers play on the monsters it touches.
@@ -79,9 +81,9 @@
    if(ray){ray.rootSkill345=group.id;ray.keepEndpoint345=[1071,1073,1074].includes(group.id);
      group.endings.set(node.id,{spec:{},meta,id:node.id,depth,dir:dir16,scale:ctx.scale,rate:ctx.rate,flightScale:ctx.flightScale,
       n150End:node.ev.collide?(point,target,ending)=>n150Cast(node.ev.collide,node.evLevel||level,{...ctx,primary:false,target,parent:{x:point.x,y:point.y,dir}},0,0,depth+1):null});}
-   const event=push({k:'adv310-flight',spec:{},meta:flightMeta,id:node.id,x1:pos.x,y1:pos.y,x2:end.x,y2:end.y,x:pos.x,y:pos.y,t:-visualStart,life,still,target:hit?.enemy||null,depth,dir:dir16,scale:ctx.scale,rate:ctx.rate,flightScale:ctx.flightScale,trail:0,trailCount:0,__native150:true});
+   const event=push({k:'adv310-flight',spec:{},meta:flightMeta,id:node.id,x1:pos.x,y1:pos.y,x2:end.x,y2:end.y,x:pos.x,y:pos.y,t:-visualStart,life,still,target:hit?.enemy||null,depth,dir:dir16,scale:ctx.scale*(fireball357?1.5:1),rate:ctx.rate,flightScale:ctx.flightScale,trail:0,trailCount:0,__native150:true});
    if(event&&ray){ray.visual=event;event.__piercingFlight343=ray}
-   if(event&&dynamic)dynRec=event.__dyn354={node,level,ctx,depth,dir,dir16,meta,mid:node.child,colVan:!!mis.colVan,hits:new Set,flies:[],prev:null};
+   if(event&&dynamic)dynRec=event.__dyn354={node,level,ctx:fireball357?{...ctx,scale:ctx.scale*1.5,damage:n357FireballDamage(ctx.group)}:ctx,depth,dir,dir16,meta,mid:node.child,colVan:!!mis.colVan,hits:new Set,flies:[],prev:null};
    if(event&&ctx.returnTo)event.__return354={caster:ctx.returnTo,speed:length/Math.max(.01,life)};
    if(event&&ctx.pierce356)event.__pierce356={...ctx.pierce356,prev:null};}
   else if(meta)burst([meta.van,meta.vanb],end.x,end.y,visualStart+life,ctx.scale,dir16,ctx.rate);
@@ -104,6 +106,7 @@
     if(node.ev.collide){const old=terminalTarget343;terminalTarget343=c.enemy;try{n150Cast(node.ev.collide,node.evLevel||d.level,{...ctx,primary:false,target:c.enemy,parent:{x:point.x,y:point.y,dir:d.dir}},0,0,d.depth+1)}finally{terminalTarget343=old}}}
    if(d.colVan){const r=Math.max(0,Math.min(1,event.t/event.life));event.x=event.x2=point.x;event.y=event.y2=point.y;event.life=Math.max(0,event.t);
     for(const fly of d.flies)if(fly.r>r)for(const e of fly.events)if(e)e.__cancel354=true;break}}}
+ function n357FireballDamage(group){if(!group?.attack)return null;return enemy=>{if(enemy.dead||!(enemy.hp>0))return;Yc({attack:group.attack,target:enemy,P:group.offense,__thoiThangFireball357:true},0);stats.fireballHits357=(stats.fireballHits357||0)+1}}
  function n354DynEnd(event){const d=event.__dyn354;if(d.ended)return;d.ended=true;const ctx=d.ctx,node=d.node;if(ctx.sound)n351Missile(d.mid,'van',0);
   if(node.ev.vanish&&d.hits.size)n150Cast(node.ev.vanish,node.evLevel||d.level,{...ctx,primary:false,parent:{x:event.x2,y:event.y2,dir:d.dir}},0,0,d.depth+1)}
  function n356Pierce(event,back){const p=event.__pierce356,prev=p.prev||{x:event.x1,y:event.y1},cur={x:event.x,y:event.y};p.prev=cur;const seen=back?p.back:p.seen,f=p.fan;
@@ -165,11 +168,14 @@
  const n352Seen=new WeakSet,n352Follow=new Set;
  // v354: hit effects of the earlier engines stay on a moving monster: impact sprites ('boom', up to 1.6 s) placed on or
  // around a live monster (body y-14 or feet, within 20 px) and projectiles ('mis') aimed at a monster move with it.
+ let n357Hits=null;function n357IsHit(sp){if(!sp)return false;if(!n357Hits){n357Hits=new Set;const m=typeof B!=='undefined'?B.m:null;if(m)for(const v of Object.values(m))for(const k of ['hit','hitb'])if(v?.[k]){n357Hits.add(v[k]);if(v[k].f)n357Hits.add(v[k].f)}}return n357Hits.has(sp)||!!sp.f&&n357Hits.has(sp.f)||n357Hits.size===0}
  function n352FollowHits(){const fx=j.fx||[],enemies=j.enemies||[],now=j.clock||0;const bolt375=typeof B!=='undefined'?B.m?.[B.f?.[375]?.c||B.s?.[375]]?.fly:null;
   for(let i=fx.length-1;i>=0;i--){const e=fx[i];if(!e||typeof e!=='object')continue;if(n352Seen.has(e))break;n352Seen.add(e);if(e.__advanced310||e.__noFollow352||e.__follow353||e.__longChienFx||e.__fanPierce||e.__bongDaVolley)continue;
    // v356: Lôi Động Cửu Thiên's lightning bolts strike the ground where they fall (no follow).
    if(e.k==='boom'&&bolt375&&e.s&&(e.s===bolt375||e.s.f===bolt375.f))continue;
-   if(e.k==='boom'&&Number.isFinite(e.x)&&Number.isFinite(e.y)&&!(e.life>1.6)){let best=null,score=Infinity;
+   // v357: only collision art (a 'hit' layer) follows; effects cast at the monster's place (skills that strike at
+   // a location) stay where they appear.
+   if(e.k==='boom'&&Number.isFinite(e.x)&&Number.isFinite(e.y)&&!(e.life>1.6)&&(n357IsHit(e.s)||e.__fanImpact||e.__khangLongImpact354)){let best=null,score=Infinity;
     for(const m of enemies){if(!m||m.isPlayer||m.dead)continue;const dx=Math.abs(m.x-e.x);if(dx>20)continue;const body=Math.abs(m.y-14-e.y),feet=Math.abs(m.y-e.y);if(body>14&&feet>4)continue;const d=dx+Math.min(body,feet);if(d<score){score=d;best=m}}
     if(best){e.__follow352={m:best,x:best.x,y:best.y,until:now+Math.max(0,-(e.t||0))+(e.life||1)+.1};n352Follow.add(e)}}
    else if(e.k==='mis'&&Number.isFinite(e.x2)&&Number.isFinite(e.y2)){for(const m of enemies)if(m&&!m.isPlayer&&!m.dead&&Math.abs(m.x-e.x2)<.5&&(Math.abs(m.y-14-e.y2)<.5||Math.abs(m.y-e.y2)<.5)){e.__follow352={m,x:m.x,y:m.y,until:now+Math.max(0,-(e.t||0))+(e.life||1)+1.5,end:true};n352Follow.add(e);break}if(e.hit&&!e.__follow352&&!enemies.some(m=>m&&!m.isPlayer&&!m.dead&&Math.abs(m.x-e.x2)<=20&&Math.abs(m.y-14-e.y2)<=20))e.hit=undefined}}
@@ -221,7 +227,7 @@
    // timeline is scaled to that speed on every distance (before, it was fitted per cast and reached ~1700 px/s close in).
    if(id===128){const hit=(j.hitSeq||[]).filter(h=>h.__khangLongImpact&&h.target===target).sort((x,y)=>x.at-y.at)[0],wall=j.fx.slice(mark).find(e=>e?.__native150&&e.k==='adv310-flight'&&e.life>0);
     const delay=hit?hit.at-(j.hitClock||0):0;
-    if(wall){const len=Math.hypot(wall.x2-wall.x1,wall.y2-wall.y1),k=len/wall.life/540;
+    if(wall){const len=Math.hypot(wall.x2-wall.x1,wall.y2-wall.y1),k=len/wall.life/(540*.8);
      if(k>0&&k<4){for(let i=mark;i<j.fx.length;i++){const e=j.fx[i];if(!e?.__advanced310)continue;if(typeof e.t==='number')e.t*=k;if(e.k==='adv310-flight')e.life*=k}for(let i=queued;i<n351Queue.length;i++)n351Queue[i].at=(j.clock||0)+(n351Queue[i].at-(j.clock||0))*k}
      // then the first wall missile that crosses the target arrives exactly with the hit
      let reach=Infinity;const tx=target.x,ty=target.y-14;for(let i=mark;i<j.fx.length;i++){const e=j.fx[i];if(!e?.__native150||e.k!=='adv310-flight')continue;const dx=e.x2-e.x1,dy=e.y2-e.y1,L=Math.hypot(dx,dy);if(L<1)continue;const ex=tx-e.x1,ey=ty-e.y1,a=(ex*dx+ey*dy)/L;if(a<0||a>L||Math.abs(ex*dy-ey*dx)/L>(Number(target.r)||18)+28)continue;reach=Math.min(reach,-e.t+e.life*a/L)}

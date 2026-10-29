@@ -26,7 +26,8 @@
     const ux = distance > .001 ? dx / distance : 1;
     const uy = distance > .001 ? dy / distance : 0;
     const count = Math.max(1, Math.min(8, Number(skill.nMis) || 4));
-    const speed = Math.min(THOI_THANG_SPEED, (fx.spd || 520) * SPEED_FACTOR);
+    // v357: 20% slower.
+    const speed = Math.min(THOI_THANG_SPEED, (fx.spd || 520) * SPEED_FACTOR) * .8;
     return Array.from({ length: count }, (_, index) => {
       const lane = skill.form === 0 ? (index - (count - 1) / 2) * 30 : 0;
       const forward = Math.min(50, distance * .75);

@@ -8,7 +8,8 @@
   const DRAGON_COUNT = 18;
   const FAN_DEGREES = 160;
   const SPAWN_FORWARD = 50;
-  const THOI_THANG_SPEED = 540;
+  // v357: 20% slower than Thời Thặng Lục Long (540 px/s).
+  const THOI_THANG_SPEED = 540 * .8;
   const RAY_HALF_WIDTH = 28;
   const MAX_RANGE = 650;
   const DRAGON = {
@@ -115,7 +116,7 @@
     for (const ray of shape.rays) {
       const x2 = shape.sx + ray.ux * shape.range;
       const y2 = shape.sy + ray.uy * shape.range;
-      const life = Math.min(1.25, slowedFlightTime(ray.ux * shape.originalRange, ray.uy * shape.originalRange, skill)) * shape.flightScale;
+      const life = Math.min(1.6, slowedFlightTime(ray.ux * shape.originalRange, ray.uy * shape.originalRange, skill)) * shape.flightScale;
       runtime.fx.push({
         ...template,
         k: 'mis', s: dragon,
@@ -139,7 +140,7 @@
     attack.strikes = 1;
     const offense = window.snapshotCombatOffense();
     for (const item of shape.line) {
-      const flight = Math.min(1.25, slowedFlightTime(Math.cos(item.angle) * shape.originalRange, Math.sin(item.angle) * shape.originalRange, skill)) * shape.flightScale;
+      const flight = Math.min(1.6, slowedFlightTime(Math.cos(item.angle) * shape.originalRange, Math.sin(item.angle) * shape.originalRange, skill)) * shape.flightScale;
       const delay = flight * Math.max(0, Math.min(1, item.along / shape.range));
       window.queueSkillHit({ attack, target: item.enemy, P: offense, __khangLongImpact: true }, delay);
     }
@@ -195,7 +196,7 @@
     timing(primary, skill) {
       const shape = geometry(primary, [], skill);
       if (!shape) return null;
-      const flight = Math.min(1.25, slowedFlightTime(Math.cos(shape.centerAngle) * shape.originalRange, Math.sin(shape.centerAngle) * shape.originalRange, skill)) * shape.flightScale;
+      const flight = Math.min(1.6, slowedFlightTime(Math.cos(shape.centerAngle) * shape.originalRange, Math.sin(shape.centerAngle) * shape.originalRange, skill)) * shape.flightScale;
       return { sx: shape.sx, sy: shape.sy, range: shape.range, flight, speed: shape.range / flight };
     },
     status: () => ({
