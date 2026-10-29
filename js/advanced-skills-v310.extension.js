@@ -2,6 +2,11 @@
 const ADV310=__ADVANCED_DATA_310__,ADV_ASSETS310=__ADVANCED_ASSETS_310__;
 function advancedSkill310(id){return ADV310.skills[Number(id)]}
 function advancedValues310(id,level=I?.sk?.[id]||0){const entry=ADV310.mechanics120[id];return level>0&&entry?entry.levels[Math.min(entry.levels.length-1,Math.max(0,Math.floor(level)-1))].values:null}
+function advancedLabels366(id,level=1){
+ const entry=ADV310.mechanics120[id];if(!entry)return [];
+ const rank=Math.min(entry.levels.length,Math.max(1,Math.floor(Number(level)||1)));
+ return entry.levels[rank-1].labels.map(line=>id==713?line.replace('quái đánh trượt','miễn mọi sát thương nhận vào'):id==714?line.replace('quái giảm','mục tiêu giảm'):line);
+}
 function advancedPassive310(){return Object.values(ADV310.skills).find(s=>s.tier===120&&s.f===I?.fac&&I.sk?.[s.id]>0)?.id||0}
 function advancedStats310(attrs,levels){const id=advancedPassive310(),v=advancedValues310(id);if(!v)return;const add=(key,value)=>Ln(attrs,key,[value,0,0]);if(id===708){add('allres_p',v.allResPct);add('allresmax_p',v.maxResPct);add('lifereplenish_p',v.regenLifePctPerSecond*100);add('block_rate',v.blockPct)}if(id===709){add('meleedamagereturn_p',v.reflectPct);add('rangedamagereturn_p',v.reflectPct)}if(id===712)for(const skill of ADV310.support120)levels[skill]=(levels[skill]||0)+v.supportLevels}
 (()=>{

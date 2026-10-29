@@ -1,0 +1,2859 @@
+{
+  "source": "https://volam.vinarpg.com/assets/zcHZB4i4.20261029-v6.js",
+  "captured": "2026-10-29",
+  "sha256": "7888a4b861bd98aa15179bbf2d6711ffc96e1f1d137aa22c44eb33d8cfc2a7ee",
+  "skills": {
+    "708": {
+      "id": 708,
+      "n": "Đảo Hư Thiên",
+      "d": "Một loại võ công độc đáo do Chung Ngưu Tử sáng chế.",
+      "prop": "Hỗ trợ bị động",
+      "f": "tianwang",
+      "req": 120,
+      "max": 20
+    },
+    "709": {
+      "id": 709,
+      "n": "Đại Thừa Như Lai Chú",
+      "d": "Thân tâm thanh tịnh, tự động phản kích lại đối phương.",
+      "prop": "Hỗ trợ bị động",
+      "f": "shaolin",
+      "req": 120,
+      "max": 20
+    },
+    "710": {
+      "id": 710,
+      "n": "Mê Ảnh Tung",
+      "d": "Thuật di hình hoán ảnh, đi đến điểm chỉ định trong nháy mắt.",
+      "prop": "Hỗ trợ chủ động",
+      "f": "tangmen",
+      "req": 120,
+      "max": 20
+    },
+    "711": {
+      "id": 711,
+      "n": "Hấp Tinh Yểm",
+      "d": "Chí âm chí độc, hạ độc và làm giảm nội lực đối phương.",
+      "prop": "Hỗ trợ bị động",
+      "f": "wudu",
+      "req": 120,
+      "max": 20
+    },
+    "712": {
+      "id": 712,
+      "n": "Bế Nguyệt Phất Trần",
+      "d": "Võ công tinh túy, dùng để hỗ trợ số đông.",
+      "prop": "Vòng sáng hỗ trợ",
+      "f": "emei",
+      "req": 120,
+      "max": 20
+    },
+    "713": {
+      "id": 713,
+      "n": "Ngự Tuyết Ẩn",
+      "d": "Tuyết trắng phiêu bồng ẩn tàng bóng dáng kiều nữ.",
+      "prop": "Hỗ trợ chủ động",
+      "f": "cuiyan",
+      "req": 120,
+      "max": 20
+    },
+    "714": {
+      "id": 714,
+      "n": "Hỗn Thiên Khí Công",
+      "d": "Tuyệt học tập hợp tâm huyết của các vị bang chủ.",
+      "prop": "Hỗ trợ bị động",
+      "f": "gaibang",
+      "req": 120,
+      "max": 20
+    },
+    "715": {
+      "id": 715,
+      "n": "Ma Âm Phệ Phách",
+      "d": "Âm tà bí hiểm, làm cho kẻ thù phải hoảng loạn.",
+      "prop": "Hỗ trợ chủ động",
+      "f": "tianren",
+      "req": 120,
+      "max": 20
+    },
+    "716": {
+      "id": 716,
+      "n": "Xuất Ứ Bất Nhiễm",
+      "d": "Thân tâm thanh tịnh, loại bỏ tất cả trạng thái dị thường.",
+      "prop": "Hỗ trợ chủ động",
+      "f": "wudang",
+      "req": 120,
+      "max": 20
+    },
+    "717": {
+      "id": 717,
+      "n": "Lưỡng Nghi Chân Khí",
+      "d": "Chân khí hộ thể, bảo vệ tính mạng lúc hiểm nguy.",
+      "prop": "Hỗ trợ bị động",
+      "f": "kunlun",
+      "req": 120,
+      "max": 20
+    }
+  },
+  "mechanics120": {
+    "708": {
+      "parameters": {
+        "allResPct": [
+          1,
+          10
+        ],
+        "maxResPct": [
+          1,
+          5
+        ],
+        "regenLifePctPerSecond": [
+          0.2,
+          1
+        ],
+        "blockPct": [
+          1,
+          12
+        ]
+      },
+      "levels": [
+        {
+          "level": 1,
+          "values": {
+            "allResPct": 1,
+            "maxResPct": 1,
+            "regenLifePctPerSecond": 0.2,
+            "blockPct": 1
+          },
+          "labels": [
+            "Kháng tất cả +1%",
+            "Kháng tối đa +1%",
+            "Hồi sinh lực 0.2% sinh lực tối đa / giây",
+            "Hóa giải (né hẳn đòn) +1%"
+          ]
+        },
+        {
+          "level": 2,
+          "values": {
+            "allResPct": 1.4736842105263157,
+            "maxResPct": 1.2105263157894737,
+            "regenLifePctPerSecond": 0.24210526315789474,
+            "blockPct": 1.5789473684210527
+          },
+          "labels": [
+            "Kháng tất cả +1%",
+            "Kháng tối đa +1%",
+            "Hồi sinh lực 0.2% sinh lực tối đa / giây",
+            "Hóa giải (né hẳn đòn) +2%"
+          ]
+        },
+        {
+          "level": 3,
+          "values": {
+            "allResPct": 1.9473684210526314,
+            "maxResPct": 1.4210526315789473,
+            "regenLifePctPerSecond": 0.28421052631578947,
+            "blockPct": 2.1578947368421053
+          },
+          "labels": [
+            "Kháng tất cả +2%",
+            "Kháng tối đa +1%",
+            "Hồi sinh lực 0.3% sinh lực tối đa / giây",
+            "Hóa giải (né hẳn đòn) +2%"
+          ]
+        },
+        {
+          "level": 4,
+          "values": {
+            "allResPct": 2.4210526315789473,
+            "maxResPct": 1.631578947368421,
+            "regenLifePctPerSecond": 0.3263157894736842,
+            "blockPct": 2.736842105263158
+          },
+          "labels": [
+            "Kháng tất cả +2%",
+            "Kháng tối đa +2%",
+            "Hồi sinh lực 0.3% sinh lực tối đa / giây",
+            "Hóa giải (né hẳn đòn) +3%"
+          ]
+        },
+        {
+          "level": 5,
+          "values": {
+            "allResPct": 2.894736842105263,
+            "maxResPct": 1.8421052631578947,
+            "regenLifePctPerSecond": 0.368421052631579,
+            "blockPct": 3.3157894736842106
+          },
+          "labels": [
+            "Kháng tất cả +3%",
+            "Kháng tối đa +2%",
+            "Hồi sinh lực 0.4% sinh lực tối đa / giây",
+            "Hóa giải (né hẳn đòn) +3%"
+          ]
+        },
+        {
+          "level": 6,
+          "values": {
+            "allResPct": 3.3684210526315788,
+            "maxResPct": 2.052631578947368,
+            "regenLifePctPerSecond": 0.4105263157894737,
+            "blockPct": 3.8947368421052633
+          },
+          "labels": [
+            "Kháng tất cả +3%",
+            "Kháng tối đa +2%",
+            "Hồi sinh lực 0.4% sinh lực tối đa / giây",
+            "Hóa giải (né hẳn đòn) +4%"
+          ]
+        },
+        {
+          "level": 7,
+          "values": {
+            "allResPct": 3.8421052631578947,
+            "maxResPct": 2.263157894736842,
+            "regenLifePctPerSecond": 0.4526315789473685,
+            "blockPct": 4.473684210526316
+          },
+          "labels": [
+            "Kháng tất cả +4%",
+            "Kháng tối đa +2%",
+            "Hồi sinh lực 0.5% sinh lực tối đa / giây",
+            "Hóa giải (né hẳn đòn) +4%"
+          ]
+        },
+        {
+          "level": 8,
+          "values": {
+            "allResPct": 4.315789473684211,
+            "maxResPct": 2.473684210526316,
+            "regenLifePctPerSecond": 0.4947368421052632,
+            "blockPct": 5.052631578947368
+          },
+          "labels": [
+            "Kháng tất cả +4%",
+            "Kháng tối đa +2%",
+            "Hồi sinh lực 0.5% sinh lực tối đa / giây",
+            "Hóa giải (né hẳn đòn) +5%"
+          ]
+        },
+        {
+          "level": 9,
+          "values": {
+            "allResPct": 4.789473684210526,
+            "maxResPct": 2.6842105263157894,
+            "regenLifePctPerSecond": 0.5368421052631579,
+            "blockPct": 5.631578947368421
+          },
+          "labels": [
+            "Kháng tất cả +5%",
+            "Kháng tối đa +3%",
+            "Hồi sinh lực 0.5% sinh lực tối đa / giây",
+            "Hóa giải (né hẳn đòn) +6%"
+          ]
+        },
+        {
+          "level": 10,
+          "values": {
+            "allResPct": 5.2631578947368425,
+            "maxResPct": 2.894736842105263,
+            "regenLifePctPerSecond": 0.5789473684210527,
+            "blockPct": 6.2105263157894735
+          },
+          "labels": [
+            "Kháng tất cả +5%",
+            "Kháng tối đa +3%",
+            "Hồi sinh lực 0.6% sinh lực tối đa / giây",
+            "Hóa giải (né hẳn đòn) +6%"
+          ]
+        },
+        {
+          "level": 11,
+          "values": {
+            "allResPct": 5.7368421052631575,
+            "maxResPct": 3.1052631578947367,
+            "regenLifePctPerSecond": 0.6210526315789473,
+            "blockPct": 6.7894736842105265
+          },
+          "labels": [
+            "Kháng tất cả +6%",
+            "Kháng tối đa +3%",
+            "Hồi sinh lực 0.6% sinh lực tối đa / giây",
+            "Hóa giải (né hẳn đòn) +7%"
+          ]
+        },
+        {
+          "level": 12,
+          "values": {
+            "allResPct": 6.2105263157894735,
+            "maxResPct": 3.3157894736842106,
+            "regenLifePctPerSecond": 0.6631578947368422,
+            "blockPct": 7.368421052631579
+          },
+          "labels": [
+            "Kháng tất cả +6%",
+            "Kháng tối đa +3%",
+            "Hồi sinh lực 0.7% sinh lực tối đa / giây",
+            "Hóa giải (né hẳn đòn) +7%"
+          ]
+        },
+        {
+          "level": 13,
+          "values": {
+            "allResPct": 6.684210526315789,
+            "maxResPct": 3.526315789473684,
+            "regenLifePctPerSecond": 0.705263157894737,
+            "blockPct": 7.947368421052632
+          },
+          "labels": [
+            "Kháng tất cả +7%",
+            "Kháng tối đa +4%",
+            "Hồi sinh lực 0.7% sinh lực tối đa / giây",
+            "Hóa giải (né hẳn đòn) +8%"
+          ]
+        },
+        {
+          "level": 14,
+          "values": {
+            "allResPct": 7.157894736842105,
+            "maxResPct": 3.736842105263158,
+            "regenLifePctPerSecond": 0.7473684210526317,
+            "blockPct": 8.526315789473685
+          },
+          "labels": [
+            "Kháng tất cả +7%",
+            "Kháng tối đa +4%",
+            "Hồi sinh lực 0.7% sinh lực tối đa / giây",
+            "Hóa giải (né hẳn đòn) +9%"
+          ]
+        },
+        {
+          "level": 15,
+          "values": {
+            "allResPct": 7.631578947368421,
+            "maxResPct": 3.9473684210526314,
+            "regenLifePctPerSecond": 0.7894736842105263,
+            "blockPct": 9.105263157894736
+          },
+          "labels": [
+            "Kháng tất cả +8%",
+            "Kháng tối đa +4%",
+            "Hồi sinh lực 0.8% sinh lực tối đa / giây",
+            "Hóa giải (né hẳn đòn) +9%"
+          ]
+        },
+        {
+          "level": 16,
+          "values": {
+            "allResPct": 8.105263157894736,
+            "maxResPct": 4.157894736842105,
+            "regenLifePctPerSecond": 0.831578947368421,
+            "blockPct": 9.68421052631579
+          },
+          "labels": [
+            "Kháng tất cả +8%",
+            "Kháng tối đa +4%",
+            "Hồi sinh lực 0.8% sinh lực tối đa / giây",
+            "Hóa giải (né hẳn đòn) +10%"
+          ]
+        },
+        {
+          "level": 17,
+          "values": {
+            "allResPct": 8.578947368421051,
+            "maxResPct": 4.368421052631579,
+            "regenLifePctPerSecond": 0.8736842105263158,
+            "blockPct": 10.263157894736842
+          },
+          "labels": [
+            "Kháng tất cả +9%",
+            "Kháng tối đa +4%",
+            "Hồi sinh lực 0.9% sinh lực tối đa / giây",
+            "Hóa giải (né hẳn đòn) +10%"
+          ]
+        },
+        {
+          "level": 18,
+          "values": {
+            "allResPct": 9.052631578947368,
+            "maxResPct": 4.578947368421053,
+            "regenLifePctPerSecond": 0.9157894736842107,
+            "blockPct": 10.842105263157896
+          },
+          "labels": [
+            "Kháng tất cả +9%",
+            "Kháng tối đa +5%",
+            "Hồi sinh lực 0.9% sinh lực tối đa / giây",
+            "Hóa giải (né hẳn đòn) +11%"
+          ]
+        },
+        {
+          "level": 19,
+          "values": {
+            "allResPct": 9.526315789473685,
+            "maxResPct": 4.789473684210526,
+            "regenLifePctPerSecond": 0.9578947368421054,
+            "blockPct": 11.421052631578947
+          },
+          "labels": [
+            "Kháng tất cả +10%",
+            "Kháng tối đa +5%",
+            "Hồi sinh lực 1.0% sinh lực tối đa / giây",
+            "Hóa giải (né hẳn đòn) +11%"
+          ]
+        },
+        {
+          "level": 20,
+          "values": {
+            "allResPct": 10,
+            "maxResPct": 5,
+            "regenLifePctPerSecond": 1,
+            "blockPct": 12
+          },
+          "labels": [
+            "Kháng tất cả +10%",
+            "Kháng tối đa +5%",
+            "Hồi sinh lực 1.0% sinh lực tối đa / giây",
+            "Hóa giải (né hẳn đòn) +12%"
+          ]
+        }
+      ],
+      "sprites": [],
+      "spriteNote": "No dedicated effect sheet is declared by the source; source uses character echoes, visibility/state changes and text."
+    },
+    "709": {
+      "parameters": {
+        "reflectPct": [
+          5,
+          40
+        ]
+      },
+      "levels": [
+        {
+          "level": 1,
+          "values": {
+            "reflectPct": 5
+          },
+          "labels": [
+            "Phản lại 5% sát thương nhận vào cho quái (cận chiến và tầm xa)"
+          ]
+        },
+        {
+          "level": 2,
+          "values": {
+            "reflectPct": 6.842105263157895
+          },
+          "labels": [
+            "Phản lại 7% sát thương nhận vào cho quái (cận chiến và tầm xa)"
+          ]
+        },
+        {
+          "level": 3,
+          "values": {
+            "reflectPct": 8.68421052631579
+          },
+          "labels": [
+            "Phản lại 9% sát thương nhận vào cho quái (cận chiến và tầm xa)"
+          ]
+        },
+        {
+          "level": 4,
+          "values": {
+            "reflectPct": 10.526315789473685
+          },
+          "labels": [
+            "Phản lại 11% sát thương nhận vào cho quái (cận chiến và tầm xa)"
+          ]
+        },
+        {
+          "level": 5,
+          "values": {
+            "reflectPct": 12.368421052631579
+          },
+          "labels": [
+            "Phản lại 12% sát thương nhận vào cho quái (cận chiến và tầm xa)"
+          ]
+        },
+        {
+          "level": 6,
+          "values": {
+            "reflectPct": 14.210526315789474
+          },
+          "labels": [
+            "Phản lại 14% sát thương nhận vào cho quái (cận chiến và tầm xa)"
+          ]
+        },
+        {
+          "level": 7,
+          "values": {
+            "reflectPct": 16.05263157894737
+          },
+          "labels": [
+            "Phản lại 16% sát thương nhận vào cho quái (cận chiến và tầm xa)"
+          ]
+        },
+        {
+          "level": 8,
+          "values": {
+            "reflectPct": 17.894736842105264
+          },
+          "labels": [
+            "Phản lại 18% sát thương nhận vào cho quái (cận chiến và tầm xa)"
+          ]
+        },
+        {
+          "level": 9,
+          "values": {
+            "reflectPct": 19.736842105263158
+          },
+          "labels": [
+            "Phản lại 20% sát thương nhận vào cho quái (cận chiến và tầm xa)"
+          ]
+        },
+        {
+          "level": 10,
+          "values": {
+            "reflectPct": 21.57894736842105
+          },
+          "labels": [
+            "Phản lại 22% sát thương nhận vào cho quái (cận chiến và tầm xa)"
+          ]
+        },
+        {
+          "level": 11,
+          "values": {
+            "reflectPct": 23.42105263157895
+          },
+          "labels": [
+            "Phản lại 23% sát thương nhận vào cho quái (cận chiến và tầm xa)"
+          ]
+        },
+        {
+          "level": 12,
+          "values": {
+            "reflectPct": 25.263157894736842
+          },
+          "labels": [
+            "Phản lại 25% sát thương nhận vào cho quái (cận chiến và tầm xa)"
+          ]
+        },
+        {
+          "level": 13,
+          "values": {
+            "reflectPct": 27.105263157894736
+          },
+          "labels": [
+            "Phản lại 27% sát thương nhận vào cho quái (cận chiến và tầm xa)"
+          ]
+        },
+        {
+          "level": 14,
+          "values": {
+            "reflectPct": 28.94736842105263
+          },
+          "labels": [
+            "Phản lại 29% sát thương nhận vào cho quái (cận chiến và tầm xa)"
+          ]
+        },
+        {
+          "level": 15,
+          "values": {
+            "reflectPct": 30.789473684210527
+          },
+          "labels": [
+            "Phản lại 31% sát thương nhận vào cho quái (cận chiến và tầm xa)"
+          ]
+        },
+        {
+          "level": 16,
+          "values": {
+            "reflectPct": 32.631578947368425
+          },
+          "labels": [
+            "Phản lại 33% sát thương nhận vào cho quái (cận chiến và tầm xa)"
+          ]
+        },
+        {
+          "level": 17,
+          "values": {
+            "reflectPct": 34.473684210526315
+          },
+          "labels": [
+            "Phản lại 34% sát thương nhận vào cho quái (cận chiến và tầm xa)"
+          ]
+        },
+        {
+          "level": 18,
+          "values": {
+            "reflectPct": 36.315789473684205
+          },
+          "labels": [
+            "Phản lại 36% sát thương nhận vào cho quái (cận chiến và tầm xa)"
+          ]
+        },
+        {
+          "level": 19,
+          "values": {
+            "reflectPct": 38.1578947368421
+          },
+          "labels": [
+            "Phản lại 38% sát thương nhận vào cho quái (cận chiến và tầm xa)"
+          ]
+        },
+        {
+          "level": 20,
+          "values": {
+            "reflectPct": 40
+          },
+          "labels": [
+            "Phản lại 40% sát thương nhận vào cho quái (cận chiến và tầm xa)"
+          ]
+        }
+      ],
+      "sprites": [],
+      "spriteNote": "No dedicated effect sheet is declared by the source; source uses character echoes, visibility/state changes and text."
+    },
+    "710": {
+      "parameters": {
+        "cooldownSeconds": [
+          30,
+          15
+        ],
+        "damagePct": [
+          20,
+          60
+        ],
+        "dodgePct": [
+          5,
+          25
+        ],
+        "durationSeconds": [
+          6,
+          6
+        ],
+        "triggerRadius": [
+          450,
+          450
+        ],
+        "dodgeStep": [
+          36,
+          36
+        ]
+      },
+      "levels": [
+        {
+          "level": 1,
+          "values": {
+            "cooldownSeconds": 30,
+            "damagePct": 20,
+            "dodgePct": 5,
+            "durationSeconds": 6,
+            "triggerRadius": 450,
+            "dodgeStep": 36
+          },
+          "labels": [
+            "Mỗi 30 giây tạo ảo ảnh 6 giây cùng đánh: sát thương +20%",
+            "Bị đánh 5% lóe ảnh né hẳn đòn"
+          ]
+        },
+        {
+          "level": 2,
+          "values": {
+            "cooldownSeconds": 29.210526315789473,
+            "damagePct": 22.105263157894736,
+            "dodgePct": 6.052631578947368,
+            "durationSeconds": 6,
+            "triggerRadius": 450,
+            "dodgeStep": 36
+          },
+          "labels": [
+            "Mỗi 29 giây tạo ảo ảnh 6 giây cùng đánh: sát thương +22%",
+            "Bị đánh 6% lóe ảnh né hẳn đòn"
+          ]
+        },
+        {
+          "level": 3,
+          "values": {
+            "cooldownSeconds": 28.42105263157895,
+            "damagePct": 24.210526315789473,
+            "dodgePct": 7.105263157894736,
+            "durationSeconds": 6,
+            "triggerRadius": 450,
+            "dodgeStep": 36
+          },
+          "labels": [
+            "Mỗi 28 giây tạo ảo ảnh 6 giây cùng đánh: sát thương +24%",
+            "Bị đánh 7% lóe ảnh né hẳn đòn"
+          ]
+        },
+        {
+          "level": 4,
+          "values": {
+            "cooldownSeconds": 27.63157894736842,
+            "damagePct": 26.315789473684212,
+            "dodgePct": 8.157894736842106,
+            "durationSeconds": 6,
+            "triggerRadius": 450,
+            "dodgeStep": 36
+          },
+          "labels": [
+            "Mỗi 28 giây tạo ảo ảnh 6 giây cùng đánh: sát thương +26%",
+            "Bị đánh 8% lóe ảnh né hẳn đòn"
+          ]
+        },
+        {
+          "level": 5,
+          "values": {
+            "cooldownSeconds": 26.842105263157894,
+            "damagePct": 28.421052631578945,
+            "dodgePct": 9.210526315789473,
+            "durationSeconds": 6,
+            "triggerRadius": 450,
+            "dodgeStep": 36
+          },
+          "labels": [
+            "Mỗi 27 giây tạo ảo ảnh 6 giây cùng đánh: sát thương +28%",
+            "Bị đánh 9% lóe ảnh né hẳn đòn"
+          ]
+        },
+        {
+          "level": 6,
+          "values": {
+            "cooldownSeconds": 26.05263157894737,
+            "damagePct": 30.526315789473685,
+            "dodgePct": 10.263157894736842,
+            "durationSeconds": 6,
+            "triggerRadius": 450,
+            "dodgeStep": 36
+          },
+          "labels": [
+            "Mỗi 26 giây tạo ảo ảnh 6 giây cùng đánh: sát thương +31%",
+            "Bị đánh 10% lóe ảnh né hẳn đòn"
+          ]
+        },
+        {
+          "level": 7,
+          "values": {
+            "cooldownSeconds": 25.263157894736842,
+            "damagePct": 32.631578947368425,
+            "dodgePct": 11.31578947368421,
+            "durationSeconds": 6,
+            "triggerRadius": 450,
+            "dodgeStep": 36
+          },
+          "labels": [
+            "Mỗi 25 giây tạo ảo ảnh 6 giây cùng đánh: sát thương +33%",
+            "Bị đánh 11% lóe ảnh né hẳn đòn"
+          ]
+        },
+        {
+          "level": 8,
+          "values": {
+            "cooldownSeconds": 24.473684210526315,
+            "damagePct": 34.73684210526316,
+            "dodgePct": 12.368421052631579,
+            "durationSeconds": 6,
+            "triggerRadius": 450,
+            "dodgeStep": 36
+          },
+          "labels": [
+            "Mỗi 24 giây tạo ảo ảnh 6 giây cùng đánh: sát thương +35%",
+            "Bị đánh 12% lóe ảnh né hẳn đòn"
+          ]
+        },
+        {
+          "level": 9,
+          "values": {
+            "cooldownSeconds": 23.684210526315788,
+            "damagePct": 36.84210526315789,
+            "dodgePct": 13.421052631578947,
+            "durationSeconds": 6,
+            "triggerRadius": 450,
+            "dodgeStep": 36
+          },
+          "labels": [
+            "Mỗi 24 giây tạo ảo ảnh 6 giây cùng đánh: sát thương +37%",
+            "Bị đánh 13% lóe ảnh né hẳn đòn"
+          ]
+        },
+        {
+          "level": 10,
+          "values": {
+            "cooldownSeconds": 22.894736842105264,
+            "damagePct": 38.94736842105263,
+            "dodgePct": 14.473684210526315,
+            "durationSeconds": 6,
+            "triggerRadius": 450,
+            "dodgeStep": 36
+          },
+          "labels": [
+            "Mỗi 23 giây tạo ảo ảnh 6 giây cùng đánh: sát thương +39%",
+            "Bị đánh 14% lóe ảnh né hẳn đòn"
+          ]
+        },
+        {
+          "level": 11,
+          "values": {
+            "cooldownSeconds": 22.105263157894736,
+            "damagePct": 41.05263157894737,
+            "dodgePct": 15.526315789473685,
+            "durationSeconds": 6,
+            "triggerRadius": 450,
+            "dodgeStep": 36
+          },
+          "labels": [
+            "Mỗi 22 giây tạo ảo ảnh 6 giây cùng đánh: sát thương +41%",
+            "Bị đánh 16% lóe ảnh né hẳn đòn"
+          ]
+        },
+        {
+          "level": 12,
+          "values": {
+            "cooldownSeconds": 21.315789473684212,
+            "damagePct": 43.15789473684211,
+            "dodgePct": 16.578947368421055,
+            "durationSeconds": 6,
+            "triggerRadius": 450,
+            "dodgeStep": 36
+          },
+          "labels": [
+            "Mỗi 21 giây tạo ảo ảnh 6 giây cùng đánh: sát thương +43%",
+            "Bị đánh 17% lóe ảnh né hẳn đòn"
+          ]
+        },
+        {
+          "level": 13,
+          "values": {
+            "cooldownSeconds": 20.526315789473685,
+            "damagePct": 45.26315789473684,
+            "dodgePct": 17.63157894736842,
+            "durationSeconds": 6,
+            "triggerRadius": 450,
+            "dodgeStep": 36
+          },
+          "labels": [
+            "Mỗi 21 giây tạo ảo ảnh 6 giây cùng đánh: sát thương +45%",
+            "Bị đánh 18% lóe ảnh né hẳn đòn"
+          ]
+        },
+        {
+          "level": 14,
+          "values": {
+            "cooldownSeconds": 19.736842105263158,
+            "damagePct": 47.368421052631575,
+            "dodgePct": 18.684210526315788,
+            "durationSeconds": 6,
+            "triggerRadius": 450,
+            "dodgeStep": 36
+          },
+          "labels": [
+            "Mỗi 20 giây tạo ảo ảnh 6 giây cùng đánh: sát thương +47%",
+            "Bị đánh 19% lóe ảnh né hẳn đòn"
+          ]
+        },
+        {
+          "level": 15,
+          "values": {
+            "cooldownSeconds": 18.94736842105263,
+            "damagePct": 49.473684210526315,
+            "dodgePct": 19.736842105263158,
+            "durationSeconds": 6,
+            "triggerRadius": 450,
+            "dodgeStep": 36
+          },
+          "labels": [
+            "Mỗi 19 giây tạo ảo ảnh 6 giây cùng đánh: sát thương +49%",
+            "Bị đánh 20% lóe ảnh né hẳn đòn"
+          ]
+        },
+        {
+          "level": 16,
+          "values": {
+            "cooldownSeconds": 18.157894736842103,
+            "damagePct": 51.578947368421055,
+            "dodgePct": 20.789473684210527,
+            "durationSeconds": 6,
+            "triggerRadius": 450,
+            "dodgeStep": 36
+          },
+          "labels": [
+            "Mỗi 18 giây tạo ảo ảnh 6 giây cùng đánh: sát thương +52%",
+            "Bị đánh 21% lóe ảnh né hẳn đòn"
+          ]
+        },
+        {
+          "level": 17,
+          "values": {
+            "cooldownSeconds": 17.36842105263158,
+            "damagePct": 53.68421052631579,
+            "dodgePct": 21.842105263157894,
+            "durationSeconds": 6,
+            "triggerRadius": 450,
+            "dodgeStep": 36
+          },
+          "labels": [
+            "Mỗi 17 giây tạo ảo ảnh 6 giây cùng đánh: sát thương +54%",
+            "Bị đánh 22% lóe ảnh né hẳn đòn"
+          ]
+        },
+        {
+          "level": 18,
+          "values": {
+            "cooldownSeconds": 16.578947368421055,
+            "damagePct": 55.78947368421053,
+            "dodgePct": 22.894736842105264,
+            "durationSeconds": 6,
+            "triggerRadius": 450,
+            "dodgeStep": 36
+          },
+          "labels": [
+            "Mỗi 17 giây tạo ảo ảnh 6 giây cùng đánh: sát thương +56%",
+            "Bị đánh 23% lóe ảnh né hẳn đòn"
+          ]
+        },
+        {
+          "level": 19,
+          "values": {
+            "cooldownSeconds": 15.789473684210526,
+            "damagePct": 57.89473684210526,
+            "dodgePct": 23.94736842105263,
+            "durationSeconds": 6,
+            "triggerRadius": 450,
+            "dodgeStep": 36
+          },
+          "labels": [
+            "Mỗi 16 giây tạo ảo ảnh 6 giây cùng đánh: sát thương +58%",
+            "Bị đánh 24% lóe ảnh né hẳn đòn"
+          ]
+        },
+        {
+          "level": 20,
+          "values": {
+            "cooldownSeconds": 15,
+            "damagePct": 60,
+            "dodgePct": 25,
+            "durationSeconds": 6,
+            "triggerRadius": 450,
+            "dodgeStep": 36
+          },
+          "labels": [
+            "Mỗi 15 giây tạo ảo ảnh 6 giây cùng đánh: sát thương +60%",
+            "Bị đánh 25% lóe ảnh né hẳn đòn"
+          ]
+        }
+      ],
+      "sprites": [],
+      "spriteNote": "No dedicated effect sheet is declared by the source; source uses character echoes, visibility/state changes and text."
+    },
+    "711": {
+      "parameters": {
+        "chancePct": [
+          1,
+          15
+        ],
+        "poisonDamagePct": [
+          30,
+          85
+        ],
+        "cooldownSeconds": [
+          10,
+          10
+        ],
+        "poisonSeconds": [
+          3,
+          3
+        ]
+      },
+      "levels": [
+        {
+          "level": 1,
+          "values": {
+            "chancePct": 1,
+            "poisonDamagePct": 30,
+            "cooldownSeconds": 10,
+            "poisonSeconds": 3
+          },
+          "labels": [
+            "Đánh trúng 1% yểm chú: thêm độc bằng 30% sát thương đòn đó (hồi 10 giây)"
+          ]
+        },
+        {
+          "level": 2,
+          "values": {
+            "chancePct": 1.736842105263158,
+            "poisonDamagePct": 32.89473684210526,
+            "cooldownSeconds": 10,
+            "poisonSeconds": 3
+          },
+          "labels": [
+            "Đánh trúng 2% yểm chú: thêm độc bằng 33% sát thương đòn đó (hồi 10 giây)"
+          ]
+        },
+        {
+          "level": 3,
+          "values": {
+            "chancePct": 2.473684210526316,
+            "poisonDamagePct": 35.78947368421053,
+            "cooldownSeconds": 10,
+            "poisonSeconds": 3
+          },
+          "labels": [
+            "Đánh trúng 2% yểm chú: thêm độc bằng 36% sát thương đòn đó (hồi 10 giây)"
+          ]
+        },
+        {
+          "level": 4,
+          "values": {
+            "chancePct": 3.210526315789474,
+            "poisonDamagePct": 38.68421052631579,
+            "cooldownSeconds": 10,
+            "poisonSeconds": 3
+          },
+          "labels": [
+            "Đánh trúng 3% yểm chú: thêm độc bằng 39% sát thương đòn đó (hồi 10 giây)"
+          ]
+        },
+        {
+          "level": 5,
+          "values": {
+            "chancePct": 3.9473684210526314,
+            "poisonDamagePct": 41.578947368421055,
+            "cooldownSeconds": 10,
+            "poisonSeconds": 3
+          },
+          "labels": [
+            "Đánh trúng 4% yểm chú: thêm độc bằng 42% sát thương đòn đó (hồi 10 giây)"
+          ]
+        },
+        {
+          "level": 6,
+          "values": {
+            "chancePct": 4.684210526315789,
+            "poisonDamagePct": 44.473684210526315,
+            "cooldownSeconds": 10,
+            "poisonSeconds": 3
+          },
+          "labels": [
+            "Đánh trúng 5% yểm chú: thêm độc bằng 44% sát thương đòn đó (hồi 10 giây)"
+          ]
+        },
+        {
+          "level": 7,
+          "values": {
+            "chancePct": 5.421052631578948,
+            "poisonDamagePct": 47.368421052631575,
+            "cooldownSeconds": 10,
+            "poisonSeconds": 3
+          },
+          "labels": [
+            "Đánh trúng 5% yểm chú: thêm độc bằng 47% sát thương đòn đó (hồi 10 giây)"
+          ]
+        },
+        {
+          "level": 8,
+          "values": {
+            "chancePct": 6.157894736842105,
+            "poisonDamagePct": 50.26315789473684,
+            "cooldownSeconds": 10,
+            "poisonSeconds": 3
+          },
+          "labels": [
+            "Đánh trúng 6% yểm chú: thêm độc bằng 50% sát thương đòn đó (hồi 10 giây)"
+          ]
+        },
+        {
+          "level": 9,
+          "values": {
+            "chancePct": 6.894736842105263,
+            "poisonDamagePct": 53.15789473684211,
+            "cooldownSeconds": 10,
+            "poisonSeconds": 3
+          },
+          "labels": [
+            "Đánh trúng 7% yểm chú: thêm độc bằng 53% sát thương đòn đó (hồi 10 giây)"
+          ]
+        },
+        {
+          "level": 10,
+          "values": {
+            "chancePct": 7.631578947368421,
+            "poisonDamagePct": 56.05263157894737,
+            "cooldownSeconds": 10,
+            "poisonSeconds": 3
+          },
+          "labels": [
+            "Đánh trúng 8% yểm chú: thêm độc bằng 56% sát thương đòn đó (hồi 10 giây)"
+          ]
+        },
+        {
+          "level": 11,
+          "values": {
+            "chancePct": 8.368421052631579,
+            "poisonDamagePct": 58.94736842105263,
+            "cooldownSeconds": 10,
+            "poisonSeconds": 3
+          },
+          "labels": [
+            "Đánh trúng 8% yểm chú: thêm độc bằng 59% sát thương đòn đó (hồi 10 giây)"
+          ]
+        },
+        {
+          "level": 12,
+          "values": {
+            "chancePct": 9.105263157894736,
+            "poisonDamagePct": 61.84210526315789,
+            "cooldownSeconds": 10,
+            "poisonSeconds": 3
+          },
+          "labels": [
+            "Đánh trúng 9% yểm chú: thêm độc bằng 62% sát thương đòn đó (hồi 10 giây)"
+          ]
+        },
+        {
+          "level": 13,
+          "values": {
+            "chancePct": 9.842105263157896,
+            "poisonDamagePct": 64.73684210526315,
+            "cooldownSeconds": 10,
+            "poisonSeconds": 3
+          },
+          "labels": [
+            "Đánh trúng 10% yểm chú: thêm độc bằng 65% sát thương đòn đó (hồi 10 giây)"
+          ]
+        },
+        {
+          "level": 14,
+          "values": {
+            "chancePct": 10.578947368421053,
+            "poisonDamagePct": 67.63157894736841,
+            "cooldownSeconds": 10,
+            "poisonSeconds": 3
+          },
+          "labels": [
+            "Đánh trúng 11% yểm chú: thêm độc bằng 68% sát thương đòn đó (hồi 10 giây)"
+          ]
+        },
+        {
+          "level": 15,
+          "values": {
+            "chancePct": 11.31578947368421,
+            "poisonDamagePct": 70.52631578947368,
+            "cooldownSeconds": 10,
+            "poisonSeconds": 3
+          },
+          "labels": [
+            "Đánh trúng 11% yểm chú: thêm độc bằng 71% sát thương đòn đó (hồi 10 giây)"
+          ]
+        },
+        {
+          "level": 16,
+          "values": {
+            "chancePct": 12.052631578947368,
+            "poisonDamagePct": 73.42105263157895,
+            "cooldownSeconds": 10,
+            "poisonSeconds": 3
+          },
+          "labels": [
+            "Đánh trúng 12% yểm chú: thêm độc bằng 73% sát thương đòn đó (hồi 10 giây)"
+          ]
+        },
+        {
+          "level": 17,
+          "values": {
+            "chancePct": 12.789473684210526,
+            "poisonDamagePct": 76.31578947368422,
+            "cooldownSeconds": 10,
+            "poisonSeconds": 3
+          },
+          "labels": [
+            "Đánh trúng 13% yểm chú: thêm độc bằng 76% sát thương đòn đó (hồi 10 giây)"
+          ]
+        },
+        {
+          "level": 18,
+          "values": {
+            "chancePct": 13.526315789473685,
+            "poisonDamagePct": 79.21052631578948,
+            "cooldownSeconds": 10,
+            "poisonSeconds": 3
+          },
+          "labels": [
+            "Đánh trúng 14% yểm chú: thêm độc bằng 79% sát thương đòn đó (hồi 10 giây)"
+          ]
+        },
+        {
+          "level": 19,
+          "values": {
+            "chancePct": 14.263157894736842,
+            "poisonDamagePct": 82.10526315789474,
+            "cooldownSeconds": 10,
+            "poisonSeconds": 3
+          },
+          "labels": [
+            "Đánh trúng 14% yểm chú: thêm độc bằng 82% sát thương đòn đó (hồi 10 giây)"
+          ]
+        },
+        {
+          "level": 20,
+          "values": {
+            "chancePct": 15,
+            "poisonDamagePct": 85,
+            "cooldownSeconds": 10,
+            "poisonSeconds": 3
+          },
+          "labels": [
+            "Đánh trúng 15% yểm chú: thêm độc bằng 85% sát thương đòn đó (hồi 10 giây)"
+          ]
+        }
+      ],
+      "sprites": [],
+      "spriteNote": "No dedicated effect sheet is declared by the source; source uses character echoes, visibility/state changes and text."
+    },
+    "712": {
+      "parameters": {
+        "supportLevels": [
+          1,
+          5
+        ]
+      },
+      "levels": [
+        {
+          "level": 1,
+          "values": {
+            "supportLevels": 1
+          },
+          "labels": [
+            "+1 cấp các chiêu hỗ trợ Nga My (Mộng Điệp, Phổ Độ Chúng Sinh…)"
+          ]
+        },
+        {
+          "level": 2,
+          "values": {
+            "supportLevels": 1
+          },
+          "labels": [
+            "+1 cấp các chiêu hỗ trợ Nga My (Mộng Điệp, Phổ Độ Chúng Sinh…)"
+          ]
+        },
+        {
+          "level": 3,
+          "values": {
+            "supportLevels": 1
+          },
+          "labels": [
+            "+1 cấp các chiêu hỗ trợ Nga My (Mộng Điệp, Phổ Độ Chúng Sinh…)"
+          ]
+        },
+        {
+          "level": 4,
+          "values": {
+            "supportLevels": 2
+          },
+          "labels": [
+            "+2 cấp các chiêu hỗ trợ Nga My (Mộng Điệp, Phổ Độ Chúng Sinh…)"
+          ]
+        },
+        {
+          "level": 5,
+          "values": {
+            "supportLevels": 2
+          },
+          "labels": [
+            "+2 cấp các chiêu hỗ trợ Nga My (Mộng Điệp, Phổ Độ Chúng Sinh…)"
+          ]
+        },
+        {
+          "level": 6,
+          "values": {
+            "supportLevels": 2
+          },
+          "labels": [
+            "+2 cấp các chiêu hỗ trợ Nga My (Mộng Điệp, Phổ Độ Chúng Sinh…)"
+          ]
+        },
+        {
+          "level": 7,
+          "values": {
+            "supportLevels": 2
+          },
+          "labels": [
+            "+2 cấp các chiêu hỗ trợ Nga My (Mộng Điệp, Phổ Độ Chúng Sinh…)"
+          ]
+        },
+        {
+          "level": 8,
+          "values": {
+            "supportLevels": 2
+          },
+          "labels": [
+            "+2 cấp các chiêu hỗ trợ Nga My (Mộng Điệp, Phổ Độ Chúng Sinh…)"
+          ]
+        },
+        {
+          "level": 9,
+          "values": {
+            "supportLevels": 3
+          },
+          "labels": [
+            "+3 cấp các chiêu hỗ trợ Nga My (Mộng Điệp, Phổ Độ Chúng Sinh…)"
+          ]
+        },
+        {
+          "level": 10,
+          "values": {
+            "supportLevels": 3
+          },
+          "labels": [
+            "+3 cấp các chiêu hỗ trợ Nga My (Mộng Điệp, Phổ Độ Chúng Sinh…)"
+          ]
+        },
+        {
+          "level": 11,
+          "values": {
+            "supportLevels": 3
+          },
+          "labels": [
+            "+3 cấp các chiêu hỗ trợ Nga My (Mộng Điệp, Phổ Độ Chúng Sinh…)"
+          ]
+        },
+        {
+          "level": 12,
+          "values": {
+            "supportLevels": 3
+          },
+          "labels": [
+            "+3 cấp các chiêu hỗ trợ Nga My (Mộng Điệp, Phổ Độ Chúng Sinh…)"
+          ]
+        },
+        {
+          "level": 13,
+          "values": {
+            "supportLevels": 4
+          },
+          "labels": [
+            "+4 cấp các chiêu hỗ trợ Nga My (Mộng Điệp, Phổ Độ Chúng Sinh…)"
+          ]
+        },
+        {
+          "level": 14,
+          "values": {
+            "supportLevels": 4
+          },
+          "labels": [
+            "+4 cấp các chiêu hỗ trợ Nga My (Mộng Điệp, Phổ Độ Chúng Sinh…)"
+          ]
+        },
+        {
+          "level": 15,
+          "values": {
+            "supportLevels": 4
+          },
+          "labels": [
+            "+4 cấp các chiêu hỗ trợ Nga My (Mộng Điệp, Phổ Độ Chúng Sinh…)"
+          ]
+        },
+        {
+          "level": 16,
+          "values": {
+            "supportLevels": 4
+          },
+          "labels": [
+            "+4 cấp các chiêu hỗ trợ Nga My (Mộng Điệp, Phổ Độ Chúng Sinh…)"
+          ]
+        },
+        {
+          "level": 17,
+          "values": {
+            "supportLevels": 4
+          },
+          "labels": [
+            "+4 cấp các chiêu hỗ trợ Nga My (Mộng Điệp, Phổ Độ Chúng Sinh…)"
+          ]
+        },
+        {
+          "level": 18,
+          "values": {
+            "supportLevels": 5
+          },
+          "labels": [
+            "+5 cấp các chiêu hỗ trợ Nga My (Mộng Điệp, Phổ Độ Chúng Sinh…)"
+          ]
+        },
+        {
+          "level": 19,
+          "values": {
+            "supportLevels": 5
+          },
+          "labels": [
+            "+5 cấp các chiêu hỗ trợ Nga My (Mộng Điệp, Phổ Độ Chúng Sinh…)"
+          ]
+        },
+        {
+          "level": 20,
+          "values": {
+            "supportLevels": 5
+          },
+          "labels": [
+            "+5 cấp các chiêu hỗ trợ Nga My (Mộng Điệp, Phổ Độ Chúng Sinh…)"
+          ]
+        }
+      ],
+      "sprites": [],
+      "spriteNote": "No dedicated effect sheet is declared by the source; source uses character echoes, visibility/state changes and text."
+    },
+    "713": {
+      "parameters": {
+        "triggerLifePct": [
+          50,
+          50
+        ],
+        "durationSeconds": [
+          5,
+          30
+        ],
+        "cooldownSeconds": [
+          60,
+          40
+        ]
+      },
+      "levels": [
+        {
+          "level": 1,
+          "values": {
+            "triggerLifePct": 50,
+            "durationSeconds": 5,
+            "cooldownSeconds": 60
+          },
+          "labels": [
+            "Máu dưới 50%: ẩn thân 5 giây (quái đánh trượt)",
+            "Hồi chiêu 60 giây"
+          ]
+        },
+        {
+          "level": 2,
+          "values": {
+            "triggerLifePct": 50,
+            "durationSeconds": 6.315789473684211,
+            "cooldownSeconds": 58.94736842105263
+          },
+          "labels": [
+            "Máu dưới 50%: ẩn thân 6 giây (quái đánh trượt)",
+            "Hồi chiêu 59 giây"
+          ]
+        },
+        {
+          "level": 3,
+          "values": {
+            "triggerLifePct": 50,
+            "durationSeconds": 7.631578947368421,
+            "cooldownSeconds": 57.89473684210526
+          },
+          "labels": [
+            "Máu dưới 50%: ẩn thân 8 giây (quái đánh trượt)",
+            "Hồi chiêu 58 giây"
+          ]
+        },
+        {
+          "level": 4,
+          "values": {
+            "triggerLifePct": 50,
+            "durationSeconds": 8.947368421052632,
+            "cooldownSeconds": 56.8421052631579
+          },
+          "labels": [
+            "Máu dưới 50%: ẩn thân 9 giây (quái đánh trượt)",
+            "Hồi chiêu 57 giây"
+          ]
+        },
+        {
+          "level": 5,
+          "values": {
+            "triggerLifePct": 50,
+            "durationSeconds": 10.263157894736842,
+            "cooldownSeconds": 55.78947368421053
+          },
+          "labels": [
+            "Máu dưới 50%: ẩn thân 10 giây (quái đánh trượt)",
+            "Hồi chiêu 56 giây"
+          ]
+        },
+        {
+          "level": 6,
+          "values": {
+            "triggerLifePct": 50,
+            "durationSeconds": 11.578947368421051,
+            "cooldownSeconds": 54.73684210526316
+          },
+          "labels": [
+            "Máu dưới 50%: ẩn thân 12 giây (quái đánh trượt)",
+            "Hồi chiêu 55 giây"
+          ]
+        },
+        {
+          "level": 7,
+          "values": {
+            "triggerLifePct": 50,
+            "durationSeconds": 12.894736842105264,
+            "cooldownSeconds": 53.68421052631579
+          },
+          "labels": [
+            "Máu dưới 50%: ẩn thân 13 giây (quái đánh trượt)",
+            "Hồi chiêu 54 giây"
+          ]
+        },
+        {
+          "level": 8,
+          "values": {
+            "triggerLifePct": 50,
+            "durationSeconds": 14.210526315789474,
+            "cooldownSeconds": 52.631578947368425
+          },
+          "labels": [
+            "Máu dưới 50%: ẩn thân 14 giây (quái đánh trượt)",
+            "Hồi chiêu 53 giây"
+          ]
+        },
+        {
+          "level": 9,
+          "values": {
+            "triggerLifePct": 50,
+            "durationSeconds": 15.526315789473685,
+            "cooldownSeconds": 51.578947368421055
+          },
+          "labels": [
+            "Máu dưới 50%: ẩn thân 16 giây (quái đánh trượt)",
+            "Hồi chiêu 52 giây"
+          ]
+        },
+        {
+          "level": 10,
+          "values": {
+            "triggerLifePct": 50,
+            "durationSeconds": 16.842105263157897,
+            "cooldownSeconds": 50.526315789473685
+          },
+          "labels": [
+            "Máu dưới 50%: ẩn thân 17 giây (quái đánh trượt)",
+            "Hồi chiêu 51 giây"
+          ]
+        },
+        {
+          "level": 11,
+          "values": {
+            "triggerLifePct": 50,
+            "durationSeconds": 18.157894736842103,
+            "cooldownSeconds": 49.473684210526315
+          },
+          "labels": [
+            "Máu dưới 50%: ẩn thân 18 giây (quái đánh trượt)",
+            "Hồi chiêu 49 giây"
+          ]
+        },
+        {
+          "level": 12,
+          "values": {
+            "triggerLifePct": 50,
+            "durationSeconds": 19.473684210526315,
+            "cooldownSeconds": 48.421052631578945
+          },
+          "labels": [
+            "Máu dưới 50%: ẩn thân 19 giây (quái đánh trượt)",
+            "Hồi chiêu 48 giây"
+          ]
+        },
+        {
+          "level": 13,
+          "values": {
+            "triggerLifePct": 50,
+            "durationSeconds": 20.789473684210527,
+            "cooldownSeconds": 47.368421052631575
+          },
+          "labels": [
+            "Máu dưới 50%: ẩn thân 21 giây (quái đánh trượt)",
+            "Hồi chiêu 47 giây"
+          ]
+        },
+        {
+          "level": 14,
+          "values": {
+            "triggerLifePct": 50,
+            "durationSeconds": 22.105263157894736,
+            "cooldownSeconds": 46.31578947368421
+          },
+          "labels": [
+            "Máu dưới 50%: ẩn thân 22 giây (quái đánh trượt)",
+            "Hồi chiêu 46 giây"
+          ]
+        },
+        {
+          "level": 15,
+          "values": {
+            "triggerLifePct": 50,
+            "durationSeconds": 23.42105263157895,
+            "cooldownSeconds": 45.26315789473684
+          },
+          "labels": [
+            "Máu dưới 50%: ẩn thân 23 giây (quái đánh trượt)",
+            "Hồi chiêu 45 giây"
+          ]
+        },
+        {
+          "level": 16,
+          "values": {
+            "triggerLifePct": 50,
+            "durationSeconds": 24.736842105263158,
+            "cooldownSeconds": 44.21052631578947
+          },
+          "labels": [
+            "Máu dưới 50%: ẩn thân 25 giây (quái đánh trượt)",
+            "Hồi chiêu 44 giây"
+          ]
+        },
+        {
+          "level": 17,
+          "values": {
+            "triggerLifePct": 50,
+            "durationSeconds": 26.05263157894737,
+            "cooldownSeconds": 43.15789473684211
+          },
+          "labels": [
+            "Máu dưới 50%: ẩn thân 26 giây (quái đánh trượt)",
+            "Hồi chiêu 43 giây"
+          ]
+        },
+        {
+          "level": 18,
+          "values": {
+            "triggerLifePct": 50,
+            "durationSeconds": 27.36842105263158,
+            "cooldownSeconds": 42.10526315789474
+          },
+          "labels": [
+            "Máu dưới 50%: ẩn thân 27 giây (quái đánh trượt)",
+            "Hồi chiêu 42 giây"
+          ]
+        },
+        {
+          "level": 19,
+          "values": {
+            "triggerLifePct": 50,
+            "durationSeconds": 28.68421052631579,
+            "cooldownSeconds": 41.05263157894737
+          },
+          "labels": [
+            "Máu dưới 50%: ẩn thân 29 giây (quái đánh trượt)",
+            "Hồi chiêu 41 giây"
+          ]
+        },
+        {
+          "level": 20,
+          "values": {
+            "triggerLifePct": 50,
+            "durationSeconds": 30,
+            "cooldownSeconds": 40
+          },
+          "labels": [
+            "Máu dưới 50%: ẩn thân 30 giây (quái đánh trượt)",
+            "Hồi chiêu 40 giây"
+          ]
+        }
+      ],
+      "sprites": [],
+      "spriteNote": "No dedicated effect sheet is declared by the source; source uses character echoes, visibility/state changes and text."
+    },
+    "714": {
+      "parameters": {
+        "chancePct": [
+          1,
+          6
+        ],
+        "reducePhysResPct": [
+          2,
+          10
+        ],
+        "reduceFireResPct": [
+          3,
+          15
+        ],
+        "durationSeconds": [
+          3,
+          9
+        ],
+        "cooldownSeconds": [
+          12,
+          12
+        ]
+      },
+      "levels": [
+        {
+          "level": 1,
+          "values": {
+            "chancePct": 1,
+            "reducePhysResPct": 2,
+            "reduceFireResPct": 3,
+            "durationSeconds": 3,
+            "cooldownSeconds": 12
+          },
+          "labels": [
+            "Đánh trúng 1% yểm chú: quái giảm 2% kháng vật lý, 3% kháng hỏa trong 3 giây (hồi 12 giây)"
+          ]
+        },
+        {
+          "level": 2,
+          "values": {
+            "chancePct": 1.263157894736842,
+            "reducePhysResPct": 2.4210526315789473,
+            "reduceFireResPct": 3.6315789473684212,
+            "durationSeconds": 3.3157894736842106,
+            "cooldownSeconds": 12
+          },
+          "labels": [
+            "Đánh trúng 1% yểm chú: quái giảm 2% kháng vật lý, 4% kháng hỏa trong 3 giây (hồi 12 giây)"
+          ]
+        },
+        {
+          "level": 3,
+          "values": {
+            "chancePct": 1.526315789473684,
+            "reducePhysResPct": 2.8421052631578947,
+            "reduceFireResPct": 4.2631578947368425,
+            "durationSeconds": 3.6315789473684212,
+            "cooldownSeconds": 12
+          },
+          "labels": [
+            "Đánh trúng 2% yểm chú: quái giảm 3% kháng vật lý, 4% kháng hỏa trong 4 giây (hồi 12 giây)"
+          ]
+        },
+        {
+          "level": 4,
+          "values": {
+            "chancePct": 1.7894736842105263,
+            "reducePhysResPct": 3.263157894736842,
+            "reduceFireResPct": 4.894736842105263,
+            "durationSeconds": 3.9473684210526314,
+            "cooldownSeconds": 12
+          },
+          "labels": [
+            "Đánh trúng 2% yểm chú: quái giảm 3% kháng vật lý, 5% kháng hỏa trong 4 giây (hồi 12 giây)"
+          ]
+        },
+        {
+          "level": 5,
+          "values": {
+            "chancePct": 2.052631578947368,
+            "reducePhysResPct": 3.6842105263157894,
+            "reduceFireResPct": 5.526315789473684,
+            "durationSeconds": 4.2631578947368425,
+            "cooldownSeconds": 12
+          },
+          "labels": [
+            "Đánh trúng 2% yểm chú: quái giảm 4% kháng vật lý, 6% kháng hỏa trong 4 giây (hồi 12 giây)"
+          ]
+        },
+        {
+          "level": 6,
+          "values": {
+            "chancePct": 2.3157894736842106,
+            "reducePhysResPct": 4.105263157894736,
+            "reduceFireResPct": 6.157894736842105,
+            "durationSeconds": 4.578947368421053,
+            "cooldownSeconds": 12
+          },
+          "labels": [
+            "Đánh trúng 2% yểm chú: quái giảm 4% kháng vật lý, 6% kháng hỏa trong 5 giây (hồi 12 giây)"
+          ]
+        },
+        {
+          "level": 7,
+          "values": {
+            "chancePct": 2.5789473684210527,
+            "reducePhysResPct": 4.526315789473684,
+            "reduceFireResPct": 6.789473684210526,
+            "durationSeconds": 4.894736842105263,
+            "cooldownSeconds": 12
+          },
+          "labels": [
+            "Đánh trúng 3% yểm chú: quái giảm 5% kháng vật lý, 7% kháng hỏa trong 5 giây (hồi 12 giây)"
+          ]
+        },
+        {
+          "level": 8,
+          "values": {
+            "chancePct": 2.8421052631578947,
+            "reducePhysResPct": 4.947368421052632,
+            "reduceFireResPct": 7.421052631578948,
+            "durationSeconds": 5.210526315789474,
+            "cooldownSeconds": 12
+          },
+          "labels": [
+            "Đánh trúng 3% yểm chú: quái giảm 5% kháng vật lý, 7% kháng hỏa trong 5 giây (hồi 12 giây)"
+          ]
+        },
+        {
+          "level": 9,
+          "values": {
+            "chancePct": 3.1052631578947367,
+            "reducePhysResPct": 5.368421052631579,
+            "reduceFireResPct": 8.052631578947368,
+            "durationSeconds": 5.526315789473684,
+            "cooldownSeconds": 12
+          },
+          "labels": [
+            "Đánh trúng 3% yểm chú: quái giảm 5% kháng vật lý, 8% kháng hỏa trong 6 giây (hồi 12 giây)"
+          ]
+        },
+        {
+          "level": 10,
+          "values": {
+            "chancePct": 3.3684210526315788,
+            "reducePhysResPct": 5.789473684210526,
+            "reduceFireResPct": 8.68421052631579,
+            "durationSeconds": 5.842105263157895,
+            "cooldownSeconds": 12
+          },
+          "labels": [
+            "Đánh trúng 3% yểm chú: quái giảm 6% kháng vật lý, 9% kháng hỏa trong 6 giây (hồi 12 giây)"
+          ]
+        },
+        {
+          "level": 11,
+          "values": {
+            "chancePct": 3.6315789473684212,
+            "reducePhysResPct": 6.2105263157894735,
+            "reduceFireResPct": 9.31578947368421,
+            "durationSeconds": 6.157894736842105,
+            "cooldownSeconds": 12
+          },
+          "labels": [
+            "Đánh trúng 4% yểm chú: quái giảm 6% kháng vật lý, 9% kháng hỏa trong 6 giây (hồi 12 giây)"
+          ]
+        },
+        {
+          "level": 12,
+          "values": {
+            "chancePct": 3.8947368421052633,
+            "reducePhysResPct": 6.631578947368421,
+            "reduceFireResPct": 9.947368421052632,
+            "durationSeconds": 6.473684210526316,
+            "cooldownSeconds": 12
+          },
+          "labels": [
+            "Đánh trúng 4% yểm chú: quái giảm 7% kháng vật lý, 10% kháng hỏa trong 6 giây (hồi 12 giây)"
+          ]
+        },
+        {
+          "level": 13,
+          "values": {
+            "chancePct": 4.157894736842105,
+            "reducePhysResPct": 7.052631578947368,
+            "reduceFireResPct": 10.578947368421051,
+            "durationSeconds": 6.789473684210526,
+            "cooldownSeconds": 12
+          },
+          "labels": [
+            "Đánh trúng 4% yểm chú: quái giảm 7% kháng vật lý, 11% kháng hỏa trong 7 giây (hồi 12 giây)"
+          ]
+        },
+        {
+          "level": 14,
+          "values": {
+            "chancePct": 4.421052631578947,
+            "reducePhysResPct": 7.473684210526316,
+            "reduceFireResPct": 11.210526315789474,
+            "durationSeconds": 7.105263157894737,
+            "cooldownSeconds": 12
+          },
+          "labels": [
+            "Đánh trúng 4% yểm chú: quái giảm 7% kháng vật lý, 11% kháng hỏa trong 7 giây (hồi 12 giây)"
+          ]
+        },
+        {
+          "level": 15,
+          "values": {
+            "chancePct": 4.684210526315789,
+            "reducePhysResPct": 7.894736842105263,
+            "reduceFireResPct": 11.842105263157896,
+            "durationSeconds": 7.421052631578948,
+            "cooldownSeconds": 12
+          },
+          "labels": [
+            "Đánh trúng 5% yểm chú: quái giảm 8% kháng vật lý, 12% kháng hỏa trong 7 giây (hồi 12 giây)"
+          ]
+        },
+        {
+          "level": 16,
+          "values": {
+            "chancePct": 4.947368421052632,
+            "reducePhysResPct": 8.31578947368421,
+            "reduceFireResPct": 12.473684210526315,
+            "durationSeconds": 7.7368421052631575,
+            "cooldownSeconds": 12
+          },
+          "labels": [
+            "Đánh trúng 5% yểm chú: quái giảm 8% kháng vật lý, 12% kháng hỏa trong 8 giây (hồi 12 giây)"
+          ]
+        },
+        {
+          "level": 17,
+          "values": {
+            "chancePct": 5.2105263157894735,
+            "reducePhysResPct": 8.736842105263158,
+            "reduceFireResPct": 13.105263157894736,
+            "durationSeconds": 8.052631578947368,
+            "cooldownSeconds": 12
+          },
+          "labels": [
+            "Đánh trúng 5% yểm chú: quái giảm 9% kháng vật lý, 13% kháng hỏa trong 8 giây (hồi 12 giây)"
+          ]
+        },
+        {
+          "level": 18,
+          "values": {
+            "chancePct": 5.473684210526316,
+            "reducePhysResPct": 9.157894736842106,
+            "reduceFireResPct": 13.736842105263158,
+            "durationSeconds": 8.368421052631579,
+            "cooldownSeconds": 12
+          },
+          "labels": [
+            "Đánh trúng 5% yểm chú: quái giảm 9% kháng vật lý, 14% kháng hỏa trong 8 giây (hồi 12 giây)"
+          ]
+        },
+        {
+          "level": 19,
+          "values": {
+            "chancePct": 5.7368421052631575,
+            "reducePhysResPct": 9.578947368421051,
+            "reduceFireResPct": 14.368421052631579,
+            "durationSeconds": 8.68421052631579,
+            "cooldownSeconds": 12
+          },
+          "labels": [
+            "Đánh trúng 6% yểm chú: quái giảm 10% kháng vật lý, 14% kháng hỏa trong 9 giây (hồi 12 giây)"
+          ]
+        },
+        {
+          "level": 20,
+          "values": {
+            "chancePct": 6,
+            "reducePhysResPct": 10,
+            "reduceFireResPct": 15,
+            "durationSeconds": 9,
+            "cooldownSeconds": 12
+          },
+          "labels": [
+            "Đánh trúng 6% yểm chú: quái giảm 10% kháng vật lý, 15% kháng hỏa trong 9 giây (hồi 12 giây)"
+          ]
+        }
+      ],
+      "sprites": [],
+      "spriteNote": "No dedicated effect sheet is declared by the source; source uses character echoes, visibility/state changes and text."
+    },
+    "715": {
+      "parameters": {
+        "triggerEnemies": [
+          3,
+          3
+        ],
+        "triggerRadius": [
+          120,
+          120
+        ],
+        "triggerLifePct": [
+          40,
+          40
+        ],
+        "effectRadius": [
+          230,
+          230
+        ],
+        "durationSeconds": [
+          1,
+          4
+        ],
+        "cooldownSeconds": [
+          45,
+          20
+        ]
+      },
+      "levels": [
+        {
+          "level": 1,
+          "values": {
+            "triggerEnemies": 3,
+            "triggerRadius": 120,
+            "triggerLifePct": 40,
+            "effectRadius": 230,
+            "durationSeconds": 1,
+            "cooldownSeconds": 45
+          },
+          "labels": [
+            "Từ 3 quái áp sát hoặc máu dưới 40%: quái xung quanh hoảng loạn 1.0 giây",
+            "Hồi chiêu 45 giây"
+          ]
+        },
+        {
+          "level": 2,
+          "values": {
+            "triggerEnemies": 3,
+            "triggerRadius": 120,
+            "triggerLifePct": 40,
+            "effectRadius": 230,
+            "durationSeconds": 1.1578947368421053,
+            "cooldownSeconds": 43.68421052631579
+          },
+          "labels": [
+            "Từ 3 quái áp sát hoặc máu dưới 40%: quái xung quanh hoảng loạn 1.2 giây",
+            "Hồi chiêu 44 giây"
+          ]
+        },
+        {
+          "level": 3,
+          "values": {
+            "triggerEnemies": 3,
+            "triggerRadius": 120,
+            "triggerLifePct": 40,
+            "effectRadius": 230,
+            "durationSeconds": 1.3157894736842106,
+            "cooldownSeconds": 42.368421052631575
+          },
+          "labels": [
+            "Từ 3 quái áp sát hoặc máu dưới 40%: quái xung quanh hoảng loạn 1.3 giây",
+            "Hồi chiêu 42 giây"
+          ]
+        },
+        {
+          "level": 4,
+          "values": {
+            "triggerEnemies": 3,
+            "triggerRadius": 120,
+            "triggerLifePct": 40,
+            "effectRadius": 230,
+            "durationSeconds": 1.4736842105263157,
+            "cooldownSeconds": 41.05263157894737
+          },
+          "labels": [
+            "Từ 3 quái áp sát hoặc máu dưới 40%: quái xung quanh hoảng loạn 1.5 giây",
+            "Hồi chiêu 41 giây"
+          ]
+        },
+        {
+          "level": 5,
+          "values": {
+            "triggerEnemies": 3,
+            "triggerRadius": 120,
+            "triggerLifePct": 40,
+            "effectRadius": 230,
+            "durationSeconds": 1.631578947368421,
+            "cooldownSeconds": 39.73684210526316
+          },
+          "labels": [
+            "Từ 3 quái áp sát hoặc máu dưới 40%: quái xung quanh hoảng loạn 1.6 giây",
+            "Hồi chiêu 40 giây"
+          ]
+        },
+        {
+          "level": 6,
+          "values": {
+            "triggerEnemies": 3,
+            "triggerRadius": 120,
+            "triggerLifePct": 40,
+            "effectRadius": 230,
+            "durationSeconds": 1.7894736842105263,
+            "cooldownSeconds": 38.421052631578945
+          },
+          "labels": [
+            "Từ 3 quái áp sát hoặc máu dưới 40%: quái xung quanh hoảng loạn 1.8 giây",
+            "Hồi chiêu 38 giây"
+          ]
+        },
+        {
+          "level": 7,
+          "values": {
+            "triggerEnemies": 3,
+            "triggerRadius": 120,
+            "triggerLifePct": 40,
+            "effectRadius": 230,
+            "durationSeconds": 1.9473684210526314,
+            "cooldownSeconds": 37.10526315789474
+          },
+          "labels": [
+            "Từ 3 quái áp sát hoặc máu dưới 40%: quái xung quanh hoảng loạn 1.9 giây",
+            "Hồi chiêu 37 giây"
+          ]
+        },
+        {
+          "level": 8,
+          "values": {
+            "triggerEnemies": 3,
+            "triggerRadius": 120,
+            "triggerLifePct": 40,
+            "effectRadius": 230,
+            "durationSeconds": 2.105263157894737,
+            "cooldownSeconds": 35.78947368421053
+          },
+          "labels": [
+            "Từ 3 quái áp sát hoặc máu dưới 40%: quái xung quanh hoảng loạn 2.1 giây",
+            "Hồi chiêu 36 giây"
+          ]
+        },
+        {
+          "level": 9,
+          "values": {
+            "triggerEnemies": 3,
+            "triggerRadius": 120,
+            "triggerLifePct": 40,
+            "effectRadius": 230,
+            "durationSeconds": 2.263157894736842,
+            "cooldownSeconds": 34.473684210526315
+          },
+          "labels": [
+            "Từ 3 quái áp sát hoặc máu dưới 40%: quái xung quanh hoảng loạn 2.3 giây",
+            "Hồi chiêu 34 giây"
+          ]
+        },
+        {
+          "level": 10,
+          "values": {
+            "triggerEnemies": 3,
+            "triggerRadius": 120,
+            "triggerLifePct": 40,
+            "effectRadius": 230,
+            "durationSeconds": 2.4210526315789473,
+            "cooldownSeconds": 33.1578947368421
+          },
+          "labels": [
+            "Từ 3 quái áp sát hoặc máu dưới 40%: quái xung quanh hoảng loạn 2.4 giây",
+            "Hồi chiêu 33 giây"
+          ]
+        },
+        {
+          "level": 11,
+          "values": {
+            "triggerEnemies": 3,
+            "triggerRadius": 120,
+            "triggerLifePct": 40,
+            "effectRadius": 230,
+            "durationSeconds": 2.5789473684210527,
+            "cooldownSeconds": 31.842105263157897
+          },
+          "labels": [
+            "Từ 3 quái áp sát hoặc máu dưới 40%: quái xung quanh hoảng loạn 2.6 giây",
+            "Hồi chiêu 32 giây"
+          ]
+        },
+        {
+          "level": 12,
+          "values": {
+            "triggerEnemies": 3,
+            "triggerRadius": 120,
+            "triggerLifePct": 40,
+            "effectRadius": 230,
+            "durationSeconds": 2.736842105263158,
+            "cooldownSeconds": 30.526315789473685
+          },
+          "labels": [
+            "Từ 3 quái áp sát hoặc máu dưới 40%: quái xung quanh hoảng loạn 2.7 giây",
+            "Hồi chiêu 31 giây"
+          ]
+        },
+        {
+          "level": 13,
+          "values": {
+            "triggerEnemies": 3,
+            "triggerRadius": 120,
+            "triggerLifePct": 40,
+            "effectRadius": 230,
+            "durationSeconds": 2.894736842105263,
+            "cooldownSeconds": 29.210526315789473
+          },
+          "labels": [
+            "Từ 3 quái áp sát hoặc máu dưới 40%: quái xung quanh hoảng loạn 2.9 giây",
+            "Hồi chiêu 29 giây"
+          ]
+        },
+        {
+          "level": 14,
+          "values": {
+            "triggerEnemies": 3,
+            "triggerRadius": 120,
+            "triggerLifePct": 40,
+            "effectRadius": 230,
+            "durationSeconds": 3.0526315789473686,
+            "cooldownSeconds": 27.894736842105264
+          },
+          "labels": [
+            "Từ 3 quái áp sát hoặc máu dưới 40%: quái xung quanh hoảng loạn 3.1 giây",
+            "Hồi chiêu 28 giây"
+          ]
+        },
+        {
+          "level": 15,
+          "values": {
+            "triggerEnemies": 3,
+            "triggerRadius": 120,
+            "triggerLifePct": 40,
+            "effectRadius": 230,
+            "durationSeconds": 3.210526315789474,
+            "cooldownSeconds": 26.57894736842105
+          },
+          "labels": [
+            "Từ 3 quái áp sát hoặc máu dưới 40%: quái xung quanh hoảng loạn 3.2 giây",
+            "Hồi chiêu 27 giây"
+          ]
+        },
+        {
+          "level": 16,
+          "values": {
+            "triggerEnemies": 3,
+            "triggerRadius": 120,
+            "triggerLifePct": 40,
+            "effectRadius": 230,
+            "durationSeconds": 3.3684210526315788,
+            "cooldownSeconds": 25.263157894736842
+          },
+          "labels": [
+            "Từ 3 quái áp sát hoặc máu dưới 40%: quái xung quanh hoảng loạn 3.4 giây",
+            "Hồi chiêu 25 giây"
+          ]
+        },
+        {
+          "level": 17,
+          "values": {
+            "triggerEnemies": 3,
+            "triggerRadius": 120,
+            "triggerLifePct": 40,
+            "effectRadius": 230,
+            "durationSeconds": 3.526315789473684,
+            "cooldownSeconds": 23.94736842105263
+          },
+          "labels": [
+            "Từ 3 quái áp sát hoặc máu dưới 40%: quái xung quanh hoảng loạn 3.5 giây",
+            "Hồi chiêu 24 giây"
+          ]
+        },
+        {
+          "level": 18,
+          "values": {
+            "triggerEnemies": 3,
+            "triggerRadius": 120,
+            "triggerLifePct": 40,
+            "effectRadius": 230,
+            "durationSeconds": 3.6842105263157894,
+            "cooldownSeconds": 22.63157894736842
+          },
+          "labels": [
+            "Từ 3 quái áp sát hoặc máu dưới 40%: quái xung quanh hoảng loạn 3.7 giây",
+            "Hồi chiêu 23 giây"
+          ]
+        },
+        {
+          "level": 19,
+          "values": {
+            "triggerEnemies": 3,
+            "triggerRadius": 120,
+            "triggerLifePct": 40,
+            "effectRadius": 230,
+            "durationSeconds": 3.8421052631578947,
+            "cooldownSeconds": 21.31578947368421
+          },
+          "labels": [
+            "Từ 3 quái áp sát hoặc máu dưới 40%: quái xung quanh hoảng loạn 3.8 giây",
+            "Hồi chiêu 21 giây"
+          ]
+        },
+        {
+          "level": 20,
+          "values": {
+            "triggerEnemies": 3,
+            "triggerRadius": 120,
+            "triggerLifePct": 40,
+            "effectRadius": 230,
+            "durationSeconds": 4,
+            "cooldownSeconds": 20
+          },
+          "labels": [
+            "Từ 3 quái áp sát hoặc máu dưới 40%: quái xung quanh hoảng loạn 4.0 giây",
+            "Hồi chiêu 20 giây"
+          ]
+        }
+      ],
+      "sprites": [],
+      "spriteNote": "No dedicated effect sheet is declared by the source; source uses character echoes, visibility/state changes and text."
+    },
+    "716": {
+      "parameters": {
+        "triggerLifePct": [
+          35,
+          35
+        ],
+        "durationSeconds": [
+          1,
+          3
+        ],
+        "cooldownSeconds": [
+          35,
+          15
+        ]
+      },
+      "levels": [
+        {
+          "level": 1,
+          "values": {
+            "triggerLifePct": 35,
+            "durationSeconds": 1,
+            "cooldownSeconds": 35
+          },
+          "labels": [
+            "Máu dưới 35%: bất nhiễm 1.0 giây (miễn mọi sát thương)",
+            "Hồi chiêu 35 giây"
+          ]
+        },
+        {
+          "level": 2,
+          "values": {
+            "triggerLifePct": 35,
+            "durationSeconds": 1.1052631578947367,
+            "cooldownSeconds": 33.94736842105263
+          },
+          "labels": [
+            "Máu dưới 35%: bất nhiễm 1.1 giây (miễn mọi sát thương)",
+            "Hồi chiêu 34 giây"
+          ]
+        },
+        {
+          "level": 3,
+          "values": {
+            "triggerLifePct": 35,
+            "durationSeconds": 1.2105263157894737,
+            "cooldownSeconds": 32.89473684210526
+          },
+          "labels": [
+            "Máu dưới 35%: bất nhiễm 1.2 giây (miễn mọi sát thương)",
+            "Hồi chiêu 33 giây"
+          ]
+        },
+        {
+          "level": 4,
+          "values": {
+            "triggerLifePct": 35,
+            "durationSeconds": 1.3157894736842106,
+            "cooldownSeconds": 31.842105263157894
+          },
+          "labels": [
+            "Máu dưới 35%: bất nhiễm 1.3 giây (miễn mọi sát thương)",
+            "Hồi chiêu 32 giây"
+          ]
+        },
+        {
+          "level": 5,
+          "values": {
+            "triggerLifePct": 35,
+            "durationSeconds": 1.4210526315789473,
+            "cooldownSeconds": 30.789473684210527
+          },
+          "labels": [
+            "Máu dưới 35%: bất nhiễm 1.4 giây (miễn mọi sát thương)",
+            "Hồi chiêu 31 giây"
+          ]
+        },
+        {
+          "level": 6,
+          "values": {
+            "triggerLifePct": 35,
+            "durationSeconds": 1.526315789473684,
+            "cooldownSeconds": 29.736842105263158
+          },
+          "labels": [
+            "Máu dưới 35%: bất nhiễm 1.5 giây (miễn mọi sát thương)",
+            "Hồi chiêu 30 giây"
+          ]
+        },
+        {
+          "level": 7,
+          "values": {
+            "triggerLifePct": 35,
+            "durationSeconds": 1.631578947368421,
+            "cooldownSeconds": 28.684210526315788
+          },
+          "labels": [
+            "Máu dưới 35%: bất nhiễm 1.6 giây (miễn mọi sát thương)",
+            "Hồi chiêu 29 giây"
+          ]
+        },
+        {
+          "level": 8,
+          "values": {
+            "triggerLifePct": 35,
+            "durationSeconds": 1.736842105263158,
+            "cooldownSeconds": 27.63157894736842
+          },
+          "labels": [
+            "Máu dưới 35%: bất nhiễm 1.7 giây (miễn mọi sát thương)",
+            "Hồi chiêu 28 giây"
+          ]
+        },
+        {
+          "level": 9,
+          "values": {
+            "triggerLifePct": 35,
+            "durationSeconds": 1.8421052631578947,
+            "cooldownSeconds": 26.578947368421055
+          },
+          "labels": [
+            "Máu dưới 35%: bất nhiễm 1.8 giây (miễn mọi sát thương)",
+            "Hồi chiêu 27 giây"
+          ]
+        },
+        {
+          "level": 10,
+          "values": {
+            "triggerLifePct": 35,
+            "durationSeconds": 1.9473684210526314,
+            "cooldownSeconds": 25.526315789473685
+          },
+          "labels": [
+            "Máu dưới 35%: bất nhiễm 1.9 giây (miễn mọi sát thương)",
+            "Hồi chiêu 26 giây"
+          ]
+        },
+        {
+          "level": 11,
+          "values": {
+            "triggerLifePct": 35,
+            "durationSeconds": 2.052631578947368,
+            "cooldownSeconds": 24.473684210526315
+          },
+          "labels": [
+            "Máu dưới 35%: bất nhiễm 2.1 giây (miễn mọi sát thương)",
+            "Hồi chiêu 24 giây"
+          ]
+        },
+        {
+          "level": 12,
+          "values": {
+            "triggerLifePct": 35,
+            "durationSeconds": 2.1578947368421053,
+            "cooldownSeconds": 23.421052631578945
+          },
+          "labels": [
+            "Máu dưới 35%: bất nhiễm 2.2 giây (miễn mọi sát thương)",
+            "Hồi chiêu 23 giây"
+          ]
+        },
+        {
+          "level": 13,
+          "values": {
+            "triggerLifePct": 35,
+            "durationSeconds": 2.263157894736842,
+            "cooldownSeconds": 22.36842105263158
+          },
+          "labels": [
+            "Máu dưới 35%: bất nhiễm 2.3 giây (miễn mọi sát thương)",
+            "Hồi chiêu 22 giây"
+          ]
+        },
+        {
+          "level": 14,
+          "values": {
+            "triggerLifePct": 35,
+            "durationSeconds": 2.3684210526315788,
+            "cooldownSeconds": 21.315789473684212
+          },
+          "labels": [
+            "Máu dưới 35%: bất nhiễm 2.4 giây (miễn mọi sát thương)",
+            "Hồi chiêu 21 giây"
+          ]
+        },
+        {
+          "level": 15,
+          "values": {
+            "triggerLifePct": 35,
+            "durationSeconds": 2.473684210526316,
+            "cooldownSeconds": 20.263157894736842
+          },
+          "labels": [
+            "Máu dưới 35%: bất nhiễm 2.5 giây (miễn mọi sát thương)",
+            "Hồi chiêu 20 giây"
+          ]
+        },
+        {
+          "level": 16,
+          "values": {
+            "triggerLifePct": 35,
+            "durationSeconds": 2.5789473684210527,
+            "cooldownSeconds": 19.210526315789473
+          },
+          "labels": [
+            "Máu dưới 35%: bất nhiễm 2.6 giây (miễn mọi sát thương)",
+            "Hồi chiêu 19 giây"
+          ]
+        },
+        {
+          "level": 17,
+          "values": {
+            "triggerLifePct": 35,
+            "durationSeconds": 2.6842105263157894,
+            "cooldownSeconds": 18.157894736842106
+          },
+          "labels": [
+            "Máu dưới 35%: bất nhiễm 2.7 giây (miễn mọi sát thương)",
+            "Hồi chiêu 18 giây"
+          ]
+        },
+        {
+          "level": 18,
+          "values": {
+            "triggerLifePct": 35,
+            "durationSeconds": 2.7894736842105265,
+            "cooldownSeconds": 17.105263157894736
+          },
+          "labels": [
+            "Máu dưới 35%: bất nhiễm 2.8 giây (miễn mọi sát thương)",
+            "Hồi chiêu 17 giây"
+          ]
+        },
+        {
+          "level": 19,
+          "values": {
+            "triggerLifePct": 35,
+            "durationSeconds": 2.894736842105263,
+            "cooldownSeconds": 16.05263157894737
+          },
+          "labels": [
+            "Máu dưới 35%: bất nhiễm 2.9 giây (miễn mọi sát thương)",
+            "Hồi chiêu 16 giây"
+          ]
+        },
+        {
+          "level": 20,
+          "values": {
+            "triggerLifePct": 35,
+            "durationSeconds": 3,
+            "cooldownSeconds": 15
+          },
+          "labels": [
+            "Máu dưới 35%: bất nhiễm 3.0 giây (miễn mọi sát thương)",
+            "Hồi chiêu 15 giây"
+          ]
+        }
+      ],
+      "sprites": [],
+      "spriteNote": "No dedicated effect sheet is declared by the source; source uses character echoes, visibility/state changes and text."
+    },
+    "717": {
+      "parameters": {
+        "triggerLifePct": [
+          30,
+          30
+        ],
+        "shieldLifePct": [
+          10,
+          40
+        ],
+        "durationSeconds": [
+          5,
+          10
+        ],
+        "speedPct": [
+          5,
+          35
+        ],
+        "cooldownSeconds": [
+          20,
+          20
+        ]
+      },
+      "levels": [
+        {
+          "level": 1,
+          "values": {
+            "triggerLifePct": 30,
+            "shieldLifePct": 10,
+            "durationSeconds": 5,
+            "speedPct": 5,
+            "cooldownSeconds": 20
+          },
+          "labels": [
+            "Máu dưới 30%: khiên hút 10% sinh lực tối đa trong 5 giây, chạy nhanh +5%",
+            "Hồi 20 giây"
+          ]
+        },
+        {
+          "level": 2,
+          "values": {
+            "triggerLifePct": 30,
+            "shieldLifePct": 11.578947368421053,
+            "durationSeconds": 5.2631578947368425,
+            "speedPct": 6.578947368421053,
+            "cooldownSeconds": 20
+          },
+          "labels": [
+            "Máu dưới 30%: khiên hút 12% sinh lực tối đa trong 5 giây, chạy nhanh +7%",
+            "Hồi 20 giây"
+          ]
+        },
+        {
+          "level": 3,
+          "values": {
+            "triggerLifePct": 30,
+            "shieldLifePct": 13.157894736842106,
+            "durationSeconds": 5.526315789473684,
+            "speedPct": 8.157894736842106,
+            "cooldownSeconds": 20
+          },
+          "labels": [
+            "Máu dưới 30%: khiên hút 13% sinh lực tối đa trong 6 giây, chạy nhanh +8%",
+            "Hồi 20 giây"
+          ]
+        },
+        {
+          "level": 4,
+          "values": {
+            "triggerLifePct": 30,
+            "shieldLifePct": 14.736842105263158,
+            "durationSeconds": 5.7894736842105265,
+            "speedPct": 9.736842105263158,
+            "cooldownSeconds": 20
+          },
+          "labels": [
+            "Máu dưới 30%: khiên hút 15% sinh lực tối đa trong 6 giây, chạy nhanh +10%",
+            "Hồi 20 giây"
+          ]
+        },
+        {
+          "level": 5,
+          "values": {
+            "triggerLifePct": 30,
+            "shieldLifePct": 16.315789473684212,
+            "durationSeconds": 6.052631578947368,
+            "speedPct": 11.31578947368421,
+            "cooldownSeconds": 20
+          },
+          "labels": [
+            "Máu dưới 30%: khiên hút 16% sinh lực tối đa trong 6 giây, chạy nhanh +11%",
+            "Hồi 20 giây"
+          ]
+        },
+        {
+          "level": 6,
+          "values": {
+            "triggerLifePct": 30,
+            "shieldLifePct": 17.894736842105264,
+            "durationSeconds": 6.315789473684211,
+            "speedPct": 12.894736842105264,
+            "cooldownSeconds": 20
+          },
+          "labels": [
+            "Máu dưới 30%: khiên hút 18% sinh lực tối đa trong 6 giây, chạy nhanh +13%",
+            "Hồi 20 giây"
+          ]
+        },
+        {
+          "level": 7,
+          "values": {
+            "triggerLifePct": 30,
+            "shieldLifePct": 19.473684210526315,
+            "durationSeconds": 6.578947368421053,
+            "speedPct": 14.473684210526315,
+            "cooldownSeconds": 20
+          },
+          "labels": [
+            "Máu dưới 30%: khiên hút 19% sinh lực tối đa trong 7 giây, chạy nhanh +14%",
+            "Hồi 20 giây"
+          ]
+        },
+        {
+          "level": 8,
+          "values": {
+            "triggerLifePct": 30,
+            "shieldLifePct": 21.05263157894737,
+            "durationSeconds": 6.842105263157895,
+            "speedPct": 16.05263157894737,
+            "cooldownSeconds": 20
+          },
+          "labels": [
+            "Máu dưới 30%: khiên hút 21% sinh lực tối đa trong 7 giây, chạy nhanh +16%",
+            "Hồi 20 giây"
+          ]
+        },
+        {
+          "level": 9,
+          "values": {
+            "triggerLifePct": 30,
+            "shieldLifePct": 22.63157894736842,
+            "durationSeconds": 7.105263157894736,
+            "speedPct": 17.63157894736842,
+            "cooldownSeconds": 20
+          },
+          "labels": [
+            "Máu dưới 30%: khiên hút 23% sinh lực tối đa trong 7 giây, chạy nhanh +18%",
+            "Hồi 20 giây"
+          ]
+        },
+        {
+          "level": 10,
+          "values": {
+            "triggerLifePct": 30,
+            "shieldLifePct": 24.210526315789473,
+            "durationSeconds": 7.368421052631579,
+            "speedPct": 19.210526315789473,
+            "cooldownSeconds": 20
+          },
+          "labels": [
+            "Máu dưới 30%: khiên hút 24% sinh lực tối đa trong 7 giây, chạy nhanh +19%",
+            "Hồi 20 giây"
+          ]
+        },
+        {
+          "level": 11,
+          "values": {
+            "triggerLifePct": 30,
+            "shieldLifePct": 25.789473684210527,
+            "durationSeconds": 7.631578947368421,
+            "speedPct": 20.789473684210527,
+            "cooldownSeconds": 20
+          },
+          "labels": [
+            "Máu dưới 30%: khiên hút 26% sinh lực tối đa trong 8 giây, chạy nhanh +21%",
+            "Hồi 20 giây"
+          ]
+        },
+        {
+          "level": 12,
+          "values": {
+            "triggerLifePct": 30,
+            "shieldLifePct": 27.36842105263158,
+            "durationSeconds": 7.894736842105264,
+            "speedPct": 22.36842105263158,
+            "cooldownSeconds": 20
+          },
+          "labels": [
+            "Máu dưới 30%: khiên hút 27% sinh lực tối đa trong 8 giây, chạy nhanh +22%",
+            "Hồi 20 giây"
+          ]
+        },
+        {
+          "level": 13,
+          "values": {
+            "triggerLifePct": 30,
+            "shieldLifePct": 28.94736842105263,
+            "durationSeconds": 8.157894736842106,
+            "speedPct": 23.94736842105263,
+            "cooldownSeconds": 20
+          },
+          "labels": [
+            "Máu dưới 30%: khiên hút 29% sinh lực tối đa trong 8 giây, chạy nhanh +24%",
+            "Hồi 20 giây"
+          ]
+        },
+        {
+          "level": 14,
+          "values": {
+            "triggerLifePct": 30,
+            "shieldLifePct": 30.526315789473685,
+            "durationSeconds": 8.421052631578947,
+            "speedPct": 25.526315789473685,
+            "cooldownSeconds": 20
+          },
+          "labels": [
+            "Máu dưới 30%: khiên hút 31% sinh lực tối đa trong 8 giây, chạy nhanh +26%",
+            "Hồi 20 giây"
+          ]
+        },
+        {
+          "level": 15,
+          "values": {
+            "triggerLifePct": 30,
+            "shieldLifePct": 32.10526315789474,
+            "durationSeconds": 8.68421052631579,
+            "speedPct": 27.105263157894736,
+            "cooldownSeconds": 20
+          },
+          "labels": [
+            "Máu dưới 30%: khiên hút 32% sinh lực tối đa trong 9 giây, chạy nhanh +27%",
+            "Hồi 20 giây"
+          ]
+        },
+        {
+          "level": 16,
+          "values": {
+            "triggerLifePct": 30,
+            "shieldLifePct": 33.684210526315795,
+            "durationSeconds": 8.947368421052632,
+            "speedPct": 28.68421052631579,
+            "cooldownSeconds": 20
+          },
+          "labels": [
+            "Máu dưới 30%: khiên hút 34% sinh lực tối đa trong 9 giây, chạy nhanh +29%",
+            "Hồi 20 giây"
+          ]
+        },
+        {
+          "level": 17,
+          "values": {
+            "triggerLifePct": 30,
+            "shieldLifePct": 35.26315789473684,
+            "durationSeconds": 9.210526315789473,
+            "speedPct": 30.263157894736842,
+            "cooldownSeconds": 20
+          },
+          "labels": [
+            "Máu dưới 30%: khiên hút 35% sinh lực tối đa trong 9 giây, chạy nhanh +30%",
+            "Hồi 20 giây"
+          ]
+        },
+        {
+          "level": 18,
+          "values": {
+            "triggerLifePct": 30,
+            "shieldLifePct": 36.84210526315789,
+            "durationSeconds": 9.473684210526315,
+            "speedPct": 31.842105263157894,
+            "cooldownSeconds": 20
+          },
+          "labels": [
+            "Máu dưới 30%: khiên hút 37% sinh lực tối đa trong 9 giây, chạy nhanh +32%",
+            "Hồi 20 giây"
+          ]
+        },
+        {
+          "level": 19,
+          "values": {
+            "triggerLifePct": 30,
+            "shieldLifePct": 38.421052631578945,
+            "durationSeconds": 9.736842105263158,
+            "speedPct": 33.421052631578945,
+            "cooldownSeconds": 20
+          },
+          "labels": [
+            "Máu dưới 30%: khiên hút 38% sinh lực tối đa trong 10 giây, chạy nhanh +33%",
+            "Hồi 20 giây"
+          ]
+        },
+        {
+          "level": 20,
+          "values": {
+            "triggerLifePct": 30,
+            "shieldLifePct": 40,
+            "durationSeconds": 10,
+            "speedPct": 35,
+            "cooldownSeconds": 20
+          },
+          "labels": [
+            "Máu dưới 30%: khiên hút 40% sinh lực tối đa trong 10 giây, chạy nhanh +35%",
+            "Hồi 20 giây"
+          ]
+        }
+      ],
+      "sprites": [],
+      "spriteNote": "No dedicated effect sheet is declared by the source; source uses character echoes, visibility/state changes and text."
+    }
+  },
+  "support120": [
+    86,
+    89,
+    92,
+    282,
+    332
+  ],
+  "runtime": "function vg(){let e=N[B.fac];return e&&e.skills.find(e=>P[e]&&P[e].tier===120)||0}function yg(e,t){let n=window.JX_ADVANCED&&window.JX_ADVANCED.mechanics120[e];return t>0&&n?n.levels[k(Math.floor(t),1,20)-1].values:null}function bg(e=vg(),t=B.sk[e]||0){return P[e]&&P[e].f===B.fac?yg(e,t):null}function xg(e,t){let n=window.JX_ADVANCED&&window.JX_ADVANCED.mechanics120[e],r=n?n.levels[k(Math.floor(t)||1,1,20)-1].labels:[];return+e==713?r.map(e=>e.replace(`quái đánh trượt`,`miễn mọi sát thương nhận vào`)):+e==714?r.map(e=>e.replace(`quái giảm`,`mục tiêu giảm`)):r}function Sg(e,t){let n=vg(),r=bg(n);if(!r)return;let i=(t,n)=>es(e,t,[n,0,0]);if(n===708)i(`allres_p`,r.allResPct),i(`allresmax_p`,r.maxResPct),i(`lifereplenish_p`,r.regenLifePctPerSecond*100),i(`block_rate`,r.blockPct);else if(n===709)i(`meleedamagereturn_p`,r.reflectPct),i(`rangedamagereturn_p`,r.reflectPct);else if(n===712)for(let e of window.JX_ADVANCED.support120)t[e]=(t[e]||0)+r.supportLevels}function Cg(){let e=`${B.fac}:${vg()}:${B.sk[vg()]||0}`;return(!R.s120||R.s120.key!==e)&&(R.s120={key:e,cd:0,until:0,shield:0,kind:``,speed:0,procCd:0}),R.s120}function wg(){let e=Cg(),t=bg(710);return t&&e.kind===`ghost`&&e.until>$h()?1+t.damagePct/100:1}function Tg(e,t){let n=vg(),r=bg(n);if(!r||!e||e.dead||e.hp<=0||!(t>0))return;let i=Cg();if(!(i.procCd>$h()||Math.random()*100>=(r.chancePct||0))){if(n===711)i.procCd=$h()+r.cooldownSeconds,e.poisonDmg=((e.poison>0?e.poisonDmg*e.poison:0)+t*r.poisonDamagePct/100)/r.poisonSeconds,e.poison=r.poisonSeconds,typeof BB==`function`&&BB(e,{poisonAdd:t*r.poisonDamagePct/100,poisonDuration:r.poisonSeconds});else if(n===714&&!e.cb120)i.procCd=$h()+r.cooldownSeconds,e.cb120={t:r.durationSeconds,p:r.reducePhysResPct,f:r.reduceFireResPct},e.res.phys=(e.res.phys||0)-e.cb120.p,e.res.fire=(e.res.fire||0)-e.cb120.f,typeof BB==`function`&&BB(e,{cb120:e.cb120});else return;typeof KB==`function`&&KB(n,B.sk[n],e),R.quiet||Fy(e.x,e.y-e.r-22,P[n].n,n===711?`#7cff7c`:`#ffb86b`,11)}}function Eg(){let e=Cg();return e.until>$h()&&[`hide`,`immune`].includes(e.kind)}function Dg(e){if(Eg())return!0;let t=bg(710);if(t&&Math.random()*100<t.dodgePct){if(e&&typeof qa==`function`){let n=z.x-e.x,r=z.y-e.y,i=Math.hypot(n,r)||1;qa(z,z.x+n/i*t.dodgeStep,z.y+r/i*t.dodgeStep,t.dodgeStep)}return R.quiet||Fy(z.x,z.y-30,`Mê Ảnh`,`#bfe8ff`,11),!0}return!1}function Og(e){let t=Cg();if(t.until<=$h()||!(t.shield>0))return e;let n=Math.min(e,t.shield);return t.shield-=n,n>0&&!R.quiet&&Fy(z.x-14,z.y-50,`🛡`+A(n),`#9fd6ff`,11),e-n}function kg(){let e=Cg();return e.until>$h()?1+e.speed:1}function Ag(){let e=Cg();if(e.kind!==`ghost`||e.until<=$h()||R.quiet||R.deadT>0)return;let t=Un.hero[B.fac],n=z.x-(z.face<0?-30:30),r=z.y-4;t&&t.anim&&typeof fx==`function`&&fx(t.anim,z.act||`st`,z.dir||0,(z.actT||0)+.1,n,r,Cy,.45,!1,R.clock||0,z.dir||0)}function jg(e){for(let t of R.enemies)!t.mpRemote&&t.cb120&&(t.cb120.t-=e)<=0&&(t.res.phys=(t.res.phys||0)+t.cb120.p,t.res.fire=(t.res.fire||0)+t.cb120.f,delete t.cb120);let t=Cg(),n=$h();t.until&&t.until<=n&&(t.until=0,t.kind=``,t.shield=t.speed=0,R.dirty=!0);let r=vg(),i=bg(r);if(!i||!R.P||R.town||R.deadT>0||t.cd>n)return;let a=typeof WB==`function`?WB(450):[],o=R.life/Math.max(1,R.P.life),s=R.enemies.filter(e=>!e.dead&&e.hp>0).concat(a),c=(e,a)=>{t.kind=e,t.until=n+i.durationSeconds,t.cd=n+i.cooldownSeconds,R.dirty=!0,R.quiet||Fy(z.x,z.y-70,a||P[r].n,`#ffe08a`,13),typeof KB==`function`&&KB(r,B.sk[r])};if(r===713&&o<.5)c(`hide`);else if(r===716&&o<.35)c(`immune`),z.poisonT=z.coldT=z.burnT=0,typeof qB==`function`&&(qB().poison=[]);else if(r===710&&s.some(e=>Math.hypot(e.x-z.x,e.y-z.y)<i.triggerRadius))c(`ghost`);else if(r===717&&o<.3)c(`shield`),t.shield=R.P.life*i.shieldLifePct/100,t.speed=i.speedPct/100;else if(r===715){let e=s.filter(e=>Math.hypot(e.x-z.x,e.y-z.y)<i.triggerRadius).length;if(e>=i.triggerEnemies||o<.4&&e>=1){for(let e of R.enemies)!e.wb&&!e.wb2&&Math.hypot(e.x-z.x,e.y-z.y)<i.effectRadius&&(e.stun=Math.max(e.stun||0,i.durationSeconds),typeof BB==`function`&&BB(e,{stun:e.stun}));a.length&&typeof GB==`function`&&GB(715,B.sk[715],a.filter(e=>Math.hypot(e.x-z.x,e.y-z.y)<i.effectRadius)),c(`fear`)}}}"
+}
