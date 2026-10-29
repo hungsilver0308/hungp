@@ -2,7 +2,7 @@
 // SPR art (see docs/native-skills-v350.md). Inputs: tools/skills-v350/native.json, tools/skills-v350/assets.json,
 // js/native-skills-v350.fragment.js. Re-runnable on a renderer that already carries the v349 fragment.
 const fs=require('fs');
-const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/2026(1028|1029|1030)-v3(49|5[0-9]|6[0-9]|(7[0-9]|8[0-3]))/g,TO='20261030-v384';
+const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/2026(1028|1029|1030)-v3(49|5[0-9]|6[0-9]|(7[0-9]|8[0-4]))/g,TO='20261030-v385';
 const data=JSON.parse(fs.readFileSync('tools/skills-v350/native.json','utf8'));
 // v352 (on request): these skills are drawn as in v349 again (dedicated handlers / earlier renderer):
 // Bổng Huýnh Lược Địa, Phi Long Tại Thiên, Thiên Hạ Vô Cẩu, Bổng Đả Ác Cẩu and every Đường Môn skill.
@@ -115,13 +115,13 @@ for(const [a,b] of [["hpPotionAt:50,autoMpPotion:!0,mpPotionAt:30,autoTownHp:!1,
 for(const [a,b] of [["autoSkillSlots:[!0,!0,!0,!0],rot:!0,","autoSkillSlots:[!0,!0,!0,!0],rot:!1,"],
  ["function tc(e,t,n){if(n.melee||n.around||n.id&&jr(w[n.id]))return 0;let r=t.x-e.x,i=t.y-e.y+6;","function tc(e,t,n){if(n.melee||n.around||n.id&&jr(w[n.id]))return 0;let r=t.x-e.x,i=t.y-e.y+6;if(n.id===172)return 5/18+Math.min(384,Math.max(0,Math.hypot(r,i)-((Number(t.r)||18)+12)))/540;"]])
  if(!code.includes(b)){if(code.split(a).length!==2)throw Error('v383 anchor '+a.slice(0,60));code=code.replace(a,b)}
-// v384: Thiên Vương's attack speed is fixed (1.15, its base) and ignores the attack speed attribute; the message log of the
-// Giang hồ tab sits under the list of training maps.
-for(const [a,b] of [["f.aspd=f.aspdPhys=u(1+O(t,`attackspeed_v`)/100+te,.5,3)","f.aspd=f.aspdPhys=I.fac===`tianwang`?1+te:u(1+O(t,`attackspeed_v`)/100+te,.5,3)"],
- ["\n    <div class=\"log\" id=\"logBox\">${j.logs.map(e=>`<div>${e}</div>`).join(``)}</div>\n    <h3>Bản đồ luyện công</h3><div class=\"zlist\">${n}</div>`","\n    <h3>Bản đồ luyện công</h3><div class=\"zlist\">${n}</div>\n    <div class=\"log\" id=\"logBox\">${j.logs.map(e=>`<div>${e}</div>`).join(``)}</div>`"]])
- if(!code.includes(b)){if(code.split(a).length!==2)throw Error('v384 anchor '+a.slice(0,50));code=code.replace(a,b)}
+// v384/v385: the message log of the Giang hồ tab lives only in the chat's "Nhật ký" tab (window.syncWorldChatSystem);
+// Thiên Vương's attack speed follows the attack speed attribute again (v384's fixed speed was dropped on request).
+for(const [a,b] of [["\n    <div class=\"log\" id=\"logBox\">${j.logs.map(e=>`<div>${e}</div>`).join(``)}</div>\n    <h3>Bản đồ luyện công</h3><div class=\"zlist\">${n}</div>`","\n    <h3>Bản đồ luyện công</h3><div class=\"zlist\">${n}</div>`"]])
+ if(!code.includes(b)){if(code.split(a).length!==2)throw Error('v385 anchor '+a.slice(0,50));code=code.replace(a,b)}
+if(code.includes('I.fac===`tianwang`?1+te:'))throw Error('v385: Thiên Vương fixed speed must stay removed');
 fs.writeFileSync(file,code);
 fs.writeFileSync('index.html',fs.readFileSync('index.html','utf8').replace(FROM,TO));
-fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Thiên Vương có tốc độ xuất chiêu cố định; bảng thông báo chuyển xuống dưới bản đồ luyện công.'},null,2)+'\n');
+fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Thông báo chuyển vào tab Nhật ký của khung chat; tốc độ xuất chiêu Thiên Vương theo thuộc tính như cũ.'},null,2)+'\n');
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('native skills v350 built',{nodes:Object.keys(data.nodes).length,missiles:Object.keys(data.missiles).length,legacy:data.legacy.length,roots:data.roots.length,assets:Object.keys(assets).length});
