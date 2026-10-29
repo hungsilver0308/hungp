@@ -1,0 +1,10 @@
+{
+  "version": 369,
+  "map": 167,
+  "filledPixels": 856205,
+  "backgroundSha256": "6071ab9f15b772288b74314831b8e4de121bf1cb4aee917ec5ed4209fdff55ef",
+  "previewSha256": "c3cd5ca0a123286a7cae596c34c4873707eeec10245b439849d1d201395c5339",
+  "navigationSha256": "810ceee7de7eab14361a08fe2be1c1a3d9b3744c86a4ac9c94f1002fde92008e",
+  "source": "https://jxweb.online/",
+  "note": "Original same-map terrain texture covers missing default-ground pixels for display. Keep v368 original 8px collision and blocked empty regions. This is terrain supplementation, not recovered missing scenery."
+}

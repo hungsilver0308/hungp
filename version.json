@@ -1,4 +1,4 @@
 {
-  "version": "20261029-v368",
-  "message": "Rà soát 46 lưới map; khớp ảnh/lưới gốc Sa Mạc 2, Sa Mạc 3, Trường Bạch Sơn Nam; bỏ cỏ lấp Điểm Thương và chặn vùng trống; nâng 45 bản ghi lên lưới gốc 8px."
+  "version": "20261029-v369",
+  "message": "Sửa hồi quy hai góc đen Điểm Thương Sơn: bổ sung nền hiển thị bằng texture gốc, giữ nguyên lưới đi lại 8px và vùng cấm của v368."
 }
