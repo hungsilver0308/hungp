@@ -2,7 +2,7 @@
 // SPR art (see docs/native-skills-v350.md). Inputs: tools/skills-v350/native.json, tools/skills-v350/assets.json,
 // js/native-skills-v350.fragment.js. Re-runnable on a renderer that already carries the v349 fragment.
 const fs=require('fs');
-const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/202610(28|29)-v3(49|5[0-9]|6[0-9]|7[0-9])/g,TO='20261029-v380';
+const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/202610(28|29)-v3(49|5[0-9]|6[0-9]|(7[0-9]|80))/g,TO='20261029-v381';
 const data=JSON.parse(fs.readFileSync('tools/skills-v350/native.json','utf8'));
 // v352 (on request): these skills are drawn as in v349 again (dedicated handlers / earlier renderer):
 // Bổng Huýnh Lược Địa, Phi Long Tại Thiên, Thiên Hạ Vô Cẩu, Bổng Đả Ác Cẩu and every Đường Môn skill.
@@ -86,7 +86,7 @@ for(const [z0,z1] of [['const record=event.__fanPierce,cast=record.cast;if(!cast
  return g.clear379=d}
 function __spawn379(x,y){const p=kt(x,y),g=Ht!==void 0&&Ht.g;if(!g||!g.ok)return p;try{const W=g.gw,H=g.gh,d=__clear379(g);
  let s=Math.floor(p[1]/g.ch)*W+Math.floor(p[0]/g.cw);if(!(s>=0&&s<W*H&&g.ok[s]))return p;
- const want=Math.max(3,Math.min(8,(window.__spawnClear379||8)*8/g.cw)),seen=new Uint8Array(W*H),q=new Int32Array(Math.min(W*H,60000));let h=0,t=0,best=s;q[t++]=s;seen[s]=1;
+ const want=(window.__spawnClear379||100)/g.cw,seen=new Uint8Array(W*H),q=new Int32Array(Math.min(W*H,60000));let h=0,t=0,best=s;q[t++]=s;seen[s]=1;
  while(h<t){const k=q[h++];if(d[k]>=want){best=k;break}if(d[k]>d[best])best=k;const kx=k%W,ky=k/W|0;
   for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const nx=kx+dx,ny=ky+dy;if(nx<0||ny<0||nx>=W||ny>=H)continue;const f=ny*W+nx;if(seen[f]||!g.ok[f])continue;seen[f]=1;if(t<q.length)q[t++]=f}}
  return [(best%W+.5)*g.cw,((best/W|0)+.5)*g.ch]}catch(e){return p}}
@@ -109,6 +109,6 @@ function __spawn379(x,y){const p=kt(x,y),g=Ht!==void 0&&Ht.g;if(!g||!g.ok)return
 {for(const k of ['function __lvOpen380(','function hg(){__lvOpen380(!1);','i=Math.max(I.maxStage,I.lvOpen380||1)>=r;','if(e=u(e,1,__lvOpen380(!1)),','Rk(),__lvOpen380(!0)}'])if(!code.includes(k))throw Error('v380 level-open patch missing: '+k)}
 fs.writeFileSync(file,code);
 fs.writeFileSync('index.html',fs.readFileSync('index.html','utf8').replace(FROM,TO));
-fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Đủ cấp là mở bản đồ để dịch chuyển bằng tay; chỉ tự động sang bản đồ mới khi vượt ải.'},null,2)+'\n');
+fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Vào map: nhân vật đứng ở chỗ thoáng cách vật cản khoảng 100 px.'},null,2)+'\n');
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('native skills v350 built',{nodes:Object.keys(data.nodes).length,missiles:Object.keys(data.missiles).length,legacy:data.legacy.length,roots:data.roots.length,assets:Object.keys(assets).length});

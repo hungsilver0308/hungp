@@ -10,9 +10,9 @@ assert(!bundle.includes('enemy.goldBoss)continue;')&&!bundle.includes('caster.av
 assert(!/\[N\.x,N\.y\]=kt\(D\.w\/2,D\.h\/2\)/.test(bundle),'every map entry uses the open spawn');
 const c={window,atob:s=>Buffer.from(s,'base64').toString('binary'),Math,Ht:{key:0},D:{w:3584,h:3584,pad:20},u:(v,a,b)=>Math.max(a,Math.min(b,v))};vm.createContext(c);
 vm.runInContext(part('function __nav278Decode(','function Wt(')+part('function __clear379(','window.VLI_NAV=')+part('var Gt=','var sn=')+';var Ot=(e,t)=>[u(e,D.pad,D.w-D.pad),u(t,D.pad+30,D.h-D.pad)],kt=(e,t)=>{let n=Ot(e,t);return Ht!==void 0&&Ht.g?Yt(n[0],n[1]):n};',c);c.qt=3;
-let n=0,low=[];
+let n=0,full=0,low=[];
 for(const id of Object.keys(J)){const v=J[id];if(!v.native)continue;const g=c.__nav278Decode(v);c.Ht.g=g;c.Ht.key=id;c.D.w=v.w;c.D.h=v.h;const d=c.__clear379(g);let maxc=0;for(let k=0;k<d.length;k++)if(g.ok[k]&&d[k]>maxc)maxc=d[k];
  for(const [x,y] of [[v.w/2,v.h/2],[60,60],[v.w-60,v.h-60],[v.w*.3,v.h*.7]]){const [sx,sy]=c.__spawn379(x,y),k=Math.floor(sy/g.ch)*g.gw+Math.floor(sx/g.cw);
-  assert(g.ok[k],'spawn on walkable ground '+id);if(d[k]<Math.min(3,maxc))low.push(id+':'+d[k]);n++}}
-assert(!low.length,'spawn clearance '+low.join(' '));
-console.log('PASS v379: maps open by level; '+n+' map entries land on open walkable ground');
+  assert(g.ok[k],'spawn on walkable ground '+id);if(d[k]<Math.min(3,maxc))low.push(id+':'+d[k]);if(d[k]>=12.5||d[k]>=maxc-.01)full++;n++}}
+assert(!low.length,'spawn clearance '+low.join(' '));assert(full/n>.9,'100 px clearance where the map has it: '+full+'/'+n);
+console.log('PASS v379/v381: maps open by level; '+n+' map entries on open ground, '+full+' with 100 px clearance (or the most open spot)');
