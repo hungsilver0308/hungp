@@ -1291,10 +1291,10 @@ function __aiDeathTick288(ai,dt){
     }finally{I.lvl=old.lvl;I.skPts=old.skPts}
   }
   function aiStatsForFaction(fac,build,level){
-    const old={fac:I.fac,sk:I.sk,lvl:I.lvl};
-    try{I.fac=fac;I.sk=build.allocation;I.lvl=level;return Er(I.eq)}
-    catch{return j.P||{}}
-    finally{I.fac=old.fac;I.sk=old.sk;I.lvl=old.lvl}
+    // Use the player's effective stats, then apply the NPC strength roll once.
+    // Rebuilding at the NPC level also replaces player passives and gear checks.
+    const source=j.P||Er(I.eq);
+    return {...source,series:C[fac]?.series??source.series};
   }
   let aiWalkCache290=null;
   function aiPlayerWalkSpeed(){

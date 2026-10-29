@@ -29,6 +29,7 @@ jobs:
         run: |
           node tools/verify-mounted-v274.cjs
           node tools/verify-ai-v276.cjs
+          node tools/verify-ai-stats-v363.cjs
           node tools/verify-v278.cjs
           node tools/verify-v285.cjs
           node tools/verify-v286.cjs
