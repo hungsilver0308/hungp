@@ -1,0 +1,407 @@
+{
+  "version": 368,
+  "records": 46,
+  "activeBackgrounds": 39,
+  "originalNativeGrids": 45,
+  "repairs": [
+    {
+      "id": 167,
+      "off": [
+        24576,
+        6656
+      ],
+      "backgroundSha256": "b45c3dacb3c09409969ff0d61e4b6555ae8db6a3f0d9d071a5e0a42261baff72",
+      "previewSha256": "37ccd77eba9163a6bfee893ff332a3c30f1d4cdefd35e7c8e6d9d698d3681ed7"
+    },
+    {
+      "id": 226,
+      "off": [
+        4096,
+        2560
+      ],
+      "backgroundSha256": "c2c2d4881f48834a77a02a38938dedb1dea0571f3080569e7a88e23087df333c",
+      "previewSha256": "919abad7775412376d5e73b076b5e9418897b2f4012bbc1fe77be9f80a6abf49"
+    },
+    {
+      "id": 227,
+      "off": [
+        5120,
+        5632
+      ],
+      "backgroundSha256": "00cc61665cf9c6f5ea552ce5e0db0713ac08c4e3e4ba17f39f3aea8501810016",
+      "previewSha256": "62f464f2bc747b3f9d6435ee17f7a6f4d3e6677a60db2ae9bfc3a88db5b49a58"
+    },
+    {
+      "id": 321,
+      "off": [
+        15872,
+        7680
+      ],
+      "backgroundSha256": "480da788f7f7993a9014498c175472762500718172afd29c73c5763946382f43",
+      "previewSha256": "e394cdd35dfa071bccf0b092385d2f78c74d3a4392353ba6abefd5266ea86422"
+    }
+  ],
+  "imageComparison": [
+    {
+      "id": "2",
+      "off": [
+        2560,
+        0
+      ],
+      "mse": 33.266927083333336,
+      "classification": "native image sample matches"
+    },
+    {
+      "id": "3",
+      "off": [
+        9216,
+        2560
+      ],
+      "mse": 5.38671875,
+      "classification": "native image sample matches"
+    },
+    {
+      "id": "7",
+      "off": [
+        4608,
+        2048
+      ],
+      "mse": 15.555338541666666,
+      "classification": "native image sample matches"
+    },
+    {
+      "id": "19",
+      "off": [
+        4096,
+        11776
+      ],
+      "mse": 4.7548828125,
+      "classification": "native image sample matches"
+    },
+    {
+      "id": "21",
+      "off": [
+        9728,
+        16896
+      ],
+      "mse": 47.048177083333336,
+      "classification": "native image sample matches"
+    },
+    {
+      "id": "37",
+      "off": [
+        20480,
+        10752
+      ],
+      "mse": 37.736328125,
+      "classification": "native image sample matches"
+    },
+    {
+      "id": "41",
+      "off": [
+        15360,
+        2560
+      ],
+      "mse": 9.840494791666666,
+      "classification": "native image sample matches"
+    },
+    {
+      "id": "42",
+      "off": [
+        2560,
+        1024
+      ],
+      "mse": 0,
+      "classification": "native image sample matches"
+    },
+    {
+      "id": "43",
+      "off": [
+        4608,
+        5632
+      ],
+      "mse": 410.4114583333333,
+      "classification": "reviewed low-error difference; dark void background/encoding; no unverified artwork replacement"
+    },
+    {
+      "id": "56",
+      "off": [
+        3072,
+        1536
+      ],
+      "mse": 4.019205729166667,
+      "classification": "native image sample matches"
+    },
+    {
+      "id": "68",
+      "off": [
+        3584,
+        1536
+      ],
+      "mse": 2.2926432291666665,
+      "classification": "native image sample matches"
+    },
+    {
+      "id": "70",
+      "off": [
+        16384,
+        9216
+      ],
+      "mse": 7.856119791666667,
+      "classification": "native image sample matches"
+    },
+    {
+      "id": "74",
+      "off": [
+        10752,
+        4608
+      ],
+      "mse": 304.5999348958333,
+      "classification": "reviewed low-error difference; dark void background/encoding; no unverified artwork replacement"
+    },
+    {
+      "id": "75",
+      "off": [
+        2560,
+        1536
+      ],
+      "mse": 0.7158203125,
+      "classification": "native image sample matches"
+    },
+    {
+      "id": "90",
+      "off": [
+        10240,
+        6656
+      ],
+      "mse": 78.13834635416667,
+      "classification": "native image sample matches"
+    },
+    {
+      "id": "92",
+      "off": [
+        8704,
+        11776
+      ],
+      "mse": 19.896809895833332,
+      "classification": "native image sample matches"
+    },
+    {
+      "id": "93",
+      "off": [
+        2048,
+        2048
+      ],
+      "mse": 445.6666666666667,
+      "classification": "reviewed low-error difference; dark void background/encoding; no unverified artwork replacement"
+    },
+    {
+      "id": "122",
+      "off": [
+        1536,
+        1024
+      ],
+      "mse": 13.7060546875,
+      "classification": "native image sample matches"
+    },
+    {
+      "id": "123",
+      "off": [
+        2560,
+        0
+      ],
+      "mse": 39.635416666666664,
+      "classification": "native image sample matches"
+    },
+    {
+      "id": "140",
+      "off": [
+        3584,
+        2048
+      ],
+      "mse": 2.4912109375,
+      "classification": "native image sample matches"
+    },
+    {
+      "id": "145",
+      "off": [
+        2048,
+        512
+      ],
+      "mse": 0.6233723958333334,
+      "classification": "native image sample matches"
+    },
+    {
+      "id": "167",
+      "off": [
+        24576,
+        6656
+      ],
+      "mse": 427.2018229166667,
+      "classification": "synthetic corner fill removed; original coverage restored"
+    },
+    {
+      "id": "179",
+      "off": [
+        11264,
+        9728
+      ],
+      "mse": 2.2532552083333335,
+      "classification": "native image sample matches"
+    },
+    {
+      "id": "193",
+      "off": [
+        14848,
+        1024
+      ],
+      "mse": 2.2848307291666665,
+      "classification": "native image sample matches"
+    },
+    {
+      "id": "195",
+      "off": [
+        17920,
+        7168
+      ],
+      "mse": 17.580403645833332,
+      "classification": "native image sample matches"
+    },
+    {
+      "id": "201",
+      "off": [
+        4096,
+        0
+      ],
+      "mse": 445.6666666666667,
+      "classification": "reviewed low-error difference; dark void background/encoding; no unverified artwork replacement"
+    },
+    {
+      "id": "205",
+      "off": [
+        8192,
+        3584
+      ],
+      "mse": 1.5068359375,
+      "classification": "native image sample matches"
+    },
+    {
+      "id": "224",
+      "off": [
+        7168,
+        4608
+      ],
+      "mse": 178.7138671875,
+      "classification": "reviewed low-error difference; dark void background/encoding; no unverified artwork replacement"
+    },
+    {
+      "id": "225",
+      "off": [
+        7168,
+        4608
+      ],
+      "mse": 178.7138671875,
+      "classification": "reviewed low-error difference; dark void background/encoding; no unverified artwork replacement"
+    },
+    {
+      "id": "226",
+      "off": [
+        4096,
+        2560
+      ],
+      "mse": 5745.134440104167,
+      "classification": "wrong background alias repaired"
+    },
+    {
+      "id": "227",
+      "off": [
+        5120,
+        5632
+      ],
+      "mse": 22135.461263020832,
+      "classification": "wrong background alias repaired"
+    },
+    {
+      "id": "319",
+      "off": [
+        9728,
+        9216
+      ],
+      "mse": 2.5172526041666665,
+      "classification": "native image sample matches"
+    },
+    {
+      "id": "320",
+      "off": [
+        4096,
+        13312
+      ],
+      "mse": 8.419270833333334,
+      "classification": "native image sample matches"
+    },
+    {
+      "id": "321",
+      "off": [
+        15872,
+        7680
+      ],
+      "mse": 22450.265625,
+      "classification": "wrong background alias repaired"
+    },
+    {
+      "id": "322",
+      "off": [
+        8192,
+        6656
+      ],
+      "mse": 11.520182291666666,
+      "classification": "native image sample matches"
+    },
+    {
+      "id": "336",
+      "off": [
+        5120,
+        2560
+      ],
+      "mse": 2.005859375,
+      "classification": "native image sample matches"
+    },
+    {
+      "id": "340",
+      "off": [
+        13312,
+        4096
+      ],
+      "mse": 6.110677083333333,
+      "classification": "native image sample matches"
+    },
+    {
+      "id": "341",
+      "off": [
+        4608,
+        6656
+      ],
+      "mse": 1.2718098958333333,
+      "classification": "native image sample matches"
+    },
+    {
+      "id": "342",
+      "off": [
+        5632,
+        9728
+      ],
+      "mse": 4.066731770833333,
+      "classification": "native image sample matches"
+    }
+  ],
+  "legacyUnverified": [
+    337
+  ],
+  "legacyReason": "Bến thuyền 1: legacy grid covers 4096x4096 but public source has different map extent. Packed .wor and 21 Region_C inspected; no reliable alignment. Retained existing collision, no fake 8px upsampling.",
+  "diemThuong": "Removed synthetic ground fill. Restored original artwork; original terrain mask blocks empty corners.",
+  "rawPakVerified": [
+    206,
+    212
+  ],
+  "scope": "All 46 registered collision records; 39 currently configured field/town backgrounds compared to original native image samples. Existing original grids retained unless a verified image/crop issue was found."
+}

@@ -1,4 +1,4 @@
 {
-  "version": "20261029-v367",
-  "message": "Khôi phục nền hang động Thiên Tâm đúng tọa độ đi lại; bổ sung hai góc Điểm Thương Sơn bằng texture nguyên bản từ jxweb.online."
+  "version": "20261029-v368",
+  "message": "Rà soát 46 lưới map; khớp ảnh/lưới gốc Sa Mạc 2, Sa Mạc 3, Trường Bạch Sơn Nam; bỏ cỏ lấp Điểm Thương và chặn vùng trống; nâng 45 bản ghi lên lưới gốc 8px."
 }

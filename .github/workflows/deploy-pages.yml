@@ -32,6 +32,7 @@ jobs:
           node tools/verify-ai-stats-v363.cjs
           node tools/verify-skills120-v366.cjs
           node tools/verify-map-repairs-v367.cjs
+          node tools/verify-all-map-audit-v368.cjs
           node tools/verify-v278.cjs
           node tools/verify-v285.cjs
           node tools/verify-v286.cjs
