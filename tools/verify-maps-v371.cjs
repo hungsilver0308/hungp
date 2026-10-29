@@ -23,5 +23,5 @@ assert(bundle.includes("['img/z/167.jpg','"+release+"'],['img/z/225.jpg','"+rele
   for(const p of pts[id])assert(seen[(p[1]>>3)*448+(p[0]>>3)],'area joined '+id+' '+p);
   const s0=c.Yt(...pts[id][0]),near=c.Yt(pts[id][0][0]+300,pts[id][0][1]);assert(c.$t(...s0,...near),'A* inside '+id)}}
 // v375: Sa Mạc 1 open cliff paths keep actors unfaded
-{const o=JSON.parse(fs.readFileSync('img/occlusion-v278/225.json','utf8'));assert(Array.isArray(o.clear)&&o.clear.length===3,'225 clear rects');assert(bundle.includes('S.scene={bins,clear:data.clear||null}')&&bundle.includes('S.scene.clear.some('),'occlusion clear rects in the engine')}
+{const o=JSON.parse(fs.readFileSync('img/occlusion-v278/225.json','utf8'));assert(Array.isArray(o.clear)&&o.clear.length===4,'225 clear rects');assert(bundle.includes('S.scene={bins,clear:data.clear||null}')&&bundle.includes('S.scene.clear.some('),'occlusion clear rects in the engine')}
 console.log('PASS v371: '+zones.length+' maps on native grids; 167 and 225 new original windows; occlusion for 42, 167, 225, 226, 227, 321');
