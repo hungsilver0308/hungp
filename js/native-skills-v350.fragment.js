@@ -53,7 +53,7 @@
   const mis=N150.missiles[node.child];if(!mis)return;const meta=n150Meta(node.child);
   const speed=node.spd??mis.spd,lifeF=Math.max(1,node.life??mis.life),u=n150Unit(dir),group=ctx.group;
   // v358: Thời Thặng Lục Long's fire ball flies just ahead of the dragon's mouth with a small gap (v359), at the head's speed; on the upward diagonals (10:30, 1:30) the mouth is lower than the nose, so it goes lower (v361).
-  if(ctx.root===1073&&node.id===1101){const m=(ctx.scale||1);const up=(Math.max(0,-u.y)*Math.abs(u.x)*2)**3;pos={x:pos.x+u.x*60*m,y:pos.y+u.y*60*m+(17+10*Math.abs(u.x)*(1-Math.max(0,u.y))+18*up)*m}}
+  let off357=null;if(ctx.root===1073&&node.id===1101){const m=(ctx.scale||1),launch={x:pos.x,y:pos.y};const up=(Math.max(0,-u.y)*Math.abs(u.x)*2)**3;pos={x:pos.x+u.x*60*m,y:pos.y+u.y*60*m+(17+10*Math.abs(u.x)*(1-Math.max(0,u.y))+18*up)*m};const ox=pos.x-launch.x,oy=pos.y-launch.y,along=ox*u.x+oy*u.y;off357={x:ox-u.x*along,y:oy-u.y*along,launch}}
   // Forward rays of a tier-150 cast keep the piercing combat route (full skill reach, one hit per monster,
   // impacts attached to the monsters); everything else moves exactly as the original missile.
   const pierce=!!(group&&ctx.primary&&mis.mk!==0&&group.nodes.has(node.id)&&meta&&(meta.fly||meta.flyb));
@@ -87,7 +87,7 @@
       n150End:node.ev.collide?(point,target,ending)=>n150Cast(node.ev.collide,node.evLevel||level,{...ctx,primary:false,target,parent:{x:point.x,y:point.y,dir}},0,0,depth+1):null});}
    const event=push({k:'adv310-flight',spec:{},meta:flightMeta,id:node.id,x1:pos.x,y1:pos.y,x2:end.x,y2:end.y,x:pos.x,y:pos.y,t:-visualStart,life,still,target:hit?.enemy||null,depth,dir:dir16,scale:ctx.scale*(fireball357?1.5:1),rate:ctx.rate,flightScale:ctx.flightScale,trail:0,trailCount:0,__native150:true});
    if(event&&ray){ray.visual=event;event.__piercingFlight343=ray}
-   if(event&&dynamic)dynRec=event.__dyn354={node,level,ctx:fireball357?{...ctx,scale:ctx.scale*1.5,damage:n357FireballDamage(ctx.group)}:ctx,depth,dir,dir16,meta,mid:node.child,colVan:!!mis.colVan,hits:new Set,flies:[],prev:null};
+   if(event&&dynamic)dynRec=event.__dyn354={node,level,ctx:fireball357?{...ctx,scale:ctx.scale*1.5,damage:n357FireballDamage(ctx.group)}:ctx,depth,dir,dir16,meta,mid:node.child,colVan:!!mis.colVan,hits:new Set,flies:[],prev:off357?off357.launch:null,off:off357};
    if(event&&ctx.returnTo)event.__return354={caster:ctx.returnTo,speed:length/Math.max(.01,life)};
    if(event&&ctx.pierce356)event.__pierce356={...ctx.pierce356,prev:null};}
   else if(meta)burst([meta.van,meta.vanb],end.x,end.y,visualStart+life,ctx.scale,dir16,ctx.rate);
@@ -102,13 +102,15 @@
  // v354: a moving original missile collides with the monsters it meets while it flies, so moving monsters are hit
  // where they are: impact layers and the collide event are attached to the monster, the vanish event plays where the
  // missile stops (ColVanish) or ends. Called by the renderer's step after the flight point is updated.
- function n354Dyn(event){const d=event.__dyn354,prev=d.prev||{x:event.x1,y:event.y1},cur={x:event.x,y:event.y};d.prev=cur;
+ // v363: the fire ball is drawn ahead of the dragon's mouth (off) but collides on the dragon's own line, from the caster on,
+ // so monsters close to the caster or level with the head are hit too.
+ function n354Dyn(event){const d=event.__dyn354,o=d.off||{x:0,y:0},prev=d.prev||{x:event.x1-o.x,y:event.y1-o.y},cur={x:event.x-o.x,y:event.y-o.y};d.prev=cur;
   const contacts=n150Contacts(prev.x,prev.y,cur.x,cur.y,12).filter(c=>!d.hits.has(c.enemy));if(!contacts.length)return;const ctx=d.ctx,node=d.node,meta=d.meta;
   for(const c of contacts){d.hits.add(c.enemy);const point={x:prev.x+(cur.x-prev.x)*c.t,y:prev.y+(cur.y-prev.y)*c.t};
    if(meta&&(meta.hit||meta.hitb)&&d.hits.size<=8)n150Impact(c.enemy,[meta.hit,meta.hitb],0,ctx.scale,d.dir16,ctx.rate);
    if(d.hits.size===1){if(ctx.sound)n351Missile(d.mid,'hit',0);ctx.damage?.(c.enemy);
     if(node.ev.collide){const old=terminalTarget343;terminalTarget343=c.enemy;try{n150Cast(node.ev.collide,node.evLevel||d.level,{...ctx,primary:false,target:c.enemy,parent:{x:point.x,y:point.y,dir:d.dir}},0,0,d.depth+1)}finally{terminalTarget343=old}}}
-   if(d.colVan){const r=Math.max(0,Math.min(1,event.t/event.life));event.x=event.x2=point.x;event.y=event.y2=point.y;event.life=Math.max(0,event.t);
+   if(d.colVan){const r=Math.max(0,Math.min(1,event.t/event.life));event.x=event.x2=point.x+o.x;event.y=event.y2=point.y+o.y;event.life=Math.max(0,event.t);
     for(const fly of d.flies)if(fly.r>r)for(const e of fly.events)if(e)e.__cancel354=true;break}}}
  function n357FireballDamage(group){if(!group?.attack)return null;return enemy=>{if(enemy.dead||!(enemy.hp>0))return;Yc({attack:group.attack,target:enemy,P:group.offense,__thoiThangFireball357:true},0);stats.fireballHits357=(stats.fireballHits357||0)+1}}
  function n354DynEnd(event){const d=event.__dyn354;if(d.ended)return;d.ended=true;const ctx=d.ctx,node=d.node;if(ctx.sound)n351Missile(d.mid,'van',0);
