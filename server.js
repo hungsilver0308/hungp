@@ -386,6 +386,20 @@ function stateFromRaw(raw) {
   try { const p = JSON.parse(raw); const st = p && typeof p.d === 'string' ? JSON.parse(p.d) : null; return st && typeof st === 'object' ? st : null; } catch (e) { return null; }
 }
 
+// Every character slot of the account: {"jxidle": save, "jxidle_2": save, ...}, each a complete signed game save.
+function allFromClient(all) {
+  if (typeof all !== 'string' || !all || all.length > RAW_LIMIT) return null;
+  try {
+    const map = JSON.parse(all), out = {};
+    if (!map || typeof map !== 'object' || Array.isArray(map)) return null;
+    for (const [key, value] of Object.entries(map)) if (/^jxidle(_\d+)?$/.test(key) && stateFromRaw(value)) out[key] = value;
+    return Object.keys(out).length ? JSON.stringify(out) : null;
+  } catch (e) { return null; }
+}
+function cloudPayload(u) {
+  return { rev: Number(u.rev) || 0, raw: u.raw || '', all: u.all || '', state: (u.raw || u.all) ? null : u.state };
+}
+
 function sanitizeAndValidateState(serverState, incomingState, username) {
   if (!serverState) return incomingState;
   if (!incomingState || typeof incomingState !== 'object') return serverState;
@@ -803,6 +817,7 @@ const server = http.createServer((req, res) => {
 
         const heroName = String(data.heroName || data.username).trim().slice(0, 20);
         const fac = String(data.fac || 'shaolin');
+        if (!data.raw && allFromClient(data.all)) { const m = JSON.parse(allFromClient(data.all)); data.raw = m[Object.keys(m)[0]]; }
         if (!data.state && data.raw) data.state = stateFromRaw(data.raw);
         const imported = data.state && typeof data.state === 'object' && data.state.fac && ('lvl' in data.state);
         const initialHero = imported ? Object.assign({}, data.state, { imported: true }) : createInitialHeroState(heroName, fac);
@@ -815,6 +830,7 @@ const server = http.createServer((req, res) => {
           fac: fac,
           state: initialHero,
           raw: stateFromRaw(data.raw) ? data.raw : '',
+          all: allFromClient(data.all) || '',
           rev: 1,
           token: token,
           createdAt: Date.now(),
@@ -877,9 +893,7 @@ const server = http.createServer((req, res) => {
             heroName: u.heroName,
             fac: u.fac
           },
-          state: u.raw ? null : u.state,
-          raw: u.raw || '',
-          rev: Number(u.rev) || 0
+          ...cloudPayload(u)
         });
       });
       return;
@@ -909,7 +923,7 @@ const server = http.createServer((req, res) => {
       getAuthUserAsync(req).then(session => {
         if (!session) return sendJson(res, 401, { ok: false, error: 'Chưa đăng nhập hoặc phiên đã hết hạn' });
         const u = session.user;
-        return sendJson(res, 200, { ok: true, rev: Number(u.rev) || 0, raw: u.raw || '', state: u.raw ? null : u.state });
+        return sendJson(res, 200, { ok: true, ...cloudPayload(u) });
       });
       return;
     }
@@ -922,6 +936,8 @@ const server = http.createServer((req, res) => {
         }
 
         parseJsonBody(req, async (err, data) => {
+          const all = data ? allFromClient(data.all) : null;
+          if (data && !data.raw && all) { const m = JSON.parse(all); data.raw = m[Object.keys(m)[0]]; }
           if (data && !data.state && data.raw) data.state = stateFromRaw(data.raw);
           if (err || !data || !data.state) {
             return sendJson(res, 400, { ok: false, error: 'Dữ liệu không hợp lệ!' });
@@ -931,7 +947,7 @@ const server = http.createServer((req, res) => {
           const currentRev = Number(session.user.rev) || 0;
           if (Number(data.baseRev) !== currentRev) {
             const u = session.user;
-            return sendJson(res, 409, { ok: false, conflict: true, error: 'Nhân vật trên máy chủ đã thay đổi', rev: currentRev, raw: u.raw || '', state: u.raw ? null : u.state });
+            return sendJson(res, 409, { ok: false, conflict: true, error: 'Nhân vật trên máy chủ đã thay đổi', ...cloudPayload(u) });
           }
           // Xác thực và chuẩn hóa toàn bộ dữ liệu lưu theo thẩm quyền của Server
           session.user.state = sanitizeAndValidateState(session.user.state, data.state, session.username);
@@ -940,6 +956,8 @@ const server = http.createServer((req, res) => {
           // The complete save string of the game (every field, signed by the client) restores the character as
           // it was; the checked state above feeds rankings and the anti-cheat baseline.
           if (stateFromRaw(data.raw)) session.user.raw = data.raw;
+          // All character slots of the account (a client that still sends one save keeps the others untouched).
+          if (all) session.user.all = all;
           session.user.lastSave = Date.now();
           session.user.rev = currentRev + 1;
           await persistUser(session.user);
