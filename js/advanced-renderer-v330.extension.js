@@ -145,7 +145,7 @@
   // impacts attached to the monsters); everything else moves exactly as the original missile.
   const pierce=!!(group&&ctx.primary&&mis.mk!==0&&group.nodes.has(node.id)&&meta&&(meta.fly||meta.flyb));
   let end={x:pos.x,y:pos.y},hit=null,contacts=[];
-  const dynamic=!pierce&&!ctx.passThrough&&!ctx.soundOnly&&!ctx.hide?.has(node.id)&&mis.mk!==0&&mis.mk!==5&&speed>0&&!(ctx.root===1076&&node.id===363);
+  const dynamic=!pierce&&!ctx.passThrough&&!ctx.soundOnly&&!ctx.hide?.has(node.id)&&mis.mk!==0&&mis.mk!==5&&speed>0&&!(ctx.root===1076&&node.id===363)&&!!(meta&&(meta.fly||meta.flyb)); // v386: only drawn flights collide while they fly; invisible ones use the straight-line contacts
   if(pierce)end={x:pos.x+u.x*group.range,y:pos.y+u.y*group.range};
   else if(mis.mk===5&&ctx.target&&!ctx.target.dead){end={x:ctx.target.x,y:ctx.target.y-14};hit={enemy:ctx.target,t:1};contacts=[hit]}
   // v353: the fire patches of Tật Hỏa Liệu Nguyên (363 in the 1076 graph) burn where they appear instead of drifting.
@@ -155,11 +155,19 @@
   // v354: other moving missiles collide while they fly (monsters keep moving), see n354Dyn.
   else if(dynamic){end={x:pos.x+u.x*speed*lifeF*(ctx.flightScale||1),y:pos.y+u.y*speed*lifeF*(ctx.flightScale||1)}}
   else if(mis.mk!==0&&speed>0&&!(ctx.root===1076&&node.id===363)){end={x:pos.x+u.x*speed*lifeF*(ctx.flightScale||1),y:pos.y+u.y*speed*lifeF*(ctx.flightScale||1)};
-   contacts=n150Contacts(pos.x,pos.y,end.x,end.y,12);if(mis.colVan&&contacts.length){contacts.length=1;hit=contacts[0];end={x:pos.x+(end.x-pos.x)*hit.t,y:pos.y+(end.y-pos.y)*hit.t}}else if(contacts.length)hit=contacts[0]}
+   contacts=n150Contacts(pos.x,pos.y,end.x,end.y,mis.colVan?18:12);if(mis.colVan&&contacts.length){contacts.length=1;hit=contacts[0];end={x:pos.x+(end.x-pos.x)*hit.t,y:pos.y+(end.y-pos.y)*hit.t};if(meta&&(meta.fly||meta.flyb)&&!pierce)end={x:hit.enemy.x,y:hit.enemy.y-14}}else if(contacts.length)hit=contacts[0]}
   else if(mis.mk===0){contacts=n150Contacts(pos.x,pos.y,pos.x,pos.y,30);if(mis.colVan&&contacts.length){contacts.length=1;hit=contacts[0]}else if(contacts.length)hit=contacts[0]}
   const length=Math.hypot(end.x-pos.x,end.y-pos.y),still=length<.01,visualStart=start/N150F/(ctx.rate||1),dir16=Math.round(dir/4)%16;
   const trapped=mis.mk===0&&mis.colVan&&hit;
-  const life=(ctx.root===342&&!still?1.25:1)*(ctx.passSpeed&&ctx.passThrough&&!still?Math.max(.12,length/ctx.passSpeed):still?Math.max(.05,(trapped?Math.min(lifeF,6):lifeF)/N150F):Math.max(.12,length/Math.max(60,meta?.spd||speed*N150F||300))),frames=life*N150F;
+  const life=(ctx.root===342&&!still?1.25:1)*(ctx.passSpeed&&ctx.passThrough&&!still?Math.max(.12,length/ctx.passSpeed):still?Math.max(.05,(trapped?Math.min(lifeF,6):lifeF)/N150F):Math.max(.12,length/Math.max(60,(node.id===1084?speed*N150F:0)||meta?.spd||speed*N150F||300))),frames=life*N150F; // v386: Hào Hùng Trảm's wave moves at its node speed (36 px/frame) like the original, so the cracks fall under it
+  // v386: probe run (no drawing): when does this missile first reach the probe target?
+  if(ctx.probe){const pr=ctx.probe,e=pr.target;if(e){let t=null;
+    if(mis.mk===5)t=visualStart+(still?0:life);
+    else{const dx=end.x-pos.x,dy=end.y-pos.y,len2=dx*dx+dy*dy,ex=e.x,ey=e.y-14,rr=(Number(e.r)||18)+(mis.mk===0?30:12);let q=len2?Math.max(0,Math.min(1,((ex-pos.x)*dx+(ey-pos.y)*dy)/len2)):0;const px=pos.x+dx*q,py=pos.y+dy*q;
+     if((ex-px)**2+(ey-py)**2<=rr*rr){if(len2){const back=Math.sqrt(Math.max(0,rr*rr-((ex-px)**2+(ey-py)**2)))/Math.sqrt(len2);q=Math.max(0,q-back)}t=visualStart+(still?0:q*life)}}
+    if(t!==null&&t<pr.best)pr.best=t}
+   if(node.ev.fly&&node.flyT>0)for(let f=node.flyT;f<frames;f+=node.flyT){const r=still?0:f/frames;n150Cast(node.ev.fly,node.evLevel||level,{...ctx,primary:false,parent:{x:pos.x+(end.x-pos.x)*r,y:pos.y+(end.y-pos.y)*r,dir}},start+f,0,depth+1)}
+   return}
   let dynRec=null;
   // v357: the fire ball released with Thời Thặng Lục Long (1101) is drawn 50% larger and deals the skill damage.
   const fireball357=ctx.root===1073&&node.id===1101;
@@ -177,12 +185,15 @@
    if(event&&dynamic)dynRec=event.__dyn354={node,level,ctx:fireball357?{...ctx,scale:ctx.scale*1.5,damage:n357FireballDamage(ctx.group)}:ctx,depth,dir,dir16,meta,mid:node.child,colVan:!!mis.colVan,hits:new Set,flies:[],prev:off357?off357.launch:null,off:off357};
    if(event&&ctx.returnTo)event.__return354={caster:ctx.returnTo,speed:length/Math.max(.01,life)};
    if(event&&ctx.pierce356)event.__pierce356={...ctx.pierce356,prev:null};}
+  else if(meta&&mis.colVan&&hit&&!still)n150Impact(hit.enemy,[meta.van,meta.vanb],visualStart+life,ctx.scale,dir16,ctx.rate); // v386: on the monster, not short of it
+  else if(meta&&!mis.colVan&&!still&&contacts.length&&!(meta.hit||meta.hitb))for(const c of contacts.slice(0,8))n150Impact(c.enemy,[meta.van,meta.vanb],visualStart+c.t*life,ctx.scale,dir16,ctx.rate); // v386: a pass-through missile without hit layers shows its burst on the monsters it crosses
   else if(meta)burst([meta.van,meta.vanb],end.x,end.y,visualStart+life,ctx.scale,dir16,ctx.rate);
   if(meta&&!pierce&&(meta.hit||meta.hitb))for(const c of contacts.slice(0,8))n150Impact(c.enemy,[meta.hit,meta.hitb],visualStart+(still?0:c.t*life),ctx.scale,dir16,ctx.rate);
   }
   if(ctx.sound&&dynamic)n351Missile(node.child,'fly',visualStart);
   else if(ctx.sound){n351Missile(node.child,'fly',visualStart);const first=pierce?n150Contacts(pos.x,pos.y,end.x,end.y,12)[0]:contacts[0];if(first)n351Missile(node.child,'hit',visualStart+(still?0:first.t*life));n351Missile(node.child,'van',visualStart+life)}
-  if(node.ev.fly&&node.flyT>0)for(let f=node.flyT;f<frames;f+=node.flyT){const r=still?0:f/frames,mark=j.fx.length;n150Cast(node.ev.fly,node.evLevel||level,{...ctx,primary:false,parent:{x:pos.x+(end.x-pos.x)*r,y:pos.y+(end.y-pos.y)*r,dir}},start+f,0,depth+1);if(dynRec)dynRec.flies.push({r,events:j.fx.slice(mark)})}
+  // v386: the original raises the fly event on the launch frame too (life - start) % FlyEventTime === 0
+  if(node.ev.fly&&node.flyT>0)for(let f=ctx.root===1073?node.flyT:0;f<frames;f+=node.flyT){const r=still?0:f/frames,mark=j.fx.length;n150Cast(node.ev.fly,node.evLevel||level,{...ctx,primary:false,parent:{x:pos.x+(end.x-pos.x)*r,y:pos.y+(end.y-pos.y)*r,dir}},start+f,0,depth+1);if(dynRec)dynRec.flies.push({r,events:j.fx.slice(mark)})}
   if(node.ev.collide&&hit&&!pierce){const r=mis.colVan?1:hit.t;n150Cast(node.ev.collide,node.evLevel||level,{...ctx,primary:false,target:hit.enemy,parent:{x:pos.x+(end.x-pos.x)*r,y:pos.y+(end.y-pos.y)*r,dir}},start+Math.round(frames*r),0,depth+1)}
   if(node.ev.vanish&&!dynRec)n150Cast(node.ev.vanish,node.evLevel||level,{...ctx,primary:false,parent:{x:end.x,y:end.y,dir}},start+Math.round(frames),0,depth+1);
  }
@@ -197,7 +208,7 @@
    if(meta&&(meta.hit||meta.hitb)&&d.hits.size<=8)n150Impact(c.enemy,[meta.hit,meta.hitb],0,ctx.scale,d.dir16,ctx.rate);
    if(d.hits.size===1){if(ctx.sound)n351Missile(d.mid,'hit',0);ctx.damage?.(c.enemy);
     if(node.ev.collide){const old=terminalTarget343;terminalTarget343=c.enemy;try{n150Cast(node.ev.collide,node.evLevel||d.level,{...ctx,primary:false,target:c.enemy,parent:{x:point.x,y:point.y,dir:d.dir}},0,0,d.depth+1)}finally{terminalTarget343=old}}}
-   if(d.colVan){const r=Math.max(0,Math.min(1,event.t/event.life));event.x=event.x2=point.x+o.x;event.y=event.y2=point.y+o.y;event.life=Math.max(0,event.t);
+   if(d.colVan){const r=Math.max(0,Math.min(1,event.t/event.life));event.x=event.x2=c.enemy.x;event.y=event.y2=c.enemy.y-14;event.life=Math.max(0,event.t);
     for(const fly of d.flies)if(fly.r>r)for(const e of fly.events)if(e)e.__cancel354=true;break}}}
  function n357FireballDamage(group){if(!group?.attack)return null;return enemy=>{if(enemy.dead||!(enemy.hp>0))return;Yc({attack:group.attack,target:enemy,P:group.offense,__thoiThangFireball357:true},0);stats.fireballHits357=(stats.fireballHits357||0)+1}}
  function n354DynEnd(event){const d=event.__dyn354;if(d.ended)return;d.ended=true;const ctx=d.ctx,node=d.node;if(ctx.sound)n351Missile(d.mid,'van',0);
@@ -216,6 +227,10 @@
   (function visit(n){if(seen.has(n))return;seen.add(n);const node=N150.nodes[n];if(!node)return;add(N150.pre?.[node.pre]);if(node.base)add(n150Meta(node.child));else if(node.child>0)visit(node.child);for(const l of node.lv)for(const k in l.ev)visit(l.ev[k])})(id);
   return files}
  function n150Pre(id,caster,scale,rate){const pre=N150.pre?.[N150.nodes[id]?.pre];if(pre)burst([pre],caster.x,caster.y-6,0,scale,0,rate)}
+ // v386: time (s) until an original skill graph first reaches the target, for damage that lands with the animation.
+ function n150Probe(id,from,to,target,level,flightScale=1){const pr={target,best:Infinity};
+  try{n150Cast(Number(id),Math.max(1,Math.min(25,level||20)),{from,to,target,scale:sf,rate:1,flightScale,group:null,primary:true,parent:null,root:Number(id),fixedGen:true,sound:false,probe:pr},0,0,0)}catch(e){return null}
+  return Number.isFinite(pr.best)?pr.best:null}
  function n150Emit(id,from,to,target,scale,rate,flightScale,given=0,skill=null){
   const caster=j.aiCastSource||null,level=Math.max(1,Math.min(25,given||(caster?caster.sk?.[id]:(typeof I!=='undefined'?I:null)?.sk?.[id])||20));
   stats.native150=(stats.native150||0)+1;
@@ -461,7 +476,7 @@
  };
  function thunderBeats344(){const root=family(1081),child=family(1109),rate=2,rootLife=Math.max(root.life||.6,duration(root.fly),duration(root.flyb));return [{node:1081,frame:1,at:(root.fly||root.flyb).ms/1000/rate},{node:1109,frame:16,at:(rootLife+16*(child.fly||child.flyb).ms/1000)/rate},{node:1109,frame:46,at:(rootLife+46*(child.fly||child.flyb).ms/1000)/rate}];}
  Zc=function(skill,targets,primary=targets?.[0]){if(advancedSkill310(skill?.id)?.tier!==150)return oldStrike.apply(this,arguments);if(Number(skill.id)===1081){const attack=Kc(skill),offense=qc(),beats=thunderBeats344();attack.strikes=1;for(const target of new Set(targets||[])){for(let i=0;i<beats.length;i++)Yc({attack,target,P:offense,__thunderBeat344:i+1,__thunderFrame344:beats[i].frame},beats[i].at);vf(N,target,skill);}return;}if(!primary||primary.isPlayer||j.quiet||!forwardNodes339(Number(skill.id)).size)return oldStrike.apply(this,arguments);const previous=cast,group=forwardGroup339(N,skill);group.attack.strikes=1;cast={id:skill.id,emitted:false,group339:group,pierce:skill.id===1073?group:null};thoiFlights330.add(group);try{return vf(N,primary,skill)}finally{cast=previous}};
- tc=function(from,target,skill){if(advancedSkill310(skill?.id)?.tier!==150)return oldTravel.apply(this,arguments);const spec=ADV310.fx.f[skill.id],meta=family(spec?.sk||skill.id),distance=Math.hypot(target.x-from.x,target.y-14-(from.y-20));return spec?.form>=6?Math.min(.35,meta?.life||.2):Math.max(.12,distance/Math.max(60,meta?.spd||300))};
+ tc=function(from,target,skill){/* v386: skills drawn from their original graph deal damage when their missile reaches the monster */const sid=Number(skill?.id);if((N150legacy.has(sid)||N150roots.has(sid))&&!skill.radial&&target&&from){const t=n150Probe(sid,{x:from.x,y:from.y-20},{x:target.x,y:target.y-14},target,skill.L||(typeof I!=='undefined'&&I?.sk?.[sid])||20,skill.rangeScale296||1);if(t!==null)return Math.min(1.6,t)}if(advancedSkill310(skill?.id)?.tier!==150)return oldTravel.apply(this,arguments);const spec=ADV310.fx.f[skill.id],meta=family(spec?.sk||skill.id),distance=Math.hypot(target.x-from.x,target.y-14-(from.y-20));return spec?.form>=6?Math.min(.35,meta?.life||.2):Math.max(.12,distance/Math.max(60,meta?.spd||300))};
  Wr=function(P,skill,level){const out=oldInfo.apply(this,arguments);if(advancedSkill310(skill?.id)?.tier===150){const rule=ADV310.fx.f[skill.id];const weight=xi(out);out.targets=Math.max(out.targets,Math.min(8,rule?.num||1));out.dps*=xi(out)/weight;}return out};
 
  // Apply the same reference-build principle as Oi to the imported tier, once at startup.

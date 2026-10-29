@@ -2,7 +2,7 @@
 // SPR art (see docs/native-skills-v350.md). Inputs: tools/skills-v350/native.json, tools/skills-v350/assets.json,
 // js/native-skills-v350.fragment.js. Re-runnable on a renderer that already carries the v349 fragment.
 const fs=require('fs');
-const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/2026(1028|1029|1030)-v3(49|5[0-9]|6[0-9]|(7[0-9]|8[0-4]))/g,TO='20261030-v385';
+const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/2026(1028|1029|1030)-v3(49|5[0-9]|6[0-9]|(7[0-9]|8[0-5]))/g,TO='20261030-v386';
 const data=JSON.parse(fs.readFileSync('tools/skills-v350/native.json','utf8'));
 // v352 (on request): these skills are drawn as in v349 again (dedicated handlers / earlier renderer):
 // Bổng Huýnh Lược Địa, Phi Long Tại Thiên, Thiên Hạ Vô Cẩu, Bổng Đả Ác Cẩu and every Đường Môn skill.
@@ -113,15 +113,27 @@ for(const [a,b] of [["hpPotionAt:50,autoMpPotion:!0,mpPotionAt:30,autoTownHp:!1,
 // v383: Auto starts with skill rotation off for new characters. Thiên Tế Tấn Lôi (172, drawn by the native engine: missile 15
 // released after 5 frames, 540 px/s, collides at monster radius + 12) deals its damage when the ball reaches the monster.
 for(const [a,b] of [["autoSkillSlots:[!0,!0,!0,!0],rot:!0,","autoSkillSlots:[!0,!0,!0,!0],rot:!1,"],
- ["function tc(e,t,n){if(n.melee||n.around||n.id&&jr(w[n.id]))return 0;let r=t.x-e.x,i=t.y-e.y+6;","function tc(e,t,n){if(n.melee||n.around||n.id&&jr(w[n.id]))return 0;let r=t.x-e.x,i=t.y-e.y+6;if(n.id===172)return 5/18+Math.min(384,Math.max(0,Math.hypot(r,i)-((Number(t.r)||18)+12)))/540;"]])
+ ["if(n.melee||n.around||n.id&&jr(w[n.id]))return 0;let r=t.x-e.x,i=t.y-e.y+6;","if(n.melee||n.around||n.id&&jr(w[n.id]))return 0;let r=t.x-e.x,i=t.y-e.y+6;if(n.id===172)return 5/18+Math.min(384,Math.max(0,Math.hypot(r,i)-((Number(t.r)||18)+12)))/540;"]])
  if(!code.includes(b)){if(code.split(a).length!==2)throw Error('v383 anchor '+a.slice(0,60));code=code.replace(a,b)}
 // v384/v385: the message log of the Giang hồ tab lives only in the chat's "Nhật ký" tab (window.syncWorldChatSystem);
 // Thiên Vương's attack speed follows the attack speed attribute again (v384's fixed speed was dropped on request).
 for(const [a,b] of [["\n    <div class=\"log\" id=\"logBox\">${j.logs.map(e=>`<div>${e}</div>`).join(``)}</div>\n    <h3>Bản đồ luyện công</h3><div class=\"zlist\">${n}</div>`","\n    <h3>Bản đồ luyện công</h3><div class=\"zlist\">${n}</div>`"]])
  if(!code.includes(b)){if(code.split(a).length!==2)throw Error('v385 anchor '+a.slice(0,50));code=code.replace(a,b)}
 if(code.includes('I.fac===`tianwang`?1+te:'))throw Error('v385: Thiên Vương fixed speed must stay removed');
+// v386: damage of skills drawn by the earlier renderer lands with their animation: Côn Lôn's falling bolts (179 after
+// 5 + 4 frames, 182 after 4) and Thiên Địa Vô Cực (365, 5 frames); Đường Môn's thrown sub-missiles (released 0.18 s
+// after the cast, flying at their own speed).
+{const a="if(n.id===172)return 5/18+Math.min(384,Math.max(0,Math.hypot(r,i)-((Number(t.r)||18)+12)))/540;",b=a+"if(n.id===179)return 9/18;if(n.id===182)return 4/18;if(n.id===365)return 5/18;";
+ if(!code.includes(b)){if(code.split(a).length!==2)throw Error('v386 tc anchor');code=code.replace(a,b)}}
+// v386: Đường Môn's thrown sub-missiles land on the monster's body (spread ±8 x ±6 instead of ±20 x ±14 / ±40 x ±26).
+for(const [a,b] of [["if(n.form===1){for(let t=0;t<i;t++)d(e.x,e.y-20,a+s(-20,20),o+s(-14,14),l+t*.06);return}","if(n.form===1){for(let t=0;t<i;t++)d(e.x,e.y-20,a+s(-8,8),o+s(-6,6),l+t*.06);return}"],
+ ["for(let e=0;e<i&&j.fx.length<cf;e++)j.fx.push({k:`boom`,s:c,x:a+s(-40,40),y:o+s(-26,26),t:-(l+e*.08),life:xf(c),dir:0})}","for(let e=0;e<i&&j.fx.length<cf;e++)j.fx.push({k:`boom`,s:c,x:a+s(-8,8),y:o+s(-6,6),t:-(l+e*.08),life:xf(c),dir:0})}"]])
+ if(!code.includes(b)){if(code.split(a).length!==2)throw Error('v386 pf anchor '+a.slice(0,40));code=code.replace(a,b)}
+// v386: Đường Môn's traps (described as "bẫy", which tc used to treat as instant) hit when their thrown pieces land.
+{const a="function tc(e,t,n){if(n.melee||n.around||n.id&&jr(w[n.id]))return 0;",b="function tc(e,t,n){if([303,343,345,347,349,351].includes(n.id)&&!n.melee){const f=window.JFX&&window.JFX.f[n.id],m=f&&f.sub&&window.JFX.m[f.sub.c];return .18+Math.min(.55,Math.max(0,Math.hypot(t.x-e.x,t.y-e.y+6)-((Number(t.r)||18)))/((m&&m.spd)||360))}if(n.melee||n.around||n.id&&jr(w[n.id]))return 0;";
+ if(!code.includes(b)){if(code.split(a).length!==2)throw Error('v386 trap anchor');code=code.replace(a,b)}}
 fs.writeFileSync(file,code);
 fs.writeFileSync('index.html',fs.readFileSync('index.html','utf8').replace(FROM,TO));
-fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Thông báo chuyển vào tab Nhật ký của khung chat; tốc độ xuất chiêu Thiên Vương theo thuộc tính như cũ.'},null,2)+'\n');
+fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Hiệu ứng va chạm đặt đúng người quái và sát thương hiện đúng lúc chiêu trúng quái (rà soát mọi phái); Hào Hùng Trảm: vết nứt đất theo đúng đường bay.'},null,2)+'\n');
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('native skills v350 built',{nodes:Object.keys(data.nodes).length,missiles:Object.keys(data.missiles).length,legacy:data.legacy.length,roots:data.roots.length,assets:Object.keys(assets).length});

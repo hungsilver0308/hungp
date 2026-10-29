@@ -35,6 +35,7 @@ jobs:
           node tools/verify-all-map-audit-v368.cjs
           node tools/verify-maps-v371.cjs
           node tools/verify-v379.cjs
+          node tools/verify-v386.cjs
           node tools/verify-v278.cjs
           node tools/verify-v285.cjs
           node tools/verify-v286.cjs
