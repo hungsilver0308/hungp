@@ -2,7 +2,7 @@
 // SPR art (see docs/native-skills-v350.md). Inputs: tools/skills-v350/native.json, tools/skills-v350/assets.json,
 // js/native-skills-v350.fragment.js. Re-runnable on a renderer that already carries the v349 fragment.
 const fs=require('fs');
-const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/202610(28|29)-v3(49|50|51|52|53|54|55|56|57|58|59|60|61|62|63)/g,TO='20261029-v364';
+const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/202610(28|29)-v3(49|50|51|52|53|54|55|56|57|58|59|60|61|62|63|64)/g,TO='20261029-v365';
 const data=JSON.parse(fs.readFileSync('tools/skills-v350/native.json','utf8'));
 // v352 (on request): these skills are drawn as in v349 again (dedicated handlers / earlier renderer):
 // Bổng Huýnh Lược Địa, Phi Long Tại Thiên, Thiên Hạ Vô Cẩu, Bổng Đả Ác Cẩu and every Đường Môn skill.
@@ -12,7 +12,7 @@ const data=JSON.parse(fs.readFileSync('tools/skills-v350/native.json','utf8'));
 // v354: Bạo Vũ Lê Hoa (302) and Thiên La Địa Võng (58) are drawn as in v349 again; Cửu Cung Phi Tinh (342) is back to
 // v351 (handler damage, original graph drawn, handler impacts hidden).
 const REVERT352=new Set([1074,357,359,43,45,347,303,47,50,54,343,345,349,48,249,341,339,351,302,58,710,1069,1071,
- 135,136,145,137,138,140,364,143,142,148,361,362,391,
+ 135,136,145,137,140,364,143,142,148,361,362,391, // v365: Thôi Sơn Điền Hải (138) back on the original graph as in v351
  // Côn Lôn except Thiên Tế Tấn Lôi (172) and Cửu Thiên Cương Phong (1080); Võ Đang: Tạo Hóa Thái Thanh, Kiếm Thùy Tinh Hà, Thiên Địa Vô Cực.
  169,179,392,174,393,175,181,90,176,182,372,375,394,1081,1078,1079,365]);
 for(const k of ['roots','legacy','custom'])data[k]=data[k].filter(id=>!REVERT352.has(Number(id)));
@@ -74,6 +74,6 @@ for(const [z0,z1] of [['const record=event.__fanPierce,cast=record.cast;if(!cast
  if(!code.includes(blast1)){if(code.split(blast0).length!==2)throw Error('375 blast anchor');code=code.replace(blast0,blast1)}}
 fs.writeFileSync(file,code);
 fs.writeFileSync('index.html',fs.readFileSync('index.html','utf8').replace(FROM,TO));
-fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Thời Thặng Lục Long: cầu lửa luôn gây sát thương khi chạm quái, kể cả quái ở gần.'},null,2)+'\n');
+fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Thôi Sơn Điền Hải trở lại như v351 (đồ thị gốc).'},null,2)+'\n');
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('native skills v350 built',{nodes:Object.keys(data.nodes).length,missiles:Object.keys(data.missiles).length,legacy:data.legacy.length,roots:data.roots.length,assets:Object.keys(assets).length});
