@@ -2,7 +2,7 @@
 // SPR art (see docs/native-skills-v350.md). Inputs: tools/skills-v350/native.json, tools/skills-v350/assets.json,
 // js/native-skills-v350.fragment.js. Re-runnable on a renderer that already carries the v349 fragment.
 const fs=require('fs');
-const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/202610(28|29)-v3(49|5[0-9]|6[0-9]|7[0-8])/g,TO='20261029-v379';
+const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/202610(28|29)-v3(49|5[0-9]|6[0-9]|7[0-9])/g,TO='20261029-v380';
 const data=JSON.parse(fs.readFileSync('tools/skills-v350/native.json','utf8'));
 // v352 (on request): these skills are drawn as in v349 again (dedicated handlers / earlier renderer):
 // Bổng Huýnh Lược Địa, Phi Long Tại Thiên, Thiên Hạ Vô Cẩu, Bổng Đả Ác Cẩu and every Đường Môn skill.
@@ -104,17 +104,11 @@ function __spawn379(x,y){const p=kt(x,y),g=Ht!==void 0&&Ht.g;if(!g||!g.ok)return
   ["kf(),[N.x,N.y]=kt(D.w/2,D.h/2),jf(),Pa()","kf(),[N.x,N.y]=__spawn379(D.w/2,D.h/2),jf(),Pa()"],
   ["Wt(e),[N.x,N.y]=e===mw.map?kt(2150,1130):kt(D.w/2,D.h/2)","Wt(e),[N.x,N.y]=e===mw.map?__spawn379(2150,1130):__spawn379(D.w/2,D.h/2)"]];
  for(const [a,b] of reps)if(!code.includes(b)){if(code.split(a).length!==2)throw Error('spawn anchor '+a);code=code.replace(a,b)}}
-// v379: a map opens by level too: when the player's level reaches a zone's lowest monster level, the zone's first stage
-// counts as reached (I.maxStage), so the player can travel there without beating the bosses before it.
-{const h0="function hg(){let e=ic(Math.min(I.stage,ct))",fn="function __lvOpen380(";
- const f1="function __lvOpen380(say){if(!I||!I.fac||!Array.isArray(nt))return;let s=1,z=null;nt.forEach((e,n)=>{if(e&&I.lvl>=e.lo&&n*ot+1>s){s=n*ot+1;z=e}});s=Math.min(s,ct);if(s>(I.maxStage||1)){I.maxStage=s;j.dirty=!0;say&&z&&G(`Đủ cấp ${z.lo}: mở bản đồ <b>${y(z.n)}</b>, có thể dịch chuyển tới ngay.`)}}";
- if(!code.includes(fn)){if(code.split(h0).length!==2)throw Error('hg anchor');code=code.replace(h0,f1+"function hg(){__lvOpen380(!1);let e=ic(Math.min(I.stage,ct))")}
- const g0="function _g(e){if(j.dg||j.tower||j.tk||j.tyvo||$.on){K(`Hãy rời trận trước khi đổi bản đồ`);return}if(e=u(e,1,I.maxStage)",g1="function _g(e){if(j.dg||j.tower||j.tk||j.tyvo||$.on){K(`Hãy rời trận trước khi đổi bản đồ`);return}__lvOpen380(!1);if(e=u(e,1,I.maxStage)";
- if(!code.includes(g1)){if(code.split(g0).length!==2)throw Error('_g anchor');code=code.replace(g0,g1)}
- const l0="+${we} kỹ năng`),typeof Rk==`function`&&Rk()}",l1="+${we} kỹ năng`),typeof Rk==`function`&&Rk(),__lvOpen380(!0)}";
- if(!code.includes(l1)){if(code.split(l0).length!==2)throw Error('levelup anchor');code=code.replace(l0,l1)}}
+// v379/v380: a map also opens by level (I.lvOpen380, kept apart from the boss progress I.maxStage). The player travels
+// there by hand; the automatic move to the next map still needs the stage cleared (xl / __canAdvanceTraining323).
+{for(const k of ['function __lvOpen380(','function hg(){__lvOpen380(!1);','i=Math.max(I.maxStage,I.lvOpen380||1)>=r;','if(e=u(e,1,__lvOpen380(!1)),','Rk(),__lvOpen380(!0)}'])if(!code.includes(k))throw Error('v380 level-open patch missing: '+k)}
 fs.writeFileSync(file,code);
 fs.writeFileSync('index.html',fs.readFileSync('index.html','utf8').replace(FROM,TO));
-fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Đủ cấp là tự mở bản đồ, dịch chuyển được không cần hạ trùm; vào map luôn đứng giữa vùng đi được.'},null,2)+'\n');
+fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Đủ cấp là mở bản đồ để dịch chuyển bằng tay; chỉ tự động sang bản đồ mới khi vượt ải.'},null,2)+'\n');
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('native skills v350 built',{nodes:Object.keys(data.nodes).length,missiles:Object.keys(data.missiles).length,legacy:data.legacy.length,roots:data.roots.length,assets:Object.keys(assets).length});

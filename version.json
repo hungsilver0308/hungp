@@ -1,4 +1,4 @@
 {
-  "version": "20261029-v379",
-  "message": "Đủ cấp là tự mở bản đồ, dịch chuyển được không cần hạ trùm; vào map luôn đứng giữa vùng đi được."
+  "version": "20261029-v380",
+  "message": "Đủ cấp là mở bản đồ để dịch chuyển bằng tay; chỉ tự động sang bản đồ mới khi vượt ải."
 }
