@@ -65,11 +65,11 @@
       "id": 42,
       "file": "img/map-preview-v325/42.webp",
       "source": "img/z/42.jpg",
-      "sourceBytes": 3156458,
+      "sourceBytes": 4457706,
       "sourceWidth": 3584,
       "sourceHeight": 3584,
-      "bytes": 85674,
-      "sha256": "c5ca4f74d7f2f773d2efbbade9c47c61273669ed5be5ffbb9c532969630b5172"
+      "bytes": 55016,
+      "sha256": "811e3254c2079adad1d64078c341bc3f52447c9c86ca80dc3821bbd4eadd374a"
     },
     {
       "id": 43,
@@ -205,11 +205,11 @@
       "id": 167,
       "file": "img/map-preview-v325/167.webp",
       "source": "img/z/167.jpg",
-      "sourceBytes": 4490892,
+      "sourceBytes": 7681442,
       "sourceWidth": 3584,
       "sourceHeight": 3584,
-      "bytes": 83492,
-      "sha256": "37ccd77eba9163a6bfee893ff332a3c30f1d4cdefd35e7c8e6d9d698d3681ed7"
+      "bytes": 86478,
+      "sha256": "c3cd5ca0a123286a7cae596c34c4873707eeec10245b439849d1d201395c5339"
     },
     {
       "id": 179,

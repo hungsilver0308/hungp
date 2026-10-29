@@ -1,0 +1,71 @@
+{
+  "version": 367,
+  "diemThuong": {
+    "id": 167,
+    "source": "https://jxweb.online/",
+    "pak": "resource.pak",
+    "fileId": 4038801284,
+    "spriteSha256": "e165ee94d9b0e4d7fc3d9720d71dfc1934747d11043f5ba9c28a0e342fe20b9b",
+    "groundFrames": 27,
+    "originalBackgroundSha256": "b45c3dacb3c09409969ff0d61e4b6555ae8db6a3f0d9d071a5e0a42261baff72",
+    "filledPixels": 856205,
+    "backgroundSha256": "6071ab9f15b772288b74314831b8e4de121bf1cb4aee917ec5ed4209fdff55ef",
+    "previewSha256": "c3cd5ca0a123286a7cae596c34c4873707eeec10245b439849d1d201395c5339",
+    "note": "Missing RegionTileDefault.spr references are filled with original same-map red/grass terrain. Existing non-void pixels and collision coordinates are preserved.",
+    "missingDefaultSprite": "\\system\\spr\\RegionTileDefault.spr",
+    "regionSamples": [
+      "original-corner-120-87.dat",
+      "original-corner-115-93.dat"
+    ],
+    "groundPakOffset": 13824470,
+    "groundOriginalBytes": 115280,
+    "groundPackedBytes": 108167,
+    "nativeBounds": [
+      66,
+      74,
+      121,
+      102
+    ]
+  },
+  "thienTam": {
+    "id": 42,
+    "source": "https://jxhungp.pages.dev/js/nav-world76/42.json",
+    "sourceSha256": "0b3374362c769cf3c82849c9598c88b38a8b3ddef366aab4099ae8008535c5b3",
+    "originalSize": [
+      8192,
+      6656
+    ],
+    "crop": [
+      2560,
+      1024,
+      3584,
+      3584
+    ],
+    "cellSize": [
+      8,
+      8
+    ],
+    "note": "Replace the incorrect outdoor background with the original cave crop, then refine collision from 32x16 to 8x8 at that exact crop origin.",
+    "backgroundSha256": "992cfd5f947c03b3a6972d1364b160861b56170c882a569881ecb085675101b4",
+    "previewSha256": "811e3254c2079adad1d64078c341bc3f52447c9c86ca80dc3821bbd4eadd374a",
+    "originalIncorrectBackgroundSha256": "0753c93fe31e1db246e9f46d07263280aa7adb966e1572bcd1d82e5e9b1661c0",
+    "tiles": [
+      {
+        "url": "https://jxhungp.pages.dev/img/jxweb-world-v1/42/0-0.jpg",
+        "sha256": "aa7d5f9fba6d5bfa76970dd85cc87258413106b66a35d4d41b93ad382908c16a"
+      },
+      {
+        "url": "https://jxhungp.pages.dev/img/jxweb-world-v1/42/1-0.jpg",
+        "sha256": "3a4e730b098f445a5a0525b26089953eb94ca00d50f74cce89924f50dcd49d54"
+      },
+      {
+        "url": "https://jxhungp.pages.dev/img/jxweb-world-v1/42/0-1.jpg",
+        "sha256": "028d89d909ddf2e43f7a54067c459d58e5409f58e26767017a5303bbcbb1d80e"
+      },
+      {
+        "url": "https://jxhungp.pages.dev/img/jxweb-world-v1/42/1-1.jpg",
+        "sha256": "23a7771e97825de8b772394442707affac8fa33a0772ac968201798957ca71b4"
+      }
+    ]
+  }
+}
