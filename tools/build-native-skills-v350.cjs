@@ -74,6 +74,6 @@ for(const [z0,z1] of [['const record=event.__fanPierce,cast=record.cast;if(!cast
  if(!code.includes(blast1)){if(code.split(blast0).length!==2)throw Error('375 blast anchor');code=code.replace(blast0,blast1)}}
 fs.writeFileSync(file,code);
 fs.writeFileSync('index.html',fs.readFileSync('index.html','utf8').replace(FROM,TO));
-fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Thời Thặng Lục Long: cầu lửa ở hướng 1h30 và 10h30 hạ thấp ít hơn, sát đầu rồng.'},null,2)+'\n');
+fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Thời Thặng Lục Long: cầu lửa ở hướng 1h30, 10h30 hạ thấp ít hơn; hướng 2h, 10h cao hơn một chút.'},null,2)+'\n');
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('native skills v350 built',{nodes:Object.keys(data.nodes).length,missiles:Object.keys(data.missiles).length,legacy:data.legacy.length,roots:data.roots.length,assets:Object.keys(assets).length});
