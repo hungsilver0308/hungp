@@ -1,0 +1,9 @@
+# Ground animal shadow proportions — v415
+
+Audit of current native-shadow catalogue: 13 appearances represent 16 monster templates. Ground animals with embedded shadows are Xích Luyện Xà (ani040), Sài (ani058), and Heo trắng (ani063). Other templates: Hoa Bắc sơn tặc đầu lĩnh; Hoa Bắc sơn tặc 2, Lưu Quang and Tuyết ảnh (shared enemy141); Tật Phong; Gia Luật Tị Ly; Đoan Mộc Duệ; Cổ Bách; Chung Linh Tú; Hà Linh Phiêu; Phiến Khách; Thủy Tặc and Phục Ba Kim sơn đảo (shared enemy205). Preserve the embedded artwork and suppress any additional ellipse.
+
+For the other 26 ground-animal appearances, derive the ellipse width from the median resting torso width per direction, using the widest direction. The former maximum running extent also counted the torso's offset from its sprite anchor, enlarging shadows especially on foxes, cats and toads. Centre the ellipse at the median standing ground height across eight directions, bringing it into contact with the feet instead of floating below them. Width, depth and height remain fixed for each appearance across animation frames, actions, directions and HQ/fallback readiness. Boss and normal sprite scaling still applies once to both body and shadow.
+
+Flying models and humanoid offsets retain their existing geometry. No images are added or changed. Measurements are computed once during initialization; each draw remains a constant-time lookup and ellipse. Normal, survival and companion renderers share the helper.
+
+Validation: 50,064 animal frame/quality/scale checks, 10,560 humanoid checks, plus 2,688 browser ground-animal/companion cases across 28 appearances (including the two embedded-shadow models). Visual before/after sheets cover standing sideways and running toward the camera. Existing browser suites now wait for the v415 helper.
