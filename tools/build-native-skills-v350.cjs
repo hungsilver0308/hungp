@@ -2,7 +2,7 @@
 // SPR art (see docs/native-skills-v350.md). Inputs: tools/skills-v350/native.json, tools/skills-v350/assets.json,
 // js/native-skills-v350.fragment.js. Re-runnable on a renderer that already carries the v349 fragment.
 const fs=require('fs');
-const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/2026(1028|1029|1030)-v3(49|5[0-9]|6[0-9]|7[0-9]|8[0-9]|90)/g,TO='20261030-v391';
+const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/2026(1028|1029|1030)-v3(49|5[0-9]|6[0-9]|7[0-9]|8[0-9]|9[01])/g,TO='20261030-v392';
 const data=JSON.parse(fs.readFileSync('tools/skills-v350/native.json','utf8'));
 // v352 (on request): these skills are drawn as in v349 again (dedicated handlers / earlier renderer):
 // Bổng Huýnh Lược Địa, Phi Long Tại Thiên, Thiên Hạ Vô Cẩu, Bổng Đả Ác Cẩu and every Đường Môn skill.
@@ -144,8 +144,19 @@ for(const [a,b] of [["autoSkillSlots:[!0,!0,!0,!0],autoBuff:!0,autoCurse:!0,auto
   ["s&&vf(N,n,e)}function Qc(","s&&vf(N,n,e);d40&&__dash40Delay(m40)}function Qc("],
   ["function tc(e,t,n){if(n.melee","function tc(e,t,n){if(n.id===40&&__dash40Cur&&__dash40Cur.pending)return __dash40Cur.dur;if(n.melee"]])
   if(!code.includes(b)){if(code.split(a).length!==2)throw Error('v391 anchor '+a.slice(0,40));code=code.replace(a,b)}}
+// v392: Thiên Vương's skills strike with the swing. In the original client a skill is released at 60% of the attack
+// action (isReachFrame(60)); here the release is delayed so that the skill's first contact with the monster (tc) falls at
+// that moment of the hero's (or AI player's) attack animation: 0.6 x min(attack animation, attack interval).
+{const Q="var __swing392=[];function __swing392Run(){if(!__swing392.length)return;const c=j.clock||0;for(let k=0;k<__swing392.length;){const q=__swing392[k];if(c>=q.at){__swing392.splice(k,1);try{q.fn()}catch(e){}}else k++}}function __swing392Delay(who,skill,target,dur){if(!skill||Number(skill.id)===40||j.quiet||!target)return 0;const strike=.6*Math.min(Math.max(.25,dur||.6),1/Math.max(.4,skill.rate||1));let lead=0;try{lead=tc(who,target,skill)||0}catch(e){}return Math.max(0,Math.min(.6,strike-lead))}(function h(){const a=window.VLI_RUNTIME_PERF&&window.VLI_RUNTIME_PERF.afterTick;if(!a){setTimeout(h,200);return}window.VLI_RUNTIME_PERF.afterTick=function(){const r=a.apply(this,arguments);try{__swing392Run()}catch(e){}return r};window.VLI_SWING392={version:'392',pending:()=>__swing392.length}})();";
+ const h0="N.act=`at`,N.actT=0,Zc(i,f,r),Qc(i,r,n),typeof gf==`function`&&gf(i.id||0),",
+  h1="N.act=`at`,N.actT=0,(()=>{const D=I.fac===`tianwang`?__swing392Delay(N,i,r,typeof gd==`function`&&gd(I,`at`)||Yf(a.hero[I.fac]&&a.hero[I.fac].anim,`at`)):0;D>.01?__swing392.push({at:(j.clock||0)+D,fn:()=>{if(r.dead||!(r.hp>0)||j.deadT>0)return;Zc(i,f,r),Qc(i,r,n)}}):(Zc(i,f,r),Qc(i,r,n))})(),typeof gf==`function`&&gf(i.id||0),";
+ if(!code.includes(h1)){if(code.split(h0).length!==2)throw Error('v392 hero anchor');code=code.replace(h0,h1)}
+ const z0="function Zc(e,t,n=t[0]){const d40=",z1=Q+z0;if(!code.includes(Q)){if(code.split(z0).length!==2)throw Error('v392 Zc anchor');code=code.replace(z0,z1)}
+ const a0="ai.dir=qf(dx,dy);ai.attackDir=ai.dir;ai.attackLockT=attackDuration;op(ai,action);ai.actT=0;\n          aiCastSkill(ai,target);",
+  a1="ai.dir=qf(dx,dy);ai.attackDir=ai.dir;ai.attackLockT=attackDuration;op(ai,action);ai.actT=0;\n          {const D=ai.fac===\"tianwang\"?__swing392Delay(ai,ai.attack,target,attackDuration):0;if(D>.01){const at=ai,tg=target;__swing392.push({at:(j.clock||0)+D,fn:()=>{if(at.dead||tg.dead||!(tg.hp>0))return;aiCastSkill(at,tg)}})}else aiCastSkill(ai,target);}";
+ if(!code.includes(a1)){if(code.split(a0).length!==2)throw Error('v392 AI anchor');code=code.replace(a0,a1)}}
 fs.writeFileSync(file,code);
 fs.writeFileSync('index.html',fs.readFileSync('index.html','utf8').replace(FROM,TO));
-fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Đoạn Hồn Thích: lao tới để lại dải bóng mờ và hiệu ứng xuất chiêu; AI cũng lao vào quái.'},null,2)+'\n');
+fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Chiêu Thiên Vương ra đòn khớp với động tác chém của nhân vật.'},null,2)+'\n');
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('native skills v350 built',{nodes:Object.keys(data.nodes).length,missiles:Object.keys(data.missiles).length,legacy:data.legacy.length,roots:data.roots.length,assets:Object.keys(assets).length});
