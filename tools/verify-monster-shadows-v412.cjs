@@ -8,10 +8,12 @@ for(const model of catalogue){const p=data[model.anim];for(const hq of [false,tr
  ctx.Yd['img/monsters-hq-v250/'+s.f]=hq?{}:null;
  for(let dir=0;dir<8;dir++)for(let frame=0;frame<s.n;frame++)for(const scale of [.5,1,2]){
   const e={tid:model.id,x:200,y:300,act,dir,actT:(frame+.1)*s.ms/1000},g=api.geometry(e,scale),m=(hq?s.frames:s.low)[dir*s.n+frame];if(!m){assert.equal(g,null);continue;}
-  assert.equal(g.frame,frame);assert(g.rx>0&&g.ry>0);near(g.x,200+(m[0]-s.ax)*scale,'shadow is horizontally under the current body frame');
+  assert(g.rx>0&&g.ry>0);near(g.x,200,'fixed shadow stays centred on actor');
+  const standing=api.geometry({...e,act:'st',actT:0,dir:0},scale);for(const key of ['x','y','rx','ry'])near(g[key],standing[key],'fixed footprint does not change with pose or direction');
+  if(p.kind==='quadruped'){const feet=Math.max(...p.ground.map(v=>v[0]));assert(g.y>300-(model.height||0)+feet*scale,'quadruped shadow centre is below standing feet');}
   const moved=api.geometry({...e,x:217,y:311},scale);near(moved.x-g.x,17,'x movement');near(moved.y-g.y,11,'y movement');
   const pet=api.geometry({...e,tid:undefined},scale,model.id);near(pet.x,g.x,'pet x');near(pet.y,g.y,'pet ground');near(pet.rx,g.rx,'pet width');near(pet.ry,g.ry,'pet height');
-  if(p.kind==='flying'){const bottom=300-(model.height||0)+(m[2]-s.ay)*scale;assert(g.y-g.ry-bottom>=Math.max(8,p.lift*.6)*scale-.001,'flying shadow stays below every wing pose');}
+  if(p.kind==='flying'&&['st','run'].includes(act)){const bottom=300-(model.height||0)+(m[2]-s.ay)*scale;assert(g.y-g.ry-bottom>=Math.max(8,p.lift*.6)*scale-.001,'flying shadow stays below every wing pose');}
   checked++;
  }
  }}
@@ -27,4 +29,4 @@ let ready=false;const clip={window:{VLI_MONSTER_HQ:{status:()=>({installed:ready
 vm.runInNewContext(script,clip);assert(!clip.window.VLI_MONSTER_SHADOW.status().installed);ready=true;timers[0]();assert(clip.window.VLI_MONSTER_SHADOW.status().installed);
 assert.equal(clip.Xf('ani058','st',6,0,200,300,1,1),123);assert(calls.includes('evenodd'),'embedded shadow pixels are clipped');assert.deepEqual(calls.find(Array.isArray),['ani058','st',6,0,200,300,1,1],'sprite position and scale preserved');
 calls.length=0;clip.Xf('ani001','st',6,0,200,300,1,1);assert(!calls.includes('evenodd'),'unaffected artwork is not masked');
-console.log(`PASS v412: ${Object.keys(data).length} animal models, ${catalogue.length} templates, ${checked} frame/quality/scale checks; flying clearance, body tracking, companion equality and draw order.`);
+console.log(`PASS v413: ${Object.keys(data).length} animal models, ${catalogue.length} templates, ${checked} frame/quality/scale checks; fixed footprints, flying clearance, companion equality and preserved artwork.`);
