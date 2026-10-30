@@ -39,6 +39,7 @@ jobs:
           node tools/test-skill-timing.cjs
           node tools/verify-tianwang-sync-v393.cjs
           node tools/verify-tianwang-lower-v394.cjs
+          node tools/verify-tianwang-impact-v395.cjs
           node tools/verify-v278.cjs
           node tools/verify-v285.cjs
           node tools/verify-v286.cjs

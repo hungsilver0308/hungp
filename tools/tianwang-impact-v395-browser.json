@@ -1,0 +1,226 @@
+[
+  {
+    "id": 324,
+    "rate": 1,
+    "sex": 0,
+    "mounted": false,
+    "contactAt": 0.8541666666666666,
+    "pixels": 401,
+    "sparks": 1,
+    "attached": true,
+    "files": [
+      "fx/htz-v313/n350-1acd4f9024.webp",
+      "fx/htz-v313/n350-1acd4f9024.webp"
+    ]
+  },
+  {
+    "id": 324,
+    "rate": 1,
+    "sex": 0,
+    "mounted": true,
+    "contactAt": 0.4375,
+    "pixels": 401,
+    "sparks": 1,
+    "attached": true,
+    "files": [
+      "fx/htz-v313/n350-1acd4f9024.webp",
+      "fx/htz-v313/n350-1acd4f9024.webp"
+    ]
+  },
+  {
+    "id": 324,
+    "rate": 1,
+    "sex": 1,
+    "mounted": false,
+    "contactAt": 0.8541666666666666,
+    "pixels": 401,
+    "sparks": 1,
+    "attached": true,
+    "files": [
+      "fx/htz-v313/n350-1acd4f9024.webp",
+      "fx/htz-v313/n350-1acd4f9024.webp"
+    ]
+  },
+  {
+    "id": 324,
+    "rate": 1,
+    "sex": 1,
+    "mounted": true,
+    "contactAt": 0.4375,
+    "pixels": 401,
+    "sparks": 1,
+    "attached": true,
+    "files": [
+      "fx/htz-v313/n350-1acd4f9024.webp",
+      "fx/htz-v313/n350-1acd4f9024.webp"
+    ]
+  },
+  {
+    "id": 324,
+    "rate": 5,
+    "sex": 0,
+    "mounted": false,
+    "contactAt": 0.32083333333333336,
+    "pixels": 401,
+    "sparks": 1,
+    "attached": true,
+    "files": [
+      "fx/htz-v313/n350-1acd4f9024.webp",
+      "fx/htz-v313/n350-1acd4f9024.webp"
+    ]
+  },
+  {
+    "id": 324,
+    "rate": 5,
+    "sex": 0,
+    "mounted": true,
+    "contactAt": 0.32083333333333336,
+    "pixels": 401,
+    "sparks": 1,
+    "attached": true,
+    "files": [
+      "fx/htz-v313/n350-1acd4f9024.webp",
+      "fx/htz-v313/n350-1acd4f9024.webp"
+    ]
+  },
+  {
+    "id": 324,
+    "rate": 5,
+    "sex": 1,
+    "mounted": false,
+    "contactAt": 0.32083333333333336,
+    "pixels": 401,
+    "sparks": 1,
+    "attached": true,
+    "files": [
+      "fx/htz-v313/n350-1acd4f9024.webp",
+      "fx/htz-v313/n350-1acd4f9024.webp"
+    ]
+  },
+  {
+    "id": 324,
+    "rate": 5,
+    "sex": 1,
+    "mounted": true,
+    "contactAt": 0.32083333333333336,
+    "pixels": 401,
+    "sparks": 1,
+    "attached": true,
+    "files": [
+      "fx/htz-v313/n350-1acd4f9024.webp",
+      "fx/htz-v313/n350-1acd4f9024.webp"
+    ]
+  },
+  {
+    "id": 325,
+    "rate": 1,
+    "sex": 0,
+    "mounted": false,
+    "contactAt": 0.8541666666666666,
+    "pixels": 401,
+    "sparks": 1,
+    "attached": true,
+    "files": [
+      "fx/htz-v313/n350-1acd4f9024.webp",
+      "fx/htz-v313/n350-1acd4f9024.webp"
+    ]
+  },
+  {
+    "id": 325,
+    "rate": 1,
+    "sex": 0,
+    "mounted": true,
+    "contactAt": 0.4375,
+    "pixels": 401,
+    "sparks": 1,
+    "attached": true,
+    "files": [
+      "fx/htz-v313/n350-1acd4f9024.webp",
+      "fx/htz-v313/n350-1acd4f9024.webp"
+    ]
+  },
+  {
+    "id": 325,
+    "rate": 1,
+    "sex": 1,
+    "mounted": false,
+    "contactAt": 0.8541666666666666,
+    "pixels": 401,
+    "sparks": 1,
+    "attached": true,
+    "files": [
+      "fx/htz-v313/n350-1acd4f9024.webp",
+      "fx/htz-v313/n350-1acd4f9024.webp"
+    ]
+  },
+  {
+    "id": 325,
+    "rate": 1,
+    "sex": 1,
+    "mounted": true,
+    "contactAt": 0.4375,
+    "pixels": 401,
+    "sparks": 1,
+    "attached": true,
+    "files": [
+      "fx/htz-v313/n350-1acd4f9024.webp",
+      "fx/htz-v313/n350-1acd4f9024.webp"
+    ]
+  },
+  {
+    "id": 325,
+    "rate": 5,
+    "sex": 0,
+    "mounted": false,
+    "contactAt": 0.32083333333333336,
+    "pixels": 401,
+    "sparks": 1,
+    "attached": true,
+    "files": [
+      "fx/htz-v313/n350-1acd4f9024.webp",
+      "fx/htz-v313/n350-1acd4f9024.webp"
+    ]
+  },
+  {
+    "id": 325,
+    "rate": 5,
+    "sex": 0,
+    "mounted": true,
+    "contactAt": 0.32083333333333336,
+    "pixels": 401,
+    "sparks": 1,
+    "attached": true,
+    "files": [
+      "fx/htz-v313/n350-1acd4f9024.webp",
+      "fx/htz-v313/n350-1acd4f9024.webp"
+    ]
+  },
+  {
+    "id": 325,
+    "rate": 5,
+    "sex": 1,
+    "mounted": false,
+    "contactAt": 0.32083333333333336,
+    "pixels": 401,
+    "sparks": 1,
+    "attached": true,
+    "files": [
+      "fx/htz-v313/n350-1acd4f9024.webp",
+      "fx/htz-v313/n350-1acd4f9024.webp"
+    ]
+  },
+  {
+    "id": 325,
+    "rate": 5,
+    "sex": 1,
+    "mounted": true,
+    "contactAt": 0.32083333333333336,
+    "pixels": 401,
+    "sparks": 1,
+    "attached": true,
+    "files": [
+      "fx/htz-v313/n350-1acd4f9024.webp",
+      "fx/htz-v313/n350-1acd4f9024.webp"
+    ]
+  }
+]

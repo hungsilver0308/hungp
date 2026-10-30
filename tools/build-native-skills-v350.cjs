@@ -2,7 +2,7 @@
 // SPR art (see docs/native-skills-v350.md). Inputs: tools/skills-v350/native.json, tools/skills-v350/assets.json,
 // js/native-skills-v350.fragment.js. Re-runnable on a renderer that already carries the v349 fragment.
 const fs=require('fs');
-const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/2026(1028|1029|1030)-v3(49|5[0-9]|6[0-9]|7[0-9]|8[0-9]|9[0123])/g,TO='20261030-v394';
+const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/2026(1028|1029|1030)-v3(49|5[0-9]|6[0-9]|7[0-9]|8[0-9]|9[01234])/g,TO='20261030-v395';
 const data=JSON.parse(fs.readFileSync('tools/skills-v350/native.json','utf8'));
 // v352 (on request): these skills are drawn as in v349 again (dedicated handlers / earlier renderer):
 // Bổng Huýnh Lược Địa, Phi Long Tại Thiên, Thiên Hạ Vô Cẩu, Bổng Đả Ác Cẩu and every Đường Môn skill.
@@ -146,6 +146,6 @@ for(const [a,b] of [["autoSkillSlots:[!0,!0,!0,!0],autoBuff:!0,autoCurse:!0,auto
   if(!code.includes(b)){if(code.split(a).length!==2)throw Error('v391 anchor '+a.slice(0,40));code=code.replace(a,b)}}
 fs.writeFileSync(file,code);
 fs.writeFileSync('index.html',fs.readFileSync('index.html','utf8').replace(FROM,TO));
-fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Sửa hiệu ứng chiêu Thiên Vương 1x–9x bị trễ, đồng bộ liên kích và Đoạn Hồn Thích.'},null,2)+'\n');
+fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Thừa Long Quyết và Truy Phong Quyết có hiệu ứng va chạm chiêu 1x bám theo quái khi đạn trúng.'},null,2)+'\n');
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('native skills v350 built',{nodes:Object.keys(data.nodes).length,missiles:Object.keys(data.missiles).length,legacy:data.legacy.length,roots:data.roots.length,assets:Object.keys(assets).length});
