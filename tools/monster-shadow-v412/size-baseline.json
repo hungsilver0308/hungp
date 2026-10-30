@@ -1,0 +1,11 @@
+{
+  "version": 411,
+  "bundleGitBlob": "6949d63e4113e24f769c1c688008b750286bf24d",
+  "scaleSource": "var ep={13:.78,14:.78,709:1.25,710:1.25},tp={9:-8,10:-8,12:0,13:1,14:1,21:-6,22:-3,46:-1,144:-1,556:-3,703:-14},np={9:.55,10:.55,12:.55,13:.55,14:.55,21:.55,22:.55,46:.55,144:.55,556:.55},rp=new Set([23]),ip={201:{149:1.2,159:1.25,169:1.25},123:{140:1.25,149:1.25,150:1.5},226:{559:1.25,560:1.25,561:1.25},75:{155:1.25,156:1.25,157:1.25},93:{146:1.25,147:1.25,148:1.25},336:{674:1.25,707:1.4,708:1.25},322:{595:1.25,596:1.25,597:1.25},321:{598:1.25,599:1.25,600:1.25},205:{149:1.25,159:1.25,169:1.15},340:{703:1.25,704:1.25,705:1.375,706:1.25}},ap=e=>__af406Of(e);function __af406Of(e){const t=e&&T[e.tid],k=t&&t.anim;if(!__af406){const f={};for(const z in ip)for(const id in ip[z]){const kk=T[id]&&T[id].anim;if(kk)f[kk]=ip[z][id]}for(const id in ep){const kk=T[id]&&T[id].anim;if(kk)f[kk]=(f[kk]??1.25)*ep[id]}for(const kk in f)f[kk]===1.25&&(f[kk]=1.2);Object.assign(f,{enemy130:1.3,enemy150:1.15,enemy028:1.2,enemy024:1.15,enemy127:1.15,enemy128:1.15,enemy129:1.15,enemy147:1.2,enemy048:1.15,enemy205:1.1,enemy140:1.25});__af406=f}return k&&__af406[k]!=null?__af406[k]:1.2}var __af406=null;",
+  "classExpressions": [
+    "(t.cls===`boss`?1.12:t.cls===`elite`?.92:.82)*ap(t)",
+    "(actor.cls===`boss`?1.12:actor.cls===`elite`?.92:.82)*ap(actor)",
+    "(n.cls===`boss`?1.12:n.cls===`elite`?.92:.82)*ap(n)",
+    "(t.cls===`boss`?1.1:.75)*ap(t)"
+  ]
+}

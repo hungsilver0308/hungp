@@ -1,0 +1,11 @@
+# Animal and companion shadows — v412
+
+The v411 shadow used the lowest pixel anywhere in a direction's complete animation strip, a fixed collision-radius width and actor.x as its centre. It was also drawn before the body advanced its animation frame. This left elongated quadrupeds offset horizontally during movement. Applying the same feet rule to flying creatures put their shadow too close to the airborne artwork; several aliases of the same bird also have no height field.
+
+Profiles now cover 28 quadruped and 7 flying appearances, representing all 40 related monster templates. The authoring tool measured 7,264 frames from the existing HQ atlases and the legacy fallback crops. Runtime lookups align horizontal shadow position and width with the current torso, use a stable standing ground reference for quadrupeds, and maintain explicit clearance beneath wings for flyers. The normal renderer advances the pose before drawing its shadow. Survival animals and companions share the same geometry. Companion scale continues to match a normal monster as configured in v411.
+
+The Sài and white-pig artwork contains flat grey embedded shadow regions. Their measured translucent pixels are clipped at draw time so they do not double the new ground shadow. Source images, opaque body pixels, monster size rules, per-appearance adjustments and class multipliers are preserved. The clip wrapper waits for HQ renderer installation so HQ and fallback rendering both receive it.
+
+Authoring: `measure-monster-shadows-v412.cjs` reads the cached HQ files from `../monster-shadow-assets-v412` and the repository's legacy `img/a` atlases. `sources.json` records the source hashes. `build-monster-shadows-v412.cjs` embeds the profiles and patches the three rendering paths; the main native-skill builder invokes it on subsequent rebuilds.
+
+Validation: 50,064 template/frame/quality/scale checks cover horizontal anchoring, movement, wing clearance, companion equality, draw order and preserved size rules. Clip installation and unchanged sprite arguments are tested separately. The Edge check renders 1,120 real-image configurations across all 35 appearances, verifies actual companion ellipse calls, tests masked pixels and checks the normal game render loop uses the body's current frame. Five visual contact sheets were reviewed outside the production tree.

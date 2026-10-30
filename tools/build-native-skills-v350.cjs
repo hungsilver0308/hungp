@@ -2,7 +2,7 @@
 // SPR art (see docs/native-skills-v350.md). Inputs: tools/skills-v350/native.json, tools/skills-v350/assets.json,
 // js/native-skills-v350.fragment.js. Re-runnable on a renderer that already carries the v349 fragment.
 const fs=require('fs');
-const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/2026(1028|1029|1030)-v(3(49|5[0-9]|6[0-9]|7[0-9]|8[0-9]|9[0-9])|4(0[0-9]|10))/g,TO='20261030-v411';
+const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/2026(1028|1029|1030)-v(3(49|5[0-9]|6[0-9]|7[0-9]|8[0-9]|9[0-9])|4(0[0-9]|1[01]))/g,TO='20261030-v412';
 const data=JSON.parse(fs.readFileSync('tools/skills-v350/native.json','utf8'));
 // v352 (on request): these skills are drawn as in v349 again (dedicated handlers / earlier renderer):
 // Bổng Huýnh Lược Địa, Phi Long Tại Thiên, Thiên Hạ Vô Cẩu, Bổng Đả Ác Cẩu and every Đường Môn skill.
@@ -197,9 +197,9 @@ for(const [a,b] of [["Object.assign(f,{enemy130:1.3,enemy150:1.15,enemy028:1.25,
  const f0="function JX_groundShadowY(e){return $f(e)}";if(!code.includes(F)){if(code.split(f0).length!==2)throw Error('v411 fn anchor');code=code.replace(f0,F+f0)}
  const p0="r.animKey=T[n.tid].anim,e.fillStyle=`#0007`,e.beginPath(),e.ellipse(r.x,r.y,10,4,0,0,7),e.fill();let i=.82*__af406Of(n)*qd,a=r.y-(T[n.tid].height||0)",
   p1="r.animKey=T[n.tid].anim;let i=.82*__af406Of(n)*qd,a=r.y-(T[n.tid].height||0);{const f=__sh411Feet(r.animKey,r.act||`st`,r.dir||0,a,i),R0=dc.normal.r;e.fillStyle=`#0007`,e.beginPath(),e.ellipse(r.x,(f===null?a+(tp[n.tid]||0):f)-(/^ani/.test(r.animKey||``)?R0*.38*(np[n.tid]||1)*1.2*.45:0),R0*1.2,R0*.38*(np[n.tid]||1)*1.2,0,0,7),e.fill()}let __p411=0";
- if(!code.includes(p1)){if(code.split(p0).length!==2)throw Error('v411 pet anchor');code=code.replace(p0,p1)}}
+ if(!code.includes(p1)&&!code.includes('__shadow412')){if(code.split(p0).length!==2)throw Error('v411 pet anchor');code=code.replace(p0,p1)}}
 fs.writeFileSync(file,code);
 fs.writeFileSync('index.html',fs.readFileSync('index.html','utf8').replace(FROM,TO));
-fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Kinh Phong x1,15; bóng quái (động vật 4 chân) và đồng hành nằm đúng dưới chân.'},null,2)+'\n');
+fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Sửa bóng quái bốn chân và quái bay; bóng rộng theo thân, đồng hành dùng cùng cách tính.'},null,2)+'\n');
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('native skills v350 built',{nodes:Object.keys(data.nodes).length,missiles:Object.keys(data.missiles).length,legacy:data.legacy.length,roots:data.roots.length,assets:Object.keys(assets).length});

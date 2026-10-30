@@ -1,0 +1,707 @@
+{
+  "models": 35,
+  "templates": 40,
+  "frames": 7264,
+  "sources": [
+    {
+      "file": "img/monsters-hq-v250/ani001_st.webp",
+      "sha256": "d99831b53c8fba318c0cd44032cd6e6554266e287f7b9d2cc8d39165dc0fe80c",
+      "frames": 96
+    },
+    {
+      "file": "img/monsters-hq-v250/ani001_run.webp",
+      "sha256": "8589d8c192103858ee7b934b9f265b9b4b965881aa9b25ac126126521c447470",
+      "frames": 64
+    },
+    {
+      "file": "img/monsters-hq-v250/ani001_at.webp",
+      "sha256": "60c2d08801691963eb9fac7d9dfcd0ba87ac32185ef26b990c39bbceaec79fcb",
+      "frames": 48
+    },
+    {
+      "file": "img/monsters-hq-v250/ani001_hurt.webp",
+      "sha256": "241bc96d05998b8f86b2b539c31670ce37f1de57866b96bec81fd634b3bed832",
+      "frames": 32
+    },
+    {
+      "file": "img/monsters-hq-v250/ani002_st.webp",
+      "sha256": "f147fdaea08328a7e9c3b64fc7a3c39373cd274a95d76eb77eea1b7d16da7250",
+      "frames": 96
+    },
+    {
+      "file": "img/monsters-hq-v250/ani002_run.webp",
+      "sha256": "12af09e290dc85ad7a33b1700edb3744b9de102f136f4efc156a17709902b6b3",
+      "frames": 64
+    },
+    {
+      "file": "img/monsters-hq-v250/ani002_at.webp",
+      "sha256": "d418de6a4f2280511bd7467eb60977fb589f8deeac80292a7af20ed63cabab08",
+      "frames": 56
+    },
+    {
+      "file": "img/monsters-hq-v250/ani002_hurt.webp",
+      "sha256": "1265814a2340f1d660ba3d38c0827cf3c707e86ef2bc27f518e7ac2e7564f299",
+      "frames": 24
+    },
+    {
+      "file": "img/monsters-hq-v250/ani003_st.webp",
+      "sha256": "7d179ea8ab397f164ce746e13feff2b8d3c3ff68c1876bc2bc4ecdb982d49bfe",
+      "frames": 96
+    },
+    {
+      "file": "img/monsters-hq-v250/ani003_run.webp",
+      "sha256": "b84f0d757dc20b6326d3eaef5d27d4de26653ce8b9cd4a30a001dfe6e1d17029",
+      "frames": 64
+    },
+    {
+      "file": "img/monsters-hq-v250/ani003_at.webp",
+      "sha256": "fc6d89b53fd4a1a7d85bec73d89bcaaaebbf3edf008e085e2259f73604f4c2cf",
+      "frames": 48
+    },
+    {
+      "file": "img/monsters-hq-v250/ani003_hurt.webp",
+      "sha256": "eb38013e402db6ec297e309c7dd5a6bd59e4099577815e8e734f777882a5e59b",
+      "frames": 40
+    },
+    {
+      "file": "img/monsters-hq-v250/ani005_st.webp",
+      "sha256": "811e0a2c1db15920c638123bd33c4a5a15a9851db9000668051a2ce05d61e8eb",
+      "frames": 120
+    },
+    {
+      "file": "img/monsters-hq-v250/ani005_run.webp",
+      "sha256": "ddb5bf6014d602956ce48041871ca293c73b358e4685c1aa4c384e6a7d3f38dd",
+      "frames": 64
+    },
+    {
+      "file": "img/monsters-hq-v250/ani005_at.webp",
+      "sha256": "a6c8293d99d7a376c11befd8b5bb90eaa4105b40abea25d80c82c37aeda21fa7",
+      "frames": 56
+    },
+    {
+      "file": "img/monsters-hq-v250/ani005_hurt.webp",
+      "sha256": "bc512635f31987da845e58fddeaad8b9675f787b6cddf769d17a1d22bfe32e95",
+      "frames": 24
+    },
+    {
+      "file": "img/monsters-hq-v250/ani006_st.webp",
+      "sha256": "543e6772007c88c820b908d0c37fda71f2c945cf5e5ca8c854a761fbc967a1bf",
+      "frames": 96
+    },
+    {
+      "file": "img/monsters-hq-v250/ani006_run.webp",
+      "sha256": "9abbf05eda17d09b1b1942734e0311746583ad08a18191babc48fd984e2aa003",
+      "frames": 32
+    },
+    {
+      "file": "img/monsters-hq-v250/ani006_at.webp",
+      "sha256": "414a120b94dbe1465592eb01ee60eb345172c9544c8b395c4f826bfcbef94add",
+      "frames": 48
+    },
+    {
+      "file": "img/monsters-hq-v250/ani006_hurt.webp",
+      "sha256": "2081985bad5037465e3c6280d92bef1542c34dcf09edebdd41fd86f4afb46475",
+      "frames": 32
+    },
+    {
+      "file": "img/monsters-hq-v250/ani009_st.webp",
+      "sha256": "81acdbbcf2cfecda588c0305b4ffc69f2f4aab445945362ea5e5dcf119ab58e7",
+      "frames": 48
+    },
+    {
+      "file": "img/monsters-hq-v250/ani009_run.webp",
+      "sha256": "a078e593a718f372e6798e7e288f270406e631afdf5bf890a6f229254d4b7b3b",
+      "frames": 64
+    },
+    {
+      "file": "img/monsters-hq-v250/ani009_at.webp",
+      "sha256": "90c8a9c93b70bb3b3f0672bbdeb3670576c4247d293ca6f40e1260ec91b84dff",
+      "frames": 56
+    },
+    {
+      "file": "img/monsters-hq-v250/ani009_hurt.webp",
+      "sha256": "be9c83cbbd7fbf2c810d9681d8a1f101e6f3ff5202c5ed7213c2241b2625c76e",
+      "frames": 24
+    },
+    {
+      "file": "img/monsters-hq-v250/ani010_st.webp",
+      "sha256": "ce54fc480f77e2a06f58e2503916b98b693a0165f83cca9fe568d0a81f5462c8",
+      "frames": 48
+    },
+    {
+      "file": "img/monsters-hq-v250/ani010_run.webp",
+      "sha256": "ca2bf19b1eb06678f36123a07172f077ee4ae53faf996615bc4694f2ba8354bb",
+      "frames": 64
+    },
+    {
+      "file": "img/monsters-hq-v250/ani010_at.webp",
+      "sha256": "736f7aae0c328e43a061ab603ff3af3f5b57813309ee887c035506f639d4cd3a",
+      "frames": 56
+    },
+    {
+      "file": "img/monsters-hq-v250/ani010_hurt.webp",
+      "sha256": "5327b855366e626a3dcc2c238e82ccea48fc66c11c777821f460cbcd4e364bf4",
+      "frames": 24
+    },
+    {
+      "file": "img/monsters-hq-v250/ani011_st.webp",
+      "sha256": "1a2283281dfbadf9685aeeda64dcab7e8d52bd67080c68dcdbaabc1b479fa886",
+      "frames": 48
+    },
+    {
+      "file": "img/monsters-hq-v250/ani011_run.webp",
+      "sha256": "64bde1b475571ab1a7d01fe575f3bae5b3093d37724538a658808ffb09f54829",
+      "frames": 64
+    },
+    {
+      "file": "img/monsters-hq-v250/ani011_at.webp",
+      "sha256": "7c7c6b5b87b8004ce37b3a453ff1996ad21ea43f0f0bb89cde6009a88f9b7594",
+      "frames": 56
+    },
+    {
+      "file": "img/monsters-hq-v250/ani011_hurt.webp",
+      "sha256": "814604ea8599b873fcf29e7e429bd9a9ea59c7a0bf8959474b6669dd6ff4777e",
+      "frames": 24
+    },
+    {
+      "file": "img/monsters-hq-v250/ani012_st.webp",
+      "sha256": "6bf0bf1c5a832d94aba58b823f05b489bee5c36148e7a9cf4132465a9806e525",
+      "frames": 48
+    },
+    {
+      "file": "img/monsters-hq-v250/ani012_run.webp",
+      "sha256": "8471f763122bc6e57b80b33469e0f59fd8a52ca971a9e007de03ffa19e4e099c",
+      "frames": 64
+    },
+    {
+      "file": "img/monsters-hq-v250/ani012_at.webp",
+      "sha256": "a1b4e829964ae86e08427002b16e17feae59baeba68634331798ab640c7c60d4",
+      "frames": 56
+    },
+    {
+      "file": "img/monsters-hq-v250/ani012_hurt.webp",
+      "sha256": "050123636acce0cadae36fcdb50356b209c0202ee5d63c5976edd36b7c3c446e",
+      "frames": 24
+    },
+    {
+      "file": "img/monsters-hq-v250/ani013_st.webp",
+      "sha256": "8c94e2c53b6f1a5875b1dc8034f095bcbaf889925f84a23a29f2999602de10f1",
+      "frames": 64
+    },
+    {
+      "file": "img/monsters-hq-v250/ani013_run.webp",
+      "sha256": "07bdaa4b1f58e0dfad12b84c74c6f0f5bf8d2aca0b9dfbadb258af4d6cbae498",
+      "frames": 64
+    },
+    {
+      "file": "img/monsters-hq-v250/ani013_at.webp",
+      "sha256": "a80b33fd36928d3a337524db5792f496ff2edea9b5010c7cee1c14a8034e58cd",
+      "frames": 56
+    },
+    {
+      "file": "img/monsters-hq-v250/ani013_hurt.webp",
+      "sha256": "297f91014a145fd46a4b3ffede0d2895c255eed91bb4181bd57cf5405f7de1a1",
+      "frames": 24
+    },
+    {
+      "file": "img/monsters-hq-v250/ani015_st.webp",
+      "sha256": "7f0c6144d53518d5616e91f0ae234378fb5a4f35665d10e7f689b5b9b0898b22",
+      "frames": 64
+    },
+    {
+      "file": "img/monsters-hq-v250/ani015_run.webp",
+      "sha256": "9cf09cfe906b6b7511d3e155c035e2ffe81a1c1a499cbc70e8c68441d66df923",
+      "frames": 64
+    },
+    {
+      "file": "img/monsters-hq-v250/ani015_at.webp",
+      "sha256": "b010188578b0f337e1716f03957711d4a1b338815f08fc6ab9b41839c49cfd5f",
+      "frames": 56
+    },
+    {
+      "file": "img/monsters-hq-v250/ani015_hurt.webp",
+      "sha256": "a96e516cee4391bb13360193147df6bee8c2d486f6cc9eb61b54806df9107ef1",
+      "frames": 24
+    },
+    {
+      "file": "img/monsters-hq-v250/ani018_st.webp",
+      "sha256": "1b3fdee8d38137ef6a9931a2923253d29c778f75eaa8956ea4f5c47a11aa4416",
+      "frames": 48
+    },
+    {
+      "file": "img/monsters-hq-v250/ani018_run.webp",
+      "sha256": "7ddd1e7e9dba8922ceac687acf2d9dc45e7f8f2161f5b95ecde65c2177e6c18f",
+      "frames": 64
+    },
+    {
+      "file": "img/monsters-hq-v250/ani018_at.webp",
+      "sha256": "c54565cc8a8cdf6222b2b675fcc9de7eba7274fcf399686502d7881f44cfa62b",
+      "frames": 56
+    },
+    {
+      "file": "img/monsters-hq-v250/ani018_hurt.webp",
+      "sha256": "85f52e1a07ece15739d2eb5ad9c1b377786b9eb04b3be375a3328107b2a5da75",
+      "frames": 24
+    },
+    {
+      "file": "img/monsters-hq-v250/ani019_st.webp",
+      "sha256": "7921ce7a01ee671b8e719f600f8f08aad557633e6d342f35f386f2dafcd99e2b",
+      "frames": 48
+    },
+    {
+      "file": "img/monsters-hq-v250/ani019_run.webp",
+      "sha256": "0f38c3b9f31982e59a9b05a7d0b4fce7216fa44c033f3948c1dd6b3e1fad7b9d",
+      "frames": 32
+    },
+    {
+      "file": "img/monsters-hq-v250/ani019_at.webp",
+      "sha256": "4fce111565bbdb3d106b2d15432d8a77492199741fc8246497af42075e471b56",
+      "frames": 48
+    },
+    {
+      "file": "img/monsters-hq-v250/ani019_hurt.webp",
+      "sha256": "00d1d9d93292be9c3694629b5318a0265e3a995a65c7b2da9ddbc01e80ccb2ca",
+      "frames": 24
+    },
+    {
+      "file": "img/monsters-hq-v250/ani021_st.webp",
+      "sha256": "33bda76e067b0eb50633ba5624140ee560eeb9ed2feffc438ead54a5e47930bb",
+      "frames": 112
+    },
+    {
+      "file": "img/monsters-hq-v250/ani021_run.webp",
+      "sha256": "e77bb46aa1049a8f8c6ca2cbadf5acbc2b222edbfce1da76bd33e70fc227131a",
+      "frames": 56
+    },
+    {
+      "file": "img/monsters-hq-v250/ani021_at.webp",
+      "sha256": "d930d140af8b699b38001780cfb8c6354f9467f7e511ecc0047815792107b344",
+      "frames": 56
+    },
+    {
+      "file": "img/monsters-hq-v250/ani021_hurt.webp",
+      "sha256": "f34703c519c12f1a90efc29dbe54f51cc52b179598d27a8eca98f249e98ea26d",
+      "frames": 24
+    },
+    {
+      "file": "img/monsters-hq-v250/ani024_st.webp",
+      "sha256": "dc43dee00f4b7dcfa515be1a04ccc54f885109a2fbb42dc5685664a657e256ab",
+      "frames": 112
+    },
+    {
+      "file": "img/monsters-hq-v250/ani024_run.webp",
+      "sha256": "f225cb5a210d94664de9393f39f7424253b543866e2a27eac71e037593e03943",
+      "frames": 56
+    },
+    {
+      "file": "img/monsters-hq-v250/ani024_at.webp",
+      "sha256": "ebf29f778a045657a0d951a20697e78ade04c26ff9537d4710ed67776c4ff40e",
+      "frames": 56
+    },
+    {
+      "file": "img/monsters-hq-v250/ani024_hurt.webp",
+      "sha256": "c1970d89150bfb377c77a8bee62d6f7a20f3b88ce5fc0b938e62887287926fb9",
+      "frames": 24
+    },
+    {
+      "file": "img/monsters-hq-v250/ani025_st.webp",
+      "sha256": "2a0d6edf653ab8aa9f9087371fd6c02a9db873fa12607d3c053b8e09cb255a61",
+      "frames": 48
+    },
+    {
+      "file": "img/monsters-hq-v250/ani025_run.webp",
+      "sha256": "b7f966ae6b8fce281ed2975491a806a8a84d1f7a91bbd9135b4a31586ef319f1",
+      "frames": 64
+    },
+    {
+      "file": "img/monsters-hq-v250/ani025_at.webp",
+      "sha256": "70d54ee24c54dd1fc567b9d1d1993d10301af578ac278981ad03d77126805153",
+      "frames": 48
+    },
+    {
+      "file": "img/monsters-hq-v250/ani025_hurt.webp",
+      "sha256": "ab1febf7bf7c98c7e1b139c7f960a2a987ef26fa92ad3ac3849887aaa1dc6645",
+      "frames": 24
+    },
+    {
+      "file": "img/monsters-hq-v250/ani026_st.webp",
+      "sha256": "59063765e6574d288155b0de41aef1b4e75a60c439ec7ccf9ca034caf61d4f0d",
+      "frames": 48
+    },
+    {
+      "file": "img/monsters-hq-v250/ani026_run.webp",
+      "sha256": "6cba9789bd9b4071cf1dbc9b9f4a429eca1140e6e5c9094bdd7a0692443a515d",
+      "frames": 64
+    },
+    {
+      "file": "img/monsters-hq-v250/ani026_at.webp",
+      "sha256": "6f1135612189ace4772c42dc8291072b20fb0dd6f3867943c66b199c65bae412",
+      "frames": 48
+    },
+    {
+      "file": "img/monsters-hq-v250/ani026_hurt.webp",
+      "sha256": "1f1da8d8967de748dec62716140819cb5e61d16cf542a3ccee401608e8cd9ee9",
+      "frames": 24
+    },
+    {
+      "file": "img/monsters-hq-v250/ani029_st.webp",
+      "sha256": "45ae891f06612de670053ab0e8dcce09b92d0e2d00fc6def002708ba6e50a8ff",
+      "frames": 48
+    },
+    {
+      "file": "img/monsters-hq-v250/ani029_run.webp",
+      "sha256": "7e9a7e879756a073bf102394aca8781c35383acc256b1cd4e65ad2d263a99191",
+      "frames": 56
+    },
+    {
+      "file": "img/monsters-hq-v250/ani029_at.webp",
+      "sha256": "43559100ec9cb6ebfdce17174aafb8de294ba6b793d80e74502d356ceb8537e6",
+      "frames": 56
+    },
+    {
+      "file": "img/monsters-hq-v250/ani029_hurt.webp",
+      "sha256": "5e7642e4ff1d3b0d4deca00d315d9c400ef26aeb873a87fa466e15d7d1f27537",
+      "frames": 24
+    },
+    {
+      "file": "img/monsters-hq-v250/ani033_st.webp",
+      "sha256": "e20ff2cf72768f4e0868946064e9b9b84dad2c15e810a2945eb439c26ab15aa7",
+      "frames": 96
+    },
+    {
+      "file": "img/monsters-hq-v250/ani033_run.webp",
+      "sha256": "99de75024e31c1f17092d1fcc321a8074ba243ca55ddb50db71ed9709abc1243",
+      "frames": 40
+    },
+    {
+      "file": "img/monsters-hq-v250/ani033_at.webp",
+      "sha256": "05fc09ff257d41288c6121707cfd791e7897099c7ac52d65de93a7e031845192",
+      "frames": 56
+    },
+    {
+      "file": "img/monsters-hq-v250/ani033_hurt.webp",
+      "sha256": "21b84172a3821c6383c2422415180f7f51889e36db9e5200aba7e5f7bca960cf",
+      "frames": 24
+    },
+    {
+      "file": "img/monsters-hq-v250/ani036_st.webp",
+      "sha256": "5bfa3ab60d9acc8fd1e684da0a84bf253058054cd3fa9b512f24f55a8221ea16",
+      "frames": 96
+    },
+    {
+      "file": "img/monsters-hq-v250/ani036_run.webp",
+      "sha256": "7953050c7e849844112bd441340e868d0bc73a35c26aa5643b4e038ba6349772",
+      "frames": 40
+    },
+    {
+      "file": "img/monsters-hq-v250/ani036_at.webp",
+      "sha256": "de7a1b3bad9c4a507285067604ea9574144ba33e4c406e3e5018ca2980f16e47",
+      "frames": 56
+    },
+    {
+      "file": "img/monsters-hq-v250/ani036_hurt.webp",
+      "sha256": "bc3b7aedb1d4647b2a9434c1a486611de177da3f3ad4ad80904d39b003baff75",
+      "frames": 24
+    },
+    {
+      "file": "img/monsters-hq-v250/ani041_st.webp",
+      "sha256": "b29246b3f139bd864ee0afd0734bf362f28dadad8ffa3cf7f4a57ba4f3b543b8",
+      "frames": 96
+    },
+    {
+      "file": "img/monsters-hq-v250/ani041_run.webp",
+      "sha256": "d96c0eaf14e21a9a465dcffe80e9a1730d7e71a4eeed5ecc3d090eacb1799225",
+      "frames": 32
+    },
+    {
+      "file": "img/monsters-hq-v250/ani041_at.webp",
+      "sha256": "ff1f14a0d75fb2aa57e0fe6de7a118ca2d5b1b1bf543911f51217f327e6e12c8",
+      "frames": 56
+    },
+    {
+      "file": "img/monsters-hq-v250/ani041_hurt.webp",
+      "sha256": "20a2c955279004ba75c03dd84ba1e85bd4009223b071c54203b0b4e3cb26364b",
+      "frames": 32
+    },
+    {
+      "file": "img/monsters-hq-v250/ani042_st.webp",
+      "sha256": "657e2d8049797026233623d61d5d049276cc66fc5f5124df950d88e10baf57c0",
+      "frames": 96
+    },
+    {
+      "file": "img/monsters-hq-v250/ani042_run.webp",
+      "sha256": "14f1bc63533728f46608da2734d8f690cdc2e62b00dc79da997774aff6ca167e",
+      "frames": 48
+    },
+    {
+      "file": "img/monsters-hq-v250/ani042_at.webp",
+      "sha256": "f30777b1ec16b39275b06b9c13e421f3ebbd8678e56b5bdeb56a950fe140d4c0",
+      "frames": 32
+    },
+    {
+      "file": "img/monsters-hq-v250/ani042_hurt.webp",
+      "sha256": "73698829bf7befb9a549d36a7245e54f5496551d479a6d2d649a6a6b60e62c0e",
+      "frames": 32
+    },
+    {
+      "file": "img/monsters-hq-v250/ani043_st.webp",
+      "sha256": "e6db0a8f0458a408ab7642e2a71aa1a89b08f6303bf2d0110d485bbc14f51291",
+      "frames": 96
+    },
+    {
+      "file": "img/monsters-hq-v250/ani043_run.webp",
+      "sha256": "ad8e8347e214a0dd2dba82a888cb3b0206b7c3081f05372d7dee9dc615457014",
+      "frames": 48
+    },
+    {
+      "file": "img/monsters-hq-v250/ani043_at.webp",
+      "sha256": "d09ab504758a73fe28271643e1663038e007e8ecda75239a20a4a539d9a54fa6",
+      "frames": 32
+    },
+    {
+      "file": "img/monsters-hq-v250/ani043_hurt.webp",
+      "sha256": "d0fef183ca80f4e643f96d131ce3e65b73c2d5429a40758a91bab05899f771f8",
+      "frames": 32
+    },
+    {
+      "file": "img/monsters-hq-v250/ani045_st.webp",
+      "sha256": "02d8976602d9244a4bc26acb8558ae1993060339d54040afa6531fa0637d58e7",
+      "frames": 80
+    },
+    {
+      "file": "img/monsters-hq-v250/ani045_run.webp",
+      "sha256": "bc5461307843242cc1fb038ce8f14a2df25e1a12463335a1458a8a8f63567969",
+      "frames": 40
+    },
+    {
+      "file": "img/monsters-hq-v250/ani045_at.webp",
+      "sha256": "d6e9ab13f51ad07c7668cbe29b7fb614387bfe253937e840245976856160c221",
+      "frames": 48
+    },
+    {
+      "file": "img/monsters-hq-v250/ani045_hurt.webp",
+      "sha256": "50c1a47847089199d35d26356340a82fb65f9c0502ec7580aa024fef24ada0c1",
+      "frames": 24
+    },
+    {
+      "file": "img/monsters-hq-v250/ani046_st.webp",
+      "sha256": "1e67d650000cd892799c062d5e3e3ccfbd29ec3f49c23f2130984506d71f85d4",
+      "frames": 80
+    },
+    {
+      "file": "img/monsters-hq-v250/ani046_run.webp",
+      "sha256": "235304e5979214af542b319d351a2bc8127d08003025f4c92471a87b218ea80d",
+      "frames": 40
+    },
+    {
+      "file": "img/monsters-hq-v250/ani046_at.webp",
+      "sha256": "787da5a71d9cafb5a2db84dda4c5169d12373a43069bed47fbe7e0f02cc8574e",
+      "frames": 48
+    },
+    {
+      "file": "img/monsters-hq-v250/ani046_hurt.webp",
+      "sha256": "40b9911c3ccec71f2d520365e9db126ecae1485de3ca10bbb804d2424cd33c70",
+      "frames": 24
+    },
+    {
+      "file": "img/monsters-hq-v250/ani047_st.webp",
+      "sha256": "cc79cc088d1064f999e7a82006cd5ae1d5cde94d3d515824adf6ae6b7954d390",
+      "frames": 80
+    },
+    {
+      "file": "img/monsters-hq-v250/ani047_run.webp",
+      "sha256": "b5a78ee8da072cf483c66f65e53ed2b160e82c273615796e4589569b3082ccd5",
+      "frames": 40
+    },
+    {
+      "file": "img/monsters-hq-v250/ani047_at.webp",
+      "sha256": "e07503fdb978b20c61be5b6ed4c150951793ecd722ea7aea2cdd39df9da965e5",
+      "frames": 48
+    },
+    {
+      "file": "img/monsters-hq-v250/ani047_hurt.webp",
+      "sha256": "fc2148314ab7afb72f8da0c1047df6f5e68d7fa9d2afdcbe0eaa10b3ea904d0d",
+      "frames": 24
+    },
+    {
+      "file": "img/monsters-hq-v250/ani048_st.webp",
+      "sha256": "8c3f9b0514ae4dbfe54d1987b716e56c6011f5811146baf8caf2638255457855",
+      "frames": 80
+    },
+    {
+      "file": "img/monsters-hq-v250/ani048_run.webp",
+      "sha256": "4688dabb53bac88a08371ebeec69123d4a5a73677c05a6886be8e03aa525352c",
+      "frames": 40
+    },
+    {
+      "file": "img/monsters-hq-v250/ani048_at.webp",
+      "sha256": "5156d94c24ca19bd2311da4dbcd885e857083620b9d3b83c34a4b7934fe33ba8",
+      "frames": 48
+    },
+    {
+      "file": "img/monsters-hq-v250/ani048_hurt.webp",
+      "sha256": "a41e38fc98927a1d636f0ede228ed33a5a9be3a20b3a0774f6c8a31753a1d01b",
+      "frames": 24
+    },
+    {
+      "file": "img/monsters-hq-v250/ani049_st.webp",
+      "sha256": "7e53f4f7e30f0c5d056caee2467c57fa0c92d2c06b8c9e7c7b106ade379902d0",
+      "frames": 64
+    },
+    {
+      "file": "img/monsters-hq-v250/ani049_run.webp",
+      "sha256": "70931a9817ef29e85dfb05f0e6755b1d74549d3596824d0587406743f12a7af8",
+      "frames": 48
+    },
+    {
+      "file": "img/monsters-hq-v250/ani049_at.webp",
+      "sha256": "a7e2314a60c7c3166c02600469ee5fb3fd1392170ca5429ef8a0ba4b88409ec4",
+      "frames": 40
+    },
+    {
+      "file": "img/monsters-hq-v250/ani049_hurt.webp",
+      "sha256": "b967871212a37bb0041e2e53762fa60fd31d712c827e27746dcf2bb42245a3db",
+      "frames": 24
+    },
+    {
+      "file": "img/monsters-hq-v250/ani050_st.webp",
+      "sha256": "49c04ebf6acfe5ddc71c95b7239c6b95ea5ca80c6255419816e5ea813b2a9ea0",
+      "frames": 64
+    },
+    {
+      "file": "img/monsters-hq-v250/ani050_run.webp",
+      "sha256": "b8042994cd5a08d8275381a30b59f9b3d472966110b3a491a255c734ddab0bc4",
+      "frames": 64
+    },
+    {
+      "file": "img/monsters-hq-v250/ani050_at.webp",
+      "sha256": "46796432074cad9ebbc2efce0828f1844a0919d8dababaec8cfbd4e2e2f28782",
+      "frames": 48
+    },
+    {
+      "file": "img/monsters-hq-v250/ani050_hurt.webp",
+      "sha256": "9507d1b7e7f73a5a50790f35c1f58d94328bdb06a1596c6d63c10868a1e191b4",
+      "frames": 32
+    },
+    {
+      "file": "img/monsters-hq-v250/ani051_st.webp",
+      "sha256": "3e9a3a2414745e93fefa86b73a1b084c67adf11bb6bfabb31b72330f983fa6aa",
+      "frames": 64
+    },
+    {
+      "file": "img/monsters-hq-v250/ani051_run.webp",
+      "sha256": "288b4e11f35b452c13b8a0a5187fccb64e68bec521d37b8855f0cbb595eef484",
+      "frames": 40
+    },
+    {
+      "file": "img/monsters-hq-v250/ani051_at.webp",
+      "sha256": "74d30b14e2724bdea1a94d3ae43cf2e3fa51bbd794f1bad5f64b36fe801716d9",
+      "frames": 48
+    },
+    {
+      "file": "img/monsters-hq-v250/ani051_hurt.webp",
+      "sha256": "91eb8eccffd042a28654eebe63e116e8607253bd712fe7b3d8c15d57ca0f53b1",
+      "frames": 32
+    },
+    {
+      "file": "img/monsters-hq-v250/ani052_st.webp",
+      "sha256": "d5ed6c2538b10bf7fbe2423be7d1d4626e7eda9d5090a3873af5adda1b1765e2",
+      "frames": 64
+    },
+    {
+      "file": "img/monsters-hq-v250/ani052_run.webp",
+      "sha256": "22d529e4913ea75ee46ecfd1276219731d237f2cb37321838abc66aacfcd4157",
+      "frames": 40
+    },
+    {
+      "file": "img/monsters-hq-v250/ani052_at.webp",
+      "sha256": "15e117fdc86fa4989b9510df8c28cf0a5933b37d0b6ebfc25137ce16dd3efd47",
+      "frames": 40
+    },
+    {
+      "file": "img/monsters-hq-v250/ani052_hurt.webp",
+      "sha256": "543840336f5c2dd4b18700bf9cb2a07317c3d77a75bb1cd3326a45de099c87b6",
+      "frames": 32
+    },
+    {
+      "file": "img/monsters-hq-v250/ani058_st.webp",
+      "sha256": "7589983569406a8598e4d6d389da559b55de3d75c6d193958325702453b1c5f0",
+      "frames": 64
+    },
+    {
+      "file": "img/monsters-hq-v250/ani058_run.webp",
+      "sha256": "30493a683aee26758679340b7c53936c542a5a874ba284ef0f8bcc74cc8dd07e",
+      "frames": 56
+    },
+    {
+      "file": "img/monsters-hq-v250/ani058_at.webp",
+      "sha256": "842cea5e75f328d4c63a25d9bd256406d5b8e64d3dca6cb411602159541f610e",
+      "frames": 48
+    },
+    {
+      "file": "img/monsters-hq-v250/ani058_hurt.webp",
+      "sha256": "38273cee9b936f2b7c2e5884891f36d10bd6a99e79d8d2f25c7e5dcedbb06583",
+      "frames": 32
+    },
+    {
+      "file": "img/monsters-hq-v250/ani060_st.webp",
+      "sha256": "0f2c2827df7b56188ff07ed217d581248f13d6b35be1125b0f728e6282d49b22",
+      "frames": 96
+    },
+    {
+      "file": "img/monsters-hq-v250/ani060_run.webp",
+      "sha256": "9aced12da82e8c26df461d7f5c24705d2a9b93d8a551b1e637d294c7a01ca13c",
+      "frames": 48
+    },
+    {
+      "file": "img/monsters-hq-v250/ani060_at.webp",
+      "sha256": "2a8632a275e8f601b375c0c6dd40492f7548326f3bbfef820fcedf2da8e2a99c",
+      "frames": 48
+    },
+    {
+      "file": "img/monsters-hq-v250/ani060_hurt.webp",
+      "sha256": "c7e646d801737c47935907347244c6757ab0614a3b416ff9687beded9760465d",
+      "frames": 32
+    },
+    {
+      "file": "img/monsters-hq-v250/ani061_st.webp",
+      "sha256": "8c9ed7cd9ec6dfb6096dea835414a9cc25905c82635ddc74dad69ed9e0e69c60",
+      "frames": 112
+    },
+    {
+      "file": "img/monsters-hq-v250/ani061_run.webp",
+      "sha256": "2bc1f6452155e03158e312151ec22d429df980b066b8a8d669cc692c256b8a26",
+      "frames": 48
+    },
+    {
+      "file": "img/monsters-hq-v250/ani061_at.webp",
+      "sha256": "8773adfdc8bce0397c7ca40aa7e35b184e1fc64793dd01a92c91790d65150ac2",
+      "frames": 56
+    },
+    {
+      "file": "img/monsters-hq-v250/ani061_hurt.webp",
+      "sha256": "34612c317b771e1684fc96c1b02a8be47f6a915f425e226a55c87c71b5ee4d7b",
+      "frames": 24
+    },
+    {
+      "file": "img/monsters-hq-v250/ani063_st.webp",
+      "sha256": "4b545bb422bb66a1f7256734996fb92801c7471033d00c3b1c59d35257ae06e0",
+      "frames": 120
+    },
+    {
+      "file": "img/monsters-hq-v250/ani063_run.webp",
+      "sha256": "8b831e6fd8aecbd469d3cf3f3194eb47deee0d20bdf4fb3bbcc642307df8eb1a",
+      "frames": 32
+    },
+    {
+      "file": "img/monsters-hq-v250/ani063_at.webp",
+      "sha256": "fca2f6f4cfe7c4600864322d6e177674b3a7cf4a0882b5656919c154f15bb6bb",
+      "frames": 64
+    },
+    {
+      "file": "img/monsters-hq-v250/ani063_hurt.webp",
+      "sha256": "552489c4e5a81856ec629ae33e17431ae9a9acdd28d0a8fd1f48b1f0f4b841f8",
+      "frames": 32
+    }
+  ]
+}
