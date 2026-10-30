@@ -226,6 +226,18 @@
  function n150Files(id){const files=new Set,seen=new Set,add=v=>{if(v&&typeof v==='object'){if(v.f)files.add(v.f);for(const k of ['fly','flyb','hit','hitb','van','vanb'])if(v[k]?.f)files.add(v[k].f)}};
   (function visit(n){if(seen.has(n))return;seen.add(n);const node=N150.nodes[n];if(!node)return;add(N150.pre?.[node.pre]);if(node.base)add(n150Meta(node.child));else if(node.child>0)visit(node.child);for(const l of node.lv)for(const k in l.ev)visit(l.ev[k])})(id);
   return files}
+ // v394: these melee graphs have no drawn flight. Their WaitTime and invisible missile travel
+ // belong to the contact phase; do not add them after the actor has already swung.
+ const TW_MELEE394=new Set([29,30,34,31,35,37,32,41,322,323]);
+ function tianwangMelee394(skill,events){
+  if(!TW_MELEE394.has(Number(skill.id)))return;
+  const root=n150Node(Number(skill.id),Math.max(1,skill.L||20)),count=root?.form===12?Math.max(1,root.num):1;
+  const nativeStep=Math.max(1,n150Gen(root,1,true))/18,hitStep=Math.min(.12,.75/(Math.max(.5,skill.rate||1)*count));
+  const visible=events.filter(e=>e.k==='adv310-static'&&e.sprites?.length);if(!visible.length)return;
+  const lead=Math.min(...visible.map(e=>Math.max(0,-e.t))),rate=window.VLI_SKILL_TIMING?.attackRate?.(skill)||1;
+  for(const event of visible){const offset=Math.max(0,-event.t-lead),beat=Math.min(count-1,Math.max(0,Math.round(offset/nativeStep)));
+   event.t=-(beat*hitStep+Math.max(0,offset-beat*nativeStep));event.rate=rate;event.__tianwangContact394=Number(skill.id);}
+ }
  function n150Pre(id,caster,scale,rate){const pre=N150.pre?.[N150.nodes[id]?.pre];if(pre)burst([pre],caster.x,caster.y-6,0,scale,0,rate)}
  // v386: time (s) until an original skill graph first reaches the target, for damage that lands with the animation.
  function n150Probe(id,from,to,target,level,flightScale=1){const pr={target,best:Infinity};
@@ -469,7 +481,7 @@
   return 0;
  }
  const oldEmit=vf,oldStrike=Zc,oldStep=Cf,oldDraw=wf,oldTravel=tc,oldInfo=Wr;let cast=null;
- vf=function(from,target,skill){if(advancedSkill310(skill?.id)?.tier!==150){if(N150legacy.has(Number(skill?.id))&&!skill.radial&&target){if(j.quiet)return;stats.legacyNative350=(stats.legacyNative350||0)+1;n150Pre(Number(skill.id),from,sf,1);n150Emit(skill.id,{x:from.x,y:from.y-20},{x:target.x,y:target.y-14},target,sf,1,skill.rangeScale296||1,skill.L||0);return}return oldEmit.apply(this,arguments)}if(cast?.id===skill.id&&cast.emitted)return; if(cast)cast.emitted=true;stats.casts++;
+ vf=function(from,target,skill){if(advancedSkill310(skill?.id)?.tier!==150){if(N150legacy.has(Number(skill?.id))&&!skill.radial&&target){if(j.quiet)return;stats.legacyNative350=(stats.legacyNative350||0)+1;const start394=j.fx.length;n150Pre(Number(skill.id),from,sf,1);n150Emit(skill.id,{x:from.x,y:from.y-20},{x:target.x,y:target.y-14},target,sf,1,skill.rangeScale296||1,skill.L||0);tianwangMelee394(skill,j.fx.slice(start394));return}return oldEmit.apply(this,arguments)}if(cast?.id===skill.id&&cast.emitted)return; if(cast)cast.emitted=true;stats.casts++;
   const align393=advancedSkill310(skill.id)?.f==='tianwang'&&!window.VLI_ATTACK_RELEASE?.aligning?.(),before393=align393?new Set(j.fx):null;
   if(j.quiet)return;const spec=ADV310.fx.f[skill.id],scale=sf,rate=skill.id===1081?2:1,pre=ADV310.fx.c[spec?.pre];
   
@@ -479,7 +491,7 @@
  };
  function thunderBeats344(){const root=family(1081),child=family(1109),rate=2,rootLife=Math.max(root.life||.6,duration(root.fly),duration(root.flyb));return [{node:1081,frame:1,at:(root.fly||root.flyb).ms/1000/rate},{node:1109,frame:16,at:(rootLife+16*(child.fly||child.flyb).ms/1000)/rate},{node:1109,frame:46,at:(rootLife+46*(child.fly||child.flyb).ms/1000)/rate}];}
  Zc=function(skill,targets,primary=targets?.[0]){if(advancedSkill310(skill?.id)?.tier!==150)return oldStrike.apply(this,arguments);if(Number(skill.id)===1081){const attack=Kc(skill),offense=qc(),beats=thunderBeats344();attack.strikes=1;for(const target of new Set(targets||[])){for(let i=0;i<beats.length;i++)Yc({attack,target,P:offense,__thunderBeat344:i+1,__thunderFrame344:beats[i].frame},beats[i].at);vf(N,target,skill);}return;}if(!primary||primary.isPlayer||j.quiet||!forwardNodes339(Number(skill.id)).size)return oldStrike.apply(this,arguments);const previous=cast,group=forwardGroup339(N,skill);group.attack.strikes=1;cast={id:skill.id,emitted:false,group339:group,pierce:skill.id===1073?group:null};thoiFlights330.add(group);try{return vf(N,primary,skill)}finally{cast=previous}};
- tc=function(from,target,skill){/* v386: skills drawn from their original graph deal damage when their missile reaches the monster */const sid=Number(skill?.id);if((N150legacy.has(sid)||N150roots.has(sid))&&!skill.radial&&target&&from){const t=n150Probe(sid,{x:from.x,y:from.y-20},{x:target.x,y:target.y-14},target,skill.L||(typeof I!=='undefined'&&I?.sk?.[sid])||20,skill.rangeScale296||1);if(t!==null)return Math.min(1.6,t)}if(advancedSkill310(skill?.id)?.tier!==150)return oldTravel.apply(this,arguments);const spec=ADV310.fx.f[skill.id],meta=family(spec?.sk||skill.id),distance=Math.hypot(target.x-from.x,target.y-14-(from.y-20));return spec?.form>=6?Math.min(.35,meta?.life||.2):Math.max(.12,distance/Math.max(60,meta?.spd||300))};
+ tc=function(from,target,skill){/* v386: skills drawn from their original graph deal damage when their missile reaches the monster */const sid=Number(skill?.id);if(TW_MELEE394.has(sid))return 0;if((N150legacy.has(sid)||N150roots.has(sid))&&!skill.radial&&target&&from){const t=n150Probe(sid,{x:from.x,y:from.y-20},{x:target.x,y:target.y-14},target,skill.L||(typeof I!=='undefined'&&I?.sk?.[sid])||20,skill.rangeScale296||1);if(t!==null)return Math.min(1.6,t)}if(advancedSkill310(skill?.id)?.tier!==150)return oldTravel.apply(this,arguments);const spec=ADV310.fx.f[skill.id],meta=family(spec?.sk||skill.id),distance=Math.hypot(target.x-from.x,target.y-14-(from.y-20));return spec?.form>=6?Math.min(.35,meta?.life||.2):Math.max(.12,distance/Math.max(60,meta?.spd||300))};
  Wr=function(P,skill,level){const out=oldInfo.apply(this,arguments);if(advancedSkill310(skill?.id)?.tier===150){const rule=ADV310.fx.f[skill.id];const weight=xi(out);out.targets=Math.max(out.targets,Math.min(8,rule?.num||1));out.dps*=xi(out)/weight;}return out};
 
  // Apply the same reference-build principle as Oi to the imported tier, once at startup.

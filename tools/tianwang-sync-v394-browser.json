@@ -1,0 +1,962 @@
+[
+  {
+    "id": 29,
+    "sex": 0,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.6666666666666666,
+    "firstTime": 0.6666666666666666,
+    "poseRate": 1,
+    "paintAt": 0.66875
+  },
+  {
+    "id": 29,
+    "sex": 0,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.248,
+    "firstTime": 0.248,
+    "poseRate": 1,
+    "paintAt": 0.2500833333333333
+  },
+  {
+    "id": 29,
+    "sex": 1,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.6666666666666666,
+    "firstTime": 0.6666666666666666,
+    "poseRate": 1,
+    "paintAt": 0.66875
+  },
+  {
+    "id": 29,
+    "sex": 1,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.248,
+    "firstTime": 0.248,
+    "poseRate": 1,
+    "paintAt": 0.2500833333333333
+  },
+  {
+    "id": 29,
+    "sex": 0,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.13333333333333333,
+    "firstTime": 0.13333333333333333,
+    "poseRate": 5,
+    "paintAt": 0.13541666666666669
+  },
+  {
+    "id": 29,
+    "sex": 0,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.13333333333333333,
+    "firstTime": 0.13333333333333333,
+    "poseRate": 1.8599999999999999,
+    "paintAt": 0.13541666666666669
+  },
+  {
+    "id": 29,
+    "sex": 1,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.13333333333333333,
+    "firstTime": 0.13333333333333333,
+    "poseRate": 5,
+    "paintAt": 0.13541666666666669
+  },
+  {
+    "id": 29,
+    "sex": 1,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.13333333333333333,
+    "firstTime": 0.13333333333333333,
+    "poseRate": 1.8599999999999999,
+    "paintAt": 0.13541666666666669
+  },
+  {
+    "id": 30,
+    "sex": 0,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5,
+    "firstTime": 0.5,
+    "poseRate": 1,
+    "paintAt": 0.5020833333333333
+  },
+  {
+    "id": 30,
+    "sex": 0,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.248,
+    "firstTime": 0.248,
+    "poseRate": 1,
+    "paintAt": 0.2500833333333333
+  },
+  {
+    "id": 30,
+    "sex": 1,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5714285714285714,
+    "firstTime": 0.5714285714285714,
+    "poseRate": 1,
+    "paintAt": 0.5735119047619047
+  },
+  {
+    "id": 30,
+    "sex": 1,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.248,
+    "firstTime": 0.248,
+    "poseRate": 1,
+    "paintAt": 0.2500833333333333
+  },
+  {
+    "id": 30,
+    "sex": 0,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.1,
+    "firstTime": 0.1,
+    "poseRate": 5,
+    "paintAt": 0.10208333333333333
+  },
+  {
+    "id": 30,
+    "sex": 0,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.13333333333333333,
+    "firstTime": 0.13333333333333333,
+    "poseRate": 1.8599999999999999,
+    "paintAt": 0.13541666666666669
+  },
+  {
+    "id": 30,
+    "sex": 1,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.11428571428571428,
+    "firstTime": 0.11428571428571428,
+    "poseRate": 5,
+    "paintAt": 0.11636904761904761
+  },
+  {
+    "id": 30,
+    "sex": 1,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.13333333333333333,
+    "firstTime": 0.13333333333333333,
+    "poseRate": 1.8599999999999999,
+    "paintAt": 0.13541666666666669
+  },
+  {
+    "id": 34,
+    "sex": 0,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5714285714285714,
+    "firstTime": 0.5714285714285714,
+    "poseRate": 1,
+    "paintAt": 0.5735119047619047
+  },
+  {
+    "id": 34,
+    "sex": 0,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.248,
+    "firstTime": 0.248,
+    "poseRate": 1,
+    "paintAt": 0.2500833333333333
+  },
+  {
+    "id": 34,
+    "sex": 1,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5714285714285714,
+    "firstTime": 0.5714285714285714,
+    "poseRate": 1,
+    "paintAt": 0.5735119047619047
+  },
+  {
+    "id": 34,
+    "sex": 1,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.248,
+    "firstTime": 0.248,
+    "poseRate": 1,
+    "paintAt": 0.2500833333333333
+  },
+  {
+    "id": 34,
+    "sex": 0,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.11428571428571428,
+    "firstTime": 0.11428571428571428,
+    "poseRate": 5,
+    "paintAt": 0.11636904761904761
+  },
+  {
+    "id": 34,
+    "sex": 0,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.13333333333333333,
+    "firstTime": 0.13333333333333333,
+    "poseRate": 1.8599999999999999,
+    "paintAt": 0.13541666666666669
+  },
+  {
+    "id": 34,
+    "sex": 1,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.11428571428571428,
+    "firstTime": 0.11428571428571428,
+    "poseRate": 5,
+    "paintAt": 0.11636904761904761
+  },
+  {
+    "id": 34,
+    "sex": 1,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.13333333333333333,
+    "firstTime": 0.13333333333333333,
+    "poseRate": 1.8599999999999999,
+    "paintAt": 0.13541666666666669
+  },
+  {
+    "id": 31,
+    "sex": 0,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.6666666666666666,
+    "firstTime": 0.6666666666666666,
+    "poseRate": 1,
+    "paintAt": 0.66875
+  },
+  {
+    "id": 31,
+    "sex": 0,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.248,
+    "firstTime": 0.248,
+    "poseRate": 1,
+    "paintAt": 0.2500833333333333
+  },
+  {
+    "id": 31,
+    "sex": 1,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.6666666666666666,
+    "firstTime": 0.6666666666666666,
+    "poseRate": 1,
+    "paintAt": 0.66875
+  },
+  {
+    "id": 31,
+    "sex": 1,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.248,
+    "firstTime": 0.248,
+    "poseRate": 1,
+    "paintAt": 0.2500833333333333
+  },
+  {
+    "id": 31,
+    "sex": 0,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.13333333333333333,
+    "firstTime": 0.13333333333333333,
+    "poseRate": 5,
+    "paintAt": 0.13541666666666669
+  },
+  {
+    "id": 31,
+    "sex": 0,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.13333333333333333,
+    "firstTime": 0.13333333333333333,
+    "poseRate": 1.8599999999999999,
+    "paintAt": 0.13541666666666669
+  },
+  {
+    "id": 31,
+    "sex": 1,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.13333333333333333,
+    "firstTime": 0.13333333333333333,
+    "poseRate": 5,
+    "paintAt": 0.13541666666666669
+  },
+  {
+    "id": 31,
+    "sex": 1,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.13333333333333333,
+    "firstTime": 0.13333333333333333,
+    "poseRate": 1.8599999999999999,
+    "paintAt": 0.13541666666666669
+  },
+  {
+    "id": 35,
+    "sex": 0,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5,
+    "firstTime": 0.5,
+    "poseRate": 1,
+    "paintAt": 0.5020833333333333
+  },
+  {
+    "id": 35,
+    "sex": 0,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.248,
+    "firstTime": 0.248,
+    "poseRate": 1,
+    "paintAt": 0.2500833333333333
+  },
+  {
+    "id": 35,
+    "sex": 1,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5714285714285714,
+    "firstTime": 0.5714285714285714,
+    "poseRate": 1,
+    "paintAt": 0.5735119047619047
+  },
+  {
+    "id": 35,
+    "sex": 1,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.248,
+    "firstTime": 0.248,
+    "poseRate": 1,
+    "paintAt": 0.2500833333333333
+  },
+  {
+    "id": 35,
+    "sex": 0,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.1,
+    "firstTime": 0.1,
+    "poseRate": 5,
+    "paintAt": 0.10208333333333333
+  },
+  {
+    "id": 35,
+    "sex": 0,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.13333333333333333,
+    "firstTime": 0.13333333333333333,
+    "poseRate": 1.8599999999999999,
+    "paintAt": 0.13541666666666669
+  },
+  {
+    "id": 35,
+    "sex": 1,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.11428571428571428,
+    "firstTime": 0.11428571428571428,
+    "poseRate": 5,
+    "paintAt": 0.11636904761904761
+  },
+  {
+    "id": 35,
+    "sex": 1,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.13333333333333333,
+    "firstTime": 0.13333333333333333,
+    "poseRate": 1.8599999999999999,
+    "paintAt": 0.13541666666666669
+  },
+  {
+    "id": 37,
+    "sex": 0,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5714285714285714,
+    "firstTime": 0.5714285714285714,
+    "poseRate": 1,
+    "paintAt": 0.5735119047619047
+  },
+  {
+    "id": 37,
+    "sex": 0,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.248,
+    "firstTime": 0.248,
+    "poseRate": 1,
+    "paintAt": 0.2500833333333333
+  },
+  {
+    "id": 37,
+    "sex": 1,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5714285714285714,
+    "firstTime": 0.5714285714285714,
+    "poseRate": 1,
+    "paintAt": 0.5735119047619047
+  },
+  {
+    "id": 37,
+    "sex": 1,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.248,
+    "firstTime": 0.248,
+    "poseRate": 1,
+    "paintAt": 0.2500833333333333
+  },
+  {
+    "id": 37,
+    "sex": 0,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.11428571428571428,
+    "firstTime": 0.11428571428571428,
+    "poseRate": 5,
+    "paintAt": 0.11636904761904761
+  },
+  {
+    "id": 37,
+    "sex": 0,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.13333333333333333,
+    "firstTime": 0.13333333333333333,
+    "poseRate": 1.8599999999999999,
+    "paintAt": 0.13541666666666669
+  },
+  {
+    "id": 37,
+    "sex": 1,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.11428571428571428,
+    "firstTime": 0.11428571428571428,
+    "poseRate": 5,
+    "paintAt": 0.11636904761904761
+  },
+  {
+    "id": 37,
+    "sex": 1,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.13333333333333333,
+    "firstTime": 0.13333333333333333,
+    "poseRate": 1.8599999999999999,
+    "paintAt": 0.13541666666666669
+  },
+  {
+    "id": 32,
+    "sex": 0,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5714285714285714,
+    "firstTime": 0.5714285714285714,
+    "poseRate": 1,
+    "paintAt": 0.5735119047619047
+  },
+  {
+    "id": 32,
+    "sex": 0,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.248,
+    "firstTime": 0.248,
+    "poseRate": 1,
+    "paintAt": 0.2500833333333333
+  },
+  {
+    "id": 32,
+    "sex": 1,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5714285714285714,
+    "firstTime": 0.5714285714285714,
+    "poseRate": 1,
+    "paintAt": 0.5735119047619047
+  },
+  {
+    "id": 32,
+    "sex": 1,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.248,
+    "firstTime": 0.248,
+    "poseRate": 1,
+    "paintAt": 0.2500833333333333
+  },
+  {
+    "id": 32,
+    "sex": 0,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.11428571428571428,
+    "firstTime": 0.11428571428571428,
+    "poseRate": 5,
+    "paintAt": 0.11636904761904761
+  },
+  {
+    "id": 32,
+    "sex": 0,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.13333333333333333,
+    "firstTime": 0.13333333333333333,
+    "poseRate": 1.8599999999999999,
+    "paintAt": 0.13541666666666669
+  },
+  {
+    "id": 32,
+    "sex": 1,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.11428571428571428,
+    "firstTime": 0.11428571428571428,
+    "poseRate": 5,
+    "paintAt": 0.11636904761904761
+  },
+  {
+    "id": 32,
+    "sex": 1,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.13333333333333333,
+    "firstTime": 0.13333333333333333,
+    "poseRate": 1.8599999999999999,
+    "paintAt": 0.13541666666666669
+  },
+  {
+    "id": 41,
+    "sex": 0,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5,
+    "firstTime": 0.5,
+    "poseRate": 1,
+    "paintAt": 0.5020833333333333
+  },
+  {
+    "id": 41,
+    "sex": 0,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.248,
+    "firstTime": 0.248,
+    "poseRate": 1,
+    "paintAt": 0.2500833333333333
+  },
+  {
+    "id": 41,
+    "sex": 1,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5714285714285714,
+    "firstTime": 0.5714285714285714,
+    "poseRate": 1,
+    "paintAt": 0.5735119047619047
+  },
+  {
+    "id": 41,
+    "sex": 1,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.248,
+    "firstTime": 0.248,
+    "poseRate": 1,
+    "paintAt": 0.2500833333333333
+  },
+  {
+    "id": 41,
+    "sex": 0,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.1,
+    "firstTime": 0.1,
+    "poseRate": 5,
+    "paintAt": 0.10208333333333333
+  },
+  {
+    "id": 41,
+    "sex": 0,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.13333333333333333,
+    "firstTime": 0.13333333333333333,
+    "poseRate": 1.8599999999999999,
+    "paintAt": 0.13541666666666669
+  },
+  {
+    "id": 41,
+    "sex": 1,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.11428571428571428,
+    "firstTime": 0.11428571428571428,
+    "poseRate": 5,
+    "paintAt": 0.11636904761904761
+  },
+  {
+    "id": 41,
+    "sex": 1,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.13333333333333333,
+    "firstTime": 0.13333333333333333,
+    "poseRate": 1.8599999999999999,
+    "paintAt": 0.13541666666666669
+  },
+  {
+    "id": 324,
+    "sex": 0,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.6666666666666666,
+    "firstTime": 0.6666666666666666,
+    "poseRate": 1,
+    "paintAt": 0.66875
+  },
+  {
+    "id": 324,
+    "sex": 0,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.248,
+    "firstTime": 0.248,
+    "poseRate": 1,
+    "paintAt": 0.2500833333333333
+  },
+  {
+    "id": 324,
+    "sex": 1,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.6666666666666666,
+    "firstTime": 0.6666666666666666,
+    "poseRate": 1,
+    "paintAt": 0.66875
+  },
+  {
+    "id": 324,
+    "sex": 1,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.248,
+    "firstTime": 0.248,
+    "poseRate": 1,
+    "paintAt": 0.2500833333333333
+  },
+  {
+    "id": 324,
+    "sex": 0,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.13333333333333333,
+    "firstTime": 0.13333333333333333,
+    "poseRate": 5,
+    "paintAt": 0.13541666666666669
+  },
+  {
+    "id": 324,
+    "sex": 0,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.13333333333333333,
+    "firstTime": 0.13333333333333333,
+    "poseRate": 1.8599999999999999,
+    "paintAt": 0.13541666666666669
+  },
+  {
+    "id": 324,
+    "sex": 1,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.13333333333333333,
+    "firstTime": 0.13333333333333333,
+    "poseRate": 5,
+    "paintAt": 0.13541666666666669
+  },
+  {
+    "id": 324,
+    "sex": 1,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.13333333333333333,
+    "firstTime": 0.13333333333333333,
+    "poseRate": 1.8599999999999999,
+    "paintAt": 0.13541666666666669
+  },
+  {
+    "id": 322,
+    "sex": 0,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5714285714285714,
+    "firstTime": 0.5714285714285714,
+    "poseRate": 1,
+    "paintAt": 0.5735119047619047
+  },
+  {
+    "id": 322,
+    "sex": 0,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.248,
+    "firstTime": 0.248,
+    "poseRate": 1,
+    "paintAt": 0.2500833333333333
+  },
+  {
+    "id": 322,
+    "sex": 1,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5714285714285714,
+    "firstTime": 0.5714285714285714,
+    "poseRate": 1,
+    "paintAt": 0.5735119047619047
+  },
+  {
+    "id": 322,
+    "sex": 1,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.248,
+    "firstTime": 0.248,
+    "poseRate": 1,
+    "paintAt": 0.2500833333333333
+  },
+  {
+    "id": 322,
+    "sex": 0,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.11428571428571428,
+    "firstTime": 0.11428571428571428,
+    "poseRate": 5,
+    "paintAt": 0.11636904761904761
+  },
+  {
+    "id": 322,
+    "sex": 0,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.13333333333333333,
+    "firstTime": 0.13333333333333333,
+    "poseRate": 1.8599999999999999,
+    "paintAt": 0.13541666666666669
+  },
+  {
+    "id": 322,
+    "sex": 1,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.11428571428571428,
+    "firstTime": 0.11428571428571428,
+    "poseRate": 5,
+    "paintAt": 0.11636904761904761
+  },
+  {
+    "id": 322,
+    "sex": 1,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.13333333333333333,
+    "firstTime": 0.13333333333333333,
+    "poseRate": 1.8599999999999999,
+    "paintAt": 0.13541666666666669
+  },
+  {
+    "id": 323,
+    "sex": 0,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5,
+    "firstTime": 0.5,
+    "poseRate": 1,
+    "paintAt": 0.5020833333333333
+  },
+  {
+    "id": 323,
+    "sex": 0,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.248,
+    "firstTime": 0.248,
+    "poseRate": 1,
+    "paintAt": 0.2500833333333333
+  },
+  {
+    "id": 323,
+    "sex": 1,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5714285714285714,
+    "firstTime": 0.5714285714285714,
+    "poseRate": 1,
+    "paintAt": 0.5735119047619047
+  },
+  {
+    "id": 323,
+    "sex": 1,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.248,
+    "firstTime": 0.248,
+    "poseRate": 1,
+    "paintAt": 0.2500833333333333
+  },
+  {
+    "id": 323,
+    "sex": 0,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.1,
+    "firstTime": 0.1,
+    "poseRate": 5,
+    "paintAt": 0.10208333333333333
+  },
+  {
+    "id": 323,
+    "sex": 0,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.13333333333333333,
+    "firstTime": 0.13333333333333333,
+    "poseRate": 1.8599999999999999,
+    "paintAt": 0.13541666666666669
+  },
+  {
+    "id": 323,
+    "sex": 1,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.11428571428571428,
+    "firstTime": 0.11428571428571428,
+    "poseRate": 5,
+    "paintAt": 0.11636904761904761
+  },
+  {
+    "id": 323,
+    "sex": 1,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.13333333333333333,
+    "firstTime": 0.13333333333333333,
+    "poseRate": 1.8599999999999999,
+    "paintAt": 0.13541666666666669
+  },
+  {
+    "id": 325,
+    "sex": 0,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.6666666666666666,
+    "firstTime": 0.6666666666666666,
+    "poseRate": 1,
+    "paintAt": 0.66875
+  },
+  {
+    "id": 325,
+    "sex": 0,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.248,
+    "firstTime": 0.248,
+    "poseRate": 1,
+    "paintAt": 0.2500833333333333
+  },
+  {
+    "id": 325,
+    "sex": 1,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.6666666666666666,
+    "firstTime": 0.6666666666666666,
+    "poseRate": 1,
+    "paintAt": 0.66875
+  },
+  {
+    "id": 325,
+    "sex": 1,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.248,
+    "firstTime": 0.248,
+    "poseRate": 1,
+    "paintAt": 0.2500833333333333
+  },
+  {
+    "id": 325,
+    "sex": 0,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.13333333333333333,
+    "firstTime": 0.13333333333333333,
+    "poseRate": 5,
+    "paintAt": 0.13541666666666669
+  },
+  {
+    "id": 325,
+    "sex": 0,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.13333333333333333,
+    "firstTime": 0.13333333333333333,
+    "poseRate": 1.8599999999999999,
+    "paintAt": 0.13541666666666669
+  },
+  {
+    "id": 325,
+    "sex": 1,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.13333333333333333,
+    "firstTime": 0.13333333333333333,
+    "poseRate": 5,
+    "paintAt": 0.13541666666666669
+  },
+  {
+    "id": 325,
+    "sex": 1,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.13333333333333333,
+    "firstTime": 0.13333333333333333,
+    "poseRate": 1.8599999999999999,
+    "paintAt": 0.13541666666666669
+  }
+]

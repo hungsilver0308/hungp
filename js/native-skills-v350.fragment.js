@@ -139,6 +139,18 @@
  function n150Files(id){const files=new Set,seen=new Set,add=v=>{if(v&&typeof v==='object'){if(v.f)files.add(v.f);for(const k of ['fly','flyb','hit','hitb','van','vanb'])if(v[k]?.f)files.add(v[k].f)}};
   (function visit(n){if(seen.has(n))return;seen.add(n);const node=N150.nodes[n];if(!node)return;add(N150.pre?.[node.pre]);if(node.base)add(n150Meta(node.child));else if(node.child>0)visit(node.child);for(const l of node.lv)for(const k in l.ev)visit(l.ev[k])})(id);
   return files}
+ // v394: these melee graphs have no drawn flight. Their WaitTime and invisible missile travel
+ // belong to the contact phase; do not add them after the actor has already swung.
+ const TW_MELEE394=new Set([29,30,34,31,35,37,32,41,322,323]);
+ function tianwangMelee394(skill,events){
+  if(!TW_MELEE394.has(Number(skill.id)))return;
+  const root=n150Node(Number(skill.id),Math.max(1,skill.L||20)),count=root?.form===12?Math.max(1,root.num):1;
+  const nativeStep=Math.max(1,n150Gen(root,1,true))/18,hitStep=Math.min(.12,.75/(Math.max(.5,skill.rate||1)*count));
+  const visible=events.filter(e=>e.k==='adv310-static'&&e.sprites?.length);if(!visible.length)return;
+  const lead=Math.min(...visible.map(e=>Math.max(0,-e.t))),rate=window.VLI_SKILL_TIMING?.attackRate?.(skill)||1;
+  for(const event of visible){const offset=Math.max(0,-event.t-lead),beat=Math.min(count-1,Math.max(0,Math.round(offset/nativeStep)));
+   event.t=-(beat*hitStep+Math.max(0,offset-beat*nativeStep));event.rate=rate;event.__tianwangContact394=Number(skill.id);}
+ }
  function n150Pre(id,caster,scale,rate){const pre=N150.pre?.[N150.nodes[id]?.pre];if(pre)burst([pre],caster.x,caster.y-6,0,scale,0,rate)}
  // v386: time (s) until an original skill graph first reaches the target, for damage that lands with the animation.
  function n150Probe(id,from,to,target,level,flightScale=1){const pr={target,best:Infinity};
