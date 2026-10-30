@@ -1,0 +1,9 @@
+# Thục Cương Sơn walk and monster placement — v419
+
+The map 92 native 8px collision crop contains several large disconnected road and forest areas. The common runtime decoder retains only the largest connected area. On this crop it selected a central forest with 35,936 cells, discarding otherwise clear northern, western and southern roads. Monster placement uses that same decoded grid, explaining the missing monsters on those roads.
+
+Add 20 reviewed narrow connectors between the roads and forest areas, modifying 1,131 previously blocked 8px cells. Preserve the original crop offset [8704,11776], image, 448 × 448 grid, scenery occlusion and all other map records. Isolated native tree/stone foot holes of up to 100 cells are protected even where a path passes nearby. The global decoder, player collision, Auto pathfinding and spawn algorithm remain shared and unchanged. The largest connected region now contains 172,355 cells. Unconnected edge/prop islands are still excluded.
+
+The map gains road/forest access without increasing monster count. Existing spatial buckets and the maximum 100 positions still apply; data stays cached per decoded grid. No new textures or per-frame checks are introduced.
+
+Authoring points in `tools/maps-v419/corridors.json` use the 1600px inspection preview, mapped to the unchanged 3584px background. The original map 92 record is retained for reproducibility. `node tools/build-thuc-cuong-v419.cjs` rebuilds only that record. `verify-thuc-cuong-v419.cjs` exercises the actual runtime decoder, collision rays, weighted A*, and monster placement: 27 clear corridor segments, paths between all four main road regions, and 3,000 positions across 30 seeded runs. All runs retain 100 positions and all placements are walkable; 2,411 positions occupy restored ground. The deployment workflow runs this check.

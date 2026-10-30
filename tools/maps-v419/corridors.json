@@ -1,0 +1,310 @@
+[
+  {
+    "name": "Bắc: đường lớn vào rừng phía tây",
+    "points": [
+      [
+        350,
+        70
+      ],
+      [
+        350,
+        160
+      ]
+    ],
+    "radius": 15
+  },
+  {
+    "name": "Đông bắc: đường lớn vào rừng trung tâm",
+    "points": [
+      [
+        990,
+        350
+      ],
+      [
+        960,
+        380
+      ],
+      [
+        925,
+        430
+      ]
+    ],
+    "radius": 17
+  },
+  {
+    "name": "Tây: đường lớn vào rừng trung tâm",
+    "points": [
+      [
+        480,
+        610
+      ],
+      [
+        580,
+        560
+      ]
+    ],
+    "radius": 16
+  },
+  {
+    "name": "Tây nam: đường lớn vào rừng nam",
+    "points": [
+      [
+        400,
+        965
+      ],
+      [
+        470,
+        975
+      ],
+      [
+        530,
+        970
+      ]
+    ],
+    "radius": 16
+  },
+  {
+    "name": "Đông nam: đường lớn vào rừng nam",
+    "points": [
+      [
+        1080,
+        1090
+      ],
+      [
+        1120,
+        1140
+      ],
+      [
+        1170,
+        1180
+      ]
+    ],
+    "radius": 17
+  },
+  {
+    "name": "Tây nam: lối giữa hai cụm đá",
+    "points": [
+      [
+        300,
+        1340
+      ],
+      [
+        355,
+        1320
+      ],
+      [
+        410,
+        1310
+      ]
+    ],
+    "radius": 16
+  },
+  {
+    "name": "Tuyến rừng phía tây nối hai đường lớn",
+    "points": [
+      [
+        260,
+        1020
+      ],
+      [
+        280,
+        1090
+      ],
+      [
+        290,
+        1170
+      ],
+      [
+        300,
+        1240
+      ],
+      [
+        300,
+        1310
+      ]
+    ],
+    "radius": 15
+  },
+  {
+    "name": "Rừng đông nối rừng nam",
+    "points": [
+      [
+        1330,
+        800
+      ],
+      [
+        1330,
+        910
+      ]
+    ],
+    "radius": 16
+  },
+  {
+    "name": "Rừng trung tâm cửa bắc",
+    "points": [
+      [
+        800,
+        570
+      ],
+      [
+        790,
+        650
+      ]
+    ],
+    "radius": 15
+  },
+  {
+    "name": "Rừng trung tâm cửa nam",
+    "points": [
+      [
+        790,
+        780
+      ],
+      [
+        790,
+        850
+      ]
+    ],
+    "radius": 15
+  },
+  {
+    "name": "Rừng phía bắc: cửa tây",
+    "points": [
+      [
+        430,
+        180
+      ],
+      [
+        340,
+        180
+      ]
+    ],
+    "radius": 14
+  },
+  {
+    "name": "Rừng phía tây: cửa đông",
+    "points": [
+      [
+        660,
+        450
+      ],
+      [
+        770,
+        460
+      ]
+    ],
+    "radius": 14
+  },
+  {
+    "name": "Rừng đông bắc: cửa đường lớn",
+    "points": [
+      [
+        1200,
+        450
+      ],
+      [
+        1200,
+        390
+      ]
+    ],
+    "radius": 14
+  },
+  {
+    "name": "Rừng tây: cửa đường lớn",
+    "points": [
+      [
+        190,
+        850
+      ],
+      [
+        280,
+        850
+      ]
+    ],
+    "radius": 14
+  },
+  {
+    "name": "Rừng tây: lối phía nam",
+    "points": [
+      [
+        175,
+        1000
+      ],
+      [
+        170,
+        930
+      ]
+    ],
+    "radius": 14
+  },
+  {
+    "name": "Rừng đông nam: cửa đường lớn phía dưới",
+    "points": [
+      [
+        1400,
+        1150
+      ],
+      [
+        1400,
+        1240
+      ]
+    ],
+    "radius": 15
+  },
+  {
+    "name": "Rừng nam: cửa đường lớn phía đông",
+    "points": [
+      [
+        990,
+        1280
+      ],
+      [
+        1120,
+        1280
+      ]
+    ],
+    "radius": 15
+  },
+  {
+    "name": "Rừng sát viền nam: cửa phía trên",
+    "points": [
+      [
+        700,
+        1540
+      ],
+      [
+        700,
+        1470
+      ]
+    ],
+    "radius": 14
+  },
+  {
+    "name": "Rừng góc đông nam: cửa đường lớn",
+    "points": [
+      [
+        1500,
+        1570
+      ],
+      [
+        1480,
+        1490
+      ]
+    ],
+    "radius": 14
+  },
+  {
+    "name": "Rừng tây bắc: cửa nam ra đường lớn",
+    "points": [
+      [
+        610,
+        450
+      ],
+      [
+        610,
+        550
+      ]
+    ],
+    "radius": 15
+  }
+]
