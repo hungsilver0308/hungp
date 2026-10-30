@@ -2,7 +2,7 @@
 // SPR art (see docs/native-skills-v350.md). Inputs: tools/skills-v350/native.json, tools/skills-v350/assets.json,
 // js/native-skills-v350.fragment.js. Re-runnable on a renderer that already carries the v349 fragment.
 const fs=require('fs');
-const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/2026(1028|1029|1030)-v(3(49|5[0-9]|6[0-9]|7[0-9]|8[0-9]|9[0-9])|40[0-4])/g,TO='20261030-v405';
+const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/2026(1028|1029|1030)-v(3(49|5[0-9]|6[0-9]|7[0-9]|8[0-9]|9[0-9])|40[0-5])/g,TO='20261030-v406';
 const data=JSON.parse(fs.readFileSync('tools/skills-v350/native.json','utf8'));
 // v352 (on request): these skills are drawn as in v349 again (dedicated handlers / earlier renderer):
 // Bổng Huýnh Lược Địa, Phi Long Tại Thiên, Thiên Hạ Vô Cẩu, Bổng Đả Ác Cẩu and every Đường Môn skill.
@@ -148,23 +148,31 @@ for(const [a,b] of [["autoSkillSlots:[!0,!0,!0,!0],autoBuff:!0,autoCurse:!0,auto
 // v401: every map draws its monsters at x1.25 like Dương Trung động: the per-map table (ip) keeps its own entries
 // (x1.2 / x1.375 / x1.4 / x1.5 ...), any monster not listed there now uses x1.25 instead of x1, in every mode.
 {const a="ap=e=>(ep[e.tid]||1)*(ip[e.zoneId]?.[e.tid]||1);",b="ap=e=>(ep[e.tid]||1)*(ip[e.zoneId]?.[e.tid]||1.25);";
- if(!code.includes(b)&&!code.includes("(ip[e.zoneId]?.[e.tid]||1.25)+(e.tid===149?.1:0)")){if(code.split(a).length!==2)throw Error('v401 ap anchor');code=code.replace(a,b)}}
+ if(!code.includes(b)&&!code.includes("(ip[e.zoneId]?.[e.tid]||1.25)+(e.tid===149?.1:0)")&&!code.includes("ap=e=>__af406Of(e);")){if(code.split(a).length!==2)throw Error('v401 ap anchor');code=code.replace(a,b)}}
 // v402: the companion (đồng hành) is drawn like a normal monster of its kind: x0.8 class factor x its type factor (ep)
 // x the map factor x1.25 (was a flat x0.75).
 {const a="e.fill();let i=.75*qd,a=r.y-(T[n.tid].height||0)",b="e.fill();let i=.8*(ep[n.tid]||1)*1.25*qd,a=r.y-(T[n.tid].height||0)";
- if(!code.includes(b)&&!code.includes("let i=.82*(ep[n.tid]||1)*1.25*qd,")){if(code.split(a).length!==2)throw Error('v402 pet anchor');code=code.replace(a,b)}}
+ if(!code.includes(b)&&!code.includes("let i=.82*(ep[n.tid]||1)*1.25*qd,")&&!code.includes("let i=.82*__af406Of(n)*qd,")){if(code.split(a).length!==2)throw Error('v402 pet anchor');code=code.replace(a,b)}}
 // v403: monster draw scale by class in every mode (fields, dungeons, tower, Tống Kim, Luyện Công) and for the
 // see-through check: normal x0.82, elite x0.92, boss x1.12 (golden bosses are bosses); the companion follows the normal factor.
 for(const v of ['t','n','actor'])for(const old of ['?1.15:'+v+'.cls===`elite`?.95:.8)','?1.1:'+v+'.cls===`elite`?.9:.72)'])code=code.split('('+v+'.cls===`boss`'+old).join('('+v+'.cls===`boss`?1.12:'+v+'.cls===`elite`?.92:.82)');
 if(code.split('cls===`boss`?1.12:').length!==6)throw Error('v403: monster scale sites');
-{const a="let i=.8*(ep[n.tid]||1)*1.25*qd,",b="let i=.82*(ep[n.tid]||1)*1.25*qd,";if(!code.includes(b)){if(code.split(a).length!==2)throw Error('v403 pet');code=code.replace(a,b)}}
+{const a="let i=.8*(ep[n.tid]||1)*1.25*qd,",b="let i=.82*(ep[n.tid]||1)*1.25*qd,";if(!code.includes(b)&&!code.includes("let i=.82*__af406Of(n)*qd,")){if(code.split(a).length!==2)throw Error('v403 pet');code=code.replace(a,b)}}
 // v404: sơn tặc 07 (169) in Dương Trung động (205) is drawn 0.1 smaller: map factor x1.15 instead of x1.25.
 {const a="205:{149:1.25,159:1.25,169:1.25}",b="205:{149:1.25,159:1.25,169:1.15}";if(!code.includes(b)){if(code.split(a).length!==2)throw Error('v404 ip anchor');code=code.replace(a,b)}}
 // v405: Trường Thương (149) is drawn 0.1 larger in every map: its map factor +0.1 (x1.25 -> x1.35, Băng Hà động x1.2 -> x1.3).
 {const a="ap=e=>(ep[e.tid]||1)*(ip[e.zoneId]?.[e.tid]||1.25);",b="ap=e=>(ep[e.tid]||1)*((ip[e.zoneId]?.[e.tid]||1.25)+(e.tid===149?.1:0));";
- if(!code.includes(b)){if(code.split(a).length!==2)throw Error('v405 ap anchor');code=code.replace(a,b)}}
+ if(!code.includes(b)&&!code.includes("ap=e=>__af406Of(e);")){if(code.split(a).length!==2)throw Error('v405 ap anchor');code=code.replace(a,b)}}
+// v406: one size per monster image, in every map and mode. The size factor is kept per animation (T[tid].anim), not per
+// map: default x1.25; Trường Thương (enemy130) x1.3, sơn tặc 07 (enemy150) x1.15; images that the old per-map table or the
+// per-type table gave another size keep it (e.g. Thanh Mi x1.5, Sa Đạo x1.375, Liệt Không x1.5625, Đại Tượng / Voi x0.975),
+// except images that had two sizes: Lãnh Cung / Thần Tý (enemy028) and Sương Đao / Kinh Phong (enemy024) both x1.25.
+// The class factors (normal x0.82, elite x0.92, boss x1.12) are unchanged; the companion uses the same image factor.
+{const a="ap=e=>(ep[e.tid]||1)*((ip[e.zoneId]?.[e.tid]||1.25)+(e.tid===149?.1:0));function op(",b="ap=e=>__af406Of(e);function __af406Of(e){const t=e&&T[e.tid],k=t&&t.anim;if(!__af406){const f={};for(const z in ip)for(const id in ip[z]){const kk=T[id]&&T[id].anim;if(kk)f[kk]=ip[z][id]}for(const id in ep){const kk=T[id]&&T[id].anim;if(kk)f[kk]=(f[kk]??1.25)*ep[id]}Object.assign(f,{enemy130:1.3,enemy150:1.15,enemy028:1.25,enemy024:1.25});__af406=f}return k&&__af406[k]!=null?__af406[k]:1.25}var __af406=null;function op(";
+ if(!code.includes("ap=e=>__af406Of(e);")){if(code.split(a).length!==2)throw Error('v406 ap anchor');code=code.replace(a,b)}
+ const c="let i=.82*(ep[n.tid]||1)*1.25*qd,",d="let i=.82*__af406Of(n)*qd,";if(!code.includes(d)){if(code.split(c).length!==2)throw Error('v406 pet anchor');code=code.replace(c,d)}}
 fs.writeFileSync(file,code);
 fs.writeFileSync('index.html',fs.readFileSync('index.html','utf8').replace(FROM,TO));
-fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Trường Thương to thêm 0,1 ở mọi map.'},null,2)+'\n');
+fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Mỗi hình quái có một kích thước chung ở mọi map và mọi chế độ (Trường Thương x1,3, Sơn tặc 07 x1,15).'},null,2)+'\n');
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('native skills v350 built',{nodes:Object.keys(data.nodes).length,missiles:Object.keys(data.missiles).length,legacy:data.legacy.length,roots:data.roots.length,assets:Object.keys(assets).length});
