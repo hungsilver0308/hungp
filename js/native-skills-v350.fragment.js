@@ -21,7 +21,7 @@
   for(const e of n150Enemies()){const ex=e.x,ey=e.y-14,r=(Number(e.r)||18)+radius;let t=len2?((ex-x1)*dx+(ey-y1)*dy)/len2:0;if(t<0||t>1){if(len2)continue;t=0}const px=x1+dx*t,py=y1+dy*t;if((ex-px)**2+(ey-py)**2<=r*r)out.push({t,enemy:e})}
   return out.sort((a,b)=>a.t-b.t)}
  // v352: like the original client (npcPaintPos), effects attached to a monster are anchored at its feet.
- function n150Impact(enemy,sprites,delay,scale,dir,rate){const layers=sprites.filter(Boolean);if(!layers.length)return;const old=terminalTarget343;terminalTarget343=enemy;try{burst(layers,enemy.x,enemy.y,delay,scale,dir,rate)}finally{terminalTarget343=old}}
+ function n150Impact(enemy,sprites,delay,scale,dir,rate,off=null){const layers=sprites.filter(Boolean);if(!layers.length)return;const old=terminalTarget343;terminalTarget343=enemy;try{burst(layers,enemy.x+(off?off.x:0),enemy.y+(off?off.y:0),delay,scale,dir,rate)}finally{terminalTarget343=old}}
  // Cast a skill node at time `at` (frames from now) with inherited wait `wait` (frames).
  function n150Cast(id,level,ctx,at,wait,depth){
   if(depth>6||active.size>=240)return;const node=n150Node(id,level);if(!node)return;
@@ -68,11 +68,11 @@
   // v354: other moving missiles collide while they fly (monsters keep moving), see n354Dyn.
   else if(dynamic){end={x:pos.x+u.x*speed*lifeF*(ctx.flightScale||1),y:pos.y+u.y*speed*lifeF*(ctx.flightScale||1)}}
   else if(mis.mk!==0&&speed>0&&!(ctx.root===1076&&node.id===363)){end={x:pos.x+u.x*speed*lifeF*(ctx.flightScale||1),y:pos.y+u.y*speed*lifeF*(ctx.flightScale||1)};
-   contacts=n150Contacts(pos.x,pos.y,end.x,end.y,mis.colVan?18:12);if(mis.colVan&&contacts.length){contacts.length=1;hit=contacts[0];end={x:pos.x+(end.x-pos.x)*hit.t,y:pos.y+(end.y-pos.y)*hit.t};if(meta&&(meta.fly||meta.flyb)&&!pierce)end={x:hit.enemy.x,y:hit.enemy.y-14}}else if(contacts.length)hit=contacts[0]}
+   contacts=n150Contacts(pos.x,pos.y,end.x,end.y,ctx.root===322?40:mis.colVan?18:12);if(mis.colVan&&contacts.length){contacts.length=1;hit=contacts[0];end={x:pos.x+(end.x-pos.x)*hit.t,y:pos.y+(end.y-pos.y)*hit.t};if(meta&&(meta.fly||meta.flyb)&&!pierce)end={x:hit.enemy.x,y:hit.enemy.y-14}}else if(contacts.length)hit=contacts[0]}
   else if(mis.mk===0){contacts=n150Contacts(pos.x,pos.y,pos.x,pos.y,30);if(mis.colVan&&contacts.length){contacts.length=1;hit=contacts[0]}else if(contacts.length)hit=contacts[0]}
   const length=Math.hypot(end.x-pos.x,end.y-pos.y),still=length<.01,visualStart=start/N150F/(ctx.rate||1),dir16=Math.round(dir/4)%16;
   const trapped=mis.mk===0&&mis.colVan&&hit;
-  const life=(ctx.root===342&&!still?1.25:1)*(ctx.passSpeed&&ctx.passThrough&&!still?Math.max(.12,length/ctx.passSpeed):still?Math.max(.05,(trapped?Math.min(lifeF,6):lifeF)/N150F):Math.max(.12,length/Math.max(60,(node.id===1084?speed*N150F:0)||meta?.spd||speed*N150F||300))),frames=life*N150F; // v386: Hào Hùng Trảm's wave moves at its node speed (36 px/frame) like the original, so the cracks fall under it
+  const life=(ctx.root===342&&!still?1.25:1)*(ctx.passSpeed&&ctx.passThrough&&!still?Math.max(.12,length/ctx.passSpeed):still?Math.max(.05,node.id===1077&&meta?.fly?Math.min(lifeF/N150F,meta.fly.n*meta.fly.ms/1000):(trapped?Math.min(lifeF,6):lifeF)/N150F):Math.max(.12,length/Math.max(60,(node.id===1084?speed*N150F:0)||meta?.spd||speed*N150F||300))),frames=life*N150F; // v386: Hào Hùng Trảm's wave moves at its node speed (36 px/frame) like the original, so the cracks fall under it
   // v386: probe run (no drawing): when does this missile first reach the probe target?
   if(ctx.probe){const pr=ctx.probe,e=pr.target;if(e){let t=null;
     if(mis.mk===5)t=visualStart+(still?0:life);
@@ -98,7 +98,7 @@
    if(event&&dynamic)dynRec=event.__dyn354={node,level,ctx:fireball357?{...ctx,scale:ctx.scale*1.5,damage:n357FireballDamage(ctx.group)}:ctx,depth,dir,dir16,meta,mid:node.child,colVan:!!mis.colVan,hits:new Set,flies:[],prev:off357?off357.launch:null,off:off357};
    if(event&&ctx.returnTo)event.__return354={caster:ctx.returnTo,speed:length/Math.max(.01,life)};
    if(event&&ctx.pierce356)event.__pierce356={...ctx.pierce356,prev:null};}
-  else if(meta&&mis.colVan&&hit&&!still)n150Impact(hit.enemy,[meta.van,meta.vanb],visualStart+life,ctx.scale,dir16,ctx.rate); // v386: on the monster, not short of it
+  else if(meta&&mis.colVan&&hit&&!still){const e=hit.enemy,ux=(end.x-pos.x)/length,uy=(end.y-pos.y)/length,wx=e.x-pos.x,wy=e.y-14-pos.y,along=wx*ux+wy*uy,sx=wx-ux*along,sy=wy-uy*along;n150Impact(e,[meta.van,meta.vanb],visualStart+life,ctx.scale,dir16,ctx.rate,{x:-sx*.5,y:-sy*.5})} // v386: on the monster, not short of it; v389: half-way toward its own line, so parallel rays stay a little apart
   else if(meta&&!mis.colVan&&!still&&contacts.length&&!(meta.hit||meta.hitb))for(const c of contacts.slice(0,8))n150Impact(c.enemy,[meta.van,meta.vanb],visualStart+c.t*life,ctx.scale,dir16,ctx.rate); // v386: a pass-through missile without hit layers shows its burst on the monsters it crosses
   else if(meta)burst([meta.van,meta.vanb],end.x,end.y,visualStart+life,ctx.scale,dir16,ctx.rate);
   if(meta&&!pierce&&(meta.hit||meta.hitb))for(const c of contacts.slice(0,8))n150Impact(c.enemy,[meta.hit,meta.hitb],visualStart+(still?0:c.t*life),ctx.scale,dir16,ctx.rate);

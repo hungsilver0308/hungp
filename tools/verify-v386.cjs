@@ -4,7 +4,7 @@ const b=fs.readFileSync('assets/game.hungp-v294.js','utf8');
 for(const [k,m] of [
  ['function n150Probe(','probe of the original graph'],
  ["if((N150legacy.has(sid)||N150roots.has(sid))&&!skill.radial&&target&&from){const t=n150Probe(",'damage time from the probe'],
- ['else if(meta&&mis.colVan&&hit&&!still)n150Impact(hit.enemy,[meta.van,meta.vanb]','ColVanish burst on the monster'],
+ ['else if(meta&&mis.colVan&&hit&&!still){const e=hit.enemy','ColVanish burst on the monster'],
  ['&&!!(meta&&(meta.fly||meta.flyb)); // v386','invisible missiles use straight-line contacts'],
  ['event.x=event.x2=c.enemy.x;event.y=event.y2=c.enemy.y-14;','drawn flight stops on the monster'],
  ['(node.id===1084?speed*N150F:0)','Hào Hùng Trảm wave at node speed'],
@@ -13,4 +13,6 @@ for(const [k,m] of [
 ['__noFollow352:!0}):j.fx.push({k:`boom`,s:c,x:n,y:i,t:-a,life:xf(c),dir:0,__noFollow352:!0})','v387: trap bursts stay where they explode']])assert(b.includes(k),m);
 assert(!b.includes('function tc(e,t,n){if([303,343')&&b.includes('a+s(-20,20),o+s(-14,14)'),'v387: Đường Môn traps back to v385');
 assert(b.includes('autoSkillSlots:[!0,!0,!0,!0],rot:!1,autoBuff:!0,autoCurse:!0,autoHpPotion:!0,hpPotionAt:50,autoMpPotion:!0,mpPotionAt:30,autoTownHp:!1,townHpAt:20,diff:0,')&&b.includes('e&&e.fac&&typeof e.rot!=`boolean`&&delete t.rot;'),'v388: new characters start with rotation off');
-console.log('PASS v386/v388: impacts on the monster, damage with the animation (probe), Hào Hùng Trảm cracks under the wave');
+assert(b.includes('node.id===1077&&meta?.fly?Math.min(lifeF/N150F,meta.fly.n*meta.fly.ms/1000)')&&b.includes('ctx.rate,{x:-sx*.5,y:-sy*.5})')&&b.includes('ctx.root===322?40:'),'v389: Hào Hùng Trảm cracks once, Phá Thiên Trảm rays apart on the monster');
+assert(!/"legacy":\[[^\]]*\b40\b/.test(b.slice(b.indexOf('const N150='),b.indexOf('const N150=')+3000)),'v389: Đoạn Hồn Thích off the native graph');
+console.log('PASS v386/v388/v389: impacts on the monster, damage with the animation (probe), Hào Hùng Trảm cracks under the wave');
