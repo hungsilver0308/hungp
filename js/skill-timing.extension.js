@@ -67,8 +67,8 @@
   const originalHeroAttack=el;
   el=function(...args){
     if(!readyForCast()){warmWaits++;return .05}
-    const before=lastCast,result=originalHeroAttack.apply(this,args);
-    if(lastCast!==before&&lastCast?.hero&&N.act==='at')actors.set(N,{action:'at',last:now(),rate:Math.max(1,duration(N)/Math.max(.01,Number(result)||1))});
+    const before=lastCast,serial=j.castSerial322||0,result=originalHeroAttack.apply(this,args);
+    if(N.act==='at'&&((I.fac==='tianwang'&&(j.castSerial322||0)!==serial)||(lastCast!==before&&lastCast?.hero)))actors.set(N,{action:'at',last:now(),rate:Math.max(1,duration(N)/Math.max(.01,Number(result)||1))});
     return result;
   };
   function firstContact(events,target,attack){
@@ -123,6 +123,6 @@
     };
     installed=true;return true;
   }
-  window.VLI_SKILL_TIMING={prepareAttack:attack=>{let ready=true;for(const file of assets(attack))if(!nf(z(file)))ready=false;return ready},status:()=>({version:'198',installed,simulationTime,correctedHits,warmWaits}),firstContact};
+  window.VLI_SKILL_TIMING={actorRate:entity=>actors.get(entity)?.rate||1,attackRate:attack=>j.aiCastSource?1:Math.max(1,duration(N)*Math.max(.01,Number(attack?.rate)||1)),prepareAttack:attack=>{let ready=true;for(const file of assets(attack))if(!nf(z(file)))ready=false;return ready},status:()=>({version:'198',installed,simulationTime,correctedHits,warmWaits}),firstContact};
   if(!install()){const timer=window.setInterval(()=>{if(install())window.clearInterval(timer)},50)}
 })();

@@ -17,5 +17,5 @@ assert(b.includes('node.id===1077&&meta?.fly?Math.min(lifeF/N150F,meta.fly.n*met
 assert(!/"legacy":\[[^\]]*\b40\b/.test(b.slice(b.indexOf('const N150='),b.indexOf('const N150=')+3000)),'v389: Đoạn Hồn Thích off the native graph');
 assert(b.includes('function Zc(e,t,n=t[0]){const d40=__dash40Start(e,n),m40=j.fx.length;')&&b.includes('function tc(e,t,n){if(n.id===40&&__dash40Cur&&__dash40Cur.pending)return __dash40Cur.dur;')&&b.includes('s&&vf(N,n,e);d40&&__dash40Delay(m40)}'),'v390: Đoạn Hồn Thích rush');
 assert(b.includes('const who=j.aiCastSource||N;')&&b.includes('hf.push({at:clock,life:.38,x,y,act:`at`'),'v391: AI rush and after-images');
-assert(b.includes('function __swing392Delay(')&&b.includes('D>.01?__swing392.push({at:(j.clock||0)+D,fn:()=>{if(r.dead')&&b.includes('const D=ai.fac==="tianwang"?__swing392Delay(ai,ai.attack,target,attackDuration)'),'v392: Thiên Vương strikes with the swing');
+assert(!b.includes('function __swing392Delay(')&&b.includes('before393=align393?new Set(j.fx):null'),'v393: one release clock, no deferred cast queue');
 console.log('PASS v386-v392: impacts on the monster, damage with the animation (probe), Hào Hùng Trảm cracks under the wave');

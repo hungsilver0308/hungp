@@ -1,0 +1,1138 @@
+[
+  {
+    "id": 29,
+    "sex": 0,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5,
+    "firstTime": 0.8977777777777778,
+    "poseRate": 1
+  },
+  {
+    "id": 29,
+    "sex": 0,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.217,
+    "firstTime": 0.6147777777777778,
+    "poseRate": 1
+  },
+  {
+    "id": 29,
+    "sex": 1,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5,
+    "firstTime": 0.8977777777777778,
+    "poseRate": 1
+  },
+  {
+    "id": 29,
+    "sex": 1,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.217,
+    "firstTime": 0.6147777777777778,
+    "poseRate": 1
+  },
+  {
+    "id": 29,
+    "sex": 0,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.1,
+    "firstTime": 0.49777777777777776,
+    "poseRate": 5
+  },
+  {
+    "id": 29,
+    "sex": 0,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.11666666666666667,
+    "firstTime": 0.5144444444444445,
+    "poseRate": 1.8599999999999999
+  },
+  {
+    "id": 29,
+    "sex": 1,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.1,
+    "firstTime": 0.49777777777777776,
+    "poseRate": 5
+  },
+  {
+    "id": 29,
+    "sex": 1,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.11666666666666667,
+    "firstTime": 0.5144444444444445,
+    "poseRate": 1.8599999999999999
+  },
+  {
+    "id": 30,
+    "sex": 0,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5,
+    "firstTime": 0.8977777777777778,
+    "poseRate": 1
+  },
+  {
+    "id": 30,
+    "sex": 0,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.217,
+    "firstTime": 0.6147777777777778,
+    "poseRate": 1
+  },
+  {
+    "id": 30,
+    "sex": 1,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5714285714285714,
+    "firstTime": 0.9692063492063492,
+    "poseRate": 1
+  },
+  {
+    "id": 30,
+    "sex": 1,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.217,
+    "firstTime": 0.6147777777777778,
+    "poseRate": 1
+  },
+  {
+    "id": 30,
+    "sex": 0,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.1,
+    "firstTime": 0.49777777777777776,
+    "poseRate": 5
+  },
+  {
+    "id": 30,
+    "sex": 0,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.11666666666666667,
+    "firstTime": 0.5144444444444445,
+    "poseRate": 1.8599999999999999
+  },
+  {
+    "id": 30,
+    "sex": 1,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.11428571428571428,
+    "firstTime": 0.5120634920634921,
+    "poseRate": 5
+  },
+  {
+    "id": 30,
+    "sex": 1,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.11666666666666667,
+    "firstTime": 0.5144444444444445,
+    "poseRate": 1.8599999999999999
+  },
+  {
+    "id": 34,
+    "sex": 0,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5714285714285714,
+    "firstTime": 0.9692063492063492,
+    "poseRate": 1
+  },
+  {
+    "id": 34,
+    "sex": 0,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.217,
+    "firstTime": 0.6147777777777778,
+    "poseRate": 1
+  },
+  {
+    "id": 34,
+    "sex": 1,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5714285714285714,
+    "firstTime": 0.9692063492063492,
+    "poseRate": 1
+  },
+  {
+    "id": 34,
+    "sex": 1,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.217,
+    "firstTime": 0.6147777777777778,
+    "poseRate": 1
+  },
+  {
+    "id": 34,
+    "sex": 0,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.11428571428571428,
+    "firstTime": 0.5120634920634921,
+    "poseRate": 5
+  },
+  {
+    "id": 34,
+    "sex": 0,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.11666666666666667,
+    "firstTime": 0.5144444444444445,
+    "poseRate": 1.8599999999999999
+  },
+  {
+    "id": 34,
+    "sex": 1,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.11428571428571428,
+    "firstTime": 0.5120634920634921,
+    "poseRate": 5
+  },
+  {
+    "id": 34,
+    "sex": 1,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.11666666666666667,
+    "firstTime": 0.5144444444444445,
+    "poseRate": 1.8599999999999999
+  },
+  {
+    "id": 31,
+    "sex": 0,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5,
+    "firstTime": 0.8977777777777778,
+    "poseRate": 1
+  },
+  {
+    "id": 31,
+    "sex": 0,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.217,
+    "firstTime": 0.6147777777777778,
+    "poseRate": 1
+  },
+  {
+    "id": 31,
+    "sex": 1,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5,
+    "firstTime": 0.8977777777777778,
+    "poseRate": 1
+  },
+  {
+    "id": 31,
+    "sex": 1,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.217,
+    "firstTime": 0.6147777777777778,
+    "poseRate": 1
+  },
+  {
+    "id": 31,
+    "sex": 0,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.1,
+    "firstTime": 0.49777777777777776,
+    "poseRate": 5
+  },
+  {
+    "id": 31,
+    "sex": 0,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.11666666666666667,
+    "firstTime": 0.5144444444444445,
+    "poseRate": 1.8599999999999999
+  },
+  {
+    "id": 31,
+    "sex": 1,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.1,
+    "firstTime": 0.49777777777777776,
+    "poseRate": 5
+  },
+  {
+    "id": 31,
+    "sex": 1,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.11666666666666667,
+    "firstTime": 0.5144444444444445,
+    "poseRate": 1.8599999999999999
+  },
+  {
+    "id": 35,
+    "sex": 0,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5,
+    "firstTime": 0.8977777777777778,
+    "poseRate": 1
+  },
+  {
+    "id": 35,
+    "sex": 0,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.217,
+    "firstTime": 0.6147777777777778,
+    "poseRate": 1
+  },
+  {
+    "id": 35,
+    "sex": 1,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5714285714285714,
+    "firstTime": 0.9692063492063492,
+    "poseRate": 1
+  },
+  {
+    "id": 35,
+    "sex": 1,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.217,
+    "firstTime": 0.6147777777777778,
+    "poseRate": 1
+  },
+  {
+    "id": 35,
+    "sex": 0,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.1,
+    "firstTime": 0.49777777777777776,
+    "poseRate": 5
+  },
+  {
+    "id": 35,
+    "sex": 0,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.11666666666666667,
+    "firstTime": 0.5144444444444445,
+    "poseRate": 1.8599999999999999
+  },
+  {
+    "id": 35,
+    "sex": 1,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.11428571428571428,
+    "firstTime": 0.5120634920634921,
+    "poseRate": 5
+  },
+  {
+    "id": 35,
+    "sex": 1,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.11666666666666667,
+    "firstTime": 0.5144444444444445,
+    "poseRate": 1.8599999999999999
+  },
+  {
+    "id": 37,
+    "sex": 0,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5714285714285714,
+    "firstTime": 0.9692063492063492,
+    "poseRate": 1
+  },
+  {
+    "id": 37,
+    "sex": 0,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.217,
+    "firstTime": 0.6147777777777778,
+    "poseRate": 1
+  },
+  {
+    "id": 37,
+    "sex": 1,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5714285714285714,
+    "firstTime": 0.9692063492063492,
+    "poseRate": 1
+  },
+  {
+    "id": 37,
+    "sex": 1,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.217,
+    "firstTime": 0.6147777777777778,
+    "poseRate": 1
+  },
+  {
+    "id": 37,
+    "sex": 0,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.11428571428571428,
+    "firstTime": 0.5120634920634921,
+    "poseRate": 5
+  },
+  {
+    "id": 37,
+    "sex": 0,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.11666666666666667,
+    "firstTime": 0.5144444444444445,
+    "poseRate": 1.8599999999999999
+  },
+  {
+    "id": 37,
+    "sex": 1,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.11428571428571428,
+    "firstTime": 0.5120634920634921,
+    "poseRate": 5
+  },
+  {
+    "id": 37,
+    "sex": 1,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.11666666666666667,
+    "firstTime": 0.5144444444444445,
+    "poseRate": 1.8599999999999999
+  },
+  {
+    "id": 40,
+    "sex": 0,
+    "mounted": false,
+    "rate": 1,
+    "dash": true
+  },
+  {
+    "id": 40,
+    "sex": 0,
+    "mounted": true,
+    "rate": 1,
+    "dash": true
+  },
+  {
+    "id": 40,
+    "sex": 1,
+    "mounted": false,
+    "rate": 1,
+    "dash": true
+  },
+  {
+    "id": 40,
+    "sex": 1,
+    "mounted": true,
+    "rate": 1,
+    "dash": true
+  },
+  {
+    "id": 40,
+    "sex": 0,
+    "mounted": false,
+    "rate": 5,
+    "dash": true
+  },
+  {
+    "id": 40,
+    "sex": 0,
+    "mounted": true,
+    "rate": 5,
+    "dash": true
+  },
+  {
+    "id": 40,
+    "sex": 1,
+    "mounted": false,
+    "rate": 5,
+    "dash": true
+  },
+  {
+    "id": 40,
+    "sex": 1,
+    "mounted": true,
+    "rate": 5,
+    "dash": true
+  },
+  {
+    "id": 32,
+    "sex": 0,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5714285714285714,
+    "firstTime": 0.9692063492063492,
+    "poseRate": 1
+  },
+  {
+    "id": 32,
+    "sex": 0,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.217,
+    "firstTime": 0.6147777777777778,
+    "poseRate": 1
+  },
+  {
+    "id": 32,
+    "sex": 1,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5714285714285714,
+    "firstTime": 0.9692063492063492,
+    "poseRate": 1
+  },
+  {
+    "id": 32,
+    "sex": 1,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.217,
+    "firstTime": 0.6147777777777778,
+    "poseRate": 1
+  },
+  {
+    "id": 32,
+    "sex": 0,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.11428571428571428,
+    "firstTime": 0.5120634920634921,
+    "poseRate": 5
+  },
+  {
+    "id": 32,
+    "sex": 0,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.11666666666666667,
+    "firstTime": 0.5144444444444445,
+    "poseRate": 1.8599999999999999
+  },
+  {
+    "id": 32,
+    "sex": 1,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.11428571428571428,
+    "firstTime": 0.5120634920634921,
+    "poseRate": 5
+  },
+  {
+    "id": 32,
+    "sex": 1,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.11666666666666667,
+    "firstTime": 0.5144444444444445,
+    "poseRate": 1.8599999999999999
+  },
+  {
+    "id": 41,
+    "sex": 0,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5,
+    "firstTime": 0.8977777777777778,
+    "poseRate": 1
+  },
+  {
+    "id": 41,
+    "sex": 0,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.217,
+    "firstTime": 0.6147777777777778,
+    "poseRate": 1
+  },
+  {
+    "id": 41,
+    "sex": 1,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5714285714285714,
+    "firstTime": 0.9692063492063492,
+    "poseRate": 1
+  },
+  {
+    "id": 41,
+    "sex": 1,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.217,
+    "firstTime": 0.6147777777777778,
+    "poseRate": 1
+  },
+  {
+    "id": 41,
+    "sex": 0,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.1,
+    "firstTime": 0.49777777777777776,
+    "poseRate": 5
+  },
+  {
+    "id": 41,
+    "sex": 0,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.11666666666666667,
+    "firstTime": 0.5144444444444445,
+    "poseRate": 1.8599999999999999
+  },
+  {
+    "id": 41,
+    "sex": 1,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.11428571428571428,
+    "firstTime": 0.5120634920634921,
+    "poseRate": 5
+  },
+  {
+    "id": 41,
+    "sex": 1,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.11666666666666667,
+    "firstTime": 0.5144444444444445,
+    "poseRate": 1.8599999999999999
+  },
+  {
+    "id": 324,
+    "sex": 0,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5,
+    "firstTime": 0.5,
+    "poseRate": 1
+  },
+  {
+    "id": 324,
+    "sex": 0,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.217,
+    "firstTime": 0.217,
+    "poseRate": 1
+  },
+  {
+    "id": 324,
+    "sex": 1,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5,
+    "firstTime": 0.5,
+    "poseRate": 1
+  },
+  {
+    "id": 324,
+    "sex": 1,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.217,
+    "firstTime": 0.217,
+    "poseRate": 1
+  },
+  {
+    "id": 324,
+    "sex": 0,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.1,
+    "firstTime": 0.1,
+    "poseRate": 5
+  },
+  {
+    "id": 324,
+    "sex": 0,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.11666666666666667,
+    "firstTime": 0.11666666666666667,
+    "poseRate": 1.8599999999999999
+  },
+  {
+    "id": 324,
+    "sex": 1,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.1,
+    "firstTime": 0.1,
+    "poseRate": 5
+  },
+  {
+    "id": 324,
+    "sex": 1,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.11666666666666667,
+    "firstTime": 0.11666666666666667,
+    "poseRate": 1.8599999999999999
+  },
+  {
+    "id": 322,
+    "sex": 0,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5714285714285714,
+    "firstTime": 0.9692063492063492,
+    "poseRate": 1
+  },
+  {
+    "id": 322,
+    "sex": 0,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.217,
+    "firstTime": 0.6147777777777778,
+    "poseRate": 1
+  },
+  {
+    "id": 322,
+    "sex": 1,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5714285714285714,
+    "firstTime": 0.9692063492063492,
+    "poseRate": 1
+  },
+  {
+    "id": 322,
+    "sex": 1,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.217,
+    "firstTime": 0.6147777777777778,
+    "poseRate": 1
+  },
+  {
+    "id": 322,
+    "sex": 0,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.11428571428571428,
+    "firstTime": 0.5120634920634921,
+    "poseRate": 5
+  },
+  {
+    "id": 322,
+    "sex": 0,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.11666666666666667,
+    "firstTime": 0.5144444444444445,
+    "poseRate": 1.8599999999999999
+  },
+  {
+    "id": 322,
+    "sex": 1,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.11428571428571428,
+    "firstTime": 0.5120634920634921,
+    "poseRate": 5
+  },
+  {
+    "id": 322,
+    "sex": 1,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.11666666666666667,
+    "firstTime": 0.5144444444444445,
+    "poseRate": 1.8599999999999999
+  },
+  {
+    "id": 323,
+    "sex": 0,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5,
+    "firstTime": 0.8018563730283008,
+    "poseRate": 1
+  },
+  {
+    "id": 323,
+    "sex": 0,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.217,
+    "firstTime": 0.5188563730283009,
+    "poseRate": 1
+  },
+  {
+    "id": 323,
+    "sex": 1,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5714285714285714,
+    "firstTime": 0.8732849444568722,
+    "poseRate": 1
+  },
+  {
+    "id": 323,
+    "sex": 1,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.217,
+    "firstTime": 0.5188563730283009,
+    "poseRate": 1
+  },
+  {
+    "id": 323,
+    "sex": 0,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.1,
+    "firstTime": 0.4018563730283009,
+    "poseRate": 5
+  },
+  {
+    "id": 323,
+    "sex": 0,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.11666666666666667,
+    "firstTime": 0.4185230396949675,
+    "poseRate": 1.8599999999999999
+  },
+  {
+    "id": 323,
+    "sex": 1,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.11428571428571428,
+    "firstTime": 0.41614208731401514,
+    "poseRate": 5
+  },
+  {
+    "id": 323,
+    "sex": 1,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.11666666666666667,
+    "firstTime": 0.4185230396949675,
+    "poseRate": 1.8599999999999999
+  },
+  {
+    "id": 325,
+    "sex": 0,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5,
+    "firstTime": 0.5,
+    "poseRate": 1
+  },
+  {
+    "id": 325,
+    "sex": 0,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.217,
+    "firstTime": 0.217,
+    "poseRate": 1
+  },
+  {
+    "id": 325,
+    "sex": 1,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5,
+    "firstTime": 0.5,
+    "poseRate": 1
+  },
+  {
+    "id": 325,
+    "sex": 1,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.217,
+    "firstTime": 0.217,
+    "poseRate": 1
+  },
+  {
+    "id": 325,
+    "sex": 0,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.1,
+    "firstTime": 0.1,
+    "poseRate": 5
+  },
+  {
+    "id": 325,
+    "sex": 0,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.11666666666666667,
+    "firstTime": 0.11666666666666667,
+    "poseRate": 1.8599999999999999
+  },
+  {
+    "id": 325,
+    "sex": 1,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.1,
+    "firstTime": 0.1,
+    "poseRate": 5
+  },
+  {
+    "id": 325,
+    "sex": 1,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.11666666666666667,
+    "firstTime": 0.11666666666666667,
+    "poseRate": 1.8599999999999999
+  },
+  {
+    "id": 1058,
+    "sex": 0,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5,
+    "firstTime": 0.5,
+    "poseRate": 1
+  },
+  {
+    "id": 1058,
+    "sex": 0,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.217,
+    "firstTime": 0.217,
+    "poseRate": 1
+  },
+  {
+    "id": 1058,
+    "sex": 1,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5714285714285714,
+    "firstTime": 0.5714285714285714,
+    "poseRate": 1
+  },
+  {
+    "id": 1058,
+    "sex": 1,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.217,
+    "firstTime": 0.217,
+    "poseRate": 1
+  },
+  {
+    "id": 1058,
+    "sex": 0,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.1,
+    "firstTime": 0.1,
+    "poseRate": 5
+  },
+  {
+    "id": 1058,
+    "sex": 0,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.11666666666666667,
+    "firstTime": 0.11666666666666667,
+    "poseRate": 1.8599999999999999
+  },
+  {
+    "id": 1058,
+    "sex": 1,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.11428571428571428,
+    "firstTime": 0.11428571428571428,
+    "poseRate": 5
+  },
+  {
+    "id": 1058,
+    "sex": 1,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.11666666666666667,
+    "firstTime": 0.11666666666666667,
+    "poseRate": 1.8599999999999999
+  },
+  {
+    "id": 1059,
+    "sex": 0,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5,
+    "firstTime": 0.5,
+    "poseRate": 1
+  },
+  {
+    "id": 1059,
+    "sex": 0,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.217,
+    "firstTime": 0.217,
+    "poseRate": 1
+  },
+  {
+    "id": 1059,
+    "sex": 1,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5714285714285714,
+    "firstTime": 0.5714285714285714,
+    "poseRate": 1
+  },
+  {
+    "id": 1059,
+    "sex": 1,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.217,
+    "firstTime": 0.217,
+    "poseRate": 1
+  },
+  {
+    "id": 1059,
+    "sex": 0,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.1,
+    "firstTime": 0.1,
+    "poseRate": 5
+  },
+  {
+    "id": 1059,
+    "sex": 0,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.11666666666666667,
+    "firstTime": 0.11666666666666667,
+    "poseRate": 1.8599999999999999
+  },
+  {
+    "id": 1059,
+    "sex": 1,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.11428571428571428,
+    "firstTime": 0.11428571428571428,
+    "poseRate": 5
+  },
+  {
+    "id": 1059,
+    "sex": 1,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.11666666666666667,
+    "firstTime": 0.11666666666666667,
+    "poseRate": 1.8599999999999999
+  },
+  {
+    "id": 1060,
+    "sex": 0,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5,
+    "firstTime": 0.5555555555555556,
+    "poseRate": 1
+  },
+  {
+    "id": 1060,
+    "sex": 0,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.217,
+    "firstTime": 0.27255555555555555,
+    "poseRate": 1
+  },
+  {
+    "id": 1060,
+    "sex": 1,
+    "mounted": false,
+    "rate": 1,
+    "delay": 0.5714285714285714,
+    "firstTime": 0.5714285714285714,
+    "poseRate": 1
+  },
+  {
+    "id": 1060,
+    "sex": 1,
+    "mounted": true,
+    "rate": 1,
+    "delay": 0.217,
+    "firstTime": 0.27255555555555555,
+    "poseRate": 1
+  },
+  {
+    "id": 1060,
+    "sex": 0,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.1,
+    "firstTime": 0.15555555555555556,
+    "poseRate": 5
+  },
+  {
+    "id": 1060,
+    "sex": 0,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.11666666666666667,
+    "firstTime": 0.11666666666666667,
+    "poseRate": 1.8599999999999999
+  },
+  {
+    "id": 1060,
+    "sex": 1,
+    "mounted": false,
+    "rate": 5,
+    "delay": 0.11428571428571428,
+    "firstTime": 0.11428571428571428,
+    "poseRate": 5
+  },
+  {
+    "id": 1060,
+    "sex": 1,
+    "mounted": true,
+    "rate": 5,
+    "delay": 0.11666666666666667,
+    "firstTime": 0.11666666666666667,
+    "poseRate": 1.8599999999999999
+  }
+]
