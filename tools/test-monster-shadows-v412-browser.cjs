@@ -3,7 +3,7 @@ const {chromium}=require(path.resolve(path.dirname(process.execPath),'../node_mo
 (async()=>{const browser=await chromium.launch({channel:'msedge',headless:true});try{
  const page=await browser.newPage({viewport:{width:1400,height:1000}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
  if(!process.argv.includes('--live'))await page.route('https://hungp.pages.dev/**',r=>{const p=decodeURIComponent(new URL(r.request().url()).pathname),f=path.join(process.cwd(),p==='/'?'index.html':p.slice(1));if(fs.existsSync(f)&&fs.statSync(f).isFile())return r.fulfill({path:f});return r.continue();});
- await page.goto('https://hungp.pages.dev/',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.VLI_MONSTER_SHADOW?.version==='417'&&window.VLI_MONSTER_SHADOW.status().installed);
+ await page.goto('https://hungp.pages.dev/',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.VLI_MONSTER_SHADOW?.version==='418'&&window.VLI_MONSTER_SHADOW.status().installed);
  const report=await page.evaluate(async()=>{
   stopGameLoop();closeModal(true);S=newSave();S.fac='shaolin';S.lvl=200;S.autoAtk=false;R.P=calc();R.enemies=[];R.aiPlayers=[];R.corpses=[];R.fx=[];R.txt=[];R.ground=[];R.town=false;R.field=R.tk=R.dg=R.tower=R.tyvo=null;R.deadT=0;R.life=R.P.life;R.mana=R.P.mana;R.quiet=false;R.dirty=false;CAM.x=CAM.y=0;AR.w=1400;AR.h=1000;H.x=1100;H.y=800;
   const api=VLI_MONSTER_SHADOW,canvas=document.createElement('canvas');canvas.width=420;canvas.height=270;const cx=canvas.getContext('2d',{willReadFrequently:true}),old=CX;const rows=[],sheets=[];let sheet=null,g=null,row=0;

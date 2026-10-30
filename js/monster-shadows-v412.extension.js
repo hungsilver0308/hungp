@@ -40,13 +40,12 @@ const __shadow412=(()=>{
  function draw(ctx,actor,scale,tid){const g=geometry(actor,scale,tid);if(!g)return false;if(g.kind==='native')return true;
   if(g.kind==='shared-native'){
    const image=z(sharedAtlas.file);if(!nf(image))return false;
-   const act=sharedAtlas.states[actor.act]?actor.act:'st',s=sharedAtlas.states[act],target=a.anim[g.anim][act]||a.anim[g.anim].st;
+   const states=sharedAtlas.entries[g.anim].states,act=states[actor.act]?actor.act:'st',s=states[act],target=a.anim[g.anim][act]||a.anim[g.anim].st;
    let frame=Math.max(0,Math.floor((actor.actT||0)*1000/target.ms));frame=Jf[act]?Math.min(frame,target.n-1):frame%target.n;
-   const dir=Math.max(0,Math.min(7,actor.dir||0)),cell=s.frames[dir*s.n+Math.min(s.n-1,Math.floor(frame*s.n/target.n))];if(!cell)return true;
-   const p=sharedShadows.profiles[g.anim],q=scale*p.fit,y=g.baseY+(p.ground-sharedShadows.referenceGround*p.fit)*scale;
-   ctx.drawImage(image,cell[0],cell[1],cell[2],cell[3],g.x+cell[4]*q,y+cell[5]*q,cell[2]*q,cell[3]*q);return true;
+   const dir=Math.max(0,Math.min(7,actor.dir||0)),cell=s.frames[dir*s.n+frame];if(!cell)return true;
+   ctx.drawImage(image,cell[0],cell[1],cell[2],cell[3],g.x+cell[4]*scale,g.baseY+cell[5]*scale,cell[2]*scale,cell[3]*scale);return true;
   }
   ctx.fillStyle='#0007';ctx.beginPath();ctx.ellipse(g.x,g.y,g.rx,g.ry,0,0,Math.PI*2);ctx.fill();return true;}
  // Native silhouette shadows remain part of the original sprite; never clip or cover them.
- window.VLI_MONSTER_SHADOW={version:'417',geometry,draw,data,footprints,humanoidFeet,nativeShadows,sharedAtlas,sharedShadows,status:()=>({installed:true})};return draw;
+ window.VLI_MONSTER_SHADOW={version:'418',geometry,draw,data,footprints,humanoidFeet,nativeShadows,sharedAtlas,sharedShadows,status:()=>({installed:true})};return draw;
 })();
