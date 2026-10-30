@@ -2,7 +2,7 @@
 // SPR art (see docs/native-skills-v350.md). Inputs: tools/skills-v350/native.json, tools/skills-v350/assets.json,
 // js/native-skills-v350.fragment.js. Re-runnable on a renderer that already carries the v349 fragment.
 const fs=require('fs');
-const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/2026(1028|1029|1030)-v3(49|5[0-9]|6[0-9]|7[0-9]|8[0-9]|9[0-7])/g,TO='20261030-v398';
+const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/2026(1028|1029|1030)-v3(49|5[0-9]|6[0-9]|7[0-9]|8[0-9]|9[0-8])/g,TO='20261030-v399';
 const data=JSON.parse(fs.readFileSync('tools/skills-v350/native.json','utf8'));
 // v352 (on request): these skills are drawn as in v349 again (dedicated handlers / earlier renderer):
 // Bổng Huýnh Lược Địa, Phi Long Tại Thiên, Thiên Hạ Vô Cẩu, Bổng Đả Ác Cẩu and every Đường Môn skill.
@@ -144,12 +144,13 @@ for(const [a,b] of [["autoSkillSlots:[!0,!0,!0,!0],autoBuff:!0,autoCurse:!0,auto
   ["s&&vf(N,n,e)}function Qc(","s&&vf(N,n,e);d40&&__dash40Delay(m40)}function Qc("],
   ["function tc(e,t,n){if(n.melee","function tc(e,t,n){if(n.id===40&&__dash40Cur&&__dash40Cur.pending)return __dash40Cur.dur;if(n.melee"]])
   if(!code.includes(b)){if(code.split(a).length!==2)throw Error('v391 anchor '+a.slice(0,40));code=code.replace(a,b)}}
-// v397/v398: monster draw scale by class: normal x0.85, elite x0.95, boss x1.15 (golden bosses are bosses: x1.15); was
-// x0.8 / x0.95 / x1.15 (x0.72 / x0.9 / x1.1 in Luyện Công), x1 / x1.1 / x1.2 in v397. Also used for the see-through check.
-for(const v of ['t','n','actor'])for(const old of ['?1.15:'+v+'.cls===`elite`?.95:.8)','?1.1:'+v+'.cls===`elite`?.9:.72)','?1.2:'+v+'.cls===`elite`?1.1:1)'])code=code.split('('+v+'.cls===`boss`'+old).join('('+v+'.cls===`boss`?1.15:'+v+'.cls===`elite`?.95:.85)');
-if(/cls===`boss`\?1\.2:[a-z]+\.cls===`elite`\?1\.1:1\)|cls===`elite`\?\.95:\.8\)/.test(code))throw Error('v398: an old monster scale is left');
+// v397-v399: monster draw scale by class, in every mode (fields, dungeons, tower, Tống Kim, Luyện Công) and for the
+// see-through check: normal x0.82, elite x0.92, boss x1.12 (golden bosses are bosses). Earlier: x0.8/x0.95/x1.15
+// (x0.72/x0.9/x1.1 in Luyện Công), v397 x1/x1.1/x1.2, v398 x0.85/x0.95/x1.15.
+for(const v of ['t','n','actor'])for(const old of ['?1.15:'+v+'.cls===`elite`?.95:.8)','?1.1:'+v+'.cls===`elite`?.9:.72)','?1.2:'+v+'.cls===`elite`?1.1:1)','?1.15:'+v+'.cls===`elite`?.95:.85)'])code=code.split('('+v+'.cls===`boss`'+old).join('('+v+'.cls===`boss`?1.12:'+v+'.cls===`elite`?.92:.82)');
+if(code.split('cls===`boss`?1.12:').length!==6)throw Error('v399: monster scale sites');
 fs.writeFileSync(file,code);
 fs.writeFileSync('index.html',fs.readFileSync('index.html','utf8').replace(FROM,TO));
-fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Kích thước quái: thường x0,85, tinh anh x0,95, trùm và trùm Hoàng Kim x1,15.'},null,2)+'\n');
+fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Kích thước quái mọi chế độ: thường x0,82, tinh anh x0,92, trùm x1,12.'},null,2)+'\n');
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('native skills v350 built',{nodes:Object.keys(data.nodes).length,missiles:Object.keys(data.missiles).length,legacy:data.legacy.length,roots:data.roots.length,assets:Object.keys(assets).length});
