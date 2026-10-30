@@ -2,7 +2,7 @@
 // SPR art (see docs/native-skills-v350.md). Inputs: tools/skills-v350/native.json, tools/skills-v350/assets.json,
 // js/native-skills-v350.fragment.js. Re-runnable on a renderer that already carries the v349 fragment.
 const fs=require('fs');
-const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/2026(1028|1029|1030)-v3(49|5[0-9]|6[0-9]|(7[0-9]|8[0-6]))/g,TO='20261030-v387';
+const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/2026(1028|1029|1030)-v3(49|5[0-9]|6[0-9]|(7[0-9]|8[0-7]))/g,TO='20261030-v388';
 const data=JSON.parse(fs.readFileSync('tools/skills-v350/native.json','utf8'));
 // v352 (on request): these skills are drawn as in v349 again (dedicated handlers / earlier renderer):
 // Bổng Huýnh Lược Địa, Phi Long Tại Thiên, Thiên Hạ Vô Cẩu, Bổng Đả Ác Cẩu and every Đường Môn skill.
@@ -130,8 +130,13 @@ if(code.includes('I.fac===`tianwang`?1+te:'))throw Error('v385: Thiên Vương f
 for(const [a,b] of [["j.fx.push({k:`mis`,s:r.fly,hit:r.hit,x1:e,y1:t,x2:n,y2:i,t:-a,life:Math.min(.55,Math.hypot(n-e,i-t)/(r.spd||360)),dir:ff(n-e,i-t)}):j.fx.push({k:`boom`,s:c,x:n,y:i,t:-a,life:xf(c),dir:0})","j.fx.push({k:`mis`,s:r.fly,hit:r.hit,x1:e,y1:t,x2:n,y2:i,t:-a,life:Math.min(.55,Math.hypot(n-e,i-t)/(r.spd||360)),dir:ff(n-e,i-t),__noFollow352:!0}):j.fx.push({k:`boom`,s:c,x:n,y:i,t:-a,life:xf(c),dir:0,__noFollow352:!0})"],
  ["j.fx.push({k:`boom`,s:c,x:a+s(-40,40),y:o+s(-26,26),t:-(l+e*.08),life:xf(c),dir:0})}","j.fx.push({k:`boom`,s:c,x:a+s(-40,40),y:o+s(-26,26),t:-(l+e*.08),life:xf(c),dir:0,__noFollow352:!0})}"]])
  if(!code.includes(b)){if(code.split(a).length!==2)throw Error('v387 pf anchor '+a.slice(0,40));code=code.replace(a,b)}
+// v388: a new character really starts with skill rotation off: the new-character state (lu) carries rot:false (v383 only
+// changed the "Mặc định" button). Loaded characters that never set it keep rotation on, as before.
+for(const [a,b] of [["autoSkillSlots:[!0,!0,!0,!0],autoBuff:!0,autoCurse:!0,autoHpPotion:!0,hpPotionAt:50,autoMpPotion:!0,mpPotionAt:30,autoTownHp:!1,townHpAt:20,diff:0,","autoSkillSlots:[!0,!0,!0,!0],rot:!1,autoBuff:!0,autoCurse:!0,autoHpPotion:!0,hpPotionAt:50,autoMpPotion:!0,mpPotionAt:30,autoTownHp:!1,townHpAt:20,diff:0,"],
+ ["function Eu(e){let t=Object.assign(lu(),fu(e));","function Eu(e){let t=Object.assign(lu(),fu(e));e&&e.fac&&typeof e.rot!=`boolean`&&delete t.rot;"]])
+ if(!code.includes(b)){if(code.split(a).length!==2)throw Error('v388 anchor '+a.slice(0,40));code=code.replace(a,b)}
 fs.writeFileSync(file,code);
 fs.writeFileSync('index.html',fs.readFileSync('index.html','utf8').replace(FROM,TO));
-fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Bẫy Đường Môn trở về như bản v385; hiệu ứng nổ của bẫy đứng yên tại điểm nổ, không chạy theo quái.'},null,2)+'\n');
+fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Nhân vật mới tạo mặc định tắt xoay chiêu khi auto.'},null,2)+'\n');
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('native skills v350 built',{nodes:Object.keys(data.nodes).length,missiles:Object.keys(data.missiles).length,legacy:data.legacy.length,roots:data.roots.length,assets:Object.keys(assets).length});
