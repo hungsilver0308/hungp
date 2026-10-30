@@ -108,7 +108,7 @@
   for(const e of n150Enemies()){const ex=e.x,ey=e.y-14,r=(Number(e.r)||18)+radius;let t=len2?((ex-x1)*dx+(ey-y1)*dy)/len2:0;if(t<0||t>1){if(len2)continue;t=0}const px=x1+dx*t,py=y1+dy*t;if((ex-px)**2+(ey-py)**2<=r*r)out.push({t,enemy:e})}
   return out.sort((a,b)=>a.t-b.t)}
  // v352: like the original client (npcPaintPos), effects attached to a monster are anchored at its feet.
- function n150Impact(enemy,sprites,delay,scale,dir,rate,off=null){const layers=sprites.filter(Boolean);if(!layers.length)return;const old=terminalTarget343;terminalTarget343=enemy;try{return burst(layers,enemy.x+(off?off.x:0),enemy.y+(off?off.y:0),delay,scale,dir,rate)}finally{terminalTarget343=old}}
+ function n150Impact(enemy,sprites,delay,scale,dir,rate,off=null){const layers=sprites.filter(Boolean);if(!layers.length)return;const old=terminalTarget343;terminalTarget343=enemy;try{burst(layers,enemy.x+(off?off.x:0),enemy.y+(off?off.y:0),delay,scale,dir,rate)}finally{terminalTarget343=old}}
  // Cast a skill node at time `at` (frames from now) with inherited wait `wait` (frames).
  function n150Cast(id,level,ctx,at,wait,depth){
   if(depth>6||active.size>=240)return;const node=n150Node(id,level);if(!node)return;
@@ -206,11 +206,11 @@
   const contacts=n150Contacts(prev.x,prev.y,cur.x,cur.y,12).filter(c=>!d.hits.has(c.enemy));if(!contacts.length)return;const ctx=d.ctx,node=d.node,meta=d.meta;
   for(const c of contacts){d.hits.add(c.enemy);const point={x:prev.x+(cur.x-prev.x)*c.t,y:prev.y+(cur.y-prev.y)*c.t};
    if(meta&&(meta.hit||meta.hitb)&&d.hits.size<=8)n150Impact(c.enemy,[meta.hit,meta.hitb],0,ctx.scale,d.dir16,ctx.rate);
-   // Thua Long / Truy Phong: the tier-10 contact spark stays attached to the monster.
-   if((ctx.root===324||ctx.root===325)&&d.hits.size<=8){const m=n150Meta(63),fx=m&&n150Impact(c.enemy,[m.van,m.vanb],0,ctx.scale,d.dir16,ctx.rate);if(fx)fx.__tianwangHit395=ctx.root;}
    if(d.hits.size===1){if(ctx.sound)n351Missile(d.mid,'hit',0);ctx.damage?.(c.enemy);
     if(node.ev.collide){const old=terminalTarget343;terminalTarget343=c.enemy;try{n150Cast(node.ev.collide,node.evLevel||d.level,{...ctx,primary:false,target:c.enemy,parent:{x:point.x,y:point.y,dir:d.dir}},0,0,d.depth+1)}finally{terminalTarget343=old}}}
    if(d.colVan){const r=Math.max(0,Math.min(1,event.t/event.life));event.x=event.x2=c.enemy.x;event.y=event.y2=c.enemy.y-14;event.life=Math.max(0,event.t);
+    // Attach the existing ending burst; preserve its original sprite layers and impact offset.
+    if(ctx.root===324||ctx.root===325){event.__terminalFollow343={target:c.enemy,x:c.enemy.x,y:c.enemy.y};event.__advancedImpact339=ctx.root;}
     for(const fly of d.flies)if(fly.r>r)for(const e of fly.events)if(e)e.__cancel354=true;break}}}
  function n357FireballDamage(group){if(!group?.attack)return null;return enemy=>{if(enemy.dead||!(enemy.hp>0))return;Yc({attack:group.attack,target:enemy,P:group.offense,__thoiThangFireball357:true},0);stats.fireballHits357=(stats.fireballHits357||0)+1}}
  function n354DynEnd(event){const d=event.__dyn354;if(d.ended)return;d.ended=true;const ctx=d.ctx,node=d.node;if(ctx.sound)n351Missile(d.mid,'van',0);
@@ -226,7 +226,6 @@
  // Original cast animation (PreCastSpr) of a routed legacy skill, drawn at the caster.
  // Every atlas a skill graph can draw (all levels), for loading before the cast is released.
  function n150Files(id){const files=new Set,seen=new Set,add=v=>{if(v&&typeof v==='object'){if(v.f)files.add(v.f);for(const k of ['fly','flyb','hit','hitb','van','vanb'])if(v[k]?.f)files.add(v[k].f)}};
-  if(Number(id)===324||Number(id)===325)add(n150Meta(63));
   (function visit(n){if(seen.has(n))return;seen.add(n);const node=N150.nodes[n];if(!node)return;add(N150.pre?.[node.pre]);if(node.base)add(n150Meta(node.child));else if(node.child>0)visit(node.child);for(const l of node.lv)for(const k in l.ev)visit(l.ev[k])})(id);
   return files}
  // v394: these melee graphs have no drawn flight. Their WaitTime and invisible missile travel
