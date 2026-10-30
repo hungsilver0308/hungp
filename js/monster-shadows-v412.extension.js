@@ -37,5 +37,5 @@ const __shadow412=(()=>{
  }
  function draw(ctx,actor,scale,tid){const g=geometry(actor,scale,tid);if(!g)return false;if(g.kind==='native')return true;ctx.fillStyle='#0007';ctx.beginPath();ctx.ellipse(g.x,g.y,g.rx,g.ry,0,0,Math.PI*2);ctx.fill();return true;}
  // Native silhouette shadows remain part of the original sprite; never clip or cover them.
- window.VLI_MONSTER_SHADOW={version:'415',geometry,draw,data,footprints,humanoidFeet,nativeShadows,status:()=>({installed:true})};return draw;
+ window.VLI_MONSTER_SHADOW={version:'416',geometry,draw,data,footprints,humanoidFeet,nativeShadows,status:()=>({installed:true})};return draw;
 })();

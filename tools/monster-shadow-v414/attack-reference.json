@@ -523,12 +523,14 @@
   },
   {
     "anim": "enemy083",
-    "file": "img/a/enemy083_at.webp",
-    "action": "at",
+    "file": "img/monsters-hq-v250/enemy083_st.webp",
+    "action": "st",
     "direction": 6,
-    "ay": 75.75,
-    "bottom": 76,
-    "offset": 0
+    "ay": 86,
+    "bottom": 74,
+    "offset": -6.625,
+    "scale": 0.6022727272727273,
+    "method": "opaque standing feet; exclude whip"
   },
   {
     "anim": "enemy048",
