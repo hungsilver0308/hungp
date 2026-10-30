@@ -1,0 +1,605 @@
+[
+  {
+    "anim": "enemy016",
+    "file": "img/a/enemy016_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 50,
+    "bottom": 49,
+    "offset": -1
+  },
+  {
+    "anim": "enemy121",
+    "file": "img/a/enemy121_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 51,
+    "bottom": 53,
+    "offset": 0
+  },
+  {
+    "anim": "enemy122",
+    "file": "img/a/enemy122_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 63.91176470588235,
+    "bottom": 62,
+    "offset": -1.911764705882348
+  },
+  {
+    "anim": "enemy123",
+    "file": "img/a/enemy123_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 70.03521126760563,
+    "bottom": 73,
+    "offset": 0
+  },
+  {
+    "anim": "enemy124",
+    "file": "img/a/enemy124_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 53.103448275862064,
+    "bottom": 48,
+    "offset": -5.103448275862064
+  },
+  {
+    "anim": "enemy125",
+    "file": "img/a/enemy125_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 93.75757575757575,
+    "bottom": 90,
+    "offset": -3.7575757575757507
+  },
+  {
+    "anim": "enemy126",
+    "file": "img/a/enemy126_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 72.25130890052357,
+    "bottom": 71,
+    "offset": -1.2513089005235685
+  },
+  {
+    "anim": "enemy127",
+    "file": "img/a/enemy127_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 73.2,
+    "bottom": 71,
+    "offset": -2.200000000000003
+  },
+  {
+    "anim": "enemy128",
+    "file": "img/a/enemy128_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 69.14110429447852,
+    "bottom": 67,
+    "offset": -2.1411042944785237
+  },
+  {
+    "anim": "enemy129",
+    "file": "img/a/enemy129_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 60.95121951219512,
+    "bottom": 65,
+    "offset": 0
+  },
+  {
+    "anim": "enemy130",
+    "file": "img/a/enemy130_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 63,
+    "bottom": 68,
+    "offset": 0
+  },
+  {
+    "anim": "enemy131",
+    "file": "img/a/enemy131_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 71.26923076923077,
+    "bottom": 69,
+    "offset": -2.2692307692307736
+  },
+  {
+    "anim": "enemy132",
+    "file": "img/a/enemy132_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 57.8080808080808,
+    "bottom": 59,
+    "offset": 0
+  },
+  {
+    "anim": "enemy133",
+    "file": "img/a/enemy133_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 55.06060606060606,
+    "bottom": 58,
+    "offset": 0
+  },
+  {
+    "anim": "enemy134",
+    "file": "img/a/enemy134_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 53.8235294117647,
+    "bottom": 54,
+    "offset": 0
+  },
+  {
+    "anim": "enemy135",
+    "file": "img/a/enemy135_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 43.96590909090909,
+    "bottom": 45,
+    "offset": 0
+  },
+  {
+    "anim": "enemy136",
+    "file": "img/a/enemy136_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 71.26923076923077,
+    "bottom": 76,
+    "offset": 0
+  },
+  {
+    "anim": "enemy137",
+    "file": "img/a/enemy137_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 66,
+    "bottom": 70,
+    "offset": 0
+  },
+  {
+    "anim": "enemy138",
+    "file": "img/a/enemy138_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 77.76785714285714,
+    "bottom": 80,
+    "offset": 0
+  },
+  {
+    "anim": "enemy139",
+    "file": "img/a/enemy139_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 40.8,
+    "bottom": 47,
+    "offset": 0
+  },
+  {
+    "anim": "enemy140",
+    "file": "img/a/enemy140_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 59.77358490566038,
+    "bottom": 61,
+    "offset": 0
+  },
+  {
+    "anim": "enemy141",
+    "file": "img/a/enemy141_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 68.29245283018868,
+    "bottom": 72,
+    "offset": 0
+  },
+  {
+    "anim": "enemy142",
+    "file": "img/a/enemy142_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 51.19318181818182,
+    "bottom": 47,
+    "offset": -4.19318181818182
+  },
+  {
+    "anim": "enemy143",
+    "file": "img/a/enemy143_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 55.90449438202248,
+    "bottom": 62,
+    "offset": 0
+  },
+  {
+    "anim": "enemy144",
+    "file": "img/a/enemy144_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 58.98148148148148,
+    "bottom": 63,
+    "offset": 0
+  },
+  {
+    "anim": "enemy146",
+    "file": "img/a/enemy146_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 51.940298507462686,
+    "bottom": 51,
+    "offset": -0.9402985074626855
+  },
+  {
+    "anim": "enemy148",
+    "file": "img/a/enemy148_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 52.8,
+    "bottom": 53,
+    "offset": 0
+  },
+  {
+    "anim": "enemy149",
+    "file": "img/a/enemy149_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 86,
+    "bottom": 77,
+    "offset": -9
+  },
+  {
+    "anim": "enemy150",
+    "file": "img/a/enemy150_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 53,
+    "bottom": 54,
+    "offset": 0
+  },
+  {
+    "anim": "enemy174",
+    "file": "img/a/enemy174_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 47,
+    "bottom": 46,
+    "offset": -1
+  },
+  {
+    "anim": "enemy157",
+    "file": "img/a/enemy157_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 53.4,
+    "bottom": 58,
+    "offset": 0
+  },
+  {
+    "anim": "enemy105",
+    "file": "img/a/enemy105_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 52,
+    "bottom": 50,
+    "offset": -2
+  },
+  {
+    "anim": "enemy085",
+    "file": "img/a/enemy085_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 66,
+    "bottom": 64,
+    "offset": -2
+  },
+  {
+    "anim": "enemy078",
+    "file": "img/a/enemy078_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 75.77027027027026,
+    "bottom": 78,
+    "offset": 0
+  },
+  {
+    "anim": "boss001",
+    "file": "img/a/boss001_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 99,
+    "bottom": null,
+    "offset": 0
+  },
+  {
+    "anim": "boss011",
+    "file": "img/a/boss011_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 122,
+    "bottom": 91,
+    "offset": -31
+  },
+  {
+    "anim": "boss014",
+    "file": "img/a/boss014_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 107,
+    "bottom": null,
+    "offset": 0
+  },
+  {
+    "anim": "boss015",
+    "file": "img/a/boss015_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 81.11842105263158,
+    "bottom": 97,
+    "offset": 0
+  },
+  {
+    "anim": "boss018",
+    "file": "img/a/boss018_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 100,
+    "bottom": 102,
+    "offset": 0
+  },
+  {
+    "anim": "boss005",
+    "file": "img/a/boss005_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 79.94148936170212,
+    "bottom": 87,
+    "offset": 0
+  },
+  {
+    "anim": "boss002",
+    "file": "img/a/boss002_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 78.15028901734104,
+    "bottom": 85,
+    "offset": 0
+  },
+  {
+    "anim": "enemy067",
+    "file": "img/a/enemy067_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 68.84868421052632,
+    "bottom": 70,
+    "offset": 0
+  },
+  {
+    "anim": "enemy023",
+    "file": "img/a/enemy023_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 89.13636363636364,
+    "bottom": 96,
+    "offset": 0
+  },
+  {
+    "anim": "enemy082",
+    "file": "img/a/enemy082_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 69.73809523809524,
+    "bottom": 73,
+    "offset": 0
+  },
+  {
+    "anim": "enemy107",
+    "file": "img/a/enemy107_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 50.01282051282051,
+    "bottom": 46,
+    "offset": -4.012820512820511
+  },
+  {
+    "anim": "enemy021",
+    "file": "img/a/enemy021_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 90.8695652173913,
+    "bottom": 91,
+    "offset": 0
+  },
+  {
+    "anim": "enemy036",
+    "file": "img/a/enemy036_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 79.8,
+    "bottom": 80,
+    "offset": 0
+  },
+  {
+    "anim": "enemy029",
+    "file": "img/a/enemy029_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 60.12658227848101,
+    "bottom": 57,
+    "offset": -3.12658227848101
+  },
+  {
+    "anim": "enemy024",
+    "file": "img/a/enemy024_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 63.23863636363637,
+    "bottom": 66,
+    "offset": 0
+  },
+  {
+    "anim": "enemy028",
+    "file": "img/a/enemy028_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 53.166666666666664,
+    "bottom": 55,
+    "offset": 0
+  },
+  {
+    "anim": "enemy086",
+    "file": "img/a/enemy086_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 71.75,
+    "bottom": 75,
+    "offset": 0
+  },
+  {
+    "anim": "enemy040",
+    "file": "img/a/enemy040_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 62.12987012987013,
+    "bottom": 64,
+    "offset": 0
+  },
+  {
+    "anim": "boss006",
+    "file": "img/a/boss006_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 50.091743119266056,
+    "bottom": 52,
+    "offset": 0
+  },
+  {
+    "anim": "enemy205",
+    "file": "img/a/enemy205_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 54.731884057971016,
+    "bottom": 54,
+    "offset": -0.7318840579710155
+  },
+  {
+    "anim": "enemy059",
+    "file": "img/a/enemy059_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 60.6,
+    "bottom": 64,
+    "offset": 0
+  },
+  {
+    "anim": "enemy003",
+    "file": "img/a/enemy003_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 48.784090909090914,
+    "bottom": 48,
+    "offset": -0.7840909090909136
+  },
+  {
+    "anim": "enemy076",
+    "file": "img/a/enemy076_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 54.12162162162162,
+    "bottom": 56,
+    "offset": 0
+  },
+  {
+    "anim": "enemy147",
+    "file": "img/a/enemy147_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 52.199999999999996,
+    "bottom": 52,
+    "offset": -0.19999999999999574
+  },
+  {
+    "anim": "enemy083",
+    "file": "img/a/enemy083_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 75.75,
+    "bottom": 76,
+    "offset": 0
+  },
+  {
+    "anim": "enemy048",
+    "file": "img/a/enemy048_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 63.26923076923077,
+    "bottom": 70,
+    "offset": 0
+  },
+  {
+    "anim": "enemy069",
+    "file": "img/a/enemy069_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 45.90384615384615,
+    "bottom": 49,
+    "offset": 0
+  },
+  {
+    "anim": "enemy050",
+    "file": "img/a/enemy050_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 50.763888888888886,
+    "bottom": 50,
+    "offset": -0.7638888888888857
+  },
+  {
+    "anim": "enemy051",
+    "file": "img/a/enemy051_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 49.07086614173229,
+    "bottom": 50,
+    "offset": 0
+  },
+  {
+    "anim": "enemy089",
+    "file": "img/a/enemy089_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 66,
+    "bottom": 74,
+    "offset": 0
+  },
+  {
+    "anim": "enemy081",
+    "file": "img/a/enemy081_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 49.03921568627451,
+    "bottom": 56,
+    "offset": 0
+  },
+  {
+    "anim": "enemy109",
+    "file": "img/a/enemy109_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 50.07692307692307,
+    "bottom": 54,
+    "offset": 0
+  },
+  {
+    "anim": "enemy070",
+    "file": "img/a/enemy070_at.webp",
+    "action": "at",
+    "direction": 6,
+    "ay": 65.24647887323944,
+    "bottom": 62,
+    "offset": -3.2464788732394396
+  }
+]

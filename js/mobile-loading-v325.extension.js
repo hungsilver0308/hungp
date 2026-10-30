@@ -9,7 +9,7 @@ function __preview325(image){
  const path=image.__mapBackgroundOriginal||image.__volamImageSrc||'',id=+(path.match(/^img\/z\/(\d+)\.(?:jpg|webp)$/i)?.[1]||0);
  if(!__previewIds325.has(id))return null;
  let entry=__previews325.get(id);
- if(!entry){const im=new Image();entry={im,ready:false,started:performance.now()};__previews325.set(id,entry);im.decoding='async';im.fetchPriority='high';im.onload=()=>{entry.ready=!!im.naturalWidth;};im.onerror=()=>{entry.failed=true;};im.src='./img/map-preview-v325/'+id+'.webp?v=20261030-v413';__loadStats325.previewRequests++;
+ if(!entry){const im=new Image();entry={im,ready:false,started:performance.now()};__previews325.set(id,entry);im.decoding='async';im.fetchPriority='high';im.onload=()=>{entry.ready=!!im.naturalWidth;};im.onerror=()=>{entry.failed=true;};im.src='./img/map-preview-v325/'+id+'.webp?v=20261030-v414';__loadStats325.previewRequests++;
   while(__previews325.size>2){const old=__previews325.keys().next().value;__previews325.delete(old);}
  }
  return entry.ready?entry.im:null;

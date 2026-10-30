@@ -2,7 +2,7 @@
 // SPR art (see docs/native-skills-v350.md). Inputs: tools/skills-v350/native.json, tools/skills-v350/assets.json,
 // js/native-skills-v350.fragment.js. Re-runnable on a renderer that already carries the v349 fragment.
 const fs=require('fs');
-const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/2026(1028|1029|1030)-v(3(49|5[0-9]|6[0-9]|7[0-9]|8[0-9]|9[0-9])|4(0[0-9]|1[0-2]))/g,TO='20261030-v413';
+const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/2026(1028|1029|1030)-v(3(49|5[0-9]|6[0-9]|7[0-9]|8[0-9]|9[0-9])|4(0[0-9]|1[0-3]))/g,TO='20261030-v414';
 const data=JSON.parse(fs.readFileSync('tools/skills-v350/native.json','utf8'));
 // v352 (on request): these skills are drawn as in v349 again (dedicated handlers / earlier renderer):
 // Bổng Huýnh Lược Địa, Phi Long Tại Thiên, Thiên Hạ Vô Cẩu, Bổng Đả Ác Cẩu and every Đường Môn skill.
@@ -194,7 +194,7 @@ for(const [a,b] of [["Object.assign(f,{enemy130:1.3,enemy150:1.15,enemy028:1.25,
  const F="var __sh411=new Map;function __sh411Feet(key,act,dir,y,s){const l=a.anim&&a.anim[key],u=l&&(l[act]||l.st);if(!u)return null;const d=z(`img/a/`+u.f);if(!nf(d))return null;const q=Number.isFinite(u.s)&&u.s>0?u.s:1,h=Math.max(1,Math.round(u.h*q));let ay=u.ay*q;ay=ay<0||ay>h*1.5?h-3:ay;const m=u.d>=8?dir:Math.floor(dir*u.d/8),k=u.f+`|`+m;let b=__sh411.get(k);if(b===void 0){b=null;try{const top=Math.min(m*h,Math.max(0,d.naturalHeight-h)),W=d.naturalWidth,c=document.createElement(`canvas`);c.width=W;c.height=h;const g=c.getContext(`2d`,{willReadFrequently:!0});g.drawImage(d,0,top,W,h,0,0,W,h);const px=g.getImageData(0,0,W,h).data;for(let yy=h-1;yy>=0&&b===null;yy--)for(let xx=0;xx<W;xx++)if(px[(yy*W+xx)*4+3]>40){b=yy;break}c.width=c.height=0}catch(e){b=null}__sh411.set(k,b)}if(b===null)return null;const gap=ay-b;return gap>0?y-gap*s:y}function __sh411Y(n,s){const t=T[n.tid],y=$f(n),f=t&&t.anim?__sh411Feet(t.anim,n.act||`st`,n.dir||0,y,s):null;return (f===null?y+(tp[n.tid]||0):f)-(/^ani/.test(t&&t.anim||``)?n.r*.38*(np[n.tid]||1)*1.2*.45:0)}";
  const c0="let e=(r?n.y:JX_groundShadowY(n,o*qd))+(tp[n.tid]||0),",c1="let e=r?n.y:__sh411Y(n,o*qd),";
  if(!code.includes(c1)){if(code.split(c0).length!==2)throw Error('v411 shadow anchor');code=code.replace(c0,c1)}
- const f0="function JX_groundShadowY(e){return $f(e)}";if(!code.includes(F)){if(code.split(f0).length!==2)throw Error('v411 fn anchor');code=code.replace(f0,F+f0)}
+ const f0="function JX_groundShadowY(e){return $f(e)}";if(!code.includes(F)&&!code.includes('const fixed=window.VLI_MONSTER_SHADOW?.humanoidFeet?.[key]')){if(code.split(f0).length!==2)throw Error('v411 fn anchor');code=code.replace(f0,F+f0)}
  const p0="r.animKey=T[n.tid].anim,e.fillStyle=`#0007`,e.beginPath(),e.ellipse(r.x,r.y,10,4,0,0,7),e.fill();let i=.82*__af406Of(n)*qd,a=r.y-(T[n.tid].height||0)",
   p1="r.animKey=T[n.tid].anim;let i=.82*__af406Of(n)*qd,a=r.y-(T[n.tid].height||0);{const f=__sh411Feet(r.animKey,r.act||`st`,r.dir||0,a,i),R0=dc.normal.r;e.fillStyle=`#0007`,e.beginPath(),e.ellipse(r.x,(f===null?a+(tp[n.tid]||0):f)-(/^ani/.test(r.animKey||``)?R0*.38*(np[n.tid]||1)*1.2*.45:0),R0*1.2,R0*.38*(np[n.tid]||1)*1.2,0,0,7),e.fill()}let __p411=0";
  if(!code.includes(p1)&&!code.includes('__shadow412')){if(code.split(p0).length!==2)throw Error('v411 pet anchor');code=code.replace(p0,p1)}}
