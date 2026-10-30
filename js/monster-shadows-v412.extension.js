@@ -2,6 +2,7 @@
 const __shadow412=(()=>{
  const data=__MONSTER_SHADOW_PROFILES_412__;
  const humanoidFeet=__HUMANOID_SHADOW_FEET_414__,nativeShadows=new Set(__NATIVE_MONSTER_SHADOWS_414__);
+ const sharedAtlas=__MONKEY_SHADOW_ATLAS_417__,sharedShadows=__MONKEY_SHADOW_PROFILES_417__;
  const footprints=Object.fromEntries(Object.entries(data).map(([anim,p])=>{
   let half=0;
   for(const act of ['st','run']){const s=p.states[act]||p.states.st;for(const m of s.frames)half=Math.max(half,Math.abs(m[0]-s.ax)+m[1]/2);}
@@ -32,10 +33,20 @@ const __shadow412=(()=>{
   const model=T[tid];if(!model||!(scale>0))return null;
   const baseY=actor.y-(model.height||0);
   if(nativeShadows.has(model.anim))return {x:actor.x,y:baseY,rx:0,ry:0,kind:'native',anim:model.anim,baseY};
+  if(sharedShadows.profiles[model.anim])return {x:actor.x,y:baseY,rx:0,ry:0,kind:'shared-native',anim:model.anim,baseY,scale};
   const p=footprints[model.anim];if(!p)return null;
   return {x:actor.x,y:baseY+p.y*scale,rx:p.rx*scale,ry:p.ry*scale,kind:p.kind,anim:model.anim,baseY};
  }
- function draw(ctx,actor,scale,tid){const g=geometry(actor,scale,tid);if(!g)return false;if(g.kind==='native')return true;ctx.fillStyle='#0007';ctx.beginPath();ctx.ellipse(g.x,g.y,g.rx,g.ry,0,0,Math.PI*2);ctx.fill();return true;}
+ function draw(ctx,actor,scale,tid){const g=geometry(actor,scale,tid);if(!g)return false;if(g.kind==='native')return true;
+  if(g.kind==='shared-native'){
+   const image=z(sharedAtlas.file);if(!nf(image))return false;
+   const act=sharedAtlas.states[actor.act]?actor.act:'st',s=sharedAtlas.states[act],target=a.anim[g.anim][act]||a.anim[g.anim].st;
+   let frame=Math.max(0,Math.floor((actor.actT||0)*1000/target.ms));frame=Jf[act]?Math.min(frame,target.n-1):frame%target.n;
+   const dir=Math.max(0,Math.min(7,actor.dir||0)),cell=s.frames[dir*s.n+Math.min(s.n-1,Math.floor(frame*s.n/target.n))];if(!cell)return true;
+   const p=sharedShadows.profiles[g.anim],q=scale*p.fit,y=g.baseY+(p.ground-sharedShadows.referenceGround*p.fit)*scale;
+   ctx.drawImage(image,cell[0],cell[1],cell[2],cell[3],g.x+cell[4]*q,y+cell[5]*q,cell[2]*q,cell[3]*q);return true;
+  }
+  ctx.fillStyle='#0007';ctx.beginPath();ctx.ellipse(g.x,g.y,g.rx,g.ry,0,0,Math.PI*2);ctx.fill();return true;}
  // Native silhouette shadows remain part of the original sprite; never clip or cover them.
- window.VLI_MONSTER_SHADOW={version:'416',geometry,draw,data,footprints,humanoidFeet,nativeShadows,status:()=>({installed:true})};return draw;
+ window.VLI_MONSTER_SHADOW={version:'417',geometry,draw,data,footprints,humanoidFeet,nativeShadows,sharedAtlas,sharedShadows,status:()=>({installed:true})};return draw;
 })();

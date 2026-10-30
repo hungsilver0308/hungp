@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const data=require('./monster-shadow-v412/profiles.json'),catalogue=require('./monster-shadow-v412/catalogue.json');
-const raw=fs.readFileSync('js/monster-shadows-v412.extension.js','utf8'),script=raw.replace('__MONSTER_SHADOW_PROFILES_412__',JSON.stringify(data)).replace('__HUMANOID_SHADOW_FEET_414__',fs.readFileSync('tools/monster-shadow-v414/humanoid-feet.json','utf8').trim()).replace('__NATIVE_MONSTER_SHADOWS_414__',fs.readFileSync('tools/monster-shadow-v414/native.json','utf8').trim());
+const raw=fs.readFileSync('js/monster-shadows-v412.extension.js','utf8'),script=raw.replace('__MONSTER_SHADOW_PROFILES_412__',JSON.stringify(data)).replace('__HUMANOID_SHADOW_FEET_414__',fs.readFileSync('tools/monster-shadow-v414/humanoid-feet.json','utf8').trim()).replace('__NATIVE_MONSTER_SHADOWS_414__',fs.readFileSync('tools/monster-shadow-v414/native.json','utf8').trim()).replace('__MONKEY_SHADOW_ATLAS_417__',fs.readFileSync('tools/monkey-shadow-v417/atlas.json','utf8').trim()).replace('__MONKEY_SHADOW_PROFILES_417__',fs.readFileSync('tools/monkey-shadow-v417/profiles.json','utf8').trim());
 const models=Object.fromEntries(catalogue.map(x=>[x.id,{anim:x.anim,height:x.height}])),ctx={window:{},T:models,Yd:{},nf:im=>!!im};
 vm.runInNewContext(script,ctx);const api=ctx.window.VLI_MONSTER_SHADOW,near=(a,b,m)=>assert(Math.abs(a-b)<.00001,m);
 let checked=0;

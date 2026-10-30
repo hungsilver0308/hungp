@@ -1,0 +1,12 @@
+const fs=require('fs'),path=require('path'),crypto=require('crypto'),sharp=require(path.resolve(path.dirname(process.execPath),'../node_modules/sharp'));
+const models=require('./monkey-shadow-v417/models.json'),gold=models.find(m=>m.anim==='ani056');
+(async()=>{const tiles=[],states={},sources=[];let index=0,px=0,py=0,rowH=0;for(const [act,s]of Object.entries(gold.states)){const file='img/monsters-hq-v250/'+s.f,bytes=fs.readFileSync(file),{data,info}=await sharp(bytes).ensureAlpha().raw().toBuffer({resolveWithObject:true}),frames=[];
+ for(let d=0;d<s.d;d++)for(let f=0;f<s.n;f++){const tile=Buffer.alloc(80*64*4);let count=0;for(let y=0;y<s.h;y++)for(let x=0;x<s.w;x++){const k=((d*s.h+y)*info.width+f*s.w+x)*4,r=data[k],g=data[k+1],b=data[k+2],a=data[k+3],max=Math.max(r,g,b),min=Math.min(r,g,b);
+ // Native grey projection is distinct from the warm golden body and black crest.
+ if(a<8||y<s.ay-12||max-min>16||max<12||max>100||r>g+4||b<r-4)continue;
+ const j=(y*80+x)*4;data.copy(tile,j,k,k+4);count++;}
+ let x0=s.w,y0=s.h,x1=-1,y1=-1;for(let y=0;y<s.h;y++)for(let x=0;x<s.w;x++)if(tile[(y*80+x)*4+3]){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);}if(x1<0){frames.push(null);continue;}const w=x1-x0+1,h=y1-y0+1;if(px+w+1>512){px=0;py+=rowH+1;rowH=0;}tiles.push({input:await sharp(tile,{raw:{width:80,height:64,channels:4}}).extract({left:x0,top:y0,width:w,height:h}).png().toBuffer(),left:px,top:py});frames.push([px,py,w,h,x0-s.ax,y0-s.ay]);px+=w+1;rowH=Math.max(rowH,h);index++;
+ }states[act]={n:s.n,d:s.d,ms:s.ms,ax:s.ax,ay:s.ay,frames};sources.push({file:'img/monsters-hq-v250/'+s.f,sha256:crypto.createHash('sha256').update(bytes).digest('hex')});}
+ const folder='.';fs.mkdirSync(folder+'/img/monkey-shadows-v417',{recursive:true});await sharp({create:{width:512,height:py+rowH,channels:4,background:'#00000000'}}).composite(tiles).png().toFile(folder+'/img/monkey-shadows-v417/kim-to-hau.png');fs.mkdirSync(folder+'/tools/monkey-shadow-v417',{recursive:true});fs.writeFileSync(folder+'/tools/monkey-shadow-v417/atlas.json',JSON.stringify({file:'img/monkey-shadows-v417/kim-to-hau.png',width:512,height:py+rowH,states,sources})+'\n');console.log({frames:index,bytes:fs.statSync(folder+'/img/monkey-shadows-v417/kim-to-hau.png').size,width:512,height:py+rowH});
+
+})().catch(e=>{console.error(e);process.exitCode=1});

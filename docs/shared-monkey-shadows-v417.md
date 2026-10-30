@@ -1,0 +1,9 @@
+# Shared Kim Tơ Hầu shadows — v417
+
+Keep the Phi Sa foot correction from v416. The three monkeys without an embedded shadow (Tàng Vực hầu, Khỉ xám and Hắc Diệp Hầu) now reuse the grey silhouette projection extracted from Kim Tơ Hầu's existing local artwork. Kim Tơ Hầu itself retains its original sprite pixels.
+
+An offline tool isolates the neutral grey shadow pixels near the ground from the warm golden body, crops each frame to its nontransparent bounds and packs them into one 512 × 115 PNG. There are 280 authored frame/direction slots, 270 with visible shadow pixels. The atlas is 19,869 bytes and reserves 235,520 decoded RGBA bytes. The assets live in this repository and are served by the game's own Cloudflare Pages deployment.
+
+Map each recipient's animation phase onto the corresponding original standing/running/attack/hurt/death frames in all eight directions. Offline measurements of opaque standing body height and foot level adjust the source projection to each species. Apply class/artwork scale once. Normal, survival and companion paths share the same helper. Keep the ordinary ellipse while the single atlas is loading, then replace it with the silhouette; never draw both. No runtime pixel scanning is added.
+
+`tools/build-monkey-shadow-v417.cjs` reproduces the atlas from local `img/monsters-hq-v250/ani056_*.webp` files (requires Sharp). `tools/build-monster-shadows-v412.cjs` embeds its metadata and the recipient profiles. `tools/verify-monkey-shadows-v417.cjs` checks frame bounds, self-hosted asset size and bundle integration; CI invokes it. The browser test covers 576 normal/elite/boss action/direction/phase cases and companion parity, checks that no ellipse remains, and writes a visual contact sheet. Existing animal and humanoid regressions continue to pass.
