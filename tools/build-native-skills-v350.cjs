@@ -2,7 +2,7 @@
 // SPR art (see docs/native-skills-v350.md). Inputs: tools/skills-v350/native.json, tools/skills-v350/assets.json,
 // js/native-skills-v350.fragment.js. Re-runnable on a renderer that already carries the v349 fragment.
 const fs=require('fs');
-const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/2026(1028|1029|1030)-v(3(49|5[0-9]|6[0-9]|7[0-9]|8[0-9]|9[0-9])|40[0-5])/g,TO='20261030-v406';
+const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/2026(1028|1029|1030)-v(3(49|5[0-9]|6[0-9]|7[0-9]|8[0-9]|9[0-9])|40[0-6])/g,TO='20261030-v407';
 const data=JSON.parse(fs.readFileSync('tools/skills-v350/native.json','utf8'));
 // v352 (on request): these skills are drawn as in v349 again (dedicated handlers / earlier renderer):
 // Bổng Huýnh Lược Địa, Phi Long Tại Thiên, Thiên Hạ Vô Cẩu, Bổng Đả Ác Cẩu and every Đường Môn skill.
@@ -171,8 +171,12 @@ if(code.split('cls===`boss`?1.12:').length!==6)throw Error('v403: monster scale 
 {const a="ap=e=>(ep[e.tid]||1)*((ip[e.zoneId]?.[e.tid]||1.25)+(e.tid===149?.1:0));function op(",b="ap=e=>__af406Of(e);function __af406Of(e){const t=e&&T[e.tid],k=t&&t.anim;if(!__af406){const f={};for(const z in ip)for(const id in ip[z]){const kk=T[id]&&T[id].anim;if(kk)f[kk]=ip[z][id]}for(const id in ep){const kk=T[id]&&T[id].anim;if(kk)f[kk]=(f[kk]??1.25)*ep[id]}Object.assign(f,{enemy130:1.3,enemy150:1.15,enemy028:1.25,enemy024:1.25});__af406=f}return k&&__af406[k]!=null?__af406[k]:1.25}var __af406=null;function op(";
  if(!code.includes("ap=e=>__af406Of(e);")){if(code.split(a).length!==2)throw Error('v406 ap anchor');code=code.replace(a,b)}
  const c="let i=.82*(ep[n.tid]||1)*1.25*qd,",d="let i=.82*__af406Of(n)*qd,";if(!code.includes(d)){if(code.split(c).length!==2)throw Error('v406 pet anchor');code=code.replace(c,d)}}
+// v407: smaller images: Đoạt Mệnh Liêm (enemy127), Đao khách (enemy128), Báo đốm (enemy129) x1.2; Liệt Không Mạc Bắc Thảo
+// Nguyên (enemy147) x1.4125; Phá Lang Kim sơn đảo (enemy048) x1.2. Monsters drawn with the same images follow them.
+{const a="Object.assign(f,{enemy130:1.3,enemy150:1.15,enemy028:1.25,enemy024:1.25})",b="Object.assign(f,{enemy130:1.3,enemy150:1.15,enemy028:1.25,enemy024:1.25,enemy127:1.2,enemy128:1.2,enemy129:1.2,enemy147:1.4125,enemy048:1.2})";
+ if(!code.includes(b)){if(code.split(a).length!==2)throw Error('v407 anchor');code=code.replace(a,b)}}
 fs.writeFileSync(file,code);
 fs.writeFileSync('index.html',fs.readFileSync('index.html','utf8').replace(FROM,TO));
-fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Mỗi hình quái có một kích thước chung ở mọi map và mọi chế độ (Trường Thương x1,3, Sơn tặc 07 x1,15).'},null,2)+'\n');
+fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Giảm kích thước: Báo đốm, Đao khách, Đoạt Mệnh Liêm, Phá Lang Kim sơn (-0,05), Liệt Không (-0,15).'},null,2)+'\n');
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('native skills v350 built',{nodes:Object.keys(data.nodes).length,missiles:Object.keys(data.missiles).length,legacy:data.legacy.length,roots:data.roots.length,assets:Object.keys(assets).length});
