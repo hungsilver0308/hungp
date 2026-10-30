@@ -2,7 +2,7 @@
 // SPR art (see docs/native-skills-v350.md). Inputs: tools/skills-v350/native.json, tools/skills-v350/assets.json,
 // js/native-skills-v350.fragment.js. Re-runnable on a renderer that already carries the v349 fragment.
 const fs=require('fs');
-const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/2026(1028|1029|1030)-v(3(49|5[0-9]|6[0-9]|7[0-9]|8[0-9]|9[0-9])|40[01])/g,TO='20261030-v402';
+const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/2026(1028|1029|1030)-v(3(49|5[0-9]|6[0-9]|7[0-9]|8[0-9]|9[0-9])|40[0-2])/g,TO='20261030-v403';
 const data=JSON.parse(fs.readFileSync('tools/skills-v350/native.json','utf8'));
 // v352 (on request): these skills are drawn as in v349 again (dedicated handlers / earlier renderer):
 // Bổng Huýnh Lược Địa, Phi Long Tại Thiên, Thiên Hạ Vô Cẩu, Bổng Đả Ác Cẩu and every Đường Môn skill.
@@ -153,8 +153,13 @@ for(const [a,b] of [["autoSkillSlots:[!0,!0,!0,!0],autoBuff:!0,autoCurse:!0,auto
 // x the map factor x1.25 (was a flat x0.75).
 {const a="e.fill();let i=.75*qd,a=r.y-(T[n.tid].height||0)",b="e.fill();let i=.8*(ep[n.tid]||1)*1.25*qd,a=r.y-(T[n.tid].height||0)";
  if(!code.includes(b)){if(code.split(a).length!==2)throw Error('v402 pet anchor');code=code.replace(a,b)}}
+// v403: monster draw scale by class in every mode (fields, dungeons, tower, Tống Kim, Luyện Công) and for the
+// see-through check: normal x0.82, elite x0.92, boss x1.12 (golden bosses are bosses); the companion follows the normal factor.
+for(const v of ['t','n','actor'])for(const old of ['?1.15:'+v+'.cls===`elite`?.95:.8)','?1.1:'+v+'.cls===`elite`?.9:.72)'])code=code.split('('+v+'.cls===`boss`'+old).join('('+v+'.cls===`boss`?1.12:'+v+'.cls===`elite`?.92:.82)');
+if(code.split('cls===`boss`?1.12:').length!==6)throw Error('v403: monster scale sites');
+{const a="let i=.8*(ep[n.tid]||1)*1.25*qd,",b="let i=.82*(ep[n.tid]||1)*1.25*qd,";if(!code.includes(b)){if(code.split(a).length!==2)throw Error('v403 pet');code=code.replace(a,b)}}
 fs.writeFileSync(file,code);
 fs.writeFileSync('index.html',fs.readFileSync('index.html','utf8').replace(FROM,TO));
-fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Đồng hành có kích thước như quái cùng loại.'},null,2)+'\n');
+fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Kích thước quái mọi chế độ: thường x0,82, tinh anh x0,92, trùm x1,12 (đồng hành theo quái thường).'},null,2)+'\n');
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('native skills v350 built',{nodes:Object.keys(data.nodes).length,missiles:Object.keys(data.missiles).length,legacy:data.legacy.length,roots:data.roots.length,assets:Object.keys(assets).length});
