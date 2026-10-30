@@ -1,0 +1,1 @@
+{"before":"for(;e._pi<c.length-1&&Math.hypot(c[e._pi].x-e.x,c[e._pi].y-e.y)<10;)e._pi++;","after":"for(;e._pi<c.length-1&&Math.hypot(c[e._pi].x-e.x,c[e._pi].y-e.y)<10&&((+Ht.key!==92&&+Ht.key!==167)||Qt(e.x,e.y,c[e._pi+1].x,c[e._pi+1].y));)e._pi++;"}

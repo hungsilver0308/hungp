@@ -1,0 +1,13 @@
+# Điểm Thương Sơn collision audit v421
+
+Map 167 was reviewed against the full 3584px background and all 261 scene object instances (67 distinct atlas crops). Only map 167's grid changes; map 92's v420 geometry, other maps, artwork and monster population remain unchanged.
+
+The checked-in geometry blocks 104 solid objects (rocks, stumps, fallen timber and solid structures), 133 tree roots, and three traced mountain polygons covering the north-west mountain, north-east face and central ridge. Grass, paving, canopy and gaps between tree trunks remain floor. Alpha >=160 solid silhouettes and >=200 root pixels are processed offline into 8px grid runs. Tree ground positions use tuple index 7. Three cliff polygons were manually traced against the actual image; they remain an approximation of visible terrain rather than authoritative height data. The builder needs only Node, not image processing libraries, and runs offline.
+
+Compared with the previous decoded grid, 28,767 cells of floor are restored and 6,236 previously accessible obstacle cells are blocked. The main connected component has 157,953 cells. This is a shape correction, not an indiscriminate opening of the map. Legacy map-167 regression waypoints on the exact image border were replaced with nine valid road/forest points; Sa Mạc 1's points remain unchanged.
+
+Fast movement on map 167 now checks the complete movement segment, as on map 92. Both maps keep a path's current turning point until the next point is visible through collision-safe rays; this prevents cutting a corner and sticking after swept collision was enabled. A map-167-only A* heuristic guides cross-ridge searches toward the actual passage at the eastern end. The existing expansion limits and reusable typed-array pool remain unchanged. No extra runtime image masks, collision rasterization or path retries are added. Exact bundle patches are recorded in maps-v421.
+
+Validation: every blocked geometry cell stays blocked after runtime decoding; all roots blocked; 182 high-speed object crossing attempts rejected; 81 directed route pairs between nine forest/road points; 19,664 path segments individually checked against real collision rays; central ridge blocks direct crossing and permits a detour. Thirty seeded spawn runs give 3,000 valid points, always 100 per map and coverage in all four quadrants. Desktop and mobile browser tests each traverse eight routes (2,204 movement steps), verify actual field slots and obstacle crossings, with no page errors.
+
+Rebuild: `node tools/build-diem-thuong-v421.cjs`. Verify: `node tools/verify-diem-thuong-v421.cjs`. Browser test: `node tools/test-diem-thuong-v421-browser.cjs` from repository root; `--live` tests deployed assets.
