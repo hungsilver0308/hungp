@@ -10,6 +10,6 @@ for(const [k,m] of [
  ['(node.id===1084?speed*N150F:0)','Hào Hùng Trảm wave at node speed'],
  ['for(let f=ctx.root===1073?node.flyT:0;f<frames;f+=node.flyT)','fly event on the launch frame'],
  ['if(n.id===179)return 9/18;if(n.id===182)return 4/18;if(n.id===365)return 5/18;','falling bolts'],
- ['function tc(e,t,n){if([303,343,345,347,349,351].includes(n.id)&&!n.melee)','Đường Môn traps'],
- ['d(e.x,e.y-20,a+s(-8,8),o+s(-6,6),l+t*.06)','Đường Môn pieces on the body']])assert(b.includes(k),m);
+['__noFollow352:!0}):j.fx.push({k:`boom`,s:c,x:n,y:i,t:-a,life:xf(c),dir:0,__noFollow352:!0})','v387: trap bursts stay where they explode']])assert(b.includes(k),m);
+assert(!b.includes('function tc(e,t,n){if([303,343')&&b.includes('a+s(-20,20),o+s(-14,14)'),'v387: Đường Môn traps back to v385');
 console.log('PASS v386: impacts on the monster, damage with the animation (probe), Hào Hùng Trảm cracks under the wave');

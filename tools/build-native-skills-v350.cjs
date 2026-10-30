@@ -2,7 +2,7 @@
 // SPR art (see docs/native-skills-v350.md). Inputs: tools/skills-v350/native.json, tools/skills-v350/assets.json,
 // js/native-skills-v350.fragment.js. Re-runnable on a renderer that already carries the v349 fragment.
 const fs=require('fs');
-const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/2026(1028|1029|1030)-v3(49|5[0-9]|6[0-9]|(7[0-9]|8[0-5]))/g,TO='20261030-v386';
+const file='assets/game.hungp-v294.js',rendererFile='js/advanced-renderer-v330.extension.js',FROM=/2026(1028|1029|1030)-v3(49|5[0-9]|6[0-9]|(7[0-9]|8[0-6]))/g,TO='20261030-v387';
 const data=JSON.parse(fs.readFileSync('tools/skills-v350/native.json','utf8'));
 // v352 (on request): these skills are drawn as in v349 again (dedicated handlers / earlier renderer):
 // Bổng Huýnh Lược Địa, Phi Long Tại Thiên, Thiên Hạ Vô Cẩu, Bổng Đả Ác Cẩu and every Đường Môn skill.
@@ -125,15 +125,13 @@ if(code.includes('I.fac===`tianwang`?1+te:'))throw Error('v385: Thiên Vương f
 // after the cast, flying at their own speed).
 {const a="if(n.id===172)return 5/18+Math.min(384,Math.max(0,Math.hypot(r,i)-((Number(t.r)||18)+12)))/540;",b=a+"if(n.id===179)return 9/18;if(n.id===182)return 4/18;if(n.id===365)return 5/18;";
  if(!code.includes(b)){if(code.split(a).length!==2)throw Error('v386 tc anchor');code=code.replace(a,b)}}
-// v386: Đường Môn's thrown sub-missiles land on the monster's body (spread ±8 x ±6 instead of ±20 x ±14 / ±40 x ±26).
-for(const [a,b] of [["if(n.form===1){for(let t=0;t<i;t++)d(e.x,e.y-20,a+s(-20,20),o+s(-14,14),l+t*.06);return}","if(n.form===1){for(let t=0;t<i;t++)d(e.x,e.y-20,a+s(-8,8),o+s(-6,6),l+t*.06);return}"],
- ["for(let e=0;e<i&&j.fx.length<cf;e++)j.fx.push({k:`boom`,s:c,x:a+s(-40,40),y:o+s(-26,26),t:-(l+e*.08),life:xf(c),dir:0})}","for(let e=0;e<i&&j.fx.length<cf;e++)j.fx.push({k:`boom`,s:c,x:a+s(-8,8),y:o+s(-6,6),t:-(l+e*.08),life:xf(c),dir:0})}"]])
- if(!code.includes(b)){if(code.split(a).length!==2)throw Error('v386 pf anchor '+a.slice(0,40));code=code.replace(a,b)}
-// v386: Đường Môn's traps (described as "bẫy", which tc used to treat as instant) hit when their thrown pieces land.
-{const a="function tc(e,t,n){if(n.melee||n.around||n.id&&jr(w[n.id]))return 0;",b="function tc(e,t,n){if([303,343,345,347,349,351].includes(n.id)&&!n.melee){const f=window.JFX&&window.JFX.f[n.id],m=f&&f.sub&&window.JFX.m[f.sub.c];return .18+Math.min(.55,Math.max(0,Math.hypot(t.x-e.x,t.y-e.y+6)-((Number(t.r)||18)))/((m&&m.spd)||360))}if(n.melee||n.around||n.id&&jr(w[n.id]))return 0;";
- if(!code.includes(b)){if(code.split(a).length!==2)throw Error('v386 trap anchor');code=code.replace(a,b)}}
+// v387: Đường Môn traps are as in v385 again; their bursts (pf: sub-missiles and their explosions) stay where they explode
+// instead of following the monster.
+for(const [a,b] of [["j.fx.push({k:`mis`,s:r.fly,hit:r.hit,x1:e,y1:t,x2:n,y2:i,t:-a,life:Math.min(.55,Math.hypot(n-e,i-t)/(r.spd||360)),dir:ff(n-e,i-t)}):j.fx.push({k:`boom`,s:c,x:n,y:i,t:-a,life:xf(c),dir:0})","j.fx.push({k:`mis`,s:r.fly,hit:r.hit,x1:e,y1:t,x2:n,y2:i,t:-a,life:Math.min(.55,Math.hypot(n-e,i-t)/(r.spd||360)),dir:ff(n-e,i-t),__noFollow352:!0}):j.fx.push({k:`boom`,s:c,x:n,y:i,t:-a,life:xf(c),dir:0,__noFollow352:!0})"],
+ ["j.fx.push({k:`boom`,s:c,x:a+s(-40,40),y:o+s(-26,26),t:-(l+e*.08),life:xf(c),dir:0})}","j.fx.push({k:`boom`,s:c,x:a+s(-40,40),y:o+s(-26,26),t:-(l+e*.08),life:xf(c),dir:0,__noFollow352:!0})}"]])
+ if(!code.includes(b)){if(code.split(a).length!==2)throw Error('v387 pf anchor '+a.slice(0,40));code=code.replace(a,b)}
 fs.writeFileSync(file,code);
 fs.writeFileSync('index.html',fs.readFileSync('index.html','utf8').replace(FROM,TO));
-fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Hiệu ứng va chạm đặt đúng người quái và sát thương hiện đúng lúc chiêu trúng quái (rà soát mọi phái); Hào Hùng Trảm: vết nứt đất theo đúng đường bay.'},null,2)+'\n');
+fs.writeFileSync('version.json',JSON.stringify({version:TO,message:'Bẫy Đường Môn trở về như bản v385; hiệu ứng nổ của bẫy đứng yên tại điểm nổ, không chạy theo quái.'},null,2)+'\n');
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('native skills v350 built',{nodes:Object.keys(data.nodes).length,missiles:Object.keys(data.missiles).length,legacy:data.legacy.length,roots:data.roots.length,assets:Object.keys(assets).length});
