@@ -1,4 +1,4 @@
 {
-  "version": "20261101-v432",
-  "message": "Đồng bộ tầm dừng và xuất chiêu Auto; quái quay theo đường về điểm sinh; kiểm tra chi phí bóng động vật."
+  "version": "20261101-v433",
+  "message": "Mỗi đạn va chạm gây một lần sát thương và một hiệu ứng trúng; các tia đạn độc lập, không lặp theo khung hình."
 }

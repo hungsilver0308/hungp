@@ -159,7 +159,7 @@
 
  // Cast a skill node at time `at` (frames from now) with inherited wait `wait` (frames).
  function n150Cast(id,level,ctx,at,wait,depth){
-  if(depth>6||active.size>=240)return;const node=n150Node(id,level);if(!node)return;
+  if(depth>6||(!ctx.damage433&&active.size>=240))return;const node=n150Node(id,level);if(!node)return;
   if(node.style===1){ // melee: ManyAttack repeats the child skill, one per generate interval
    if(!(node.child>0))return;const count=node.form===12?Math.max(1,node.num):1;let t=0;
    for(let k=0;k<count;k++){if(k)t+=Math.max(1,n150Gen(node,k));n150Cast(node.child,node.childLvl===-1?level:node.childLvl,ctx,at+t,wait,depth+1)}
@@ -221,7 +221,8 @@
     if(t!==null&&t<pr.best)pr.best=t}
    if(node.ev.fly&&node.flyT>0)for(let f=node.flyT;f<frames;f+=node.flyT){const r=still?0:f/frames;n150Cast(node.ev.fly,node.evLevel||level,{...ctx,primary:false,parent:{x:pos.x+(end.x-pos.x)*r,y:pos.y+(end.y-pos.y)*r,dir}},start+f,0,depth+1)}
    return}
-  let dynRec=null;
+  const physical433=ctx.damage433&&!(ctx.collisionOnly433&&still);
+  let dynRec=null,visual433=null;
   // v357: the fire ball released with Thời Thặng Lục Long (1101) is drawn 50% larger and deals the skill damage.
   const fireball357=ctx.root===1073&&node.id===1101;
   if(!ctx.soundOnly&&!ctx.hide?.has(node.id)){
@@ -234,28 +235,32 @@
      group.endings.set(node.id,{spec:{},meta,id:node.id,depth,dir:dir16,scale:ctx.scale,rate:ctx.rate,flightScale:ctx.flightScale,
       n150End:node.ev.collide?(point,target,ending)=>n150Cast(node.ev.collide,node.evLevel||level,{...ctx,primary:false,target,parent:{x:point.x,y:point.y,dir}},0,0,depth+1):null});}
    const event=push({k:'adv310-flight',spec:{},meta:flightMeta,id:node.id,x1:pos.x,y1:pos.y,x2:end.x,y2:end.y,x:pos.x,y:pos.y,t:-visualStart,life,still,target:hit?.enemy||null,depth,dir:dir16,scale:ctx.scale*(fireball357?1.5:1),rate:ctx.rate,flightScale:ctx.flightScale,trail:0,trailCount:0,__native150:true});
+   visual433=event;
    if(event&&ray){ray.visual=event;event.__piercingFlight343=ray}
    if(event&&dynamic)dynRec=event.__dyn354={node,level,ctx:fireball357?{...ctx,scale:ctx.scale*1.5,damage:n357FireballDamage(ctx.group)}:ctx,depth,dir,dir16,meta,mid:node.child,colVan:!!mis.colVan,hits:new Set,flies:[],prev:off357?off357.launch:null,off:off357};
    if(event&&ctx.returnTo)event.__return354={caster:ctx.returnTo,speed:length/Math.max(.01,life)};
    if(event&&ctx.pierce356)event.__pierce356={...ctx.pierce356,prev:null};}
-  else if(meta&&mis.colVan&&hit&&!still){const e=hit.enemy,ux=(end.x-pos.x)/length,uy=(end.y-pos.y)/length,wx=e.x-pos.x,wy=e.y-14-pos.y,along=wx*ux+wy*uy,sx=wx-ux*along,sy=wy-uy*along;n150Impact(e,[meta.van,meta.vanb],visualStart+life,ctx.scale,dir16,ctx.rate,{x:-sx*.5,y:-sy*.5},ctx.contact)} // v386: on the monster, not short of it; v389: half-way toward its own line, so parallel rays stay a little apart
-  else if(meta&&!mis.colVan&&!still&&contacts.length&&!(meta.hit||meta.hitb))for(const c of contacts.slice(0,8))n150Impact(c.enemy,[meta.van,meta.vanb],visualStart+c.t*life,ctx.scale,dir16,ctx.rate,null,ctx.contact); // v386: a pass-through missile without hit layers shows its burst on the monsters it crosses
-  else if(meta&&!ctx.contact)burst([meta.van,meta.vanb],end.x,end.y,visualStart+life,ctx.scale,dir16,ctx.rate);
-  if(meta&&!pierce&&(meta.hit||meta.hitb))for(const c of contacts.slice(0,8))n150Impact(c.enemy,[meta.hit,meta.hitb],visualStart+(still?0:c.t*life),ctx.scale,dir16,ctx.rate,null,ctx.contact);
+  else if(!physical433&&meta&&mis.colVan&&hit&&!still){const e=hit.enemy,ux=(end.x-pos.x)/length,uy=(end.y-pos.y)/length,wx=e.x-pos.x,wy=e.y-14-pos.y,along=wx*ux+wy*uy,sx=wx-ux*along,sy=wy-uy*along;n150Impact(e,[meta.van,meta.vanb],visualStart+life,ctx.scale,dir16,ctx.rate,{x:-sx*.5,y:-sy*.5},ctx.contact)} // v386: on the monster, not short of it; v389: half-way toward its own line, so parallel rays stay a little apart
+  else if(!physical433&&meta&&!mis.colVan&&!still&&contacts.length&&!(meta.hit||meta.hitb))for(const c of contacts.slice(0,8))n150Impact(c.enemy,[meta.van,meta.vanb],visualStart+c.t*life,ctx.scale,dir16,ctx.rate,null,ctx.contact); // v386: a pass-through missile without hit layers shows its burst on the monsters it crosses
+  else if(!physical433&&meta&&!ctx.contact)burst([meta.van,meta.vanb],end.x,end.y,visualStart+life,ctx.scale,dir16,ctx.rate);
+  if(!physical433&&meta&&!pierce&&(meta.hit||meta.hitb))for(const c of contacts.slice(0,8))n150Impact(c.enemy,[meta.hit,meta.hitb],visualStart+(still?0:c.t*life),ctx.scale,dir16,ctx.rate,null,ctx.contact);
+  }
+  if(ctx.damage433&&!ctx.soundOnly&&!ctx.hide?.has(node.id)&&meta){
+   if(physical433)nativeRecord433(ctx.damage433,node,level,pos,end,life,visualStart,dir,dir16,meta,mis,ctx,depth,visual433,off357);
   }
   if(ctx.sound&&dynamic)n351Missile(node.child,'fly',visualStart);
   else if(ctx.sound){n351Missile(node.child,'fly',visualStart);const first=pierce?n150Contacts(pos.x,pos.y,end.x,end.y,12)[0]:contacts[0];if(first)n351Missile(node.child,'hit',visualStart+(still?0:first.t*life));n351Missile(node.child,'van',visualStart+life)}
   // v386: the original raises the fly event on the launch frame too (life - start) % FlyEventTime === 0
   if(node.ev.fly&&node.flyT>0)for(let f=ctx.root===1073?node.flyT:0;f<frames;f+=node.flyT){const r=still?0:f/frames,mark=j.fx.length;n150Cast(node.ev.fly,node.evLevel||level,{...ctx,primary:false,parent:{x:pos.x+(end.x-pos.x)*r,y:pos.y+(end.y-pos.y)*r,dir}},start+f,0,depth+1);if(dynRec)dynRec.flies.push({r,events:j.fx.slice(mark)})}
-  if(node.ev.collide&&hit&&!pierce){const r=mis.colVan?1:hit.t;n150Cast(node.ev.collide,node.evLevel||level,{...ctx,primary:false,target:hit.enemy,parent:{x:pos.x+(end.x-pos.x)*r,y:pos.y+(end.y-pos.y)*r,dir}},start+Math.round(frames*r),0,depth+1)}
-  if(node.ev.vanish&&!dynRec)n150Cast(node.ev.vanish,node.evLevel||level,{...ctx,primary:false,parent:{x:end.x,y:end.y,dir}},start+Math.round(frames),0,depth+1);
+  if(!physical433&&node.ev.collide&&hit&&!pierce){const r=mis.colVan?1:hit.t;n150Cast(node.ev.collide,node.evLevel||level,{...ctx,primary:false,target:hit.enemy,parent:{x:pos.x+(end.x-pos.x)*r,y:pos.y+(end.y-pos.y)*r,dir}},start+Math.round(frames*r),0,depth+1)}
+  if(!physical433&&node.ev.vanish&&!dynRec)n150Cast(node.ev.vanish,node.evLevel||level,{...ctx,primary:false,parent:{x:end.x,y:end.y,dir}},start+Math.round(frames),0,depth+1);
  }
  // v354: a moving original missile collides with the monsters it meets while it flies, so moving monsters are hit
  // where they are: impact layers and the collide event are attached to the monster, the vanish event plays where the
  // missile stops (ColVanish) or ends. Called by the renderer's step after the flight point is updated.
  // v363: the fire ball is drawn ahead of the dragon's mouth (off) but collides on the dragon's own line, from the caster on,
  // so monsters close to the caster or level with the head are hit too.
- function n354Dyn(event){const d=event.__dyn354,o=d.off||{x:0,y:0},prev=d.prev||{x:event.x1-o.x,y:event.y1-o.y},cur={x:event.x-o.x,y:event.y-o.y};d.prev=cur;
+ function n354Dyn(event){if(event.__collision433)return;const d=event.__dyn354,o=d.off||{x:0,y:0},prev=d.prev||{x:event.x1-o.x,y:event.y1-o.y},cur={x:event.x-o.x,y:event.y-o.y};d.prev=cur;
   const contacts=n150Contacts(prev.x,prev.y,cur.x,cur.y,12).filter(c=>!d.hits.has(c.enemy));if(!contacts.length)return;const ctx=d.ctx,node=d.node,meta=d.meta;
   for(const c of contacts){d.hits.add(c.enemy);const point={x:prev.x+(cur.x-prev.x)*c.t,y:prev.y+(cur.y-prev.y)*c.t};
    if(ctx.contact){const layers=[meta?.hit,meta?.hitb].filter(Boolean);if(!layers.length)layers.push(meta?.van||meta?.vanb||N150.missiles[63]?.fx?.van);
@@ -268,9 +273,9 @@
     if(ctx.root===324||ctx.root===325){event.__terminalFollow343={target:c.enemy,x:c.enemy.x,y:c.enemy.y};event.__advancedImpact339=ctx.root;}
     for(const fly of d.flies)if(fly.r>r)for(const e of fly.events)if(e)e.__cancel354=true;break}}}
  function n357FireballDamage(group){if(!group?.attack)return null;return enemy=>{if(enemy.dead||!(enemy.hp>0))return;Yc({attack:group.attack,target:enemy,P:group.offense,__thoiThangFireball357:true},0);stats.fireballHits357=(stats.fireballHits357||0)+1}}
- function n354DynEnd(event){const d=event.__dyn354;if(d.ended)return;d.ended=true;const ctx=d.ctx,node=d.node;if(ctx.sound)n351Missile(d.mid,'van',0);
+ function n354DynEnd(event){if(event.__collision433)return;const d=event.__dyn354;if(d.ended)return;d.ended=true;const ctx=d.ctx,node=d.node;if(ctx.sound)n351Missile(d.mid,'van',0);
   if(node.ev.vanish&&d.hits.size)n150Cast(node.ev.vanish,node.evLevel||d.level,{...ctx,primary:false,parent:{x:event.x2,y:event.y2,dir:d.dir}},0,0,d.depth+1)}
- function n356Pierce(event,back){const p=event.__pierce356,prev=p.prev||{x:event.x1,y:event.y1},cur={x:event.x,y:event.y};p.prev=cur;const seen=back?p.back:p.seen,f=p.fan;
+ function n356Pierce(event,back){if(event.__collision433)return;const p=event.__pierce356,prev=p.prev||{x:event.x1,y:event.y1},cur={x:event.x,y:event.y};p.prev=cur;const seen=back?p.back:p.seen,f=p.fan;
   for(const c of n150Contacts(prev.x,prev.y,cur.x,cur.y,28)){const m=c.enemy;if(seen.has(m))continue;seen.add(m);
    for(let k=0;k<(back?1:f.strikes||1)&&!m.dead&&m.hp>0;k++)Jc({attack:f.attack,target:m,P:f.offense,source:f.source});
    if(p.impact&&!j.quiet)j.fx.push({k:'boom',s:p.impact,x:m.x,y:m.y-14,t:0,life:xf(p.impact),dir:0})}}
@@ -291,6 +296,10 @@
   if(!TW_MELEE394.has(Number(skill.id)))return;
   const root=n150Node(Number(skill.id),Math.max(1,skill.L||20)),count=root?.form===12?Math.max(1,root.num):1;
   const nativeStep=Math.max(1,n150Gen(root,1,true))/18,hitStep=Math.min(.12,.75/(Math.max(.5,skill.rate||1)*count));
+  const physical=cast433?.records||[],rate433=window.VLI_SKILL_TIMING?.attackRate?.(skill)||1;
+  if(physical.length){const lead433=Math.min(...physical.map(r=>r.delay)),release433=window.VLI_ATTACK_RELEASE?.releaseDelay?.(skill)||0;
+   for(const r of physical){const offset=Math.max(0,r.delay-lead433),beat=Math.min(count-1,Math.max(0,Math.round(offset/nativeStep)));
+    r.delay=release433+beat*hitStep+Math.max(0,offset-beat*nativeStep);r.rate=rate433;}}
   const visible=events.filter(e=>e.k==='adv310-static'&&e.sprites?.length);if(!visible.length)return;
   const lead=Math.min(...visible.map(e=>Math.max(0,-e.t))),rate=window.VLI_SKILL_TIMING?.attackRate?.(skill)||1;
   for(const event of visible){const offset=Math.max(0,-event.t-lead),beat=Math.min(count-1,Math.max(0,Math.round(offset/nativeStep)));
@@ -299,7 +308,7 @@
  const shaolinArea425={11:86,14:63,319:135,1056:318};
  const shaolinDamage425=typeof Tc==='function'?Tc:null;
  if(shaolinDamage425)Tc=function(attack,enemy){const damage=shaolinDamage425.apply(this,arguments),mid=shaolinArea425[Number(attack?.id)];
-  if(damage>0&&mid&&!j.quiet&&!attack?.__contactCast426){const meta=n150Meta(mid),layers=[meta?.hit||meta?.van||meta?.vanb].filter(Boolean);
+  if(damage>0&&mid&&!j.quiet&&!attack?.__contactCast426&&!attack?.__collision433Event){const meta=n150Meta(mid),layers=[meta?.hit||meta?.van||meta?.vanb].filter(Boolean);
    if(layers.length)n150Impact(enemy,layers,0,sf,0,1);}
   return damage;
  };
@@ -311,7 +320,7 @@
  function n150Emit(id,from,to,target,scale,rate,flightScale,given=0,skill=null){
   const caster=j.aiCastSource||null,level=Math.max(1,Math.min(25,given||(caster?caster.sk?.[id]:(typeof I!=='undefined'?I:null)?.sk?.[id])||20));
   stats.native150=(stats.native150||0)+1;
-  const base={from,to,target,scale,rate,flightScale,group:cast?.group339||null,primary:true,parent:null,root:Number(id),contact:contactCast426,fixedGen:Number(id)===1081,sound:!caster&&!j.quiet}; // 1081: damage beats are scheduled from the same timeline
+  const base={from,to,target,scale,rate,flightScale,group:cast?.group339||null,primary:true,parent:null,root:Number(id),damage433:cast433,contact:contactCast426,fixedGen:Number(id)===1081,sound:!caster&&!j.quiet}; // 1081: damage beats are scheduled from the same timeline
   const sid=Number(id),hero=caster||(typeof N!=='undefined'?N:null);
   // v354: pass-through flights (damage comes from the handlers); Cửu Cung Phi Tinh flies as far and as fast as the fan
   // handler's knives, then returns to the caster with them.
@@ -448,7 +457,7 @@
    else if(i<6)launch(from,to,i*.09,target);
   }
  }
- function finishFlight343(event,target=null,skill=0){if(event.__contactSuppressed426||event.__dyn354?.ctx.contact||(target&&skill&&!confirmedReceipt426(skill,target)))return;
+ function finishFlight343(event,target=null,skill=0){if(event.__collision433)return;if(event.__contactSuppressed426||event.__dyn354?.ctx.contact||(target&&skill&&!confirmedReceipt426(skill,target)))return;
   const oldTarget=terminalTarget343,oldSkill=terminalSkill343,oldEnd=terminalEnd345;terminalTarget343=target||event.__terminalFollow343?.target||null;terminalSkill343=skill||event.__advancedImpact339||0;terminalEnd345=terminalTarget343?0:event.__piercingFlight343?.rootSkill345||event.__advancedEndpoint345||0;
   const point=target?{x:target.x,y:target.y}:event,meta=event.meta,rule=event.spec;
   try{burst([meta.hit,meta.hitb,meta.van,meta.vanb],point.x,point.y,0,event.scale,event.dir,event.rate||1);for(const key of ['ec','ev'])if(rule[key])emitNode(rule[key],point,point,0,event.depth+1,target||event.target,event.scale,event.rate||1,null,event.flightScale||1);if(event.n150End&&target)event.n150End(point,target,event);}finally{terminalTarget343=oldTarget;terminalSkill343=oldSkill;terminalEnd345=oldEnd;}
@@ -519,7 +528,7 @@
  function stepThoi330(){
   if(j.quiet){thoiFlights330.clear();return;}
   for(const group of thoiFlights330){
-   if(group.map!==Ht.key){thoiFlights330.delete(group);continue;}
+   if(group.map!==Ht.key||group.attack?.__collision433?.physical){thoiFlights330.delete(group);continue;}
    const clock=now(),dt=Math.max(0,clock-group.last);group.last=clock;if(!dt)continue;let alive=false;
    for(const ray of group.rays){
     ray.t=ray.visual&&active.has(ray.visual)?ray.visual.t:ray.t+dt;if(ray.t<ray.life)alive=true;if(ray.t<0)continue;
@@ -540,6 +549,125 @@
   }
   if(!thoiFlights330.size){pierceCells339.clear();for(const bucket of pierceBuckets339)bucket.length=0;pierceScratch339.length=0;pierceEnemies339=null;pierceClock339=-1;}
  }
+
+ // v433: one logical missile/contact owns one normal damage roll and one layered impact.
+ // Physics records survive visual culling; animation frames and front/back layers never deal damage.
+ const flights433=new Set(),collisionStats433={casts:0,missiles:0,attempts:0,hits:0,misses:0,impacts:0,oldHitsSkipped:0};
+ let cast433=null,collisionLast433=now();
+ function collisionContext433(skill){const attack=Kc(skill);attack.strikes=1;delete attack.__contactCast426;
+  return {id:Number(skill.id),attack,offense:qc(),source:j.aiCastSource||null,map:Ht.key,records:[],pending:[],physical:false,sealed:false};}
+ const queue433=Yc,resolve433=Jc;
+ Yc=function(hit,delay){if(cast433&&!hit.event&&Number(hit.attack?.id)===cast433.id)hit={...hit,attack:{...hit.attack,__collision433:cast433}};return queue433.call(this,hit,delay)};
+ Jc=function(hit){const ctx=hit?.attack?.__collision433;
+  if(ctx&&!hit.__collision433Event&&!hit.event&&!hit.target?.isPlayer&&!hit.target?.avatar&&hit.target!==N){if(!ctx.sealed){ctx.pending.push(hit);return}if(ctx.physical){collisionStats433.oldHitsSkipped++;return;}}
+  return resolve433.apply(this,arguments);
+ };
+ function damage433(ctx,enemy){if(!enemy||enemy.dead||!(enemy.hp>0)||enemy.isPlayer||ctx.map!==Ht.key)return false;
+  const hp=enemy.hp,poison=Math.max(0,enemy.poison||0)*Math.max(0,enemy.poisonDmg||0),attack={...ctx.attack};
+  delete attack.__contactCast426;delete attack.__collision433;attack.__collision433Event=true;
+  collisionStats433.attempts++;
+  Jc({attack,target:enemy,P:ctx.offense,source:ctx.source,__collision433Event:true});
+  const applied=Math.max(0,hp-enemy.hp)+Math.max(0,Math.max(0,enemy.poison||0)*Math.max(0,enemy.poisonDmg||0)-poison);
+  if(applied>0){collisionStats433.hits++;return true}collisionStats433.misses++;return false;
+ }
+ function register433(ctx,record){if(!ctx||j.quiet)return null;record.ctx=ctx;record.seen=new Set;record.backSeen=new Set;
+  record.age=0;record.index=0;record.lastPoint=null;record.born=now();record.done=false;
+  ctx.physical=true;ctx.records.push(record);flights433.add(record);collisionStats433.missiles++;
+  if(record.visual)record.visual.__collision433=record;
+  if(ctx.sealed)sealRecord433(record);return record;
+ }
+ function sealRecord433(r){const v=r.visual;r.age=Number(v?.t??-r.delay)||0;r.rate=Number(v?.rate)||r.rate||1;
+  if(v){r.life=v.life;r.x1=v.x1;r.y1=v.y1;r.x2=v.x2;r.y2=v.y2;}
+  r.born=now();r.ready=true;
+ }
+ function layeredImpact433(enemy,layers,scale,dir,rate){const sprites=[...new Set(layers.filter(Boolean))];
+  if(!sprites.length)return;
+  // One event owns every layer. The visual budget may omit drawing; it never changes physics.
+  n150Impact(enemy,sprites,0,scale,dir,rate);collisionStats433.impacts++;
+ }
+ function nativeRecord433(ctx,node,level,pos,end,life,delay,dir,dir16,meta,mis,nctx,depth,visual,off){
+  const moving=Math.hypot(end.x-pos.x,end.y-pos.y)>.01;
+  const layers=[meta?.hit,meta?.hitb].filter(Boolean);
+  if(!layers.length)layers.push(meta?.van,meta?.vanb);
+  if(!layers.some(Boolean)){const fallback=contactLayers426(ctx.id);layers.push(...(fallback.length?fallback:[N150.missiles[63]?.fx?.van]));}
+  const forward=nctx.group&&nctx.primary&&nctx.group.nodes.has(node.id);
+  const radius=nctx.root===342?28:forward?(nctx.root===1073?72:Math.min(72,Math.max(16,(meta?.fly?.w||meta?.flyb?.w||48)*.35))):moving?12:
+   nctx.primary&&node.id===ctx.id?Math.max(30,Number(ctx.attack.rad)||0):30;
+  const release=visual?0:(window.VLI_ATTACK_RELEASE?.releaseDelay?.(ctx.attack)||0);
+  const r=register433(ctx,{visual,x1:pos.x,y1:pos.y,x2:end.x,y2:end.y,life,delay:delay+release,rate:nctx.rate||1,
+   meta,still:!moving,radius,colVan:!!mis.colVan&&!nctx.passThrough&&!forward,target:mis.mk===5?nctx.target:null,
+   returnTo:nctx.returnTo,off:off||null,
+   impact(enemy,point){layeredImpact433(enemy,layers,nctx.scale,dir16,nctx.rate);
+    if(nctx.sound)n351Missile(node.child,'hit',0);
+    // A stationary collision child is another layer of this same contact, not an extra bullet.
+    if(node.ev.collide)n150Cast(node.ev.collide,node.evLevel||level,{...nctx,contact:null,collisionOnly433:true,primary:false,target:enemy,parent:{x:point.x,y:point.y,dir}},0,0,depth+1);
+   },finish(point){if(node.ev.vanish)n150Cast(node.ev.vanish,node.evLevel||level,{...nctx,primary:false,parent:{x:point.x,y:point.y,dir}},0,0,depth+1);}
+  });return r;
+ }
+ function registerLegacy433(ctx,event){if(ctx.id===1081||event.__collision433||event.__native351Hidden||event.__longChien315||event.__legacyAdvancedPrecast313)return;
+  if(event.k!=='mis'&&event.k!=='adv310-flight')return;
+  const fx=typeof B==='object'?B.m?.[B.f?.[ctx.id]?.c||B.s?.[ctx.id]]:null;
+  const native=event.k==='adv310-flight',layers=native?[event.meta?.hit,event.meta?.hitb,event.meta?.van,event.meta?.vanb]:[event.hit||fx?.hit];
+  const legs=event.__phiLongLegs||event.__thienHaLegs;
+  const path=legs?[event,...legs].map((s,i,a)=>({x1:s.x1,y1:s.y1,x2:s.x2,y2:s.y2,life:s.life,meta:event.meta||{},still:false,phase:i===a.length-1?1:0})):null;
+  if(legs)for(const leg of legs)leg.hit=undefined;
+  event.hit=undefined;
+  const fan=event.__fanPierce;
+  register433(ctx,{visual:event,x1:event.x1,y1:event.y1,x2:event.x2,y2:event.y2,life:event.life,delay:Math.max(0,-event.t),
+   meta:event.meta||{},radius:fan?28:Math.hypot(event.x2-event.x1,event.y2-event.y1)<.01?Math.max(30,Number(ctx.attack.rad)||0):12,colVan:!!event.__bongDaVolley,returnTo:!path&&fan&&[341,342].includes(ctx.id)?fan.caster:null,
+   path,follow:event.__follow353?{target:event.__follow353.target,x:event.__follow353.x,y:event.__follow353.y}:null,
+   impact(enemy){let sprites=layers.filter(Boolean);if(!sprites.length)sprites=contactLayers426(ctx.id);if(!sprites.length)sprites=[N150.missiles[63]?.fx?.van];
+    layeredImpact433(enemy,sprites,event.scale||sf,event.dir||0,event.rate||1);}
+  });
+ }
+ function begin433(skill){const previous=cast433,ctx=collisionContext433(skill);cast433=ctx;ctx.previous=previous;ctx.startFx=j.fx.length;collisionStats433.casts++;return ctx;}
+ function end433(ctx){
+  try{for(const event of j.fx.slice(ctx.startFx))registerLegacy433(ctx,event);
+   ctx.sealed=true;for(const r of ctx.records)sealRecord433(r);
+   // These old handlers queued a target burst before checking the projectile; only the real contact can emit it now.
+   if(ctx.physical&&[357,359].includes(ctx.id)){const fx=B.m?.[B.f?.[ctx.id]?.c||B.s?.[ctx.id]];
+    j.fx=j.fx.filter((e,i)=>i<ctx.startFx||!(e.k==='boom'&&e.s===fx?.hit&&!e.__longChien315));}
+   if(!ctx.physical)for(const hit of ctx.pending)resolve433(hit);
+  }finally{ctx.pending.length=0;cast433=ctx.previous;delete ctx.previous;}
+ }
+ function point433(r,t,out){return flightPoint333(r,t,out)}
+ function contacts433(r,a,b,phase){const dx=b.x-a.x,dy=b.y-a.y,len2=dx*dx+dy*dy,seen=phase?r.backSeen:r.seen,out=[];
+  for(const enemy of pierceCandidates339(a.x,a.y,b.x,b.y)){if(seen.has(enemy)||enemy.dead||!(enemy.hp>0)||enemy.isPlayer)continue;
+   const x=enemy.x,y=enemy.y-14,q=len2?Math.max(0,Math.min(1,((x-a.x)*dx+(y-a.y)*dy)/len2)):0;
+   if((x-a.x-dx*q)**2+(y-a.y-dy*q)**2>((Number(enemy.r)||18)+r.radius)**2)continue;out.push({enemy,q});}
+  out.sort((a,b)=>a.q-b.q);
+  for(const c of out){if(seen.has(c.enemy))continue;seen.add(c.enemy);
+   const point={x:a.x+dx*c.q,y:a.y+dy*c.q};
+   if(damage433(r.ctx,c.enemy)){const prev=cast433;cast433=r.ctx;try{r.impact(c.enemy,point)}finally{cast433=prev}}
+   if(r.colVan){r.done=true;if(r.visual){r.visual.__cancel354=true;r.visual.hit=undefined;}r.lastPoint=point;break;}
+  }
+ }
+ function move433(r,dt){if(!r.ready||r.done)return;
+  const before=r.age;r.age+=dt*r.rate;if(r.age<0)return;
+  if(r.follow){const f=r.follow,target=f.target,dx=target.x-f.x,dy=target.y-f.y;
+   if(dx||dy){for(const leg of r.path||[]){leg.x1+=dx;leg.y1+=dy;leg.x2+=dx;leg.y2+=dy}r.x1+=dx;r.y1+=dy;r.x2+=dx;r.y2+=dy;if(r.lastPoint){r.lastPoint.x+=dx;r.lastPoint.y+=dy}f.x=target.x;f.y=target.y;}}
+  if(r.target&&!r.target.dead){r.x2=r.target.x;r.y2=r.target.y-14;}
+  if(r.returning){const c=r.returnTo,tx=c.x,ty=c.y-20,a=r.lastPoint,dist=Math.hypot(tx-a.x,ty-a.y),step=r.speed*dt*r.rate;
+   const b=dist<=step?{x:tx,y:ty}:{x:a.x+(tx-a.x)*step/dist,y:a.y+(ty-a.y)*step/dist};contacts433(r,a,b,1);r.lastPoint=b;
+   if(dist<=step||(r.returnAge=(r.returnAge||0)+dt)>5)r.done=true;return;}
+  let from=Math.max(0,before),until=r.age;
+  // Walk every crossed leg/subsegment so long frames cannot skip monsters or a turnaround.
+  while(!r.done){const leg=r.path?r.path[r.index]:r;if(!leg){r.done=true;break}const duration=Math.max(.001,leg.life),end=Math.min(until,duration);
+   const startPoint=r.lastPoint||point433(leg,from,{}),steps=Math.max(1,Math.ceil((end-from)*Math.hypot(leg.x2-leg.x1,leg.y2-leg.y1)/duration/16));
+   let a=startPoint;for(let k=1;k<=steps&&!r.done;k++){const t=from+(end-from)*k/steps,b=point433(leg,t,{});contacts433(r,a,b,leg.phase||0);a=b;}r.lastPoint=a;
+   if(r.done||until<duration)break;
+   if(r.path&&r.index+1<r.path.length){r.index++;until-=duration;r.age-=duration;from=0;continue;}
+   if(r.returnTo){r.returning=true;r.speed=Math.hypot(r.x2-r.x1,r.y2-r.y1)/Math.max(.001,r.life);r.lastPoint={x:r.x2,y:r.y2};}
+   else r.done=true;break;
+  }
+ }
+ function tick433(){const clock=now(),dt=Math.max(0,clock-collisionLast433);collisionLast433=clock;if(!dt)return;
+  // The shared 128 px spatial buckets are rebuilt once per simulation tick, never per bullet.
+  for(const r of [...flights433]){if(r.ctx.map!==Ht.key||j.quiet){flights433.delete(r);continue}
+   move433(r,dt);if(r.done){flights433.delete(r);if(r.finish&&r.lastPoint){const prev=cast433;cast433=r.ctx;try{r.finish(r.lastPoint)}finally{cast433=prev}}}}
+ }
+ window.VLI_COLLISION433={version:'433',begin:begin433,end:end433,current:()=>cast433,
+  status:()=>({...collisionStats433,active:flights433.size}),tick:tick433};
 
  function minimumFPS330(){
   if(j.quiet||window.JXAFK||document.hidden)return 0;
@@ -576,7 +704,7 @@
  Cf=function(event){return event.__advanced310?step(event):oldStep.apply(this,arguments)};
  wf=function(event){return event.__advanced310?draw(event):oldDraw.apply(this,arguments)};
  const after=window.VLI_RUNTIME_PERF.afterTick;
- window.VLI_RUNTIME_PERF.afterTick=function(){const result=after.apply(this,arguments);if(active.size){epoch++;j.fx=window.VLI_RUNTIME_PERF.compact(j.fx,event=>{if(!event.__advanced310)return true;event.__advanced310.epoch=epoch;const alive=step(event);if(!alive)active.delete(event);return alive});for(const event of active)if(event.__advanced310.epoch!==epoch)active.delete(event)}stepThoi330();return result};
- window.VLI_ADVANCED_SKILLS={contactVersion:'426',contactStats:()=>({...contactStats426}),version:'313',performanceVersion:'342',terminalImpactVersion:'343',thunderDamageVersion:'344',endpointVersion:'345',endpointSkills:()=>[1071,1073,1074],thunderBeats:thunderBeats344,balance:{referenceLevel:150,target:balanceTarget,skills:balanceAudit},readySprite:s=>!!image(s.f),visualScale:5/7,minimumFPS:minimumFPS330,tuning329:{kunlunSwordRate:2,dragonRays:3,dragonFanDegrees:60,staffCount:6,thoiThangPiercing:true,forwardTier150Piercing:true},piercingSkills:()=>Object.values(ADV310.skills).filter(s=>s.tier===150&&s.enemy&&forwardNodes339(s.id).size).map(s=>s.id),source:'play.htz.vn',data:ADV310,prepare,filesFor,drawSprite:sprite,emitNode,emitPassive(id,from){const pre=ADV310.fx.c[ADV310.fx.f[id]?.pre];if(pre)burst([pre],from.x,from.y-6,0,sf);},status:()=>({skills:Object.keys(ADV310.skills).length,active:active.size,piercingGroups:thoiFlights330.size,pendingDecode:decoding+decodeQueue.length,...stats})};
+ window.VLI_RUNTIME_PERF.afterTick=function(){const result=after.apply(this,arguments);if(active.size){epoch++;j.fx=window.VLI_RUNTIME_PERF.compact(j.fx,event=>{if(!event.__advanced310)return true;event.__advanced310.epoch=epoch;const alive=step(event);if(!alive)active.delete(event);return alive});for(const event of active)if(event.__advanced310.epoch!==epoch)active.delete(event)}stepThoi330();tick433();return result};
+ window.VLI_ADVANCED_SKILLS={collisionVersion:'433',contactVersion:'426',contactStats:()=>({...contactStats426}),version:'313',performanceVersion:'342',terminalImpactVersion:'343',thunderDamageVersion:'344',endpointVersion:'345',endpointSkills:()=>[1071,1073,1074],thunderBeats:thunderBeats344,balance:{referenceLevel:150,target:balanceTarget,skills:balanceAudit},readySprite:s=>!!image(s.f),visualScale:5/7,minimumFPS:minimumFPS330,tuning329:{kunlunSwordRate:2,dragonRays:3,dragonFanDegrees:60,staffCount:6,thoiThangPiercing:true,forwardTier150Piercing:true},piercingSkills:()=>Object.values(ADV310.skills).filter(s=>s.tier===150&&s.enemy&&forwardNodes339(s.id).size).map(s=>s.id),source:'play.htz.vn',data:ADV310,prepare,filesFor,drawSprite:sprite,emitNode,emitPassive(id,from){const pre=ADV310.fx.c[ADV310.fx.f[id]?.pre];if(pre)burst([pre],from.x,from.y-6,0,sf);},status:()=>({skills:Object.keys(ADV310.skills).length,active:active.size,piercingGroups:thoiFlights330.size,pendingDecode:decoding+decodeQueue.length,...stats})};
 })();
 
