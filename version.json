@@ -1,4 +1,4 @@
 {
-  "version": "20261031-v431",
-  "message": "Bóng gốc riêng theo từng mẫu động vật, hướng và trạng thái; giữ bóng tích hợp sẵn, tài nguyên lưu trên máy chủ game."
+  "version": "20261101-v432",
+  "message": "Đồng bộ tầm dừng và xuất chiêu Auto; quái quay theo đường về điểm sinh; kiểm tra chi phí bóng động vật."
 }
