@@ -96,7 +96,7 @@
  // v425: the original Shaolin collision art is stored in AnimFile4 (vanish).
  // A pass-through missile still needs that art on contact, not only on expiry.
  const shaolinContact425=new Set([59,61,134,136,319,345]),shaolinMeta425=new Map();
- const longTrao426={"f":"fx/contact-v426/long-trao-native.webp","n":6,"d":1,"w":200,"h":200,"ax":100,"ay":107,"ms":55.55555555555556,"cols":6,"renderScale":1},longTraoMeta426={hit:longTrao426,van:longTrao426,spd:540,life:3/18,mk:1};
+ const longTrao426=N150.missiles[63].fx.van,longTraoMeta426={hit:longTrao426,van:longTrao426,spd:540,life:3/18,mk:1};
  function n150Meta(mid){if(Number(mid)===113)return longTraoMeta426;const meta=ADV310.fx.m['htz-'+mid]||N150.missiles[mid]?.fx||null;
   if(!meta||!shaolinContact425.has(Number(mid))||meta.hit||meta.hitb)return meta;
   if(!shaolinMeta425.has(mid)){const fallback=N150.missiles[63]?.fx;
