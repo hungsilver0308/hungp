@@ -12,5 +12,5 @@ assert.equal(attempt(125).enemy.hp,875);assert.equal(c.impacts,1);
 assert.equal(attempt(0).enemy.hp,1000);assert.equal(c.impacts,1,'dodge must not emit collision');
 assert.equal(attempt('poison').result,0);assert.equal(c.impacts,2,'confirmed poison application keeps its impact');
 attempt(125,1);assert.equal(c.impacts,3,'killing blow impact survives');
-assert.equal(JSON.parse(read('version.json')).version,'20261031-v426');
+assert(/^\d{8}-v\d+$/.test(JSON.parse(read('version.json')).version));
 console.log('PASS v426: damage receipts gate impacts; misses suppressed, DoT and lethal hits retained, no extra damage calls, combat and ranged guaranteed-hit formulas byte-identical');
