@@ -85,6 +85,7 @@ jobs:
           node tools/verify-shaolin-wudu-v425.cjs
           node tools/verify-contact-v426.cjs
           node tools/verify-projectile-contacts-v433.cjs
+          node tools/verify-cloud-save-v434.cjs
           node tools/verify-long-trao-v427.cjs
           node tools/verify-v351.cjs
           node tools/verify-thunder-beats-v344.cjs

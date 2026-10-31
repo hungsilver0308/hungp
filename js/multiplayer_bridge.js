@@ -14,7 +14,7 @@
   let ws = null;
   let otherPlayers = new Map();
   let lastMoveSent = 0;
-  let saveTimer = null;
+  let exitQueued = false, exitRetryAttempted = false;
   let isSaving = false;
   let restoreLock = false;
   // Cloud revision this browser's characters descend from. Saves carry it; the server refuses a save whose
@@ -93,6 +93,7 @@
   // save that is refused (the account was saved from another browser since) pauses cloud saving on this browser
   // instead, so two open browsers never keep replacing each other.
   async function triggerCloudSave(manual = false) {
+    if (!manual) return false;
     if (!token || !currentUser || isSaving || !synced || conflictOpen || restoreLock || (paused && !manual)) return false;
     const all = collectLocal(), keys = Object.keys(all);
     const baseRev = syncedRev();
@@ -105,11 +106,11 @@
       const res = await fetch('/api/save', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-        body: JSON.stringify({ raw, all: JSON.stringify(all), baseRev })
+        body: JSON.stringify({ raw, all: JSON.stringify(all), baseRev, saveId: newSaveId() })
       });
       const d = await res.json().catch(() => ({}));
       if (res.status === 401) { signOutLocal('Phiên đăng nhập đã hết hạn, hãy đăng nhập lại.'); return false; }
-      if (d.ok) { paused = false; setSync(d.rev); updateCloudStatus('Mây ✓'); return true; }
+      if (d.ok) { paused = false; setSync(d.rev); localStorage.removeItem(pendingExitKey()); updateCloudStatus('Mây ✓'); return true; }
       if (d.conflict) {
         isSaving = false;
         if (manual) { paused = false; await reconcile(d, 'save'); return false; }
@@ -195,6 +196,7 @@
       if (added.length) alert('Đã thêm nhân vật từ máy chủ vào trình duyệt này:\n' + added.map(k => '• ' + label(k, info(cloud[k]))).join('\n') + '\nVào mục chọn nhân vật để chơi.');
       // Anything this browser has that the account lacks (or the player chose to keep) goes up now.
       if (localOnly.length || older.length || (diff.length && keepLocal)) {
+        if (why !== 'save' && !(diff.length && keepLocal)) { updateCloudStatus('Chưa lưu đám mây'); return 'local'; }
         conflictOpen = false;
         const ok = await triggerCloudSave(true);
         if (diff.length && keepLocal) alert(ok ? 'Đã đưa nhân vật của trình duyệt này lên máy chủ.' : 'Chưa lưu được lên máy chủ, hãy thử lại.');
@@ -208,6 +210,7 @@
   // A browser that was already signed in reads the cloud character before it uploads anything.
   async function startupSync() {
     if (!token || !currentUser) return;
+    await retryPendingExit();
     updateCloudStatus('Đang kiểm tra...');
     try {
       const res = await fetch('/api/state', { headers: { 'Authorization': `Bearer ${token}` } });
@@ -219,39 +222,55 @@
       // Wait until the game has loaded the character of this browser.
       for (let i = 0; i < 60 && (typeof window.exportSave !== 'function' || (localStorage.getItem(slotKey()) && !(window.S && window.S.fac))); i++) await new Promise(r => setTimeout(r, 500));
       const result = await reconcile(d, 'startup');
-      if (result !== 'none' && result !== 'cloud') updateCloudStatus('Mây ✓');
+      if (result !== 'none' && result !== 'cloud') updateCloudStatus(result === 'local' ? 'Chưa lưu đám mây' : 'Mây ✓');
     } catch (e) {
       updateCloudStatus('Mất mạng');
       setTimeout(startupSync, 30000);
     }
   }
 
-  function queueCloudSave() {
-    if (!token) return;
-    if (saveTimer) clearTimeout(saveTimer);
-    saveTimer = setTimeout(triggerCloudSave, 4000); // Debounce 4s
+  // v434: an exit intent survives a browser that closes before its request finishes.
+  function newSaveId() { return window.crypto?.randomUUID?.() || Date.now().toString(36)+'-'+Math.random().toString(36).slice(2); }
+  function pendingExitKey() { return 'volam_exit_'+currentUser.toLowerCase(); }
+  function readPendingExit() { try { return JSON.parse(localStorage.getItem(pendingExitKey())||'null'); } catch(e) { return null; } }
+  async function retryPendingExit() {
+    if(exitRetryAttempted)return;
+    const pending=readPendingExit();if(!pending?.data||!token||!currentUser)return;
+    exitRetryAttempted=true;
+    try {
+      const res=await fetch('/api/save',{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`},body:JSON.stringify(pending.data)});
+      const data=await res.json();
+      if(data.ok) { localStorage.removeItem(pendingExitKey());setSync(data.rev); }
+      // A stale exit never overwrites a different browser's newer save. Keep the local copy for manual resolution.
+      else if(data.conflict) { paused=true;updateCloudStatus('Lần thoát trước chưa lưu'); }
+    } catch(e) {}
   }
+  function queueExitSave(event) {
+    if(exitQueued||restoreLock||!token||!currentUser||!synced||conflictOpen||paused)return;
+    const all=collectLocal(),keys=Object.keys(all),baseRev=syncedRev();if(!keys.length||baseRev===null)return;
+    const data={raw:all[slotKey()]||all[keys[0]],all:JSON.stringify(all),baseRev,saveId:newSaveId()};
+    try { localStorage.setItem(pendingExitKey(),JSON.stringify({data})); } catch(e) { /* Existing local slots remain; still try the exit transport. */ }
+    exitQueued=true;
+    const envelope=JSON.stringify({type:'save_exit',token,...data});
+    // The live socket has no 64 KiB keepalive body limit. The server authenticates and acknowledges this save.
+    try { if(ws?.readyState===WebSocket.OPEN){ws.send(envelope);return;} } catch(e) {}
+    try {
+      const blob=new Blob([envelope],{type:'text/plain;charset=UTF-8'});
+      if(blob.size<60000&&navigator.sendBeacon)navigator.sendBeacon((window.HUNGP_API||'')+'/api/save-exit',blob);
+    } catch(e) {}
+    // A pending large/unsent payload is retried once on the next signed-in startup; local progress is retained.
+  }
+  window.addEventListener('pagehide',queueExitSave);
+  window.addEventListener('pageshow',()=>{exitQueued=false;});
 
-  // Hook localStorage.setItem để tự động phát hiện khi game lưu cục bộ
+  // Local saves stay local. Preserve the existing restore guard without scheduling a network save.
   try {
-    const origSetItem = localStorage.setItem.bind(localStorage);
-    localStorage.setItem = function (k, v) {
-      // While a cloud character is being loaded, the game must not save the character it still has in memory
-      // over it (it saves on page hide/unload).
+    const originalSetItem = localStorage.setItem.bind(localStorage);
+    localStorage.setItem = function(k,v) {
       if (restoreLock && /^jxidle(_\d+)?(_bak)?$|^jxidle_slot$/.test(k)) return;
-      origSetItem(k, v);
-      if (/^jxidle(_\d+)?$/.test(k) || k === 'jxidle_slot') {
-        queueCloudSave();
-      }
+      originalSetItem(k,v);
     };
-  } catch (e) {
-    console.warn('[Bridge] Không hook được localStorage:', e);
-  }
-
-  // Định kỳ sao lưu đám mây mỗi 35 giây
-  setInterval(() => {
-    if (token && currentUser) triggerCloudSave();
-  }, 35000);
+  } catch(e) {}
 
   // 2. Giao diện Nút Tài Khoản trên Header
   function setupAccountUI() {
@@ -282,8 +301,8 @@
     const pill = document.getElementById('bridgeAuthPill');
     if (!pill) return;
     if (currentUser) {
-      pill.innerHTML = `🟢 <span>${currentUser}</span> <small style="color:#86efac;font-size:10px" id="cloudStatusTxt">(Mây ✓)</small>`;
-      pill.title = `Tài khoản: ${currentUser} (Đang đồng bộ đám mây)`;
+      pill.innerHTML = `🟢 <span>${currentUser}</span> <small style="color:#86efac;font-size:10px" id="cloudStatusTxt">(Lưu thủ công)</small>`;
+      pill.title = `Tài khoản: ${currentUser} — bấm Lưu ngay để lưu đám mây`;
     } else {
       pill.innerHTML = `☁️ <span>Đăng nhập</span>`;
       pill.title = `Nhấp để Đăng nhập hoặc Tạo tài khoản lưu đám mây`;
@@ -319,7 +338,7 @@
           </div>
           <div id="authLoggedInArea" style="display:none;text-align:center;">
             <p style="margin:6px 0 10px;font-size:14px;">Đang đăng nhập: <b id="loggedInName" style="color:#38bdf8;"></b></p>
-            <p style="font-size:11.5px;color:#a1a1aa;line-height:1.4;">Tiến trình nhân vật của bạn được tự động sao lưu vào MongoDB Atlas. Khi đổi thiết bị, chỉ cần đăng nhập lại tài khoản này.</p>
+            <p style="font-size:11.5px;color:#a1a1aa;line-height:1.4;">Chỉ lưu đám mây khi bấm Lưu ngay hoặc thoát game. Hãy bấm Lưu ngay trước khi đổi thiết bị.</p>
             <div style="display:flex;gap:8px;margin-top:14px;">
               <button id="btnManualSaveBridge" style="flex:1;padding:8px;background:#22c55e;color:#fff;border:none;border-radius:4px;cursor:pointer;font-weight:bold;font-size:12px;">☁️ Lưu ngay</button>
               <button id="btnLogoutBridge" style="flex:1;padding:8px;background:#ef4444;color:#fff;border:none;border-radius:4px;cursor:pointer;font-size:12px;">Đăng xuất</button>
@@ -391,9 +410,10 @@
             return;
           }
           try { localStorage.removeItem('volam_sync'); } catch (e) {}
+          if (readPendingExit()) { await startupSync(); return; }
           const result = await reconcile({ rev: d.rev, all: d.all, raw: d.raw, state: d.state }, 'login');
           if (result === 'same') alert(`Chào mừng ${currentUser}! Nhân vật trên trình duyệt này và trên máy chủ giống nhau.`);
-          else if (result === 'local' && !(d.all || d.raw || (d.state && d.state.fac && Number(d.state.lvl) > 1))) alert(`Chào mừng ${currentUser}! Đã lưu các nhân vật của trình duyệt này lên máy chủ.`);
+          else if (result === 'local') updateCloudStatus('Chưa lưu đám mây');
           return;
           modal.style.display = 'none';
         } catch (err) {
@@ -409,7 +429,8 @@
         if (ok) alert('Đã lưu nhân vật lên máy chủ.');
         else if (token && !conflictOpen && !restoreLock) alert('Chưa lưu được lên máy chủ, hãy thử lại sau.');
       };
-      document.getElementById('btnLogoutBridge').onclick = () => {
+      document.getElementById('btnLogoutBridge').onclick = async () => {
+        if (synced && !restoreLock) { const saved = await triggerCloudSave(true); if (!saved) queueExitSave(); }
         token = '';
         currentUser = '';
         synced = false;
@@ -455,7 +476,10 @@
     ws.onmessage = (event) => {
       try {
         const msg = JSON.parse(event.data);
-        if (msg.type === 'players' && Array.isArray(msg.list)) {
+        if (msg.type === 'save_exit_result') {
+          const pending = readPendingExit();
+          if (msg.ok && pending?.data?.saveId === msg.saveId) { localStorage.removeItem(pendingExitKey()); setSync(msg.rev); }
+        } else if (msg.type === 'players' && Array.isArray(msg.list)) {
           for (const p of msg.list) otherPlayers.set(p.id, p);
         } else if (msg.type === 'player_leave' && msg.id) {
           otherPlayers.delete(msg.id);
@@ -476,6 +500,8 @@
       name: currentUser || 'Hiệp Khách'
     }));
   }
+
+  window.VLI_CLOUD_SAVE434={version:'434',manual:()=>triggerCloudSave(true),exit:queueExitSave,retry:retryPendingExit};
 
   // Khởi động
   window.addEventListener('DOMContentLoaded', () => {

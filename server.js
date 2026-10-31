@@ -238,10 +238,12 @@ async function persistUser(user) {
       );
     } catch (e) {
       console.error('[DB] Lỗi lưu người dùng lên Mongo:', e.message);
+      return false;
     }
   } else {
     saveDb();
   }
+  return true;
 }
 
 async function loadDb() {
@@ -281,19 +283,8 @@ async function loadDb() {
 }
 
 function saveDb() {
-  if (mongoUsersCol) {
-    const list = Object.values(db.users);
-    if (!list.length) return;
-    const ops = list.map(u => ({
-      updateOne: {
-        filter: { username: u.username },
-        update: { $set: u },
-        upsert: true
-      }
-    }));
-    mongoUsersCol.bulkWrite(ops).catch(e => console.error('[DB] Lỗi sync active users sang MongoDB:', e.message));
-    return;
-  }
+  // Mongo snapshots are written only by explicit save/exit requests, never by background/world updates.
+  if (mongoUsersCol) return;
   try {
     if (!fs.existsSync(DATA_DIR)) {
       fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -474,10 +465,57 @@ function sanitizeAndValidateState(serverState, incomingState, username) {
   return serverState;
 }
 
+// v434: authentication writes only the credential fields, never a character snapshot.
+async function persistAuth434(user) {
+  if(!mongoUsersCol){saveDb();return;}
+  const update=user.token?{$set:{token:user.token,lastLogin:user.lastLogin}}:{$unset:{token:''}};
+  try{await mongoUsersCol.updateOne({username:user.username},update);}catch(e){console.error('[DB] Auth update failed:',e.message);}
+}
+const cloudWrites434=new Map();
+function saveAccount434(session,data) {
+  if(!session)return Promise.resolve({status:401,body:{ok:false,error:'Chưa đăng nhập!'}});
+  const key=session.username,previous=cloudWrites434.get(key)||Promise.resolve();
+  const next=previous.catch(()=>{}).then(async()=>{
+    const user=db.users[key]||session.user;
+    if(bannedUsers.has(key))return {status:403,body:{ok:false,error:'Tài khoản đã bị khóa.'}};
+    const id=typeof data?.saveId==='string'?data.saveId.slice(0,100):'';
+    if(id&&user.lastSaveId===id)return {status:200,body:{ok:true,rev:Number(user.rev)||0,duplicate:true}};
+    const all=data?allFromClient(data.all):null;
+    if(data&&!data.raw&&all){const slots=JSON.parse(all);data.raw=slots[Object.keys(slots)[0]];}
+    if(data&&!data.state&&data.raw)data.state=stateFromRaw(data.raw);
+    if(!data?.state)return {status:400,body:{ok:false,error:'Dữ liệu không hợp lệ!'}};
+    const rev=Number(user.rev)||0;
+    if(Number(data.baseRev)!==rev)return {status:409,body:{ok:false,conflict:true,error:'Nhân vật trên máy chủ đã thay đổi',...cloudPayload(user)}};
+    const nextUser={...user,state:sanitizeAndValidateState(JSON.parse(JSON.stringify(user.state||null)),data.state,key)};
+    if(nextUser.state.name)nextUser.heroName=nextUser.state.name;
+    if(nextUser.state.fac)nextUser.fac=nextUser.state.fac;
+    if(stateFromRaw(data.raw))nextUser.raw=data.raw;
+    if(all)nextUser.all=all;
+    nextUser.lastSave=Date.now();nextUser.rev=rev+1;if(id)nextUser.lastSaveId=id;
+    const saved=await persistUser(nextUser);
+    if(!saved){db.users[key]=user;return {status:503,body:{ok:false,error:'Chưa lưu được dữ liệu, hãy thử lại.'}};}
+    return {status:200,body:{ok:true,rev:nextUser.rev,lvl:nextUser.state.lvl,msg:'Đã lưu nhân vật lên máy chủ.'}};
+  });
+  cloudWrites434.set(key,next);
+  next.finally(()=>{if(cloudWrites434.get(key)===next)cloudWrites434.delete(key);}).catch(()=>{});
+  return next;
+}
+function handleCloudSave434(req,res,exit) {
+  parseJsonBody(req,async(err,data)=>{
+    if(err||!data)return sendJson(res,400,{ok:false,error:'Dữ liệu không hợp lệ!'});
+    try{
+      const auth=exit?{headers:{authorization:'Bearer '+String(data.token||'')}}:req;
+      const session=await getAuthUserAsync(auth),result=await saveAccount434(session,data);
+      sendJson(res,result.status,result.body);
+    }catch(e){sendJson(res,503,{ok:false,error:'Chưa lưu được dữ liệu, hãy thử lại.'});}
+  });
+}
+
+
 loadDb();
 
 // Định kỳ lưu cơ sở dữ liệu xuống ổ đĩa mỗi 30 giây
-setInterval(saveDb, 30000);
+setInterval(() => { if (!mongoUsersCol) saveDb(); }, 30000);
 
 // ==========================================
 // 2. HTTP SERVER & REST API
@@ -860,7 +898,7 @@ const server = http.createServer((req, res) => {
         u.lastLogin = Date.now();
         sessions.set(token, uKey);
         db.users[uKey] = u;
-        await persistUser(u);
+        await persistAuth434(u);
 
         console.log(`[Auth] Đăng nhập thành công: ${u.username}`);
         return sendJson(res, 200, {
@@ -896,31 +934,9 @@ const server = http.createServer((req, res) => {
       return;
     }
 
-    // 4. Lưu dữ liệu nhân vật lên máy chủ (Cloud Save)
-    if (pathname === '/api/save' && req.method === 'POST') {
-      getAuthUserAsync(req).then(session => {
-        if (!session) {
-          return sendJson(res, 401, { ok: false, error: 'Chưa đăng nhập!' });
-        }
-
-        parseJsonBody(req, async (err, data) => {
-          if (err || !data || !data.state) {
-            return sendJson(res, 400, { ok: false, error: 'Dữ liệu không hợp lệ!' });
-          }
-          // Xác thực và chuẩn hóa toàn bộ dữ liệu lưu theo thẩm quyền của Server
-          session.user.state = sanitizeAndValidateState(session.user.state, data.state, session.username);
-          if (session.user.state.name) session.user.heroName = session.user.state.name;
-          if (session.user.state.fac) session.user.fac = session.user.state.fac;
-          session.user.lastSave = Date.now();
-          await persistUser(session.user);
-          return sendJson(res, 200, {
-            ok: true,
-            msg: 'Đã lưu đám mây thành công',
-            state: session.user.state
-          });
-        });
-      });
-      return;
+    // Explicit manual saves and exit beacons share authentication, revision checks and deduplication.
+    if ((pathname === '/api/save' || pathname === '/api/save-exit') && req.method === 'POST') {
+      handleCloudSave434(req,res,pathname === '/api/save-exit');return;
     }
 
     // 5. Đăng xuất
@@ -929,7 +945,7 @@ const server = http.createServer((req, res) => {
         if (session) {
           delete session.user.token;
           sessions.delete(session.token);
-          persistUser(session.user);
+          persistAuth434(session.user);
         }
         return sendJson(res, 200, { ok: true, msg: 'Đã đăng xuất' });
       });
@@ -2123,6 +2139,12 @@ wss.on('connection', (ws, req) => {
   ws.on('message', (message) => {
     try {
       const data = JSON.parse(message);
+      if(data.type === 'save_exit') {
+        if(Buffer.byteLength(message)>12*1024*1024)return;
+        getAuthUserAsync({headers:{authorization:'Bearer '+String(data.token||'')}}).then(session=>saveAccount434(session,data)).then(result=>{
+          if(ws.readyState===1)ws.send(JSON.stringify({type:'save_exit_result',saveId:data.saveId,...result.body}));
+        }).catch(()=>{if(ws.readyState===1)ws.send(JSON.stringify({type:'save_exit_result',ok:false}));});return;
+      }
       const p = players.get(ws);
       if (!p) return;
 

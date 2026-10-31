@@ -1,4 +1,4 @@
 {
-  "version": "20261101-v433",
-  "message": "Mỗi đạn va chạm gây một lần sát thương và một hiệu ứng trúng; các tia đạn độc lập, không lặp theo khung hình."
+  "version": "20261101-v434",
+  "message": "Chỉ lưu đám mây khi bấm Lưu hoặc thoát; bỏ ghi lặp tài khoản lên MongoDB."
 }
