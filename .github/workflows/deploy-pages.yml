@@ -44,6 +44,7 @@ jobs:
           node tools/verify-monster-shadows-v412.cjs
           node tools/verify-humanoid-shadows-v414.cjs
           node tools/verify-monkey-shadows-v417.cjs
+          node tools/verify-animal-shadows-v431.cjs
           node tools/verify-v278.cjs
           node tools/verify-v285.cjs
           node tools/verify-v286.cjs

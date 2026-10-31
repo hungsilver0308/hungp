@@ -30,6 +30,7 @@ const __shadow412=(()=>{
   return [anim,{rx,ry,y,kind:p.kind}];
  }));
  function geometry(actor,scale,tid=actor.tid){
+  const native=window.VLI_ANIMAL_SHADOW431?.geometry(actor,scale,tid);if(native)return native;
   const model=T[tid];if(!model||!(scale>0))return null;
   const baseY=actor.y-(model.height||0);
   if(nativeShadows.has(model.anim))return {x:actor.x,y:baseY,rx:0,ry:0,kind:'native',anim:model.anim,baseY};
@@ -37,7 +38,7 @@ const __shadow412=(()=>{
   const p=footprints[model.anim];if(!p)return null;
   return {x:actor.x,y:baseY+p.y*scale,rx:p.rx*scale,ry:p.ry*scale,kind:p.kind,anim:model.anim,baseY};
  }
- function draw(ctx,actor,scale,tid){const g=geometry(actor,scale,tid);if(!g)return false;if(g.kind==='native')return true;
+ function draw(ctx,actor,scale,tid){if(window.VLI_ANIMAL_SHADOW431?.draw(ctx,actor,scale,tid))return true;const g=geometry(actor,scale,tid);if(!g)return false;if(g.kind==='native')return true;
   if(g.kind==='shared-native'){
    const image=z(sharedAtlas.file);if(!nf(image))return false;
    const states=sharedAtlas.entries[g.anim].states,act=states[actor.act]?actor.act:'st',s=states[act],target=a.anim[g.anim][act]||a.anim[g.anim].st;
