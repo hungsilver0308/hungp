@@ -1,0 +1,15 @@
+# Manual and exit-only character persistence
+
+The browser no longer schedules a cloud upload after a local save or every 35 seconds. Local game saves continue. Reading cloud state during startup/login does not upload a newer local character automatically. Uploads happen through the explicit Save action, an explicit conflict-resolution upload, logout, or page exit. Account creation still creates the account and its initial character.
+
+On pagehide, the current signed multi-slot save is queued locally with its base revision and a unique operation ID. An already-open authenticated WebSocket sends the exit snapshot; a small text/plain beacon is the fallback when the socket is unavailable. Large payloads are never forced into the browser's 64 KiB beacon budget. A pending exit is retried once per signed-in page startup, not on a timer. The pending record contains no token. Authentication is supplied separately using the current session.
+
+Successful acknowledgments clear the pending save. Duplicate operation IDs do not write again. Stale revisions are rejected rather than overwriting another device. A failed Mongo write returns failure and does not advance the cached revision. Per-account serialization prevents two concurrent transports from applying the same exit twice. Failed/unsent exit progress stays local for retry or manual saving.
+
+The server's generic saveDb function never performs Mongo writes. The 30-second timer applies only to the local disk fallback; live-world updates no longer cause blanket uploads of every cached account. Login/logout write only authentication fields; full account snapshots are written on explicit save/exit or account creation. Existing save validation and all character slots are retained. Other cached online state is committed with the next explicit save/exit; it is not periodically snapshotted to Mongo.
+
+Tests cover 1,000 local saves and 1,000 background server calls with zero Mongo writes, manual saves, WebSocket and beacon exits, large payload fallback, one-time retry, no automatic startup upload, minimal authentication writes, duplicate/concurrent exits, stale revisions, failed writes and revision rollback. A real Edge browser test with a disposable in-memory local endpoint verifies two virtual idle minutes with zero uploads, manual saving once, actual page closure sending a >64 KiB snapshot by WebSocket, and beacon fallback without WebSocket. No production account data is used in these tests.
+
+Closing a tab or killing a browser process cannot guarantee delivery, especially on mobile; local saves remain the recovery copy. Players should press Save before switching devices. This change reduces redundant persistence traffic; it does not guarantee total workspace traffic remains below Render's free quota, since multiplayer, reads and other outbound connections also consume bandwidth.
+
+Deployment limitation: the Render workspace is suspended for exhausting its free bandwidth. The user chose to keep the free plan; no payment method or upgrade is authorized. Backend deployment and production Mongo connectivity must be verified after the workspace's allowance resets.
