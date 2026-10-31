@@ -1,0 +1,38 @@
+{
+  "version": 425,
+  "source": "Existing native SPR f05a48de.spr (Wudu magic precast)",
+  "sourceSha256": "c6cd1ecec92e1b116975db93a59a960ccae3c6ee1b2f0675223f54a246bef907",
+  "file": "fx/shaolin-wudu-v425/wudu-cast.webp",
+  "sha256": "2361240b3424c7df1cdbe165a45b83592d1c98b5b378c6ce2e3ae03214592a95",
+  "width": 1280,
+  "height": 160,
+  "frames": 8,
+  "cast": {
+    "f": "fx/shaolin-wudu-v425/wudu-cast.webp",
+    "n": 8,
+    "d": 1,
+    "w": 160,
+    "h": 160,
+    "ax": 80,
+    "ay": 125,
+    "ms": 55.55555555555556,
+    "renderScale": 0.7142857142857143,
+    "__nativeFrames239": true
+  },
+  "shaolinContactMissiles": [
+    59,
+    61,
+    134,
+    136,
+    319,
+    345
+  ],
+  "shaolinAreaSkills": [
+    11,
+    14,
+    319,
+    1056
+  ],
+  "voTuongLaneSeparation": 24,
+  "poisonBarMax": 44
+}
