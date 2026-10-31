@@ -1,0 +1,39 @@
+{
+  "version": 426,
+  "file": "fx/contact-v426/long-trao-native.webp",
+  "sha256": "6281f249e506ddeaa68b84cf4d3301d3de42f76dbd58c0a834d025dbea3ac137",
+  "sourceSha256": "ba88d9f5fb8396cd9adf38d0c1e6e033b22f022e7c230f3e0344868f255f267e",
+  "source": "https://play.htz.vn/res/8e/8eb872c3.bin",
+  "jxSourceSha256": "ba88d9f5fb8396cd9adf38d0c1e6e033b22f022e7c230f3e0344868f255f267e",
+  "exactConfiguredFileUnavailable": "\\spr\\skill\\补充\\BZ_棰.spr",
+  "selectedNativeVariant": "\\spr\\skill\\补充\\BZ_棰1.spr",
+  "sprite": {
+    "f": "fx/contact-v426/long-trao-native.webp",
+    "n": 6,
+    "d": 1,
+    "w": 200,
+    "h": 200,
+    "ax": 100,
+    "ay": 107,
+    "ms": 55.55555555555556,
+    "cols": 6,
+    "renderScale": 1
+  },
+  "preservedCombat": [
+    {
+      "start": "function Tc(",
+      "end": "function Ec(",
+      "sha256": "07351a5ec7cac434d73981121e31dbd32d6668f259c259e18e93f3521975cb29"
+    },
+    {
+      "start": "function __rangedMonsterAutoHit346(",
+      "end": "window.VLI_RANGED_HIT=",
+      "sha256": "8cd5753aefc28f493f87d029222eafceefa0ce99c1361a273890a4cf86129b4b"
+    },
+    {
+      "start": "function Gr(",
+      "end": "function Kr(",
+      "sha256": "30b6b29c5811ff1755ee156959c38755f1d03e99ff514e22e061a6927333536f"
+    }
+  ]
+}

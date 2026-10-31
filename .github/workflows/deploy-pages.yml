@@ -81,6 +81,7 @@ jobs:
           node tools/verify-native150-v349.cjs
           node tools/verify-native-skills-v350.cjs
           node tools/verify-shaolin-wudu-v425.cjs
+          node tools/verify-contact-v426.cjs
           node tools/verify-v351.cjs
           node tools/verify-thunder-beats-v344.cjs
           node tools/verify-terminal-impact-v343.cjs

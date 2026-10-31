@@ -8,5 +8,5 @@ for(const time of [0,.1,1,3,5,30,120,10000]){const rects=[];paint({fillRect(...r
 assert(bundle.includes('return Lp(e,Pp[69],N.x,N.y,Jd,.85,false)'),'aura uses packed native frame reader');
 const start=bundle.indexOf(' const shaolinContact425='),end=bundle.indexOf(' function n150Node',start);assert(start>=0&&end>start);
 const c={ADV310:{fx:{m:{}}},N150:{missiles:{63:{fx:{van:{f:'original-contact'}}},136:{fx:{fly:{f:'original-beam'},van:{f:'original-symbol'}}}}}};vm.createContext(c);vm.runInContext(bundle.slice(start,end),c);assert.equal(c.n150Meta(136).hit.f,'original-symbol');assert.equal(c.n150Meta(136).van.f,'original-symbol');assert.equal(c.n150Meta(136),c.n150Meta(136),'cached metadata');assert.equal(c.n150Meta(99),null);
-assert.equal(JSON.parse(read('version.json')).version,'20261031-v425');
+assert(/^20261031-v42[56]$/.test(JSON.parse(read('version.json')).version));
 console.log('PASS v425: native 8-frame Wudu cast, packed 30-frame aura, original Shaolin collision layers and bounded poison bar; maintained renderer matches bundle');
