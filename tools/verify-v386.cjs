@@ -4,7 +4,7 @@ const b=fs.readFileSync('assets/game.hungp-v294.js','utf8');
 for(const [k,m] of [
  ['function n150Probe(','probe of the original graph'],
  ["if((N150legacy.has(sid)||N150roots.has(sid))&&!skill.radial&&target&&from){const t=n150Probe(",'damage time from the probe'],
- ['else if(meta&&mis.colVan&&hit&&!still){const e=hit.enemy','ColVanish burst on the monster'],
+ ['else if(!physical433&&meta&&mis.colVan&&hit&&!still){const e=hit.enemy','ColVanish burst on the monster'],
  ['&&!!(meta&&(meta.fly||meta.flyb)); // v386','invisible missiles use straight-line contacts'],
  ['event.x=event.x2=c.enemy.x;event.y=event.y2=c.enemy.y-14;','drawn flight stops on the monster'],
  ['(node.id===1084?speed*N150F:0)','Hào Hùng Trảm wave at node speed'],

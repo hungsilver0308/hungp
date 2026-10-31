@@ -16,6 +16,7 @@ damage=25;e=enemy();e.hp=1;c.j.enemies=[e];volley();tick(120);assert.equal(e.hp,
 damage='poison';e=enemy();c.j.enemies=[e];volley(1);tick(120);assert.equal(e.hp,1000);assert.equal(e.poisonDmg,10);assert.equal(impacts,before+2,'DoT application lost impact');
 damage=25;e=enemy();const behind=enemy(90);c.j.enemies=[e,behind];volley(1,[0],{colVan:true});tick(120);assert.equal(e.hp,975);assert.equal(behind.hp,1000,'vanishing bullet pierced');
 e=enemy();c.j.enemies=[e];volley(1,[0],{returnTo:{x:0,y:20}});tick(240);assert.equal(e.hp,950,'outgoing and return are separate contacts');
+e=enemy();c.j.enemies=[e];volley(1,[0],{delay:1,rate:3});tick(48);assert.equal(e.hp,1000,'attack rate shortened release wait');tick(30);assert.equal(e.hp,975);tick(120);
 e=enemy();c.j.enemies=[e];volley();c.Ht.key='b';tick(120);assert.equal(e.hp,1000,'old-map bullets damaged new-map targets');assert.equal(engine.status().active,0);
 assert(read('assets/game.hungp-v294.js').includes(s.trimEnd()),'maintained renderer/bundle differ');
 assert(read('index.html').includes('js/collision-hits-v433.js'));

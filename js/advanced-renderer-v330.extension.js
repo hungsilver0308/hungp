@@ -578,7 +578,7 @@
  }
  function sealRecord433(r){const v=r.visual;r.age=Number(v?.t??-r.delay)||0;r.rate=Number(v?.rate)||r.rate||1;
   if(v){r.life=v.life;r.x1=v.x1;r.y1=v.y1;r.x2=v.x2;r.y2=v.y2;}
-  r.born=now();r.ready=true;
+  r.born=now();r.lastClock=now();r.ready=true;
  }
  function layeredImpact433(enemy,layers,scale,dir,rate){const sprites=[...new Set(layers.filter(Boolean))];
   if(!sprites.length)return;
@@ -643,7 +643,7 @@
   }
  }
  function move433(r,dt){if(!r.ready||r.done)return;
-  const before=r.age;r.age+=dt*r.rate;if(r.age<0)return;
+  const before=r.age,wait=Math.min(dt,Math.max(0,-before));r.age+=wait+(dt-wait)*r.rate;if(r.age<0)return;
   if(r.follow){const f=r.follow,target=f.target,dx=target.x-f.x,dy=target.y-f.y;
    if(dx||dy){for(const leg of r.path||[]){leg.x1+=dx;leg.y1+=dy;leg.x2+=dx;leg.y2+=dy}r.x1+=dx;r.y1+=dy;r.x2+=dx;r.y2+=dy;if(r.lastPoint){r.lastPoint.x+=dx;r.lastPoint.y+=dy}f.x=target.x;f.y=target.y;}}
   if(r.target&&!r.target.dead){r.x2=r.target.x;r.y2=r.target.y-14;}
@@ -664,7 +664,7 @@
  function tick433(){const clock=now(),dt=Math.max(0,clock-collisionLast433);collisionLast433=clock;if(!dt)return;
   // The shared 128 px spatial buckets are rebuilt once per simulation tick, never per bullet.
   for(const r of [...flights433]){if(r.ctx.map!==Ht.key||j.quiet){flights433.delete(r);continue}
-   move433(r,dt);if(r.done){flights433.delete(r);if(r.finish&&r.lastPoint){const prev=cast433;cast433=r.ctx;try{r.finish(r.lastPoint)}finally{cast433=prev}}}}
+   const elapsed=Math.max(0,clock-r.lastClock);r.lastClock=clock;move433(r,elapsed);if(r.done){flights433.delete(r);if(r.finish&&r.lastPoint){const prev=cast433;cast433=r.ctx;try{r.finish(r.lastPoint)}finally{cast433=prev}}}}
  }
  window.VLI_COLLISION433={version:'433',begin:begin433,end:end433,current:()=>cast433,
   status:()=>({...collisionStats433,active:flights433.size}),tick:tick433};
