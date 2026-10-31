@@ -36,7 +36,7 @@ for(let n=0;n<18;n++){const a=old[n],b=current[n];assert(Math.abs(Math.hypot(b.x
 // Full advanced renderer: moving root and secondary layers derive lifetime from their path.
 const source=fs.readFileSync('js/advanced-renderer-v330.extension.js','utf8').replace(/\r\n/g,'\n');assert(code.includes(source.trimEnd()));
 const start=source.indexOf(' const balanceSkills='),end=source.indexOf(' Cf=function(event)',start),isolated=source.slice(0,start)+' const balanceTarget=1,balanceAudit=[];\n'+source.slice(end);
-const c={B:{c:{}},ADV310:advanced,ADV_ASSETS310:{},Math,Number,WeakMap,Map,Set,document:{hidden:false},performance:{now:()=>1000},N:{x:0,y:20},V:{x:-1000,y:-1000},M:{w:5000,h:5000},j:{fx:[],enemies:[]},Ht:{key:1},Kc:a=>({...a}),qc:()=>({}),Yc(){},z:()=>({complete:true,naturalWidth:1}),nf:()=>true,sf:1.4,cf:900,w:skills,advancedSkill310:id=>advanced.skills[id],vf(){},Zc(){},Cf(){},wf(){},tc(){},Wr:()=>({dps:10,targets:1}),xi:()=>1,ff:()=>0};
+const c={B:{c:{}},ADV310:advanced,ADV_ASSETS310:{},Math,Number,WeakMap,Map,Set,document:{hidden:false},performance:{now:()=>1000},N:{x:0,y:20},V:{x:-1000,y:-1000},M:{w:5000,h:5000},j:{fx:[],enemies:[]},Ht:{key:1},Kc:a=>({...a}),qc:()=>({}),Jc(){},Yc(){},z:()=>({complete:true,naturalWidth:1}),nf:()=>true,sf:1.4,cf:900,w:skills,advancedSkill310:id=>advanced.skills[id],vf(){},Zc(){},Cf(){},wf(){},tc(){},Wr:()=>({dps:10,targets:1}),xi:()=>1,ff:()=>0};
 c.window={VLI_SKILL_TIMING:{status:()=>({simulationTime:1})},VLI_RUNTIME_PERF:{afterTick(){},compact:(a,keep)=>a.filter(keep)}};vm.createContext(c);vm.runInContext(isolated,c);
 for(const id of [1061,1063,1065,1067,1069,1071,1074,1075,1080]){
  c.j.fx=[];c.vf(c.N,{x:600,y:14,hp:100},{id,rad:600,rangeScale296:.65});
