@@ -12,7 +12,7 @@ The outdoor decoder retains substantial valid floor components (>=64 cells), rat
 
 Swept movement and safe path-turn advancement now apply to all audited outdoor maps, preventing fast actors from jumping a thin root and preventing a route follower from cutting a blocked corner. Search budgets, actor image loading and rendered art remain unchanged. No image rasterization, asset downloads or geometry construction are added to gameplay.
 
-Validation: 3,227 root probes; 7,637 passable trunk/canopy probes; 2,592 solid-instance probes; 924,363 blocked-cell checks; 2,084 rejected high-speed root crossings; 87 A* detours with 1,305 checked segments; 29,000 valid spawn points across ten seeds per map, always 100; 81 cross-ridge route pairs on Điểm Thương Sơn; wooden-bridge and four desert-stair checks. Desktop and mobile browser tests each cover all 29 maps, 87 actual detours (2,579 movement steps), 232 trunk crossings and 2,800 actual field slots in the 28 combat maps. Biện Kinh remains a town. All page-error checks passed.
+Validation: 3,227 root probes; 7,637 passable trunk/canopy probes; 2,592 solid-instance probes; over 900,000 blocked-cell checks; 2,084 rejected high-speed root crossings; 87 A* detours with 1,305 checked segments; 29,000 valid spawn points across ten seeds per map, always 100; 81 cross-ridge route pairs on Điểm Thương Sơn; wooden-bridge and four desert-stair checks. Desktop and mobile browser tests each cover all 29 maps, 87 actual detours (2,579 movement steps), 232 trunk crossings and 2,800 actual field slots in the 28 combat maps. Biện Kinh remains a town. All page-error checks passed.
 
 The v420/v421 single-map geometry tests are superseded in CI by the broader v422 suite, because root locations and component retention intentionally changed. The general all-map audit now validates nonnegative component IDs outdoors while retaining its original component-zero assertion indoors.
 
@@ -21,3 +21,5 @@ Verify: `node tools/verify-outdoor-v422.cjs`.
 Browser QA from the repository root: `node tools/test-outdoor-v422-browser.cjs` (or `--live`).
 
 The v423 follow-up includes both Biện Kinh atlas pages. The verifier requires the audited atlas-page count to match the scene metadata and verifies every page hash. The runtime and data schema keep their v422 identifiers.
+
+The v424 follow-up explicitly blocks the Biện Kinh river, including pale water-texture holes, while retaining native architectural collision. River-center probes are required alongside bridge and stair probes.
