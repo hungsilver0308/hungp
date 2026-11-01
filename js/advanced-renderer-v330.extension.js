@@ -615,7 +615,7 @@
   const previous=cast433;cast433=ctx;try{
    n150Cast(childId,level,{from:config.from||{x:N.x,y:N.y-20},to:{x:enemy.x,y:enemy.y-14},scale:config.scale||sf,rate:config.rate||1,
     flightScale:ctx.attack.rangeScale296||1,root:ctx.id,damage433:ctx,impactBeat435:config.beat||0,contact:null,collisionOnly433:true,role435:'collide',primary:false,
-    collisionTarget436:enemy,auxiliary437:childId,contactReceipt436:tier150Aux437(ctx)?null:(config.receipt||null),target:enemy,parent:{x:enemy.x,y:enemy.y-14,dir:config.dir||0}},0,0,config.depth||0);
+    collisionTarget436:enemy,auxiliary437:childId,contactReceipt436:tier150Aux437(ctx)||ctx.id===368&&childId===162?null:(config.receipt||null),target:enemy,parent:{x:enemy.x,y:enemy.y-14,dir:config.dir||0}},0,0,config.depth||0);
   }finally{cast433=previous;}
  }
  function registerBoom435(ctx,event){
@@ -704,7 +704,10 @@
  function nativeRecord433(ctx,node,level,pos,end,life,delay,dir,dir16,meta,mis,nctx,depth,visual,off){
   const moving=Math.hypot(end.x-pos.x,end.y-pos.y)>.01;
   const role=nctx.collisionOnly433?'collide':nctx.role435||(nctx.primary?'root':'start');
-  const effect435=originalPlan435(ctx,meta,role,!moving,node);
+  let effect435=originalPlan435(ctx,meta,role,!moving,node);
+  // v442: the visible leading fireball owns its own projectile contact.
+  if(ctx.id===1073&&node.id===1101)effect435={layers:[],signature:'fireball442:1101',window:.18,generated:true};
+
   if(!effect435&&!node.ev.collide)return null;
   const forward=nctx.group&&nctx.primary&&nctx.group.nodes.has(node.id);
   const radius=nctx.root===342?28:forward?(nctx.root===1073?72:Math.min(72,Math.max(16,(meta?.fly?.w||meta?.flyb?.w||48)*.35))):moving?12:
@@ -712,7 +715,7 @@
   const release=visual?0:(window.VLI_ATTACK_RELEASE?.releaseDelay?.(ctx.attack)||0);
   const r=register433(ctx,{visual,x1:pos.x,y1:pos.y,x2:end.x,y2:end.y,life,delay:delay+release,rate:nctx.rate||1,
    sourceDelay438:delay,meta,still:!moving,radius,colVan:!!mis.colVan&&!nctx.passThrough&&!forward,target:mis.mk===5?nctx.target:null,
-   extra437:tier150Aux437(ctx)&&!nctx.primary?(nctx.auxiliary437||node.id):0,onlyTarget436:nctx.contactReceipt436?.enemy||nctx.collisionTarget436||null,inheritedContact436:nctx.contactReceipt436||null,returnTo:nctx.returnTo,off:off||null,effect435,beat435:nctx.impactBeat435||0,scale435:nctx.scale,dir435:dir16,
+   extra437:ctx.id===1073&&node.id===1101?'fireball1101':(tier150Aux437(ctx)||ctx.id===368&&node.id===162)&&!nctx.primary?(nctx.auxiliary437||node.id):0,onlyTarget436:nctx.contactReceipt436?.enemy||nctx.collisionTarget436||null,inheritedContact436:nctx.contactReceipt436||null,returnTo:nctx.returnTo,off:off||null,effect435,beat435:nctx.impactBeat435||0,scale435:nctx.scale,dir435:dir16,
    collide435(enemy,point,phase){
     if(!node.ev.collide)return;
     activateCollide435(ctx,node.ev.collide,node.evLevel||level,enemy,phase,{beat:nctx.impactBeat435,from:nctx.from,scale:nctx.scale,rate:nctx.rate,dir,depth:depth+1,receipt:r.contactReceipt436});
