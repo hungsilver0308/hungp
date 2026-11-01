@@ -92,6 +92,7 @@ jobs:
           node tools/verify-caster-precast-v440.cjs
           node tools/verify-release-v441.cjs
           node tools/verify-release-v442.cjs
+          node tools/verify-release-v443.cjs
           node tools/verify-cloud-save-v434.cjs
           node tools/verify-long-trao-v427.cjs
           node tools/verify-v351.cjs
