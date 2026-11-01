@@ -598,6 +598,7 @@
   const legacy=typeof B==='object'?B.m?.[B.f?.[ctx.id]?.c||B.s?.[ctx.id]]:null;
   const native=impactGraph435(ctx.id,Math.max(1,Math.min(25,ctx.attack.L||20)));
   if(!native&&node?.id===ctx.id&&layers435(legacy).length)return plan435(layers435(legacy));
+  if(!still&&node?.ev?.collide&&(meta?.fly||meta?.flyb))return {layers:[],signature:'generated:'+ctx.id,window:.18,generated:true};
   if(role==='fly'||native||layers435(legacy).length)return null;
   // Truly missing artwork gets a neutral spark, never another faction's symbol.
   return {layers:[],signature:'generated:'+ctx.id,window:.18,generated:true};

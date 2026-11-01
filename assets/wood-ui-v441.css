@@ -1,0 +1,11 @@
+/* Warm wood surfaces; no raster textures or layout changes. */
+#top,#tabs,#panel,.mbox,.mainui-panel-header{background-image:repeating-linear-gradient(2deg,#dfaa6010 0px,#dfaa6003 1px,#0000 2px,#0000 8px),linear-gradient(180deg,#302116,#1c130d)}
+#panel,.mbox{background-image:repeating-linear-gradient(2deg,#c98d4708 0px,#0000 1px,#0000 9px),linear-gradient(145deg,#2b1e15,#21170f)}
+button:not(:disabled):focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+body.mobile-landscape #top,body.mobile-landscape #tabs{background-image:repeating-linear-gradient(2deg,#dfaa6010 0px,#dfaa6003 1px,#0000 2px,#0000 8px),linear-gradient(180deg,#302116,#1c130d)!important}
+#bridgeAuthPill{background-color:var(--panel)!important}
+#bridgeAuthModal>div{background:linear-gradient(145deg,#2b1e15,#21170f)!important;color:var(--text)!important}
+#bridgeAuthModal input{background:var(--panel2)!important;border-color:var(--line2)!important;color:var(--text)!important}
+#bridgeAuthModal button[style*="#27272a"],#bridgeAuthModal button[style*="rgb(39, 39, 42)"]{background:var(--panel2)!important;color:var(--dim)!important}
+#btnManualSaveBridge{background:#775432!important}
