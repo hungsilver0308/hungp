@@ -1,6 +1,6 @@
 const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),s=read('js/advanced-renderer-v330.extension.js');
-const start=s.indexOf(' // v435: authored impact identity'),end=s.indexOf(' function minimumFPS330(){',start);assert(start>=0&&end>start);
+const start=s.indexOf(' // v436: a lightning shower'),end=s.indexOf(' function minimumFPS330(){',start);assert(start>=0&&end>start);
 let clock=0,damage=25,impacts=0,rolls=0;const c={Math,Number,Set,Map,console,window:{},Ht:{key:'a'},j:{enemies:[],fx:[],quiet:false},now:()=>clock,
  Kc:a=>({...a}),qc:()=>({ar:100}),Yc(){},Jc(hit){rolls++;if(damage==='poison'){hit.target.poison=4;hit.target.poisonDmg=10;return 0;}hit.target.hp-=damage;return damage;},
  B:{},N:{},N150:{missiles:{63:{fx:{van:{f:'fallback'}}}}},sf:1,contactLayers426:()=>[{f:'impact'}],n150Impact(){impacts++},
