@@ -710,11 +710,13 @@
 
   if(!effect435&&!node.ev.collide)return null;
   const forward=nctx.group&&nctx.primary&&nctx.group.nodes.has(node.id);
-  const radius=nctx.root===342?28:forward?(nctx.root===1073?72:Math.min(72,Math.max(16,(meta?.fly?.w||meta?.flyb?.w||48)*.35))):moving?12:
+  // The leading fireball shares the dragon lane and pierces every monster in it.
+  const fireball443=ctx.id===1073&&node.id===1101;
+  const radius=nctx.root===342?28:fireball443?72:forward?(nctx.root===1073?72:Math.min(72,Math.max(16,(meta?.fly?.w||meta?.flyb?.w||48)*.35))):moving?12:
    nctx.primary&&node.id===ctx.id?Math.max(30,Number(ctx.attack.rad)||0):30;
   const release=visual?0:(window.VLI_ATTACK_RELEASE?.releaseDelay?.(ctx.attack)||0);
   const r=register433(ctx,{visual,x1:pos.x,y1:pos.y,x2:end.x,y2:end.y,life,delay:delay+release,rate:nctx.rate||1,
-   sourceDelay438:delay,meta,still:!moving,radius,colVan:!!mis.colVan&&!nctx.passThrough&&!forward,target:mis.mk===5?nctx.target:null,
+   sourceDelay438:delay,meta,still:!moving,radius,colVan:!!mis.colVan&&!nctx.passThrough&&!forward&&!fireball443,target:mis.mk===5?nctx.target:null,
    extra437:ctx.id===1073&&node.id===1101?'fireball1101':(tier150Aux437(ctx)||ctx.id===368&&node.id===162)&&!nctx.primary?(nctx.auxiliary437||node.id):0,onlyTarget436:nctx.contactReceipt436?.enemy||nctx.collisionTarget436||null,inheritedContact436:nctx.contactReceipt436||null,returnTo:nctx.returnTo,off:off||null,effect435,beat435:nctx.impactBeat435||0,scale435:nctx.scale,dir435:dir16,
    collide435(enemy,point,phase){
     if(!node.ev.collide)return;
