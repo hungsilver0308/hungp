@@ -1,4 +1,4 @@
 {
-  "version": "20261101-v434",
-  "message": "Chỉ lưu đám mây khi bấm Lưu hoặc thoát; bỏ ghi lặp tài khoản lên MongoDB."
+  "version": "20261101-v435",
+  "message": "Hiệu ứng va chạm gốc quyết định số lần sát thương; khôi phục hiệu ứng Cái Bang và bỏ hiệu ứng bổ sung thừa."
 }
