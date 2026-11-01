@@ -653,12 +653,12 @@
   const off=offset435(r,enemy);if(plan.legacy&&!plan.existing)off.y-=14;
   // Collision children are visual layers of the contact that created them, not another damage roll.
   if(r.inheritedContact436?.enemy===enemy){r.contactReceipt436=r.inheritedContact436;if(r.contactReceipt436.hit)showImpact436(r,enemy,plan,off,false);return r.contactReceipt436.hit?null:false;}
-  const anchor=plan.existing?Math.round(r.x1/4)+','+Math.round(r.y1/4):Math.round(off.x/4)+','+Math.round(off.y/4);
-  const key=r.extra437?[r.beat435||0,phase,'auxiliary',r.extra437].join(';'):[r.beat435||0,phase,plan.signature,anchor].join(';');
+  const anchor=plan.existing?'area':Math.round(off.x/4)+','+Math.round(off.y/4);
+  const key=r.extra437?[r.beat435||0,phase,'auxiliary',r.extra437].join(';'):[r.beat435||0,phase,plan.signature,anchor,r.contactSlot438||0].join(';');
   const all=r.ctx.receipts436||(r.ctx.receipts436=new WeakMap);let receipts=all.get(enemy);if(!receipts){receipts=new Map;all.set(enemy,receipts)}
-  if(!claim435(r.ctx,enemy,key,r.extra437?Infinity:plan.window/(r.rate||1))){r.contactReceipt436=receipts.get(key)||null;
+  if(!claim435(r.ctx,enemy,key,Infinity)){r.contactReceipt436=receipts.get(key)||null;
    // v434 drew one burst per arriving fan ray. Preserve those layers without multiplying damage.
-   if(r.ctx.id===1071&&r.contactReceipt436?.hit)showImpact436(r,enemy,plan,off,false);return null;}
+   if((r.ctx.id===1071||plan.existing)&&r.contactReceipt436?.hit)showImpact436(r,enemy,plan,off,false);return null;}
   const receipt={enemy,hit:damage433(r.ctx,enemy)};r.contactReceipt436=receipt;receipts.set(key,receipt);if(!receipt.hit)return false;
   const previous=cast433;cast433=r.ctx;try{showImpact436(r,enemy,plan,off,true);}finally{cast433=previous;}
   return true;
@@ -686,7 +686,7 @@
   if(applied>0){collisionStats433.hits++;return true}collisionStats433.misses++;return false;
  }
  function register433(ctx,record){if(!ctx||j.quiet)return null;record.ctx=ctx;record.seen=new Set;record.backSeen=new Set;
-  record.age=0;record.index=0;record.lastPoint=null;record.born=now();record.done=false;
+  record.contactSlot438=Math.round(Math.max(0,Number(record.sourceDelay438??record.delay)||0)*1800);record.age=0;record.index=0;record.lastPoint=null;record.born=now();record.done=false;
   ctx.physical=true;ctx.records.push(record);flights433.add(record);collisionStats433.missiles++;
   if(record.visual)record.visual.__collision433=record;
   if(ctx.sealed)sealRecord433(record);return record;
@@ -710,7 +710,7 @@
    nctx.primary&&node.id===ctx.id?Math.max(30,Number(ctx.attack.rad)||0):30;
   const release=visual?0:(window.VLI_ATTACK_RELEASE?.releaseDelay?.(ctx.attack)||0);
   const r=register433(ctx,{visual,x1:pos.x,y1:pos.y,x2:end.x,y2:end.y,life,delay:delay+release,rate:nctx.rate||1,
-   meta,still:!moving,radius,colVan:!!mis.colVan&&!nctx.passThrough&&!forward,target:mis.mk===5?nctx.target:null,
+   sourceDelay438:delay,meta,still:!moving,radius,colVan:!!mis.colVan&&!nctx.passThrough&&!forward,target:mis.mk===5?nctx.target:null,
    extra437:tier150Aux437(ctx)&&!nctx.primary?(nctx.auxiliary437||node.id):0,onlyTarget436:nctx.contactReceipt436?.enemy||nctx.collisionTarget436||null,inheritedContact436:nctx.contactReceipt436||null,returnTo:nctx.returnTo,off:off||null,effect435,beat435:nctx.impactBeat435||0,scale435:nctx.scale,dir435:dir16,
    collide435(enemy,point,phase){
     if(!node.ev.collide)return;
@@ -789,7 +789,7 @@
   for(const r of [...flights433]){if(r.ctx.map!==Ht.key||j.quiet){flights433.delete(r);continue}
    const elapsed=Math.max(0,clock-r.lastClock);r.lastClock=clock;move433(r,elapsed);if(r.done){flights433.delete(r);if(r.finish&&r.lastPoint){const prev=cast433;cast433=r.ctx;try{r.finish(r.lastPoint)}finally{cast433=prev}}}}
  }
- window.VLI_COLLISION433={version:'437',begin:begin433,end:end433,current:()=>cast433,
+ window.VLI_COLLISION433={version:'438',begin:begin433,end:end433,current:()=>cast433,
   status:()=>({...collisionStats433,active:flights433.size}),tick:tick433};
 
  function minimumFPS330(){
@@ -828,6 +828,6 @@
  wf=function(event){if(event.__contact435Await)return false;return event.__advanced310?draw(event):oldDraw.apply(this,arguments)};
  const after=window.VLI_RUNTIME_PERF.afterTick;
  window.VLI_RUNTIME_PERF.afterTick=function(){const result=after.apply(this,arguments);if(active.size){epoch++;j.fx=window.VLI_RUNTIME_PERF.compact(j.fx,event=>{if(!event.__advanced310)return true;event.__advanced310.epoch=epoch;const alive=step(event);if(!alive)active.delete(event);return alive});for(const event of active)if(event.__advanced310.epoch!==epoch)active.delete(event)}stepThoi330();tick433();return result};
- window.VLI_ADVANCED_SKILLS={collisionVersion:'437',contactVersion:'426',contactStats:()=>({...contactStats426}),version:'313',performanceVersion:'342',terminalImpactVersion:'343',thunderDamageVersion:'344',endpointVersion:'345',endpointSkills:()=>[1071,1073,1074],thunderBeats:thunderBeats344,balance:{referenceLevel:150,target:balanceTarget,skills:balanceAudit},readySprite:s=>!!image(s.f),visualScale:5/7,minimumFPS:minimumFPS330,tuning329:{kunlunSwordRate:2,dragonRays:3,dragonFanDegrees:60,staffCount:6,thoiThangPiercing:true,forwardTier150Piercing:true},piercingSkills:()=>Object.values(ADV310.skills).filter(s=>s.tier===150&&s.enemy&&forwardNodes339(s.id).size).map(s=>s.id),source:'play.htz.vn',data:ADV310,prepare,filesFor,drawSprite:sprite,emitNode,emitPassive(id,from){const pre=ADV310.fx.c[ADV310.fx.f[id]?.pre];if(pre)burst([pre],from.x,from.y-6,0,sf);},status:()=>({skills:Object.keys(ADV310.skills).length,active:active.size,piercingGroups:thoiFlights330.size,pendingDecode:decoding+decodeQueue.length,...stats})};
+ window.VLI_ADVANCED_SKILLS={collisionVersion:'438',contactVersion:'426',contactStats:()=>({...contactStats426}),version:'313',performanceVersion:'342',terminalImpactVersion:'343',thunderDamageVersion:'344',endpointVersion:'345',endpointSkills:()=>[1071,1073,1074],thunderBeats:thunderBeats344,balance:{referenceLevel:150,target:balanceTarget,skills:balanceAudit},readySprite:s=>!!image(s.f),visualScale:5/7,minimumFPS:minimumFPS330,tuning329:{kunlunSwordRate:2,dragonRays:3,dragonFanDegrees:60,staffCount:6,thoiThangPiercing:true,forwardTier150Piercing:true},piercingSkills:()=>Object.values(ADV310.skills).filter(s=>s.tier===150&&s.enemy&&forwardNodes339(s.id).size).map(s=>s.id),source:'play.htz.vn',data:ADV310,prepare,filesFor,drawSprite:sprite,emitNode,emitPassive(id,from){const pre=ADV310.fx.c[ADV310.fx.f[id]?.pre];if(pre)burst([pre],from.x,from.y-6,0,sf);},status:()=>({skills:Object.keys(ADV310.skills).length,active:active.size,piercingGroups:thoiFlights330.size,pendingDecode:decoding+decodeQueue.length,...stats})};
 })();
 
