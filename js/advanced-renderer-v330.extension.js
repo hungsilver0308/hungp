@@ -551,6 +551,15 @@
   if(!thoiFlights330.size){pierceCells339.clear();for(const bucket of pierceBuckets339)bucket.length=0;pierceScratch339.length=0;pierceEnemies339=null;pierceClock339=-1;}
  }
 
+ // v437: an authored auxiliary skill of tier 150 is one independent contact group.
+ function tier150Aux437(ctx){return Number(ADV310.skills[ctx.id]?.tier)===150;}
+ function endpoint437(ctx,event,point){
+  if(ctx.id!==1071)return;const layers=[event.meta?.van,event.meta?.vanb].filter(Boolean);if(!layers.length)return;
+  const plan=plan435(layers,{existing:true}),life=plan.window,visual=burst(layers,point.x,point.y,0,event.scale||sf,event.dir||0,event.rate||1);
+  if(visual)visual.__endpoint437=true;
+  register433(ctx,{visual,x1:point.x,y1:point.y,x2:point.x,y2:point.y,life,delay:0,rate:event.rate||1,meta:{},still:true,radius:30,
+   extra437:'endpoint1071',effect435:plan,scale435:event.scale||sf,dir435:event.dir||0});
+ }
  // v436: a lightning shower delivers one original target impact, not one hit per decorative bolt.
  const storm436=id=>id===375||id===182;
  function registerStorm436(ctx,hit){
@@ -601,11 +610,11 @@
   const child=n150Node(childId,level);if(!child)return;
   const meta=child.base?n150Meta(child.child):null;
   const span=Math.max(.12,...[meta?.fly,meta?.flyb,...layers435(meta)].filter(Boolean).map(duration));
-  if(!claim435(ctx,enemy,['child',config.beat||0,phase,childId].join(':'),span/(config.rate||1)))return;
+  if(!claim435(ctx,enemy,['child',config.beat||0,phase,childId].join(':'),tier150Aux437(ctx)?Infinity:span/(config.rate||1)))return;
   const previous=cast433;cast433=ctx;try{
    n150Cast(childId,level,{from:config.from||{x:N.x,y:N.y-20},to:{x:enemy.x,y:enemy.y-14},scale:config.scale||sf,rate:config.rate||1,
     flightScale:ctx.attack.rangeScale296||1,root:ctx.id,damage433:ctx,impactBeat435:config.beat||0,contact:null,collisionOnly433:true,role435:'collide',primary:false,
-    collisionTarget436:enemy,contactReceipt436:config.receipt||null,target:enemy,parent:{x:enemy.x,y:enemy.y-14,dir:config.dir||0}},0,0,config.depth||0);
+    collisionTarget436:enemy,auxiliary437:childId,contactReceipt436:tier150Aux437(ctx)?null:(config.receipt||null),target:enemy,parent:{x:enemy.x,y:enemy.y-14,dir:config.dir||0}},0,0,config.depth||0);
   }finally{cast433=previous;}
  }
  function registerBoom435(ctx,event){
@@ -645,9 +654,9 @@
   // Collision children are visual layers of the contact that created them, not another damage roll.
   if(r.inheritedContact436?.enemy===enemy){r.contactReceipt436=r.inheritedContact436;if(r.contactReceipt436.hit)showImpact436(r,enemy,plan,off,false);return r.contactReceipt436.hit?null:false;}
   const anchor=plan.existing?Math.round(r.x1/4)+','+Math.round(r.y1/4):Math.round(off.x/4)+','+Math.round(off.y/4);
-  const key=[r.beat435||0,phase,plan.signature,anchor].join(';');
+  const key=r.extra437?[r.beat435||0,phase,'auxiliary',r.extra437].join(';'):[r.beat435||0,phase,plan.signature,anchor].join(';');
   const all=r.ctx.receipts436||(r.ctx.receipts436=new WeakMap);let receipts=all.get(enemy);if(!receipts){receipts=new Map;all.set(enemy,receipts)}
-  if(!claim435(r.ctx,enemy,key,plan.window/(r.rate||1))){r.contactReceipt436=receipts.get(key)||null;
+  if(!claim435(r.ctx,enemy,key,r.extra437?Infinity:plan.window/(r.rate||1))){r.contactReceipt436=receipts.get(key)||null;
    // v434 drew one burst per arriving fan ray. Preserve those layers without multiplying damage.
    if(r.ctx.id===1071&&r.contactReceipt436?.hit)showImpact436(r,enemy,plan,off,false);return null;}
   const receipt={enemy,hit:damage433(r.ctx,enemy)};r.contactReceipt436=receipt;receipts.set(key,receipt);if(!receipt.hit)return false;
@@ -702,12 +711,12 @@
   const release=visual?0:(window.VLI_ATTACK_RELEASE?.releaseDelay?.(ctx.attack)||0);
   const r=register433(ctx,{visual,x1:pos.x,y1:pos.y,x2:end.x,y2:end.y,life,delay:delay+release,rate:nctx.rate||1,
    meta,still:!moving,radius,colVan:!!mis.colVan&&!nctx.passThrough&&!forward,target:mis.mk===5?nctx.target:null,
-   onlyTarget436:nctx.contactReceipt436?.enemy||nctx.collisionTarget436||null,inheritedContact436:nctx.contactReceipt436||null,returnTo:nctx.returnTo,off:off||null,effect435,beat435:nctx.impactBeat435||0,scale435:nctx.scale,dir435:dir16,
+   extra437:tier150Aux437(ctx)&&!nctx.primary?(nctx.auxiliary437||node.id):0,onlyTarget436:nctx.contactReceipt436?.enemy||nctx.collisionTarget436||null,inheritedContact436:nctx.contactReceipt436||null,returnTo:nctx.returnTo,off:off||null,effect435,beat435:nctx.impactBeat435||0,scale435:nctx.scale,dir435:dir16,
    collide435(enemy,point,phase){
     if(!node.ev.collide)return;
     activateCollide435(ctx,node.ev.collide,node.evLevel||level,enemy,phase,{beat:nctx.impactBeat435,from:nctx.from,scale:nctx.scale,rate:nctx.rate,dir,depth:depth+1,receipt:r.contactReceipt436});
    },finish(point){if(node.ev.vanish)n150Cast(node.ev.vanish,node.evLevel||level,{...nctx,primary:false,parent:{x:point.x,y:point.y,dir}},0,0,depth+1);}
-  });if(r?.visual&&effect435?.existing&&role==='collide')r.visual.__contact435Await=true;return r;
+  });if(r?.visual&&effect435?.existing&&role==='collide'&&!r.extra437)r.visual.__contact435Await=true;return r;
  }
  function registerLegacy433(ctx,event){if(ctx.id===1081||event.__collision433||event.__native351Hidden||event.__longChien315||event.__legacyAdvancedPrecast313)return;
   if(event.__native150||event.__trail333)return;
@@ -726,7 +735,8 @@
   register433(ctx,{visual:event,x1:event.x1,y1:event.y1,x2:event.x2,y2:event.y2,life:event.life,delay:Math.max(0,-event.t),
    meta:event.meta||{},radius:fan?28:Math.hypot(event.x2-event.x1,event.y2-event.y1)<.01?Math.max(30,Number(ctx.attack.rad)||0):12,colVan:!!event.__bongDaVolley,returnTo:!path&&fan&&[341,342].includes(ctx.id)?fan.caster:null,
    effect435,scale435:event.scale||sf,dir435:event.dir||0,
-   collide435(enemy,point,phase){const node=n150Node(ctx.id,Math.max(1,Math.min(25,ctx.attack.L||20)));if(!effect435&&node?.ev.collide)activateCollide435(ctx,node.ev.collide,node.evLevel||ctx.attack.L||20,enemy,phase,{scale:event.scale||sf,rate:event.rate||1,dir:(event.dir||0)*4,receipt:this.contactReceipt436});},
+   collide435(enemy,point,phase){const node=n150Node(ctx.id,Math.max(1,Math.min(25,ctx.attack.L||20)));if((!effect435||ctx.id===1069)&&node?.ev.collide)activateCollide435(ctx,node.ev.collide,node.evLevel||ctx.attack.L||20,enemy,phase,{scale:event.scale||sf,rate:event.rate||1,dir:(event.dir||0)*4,receipt:this.contactReceipt436});},
+   finish(point){endpoint437(ctx,event,point);},
    path,follow:event.__follow353?{target:event.__follow353.target,x:event.__follow353.x,y:event.__follow353.y}:null,
 
   });
@@ -779,7 +789,7 @@
   for(const r of [...flights433]){if(r.ctx.map!==Ht.key||j.quiet){flights433.delete(r);continue}
    const elapsed=Math.max(0,clock-r.lastClock);r.lastClock=clock;move433(r,elapsed);if(r.done){flights433.delete(r);if(r.finish&&r.lastPoint){const prev=cast433;cast433=r.ctx;try{r.finish(r.lastPoint)}finally{cast433=prev}}}}
  }
- window.VLI_COLLISION433={version:'436',begin:begin433,end:end433,current:()=>cast433,
+ window.VLI_COLLISION433={version:'437',begin:begin433,end:end433,current:()=>cast433,
   status:()=>({...collisionStats433,active:flights433.size}),tick:tick433};
 
  function minimumFPS330(){
@@ -818,6 +828,6 @@
  wf=function(event){if(event.__contact435Await)return false;return event.__advanced310?draw(event):oldDraw.apply(this,arguments)};
  const after=window.VLI_RUNTIME_PERF.afterTick;
  window.VLI_RUNTIME_PERF.afterTick=function(){const result=after.apply(this,arguments);if(active.size){epoch++;j.fx=window.VLI_RUNTIME_PERF.compact(j.fx,event=>{if(!event.__advanced310)return true;event.__advanced310.epoch=epoch;const alive=step(event);if(!alive)active.delete(event);return alive});for(const event of active)if(event.__advanced310.epoch!==epoch)active.delete(event)}stepThoi330();tick433();return result};
- window.VLI_ADVANCED_SKILLS={collisionVersion:'436',contactVersion:'426',contactStats:()=>({...contactStats426}),version:'313',performanceVersion:'342',terminalImpactVersion:'343',thunderDamageVersion:'344',endpointVersion:'345',endpointSkills:()=>[1071,1073,1074],thunderBeats:thunderBeats344,balance:{referenceLevel:150,target:balanceTarget,skills:balanceAudit},readySprite:s=>!!image(s.f),visualScale:5/7,minimumFPS:minimumFPS330,tuning329:{kunlunSwordRate:2,dragonRays:3,dragonFanDegrees:60,staffCount:6,thoiThangPiercing:true,forwardTier150Piercing:true},piercingSkills:()=>Object.values(ADV310.skills).filter(s=>s.tier===150&&s.enemy&&forwardNodes339(s.id).size).map(s=>s.id),source:'play.htz.vn',data:ADV310,prepare,filesFor,drawSprite:sprite,emitNode,emitPassive(id,from){const pre=ADV310.fx.c[ADV310.fx.f[id]?.pre];if(pre)burst([pre],from.x,from.y-6,0,sf);},status:()=>({skills:Object.keys(ADV310.skills).length,active:active.size,piercingGroups:thoiFlights330.size,pendingDecode:decoding+decodeQueue.length,...stats})};
+ window.VLI_ADVANCED_SKILLS={collisionVersion:'437',contactVersion:'426',contactStats:()=>({...contactStats426}),version:'313',performanceVersion:'342',terminalImpactVersion:'343',thunderDamageVersion:'344',endpointVersion:'345',endpointSkills:()=>[1071,1073,1074],thunderBeats:thunderBeats344,balance:{referenceLevel:150,target:balanceTarget,skills:balanceAudit},readySprite:s=>!!image(s.f),visualScale:5/7,minimumFPS:minimumFPS330,tuning329:{kunlunSwordRate:2,dragonRays:3,dragonFanDegrees:60,staffCount:6,thoiThangPiercing:true,forwardTier150Piercing:true},piercingSkills:()=>Object.values(ADV310.skills).filter(s=>s.tier===150&&s.enemy&&forwardNodes339(s.id).size).map(s=>s.id),source:'play.htz.vn',data:ADV310,prepare,filesFor,drawSprite:sprite,emitNode,emitPassive(id,from){const pre=ADV310.fx.c[ADV310.fx.f[id]?.pre];if(pre)burst([pre],from.x,from.y-6,0,sf);},status:()=>({skills:Object.keys(ADV310.skills).length,active:active.size,piercingGroups:thoiFlights330.size,pendingDecode:decoding+decodeQueue.length,...stats})};
 })();
 

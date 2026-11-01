@@ -1,11 +1,11 @@
 const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),s=read('js/advanced-renderer-v330.extension.js');
-const start=s.indexOf(' // v436: a lightning shower'),end=s.indexOf(' function minimumFPS330(){',start);assert(start>=0&&end>start);
+const start=s.indexOf(' // v437: an authored auxiliary skill'),end=s.indexOf(' function minimumFPS330(){',start);assert(start>=0&&end>start);
 let clock=0,damage=25,impacts=0,rolls=0;const c={Math,Number,Set,Map,console,window:{},Ht:{key:'a'},j:{enemies:[],fx:[],quiet:false},now:()=>clock,
  Kc:a=>({...a}),qc:()=>({ar:100}),Yc(){},Jc(hit){rolls++;if(damage==='poison'){hit.target.poison=4;hit.target.poisonDmg=10;return 0;}hit.target.hp-=damage;return damage;},
  B:{},N:{},N150:{missiles:{63:{fx:{van:{f:'fallback'}}}}},sf:1,contactLayers426:()=>[{f:'impact'}],n150Impact(){impacts++},
  pierceCandidates339:()=>c.j.enemies,flightPoint333(e,t,o){const f=Math.min(1,Math.max(0,t/e.life));o.x=e.x1+(e.x2-e.x1)*f;o.y=e.y1+(e.y2-e.y1)*f;return o;},n351Missile(){},n150Cast(){}};
-vm.createContext(c);vm.runInContext(s.slice(start,end),c);
+c.ADV310={skills:{}};vm.createContext(c);vm.runInContext(s.slice(start,end),c);
 const engine=c.window.VLI_COLLISION433,enemy=(x=50,y=14)=>({x,y,r:1,hp:1000}),tick=(n,dt=1/60)=>{for(let i=0;i<n;i++){clock+=dt;engine.tick()}};
 function volley(count=2,ys=[0,0],options={}){const ctx=engine.begin({id:321,parts:[{min:25,max:25}],strikes:9});for(let i=0;i<count;i++)c.register433(ctx,{x1:0,y1:ys[i]||0,x2:100,y2:ys[i]||0,life:1,delay:0,radius:1,meta:{},effect435:{signature:'fixture-'+i,window:.1,layers:[{f:'impact'}]},...options,impact:e=>c.layeredImpact433(e,[{f:'a'},{f:'b'}],1,0,1)});engine.end(ctx);return ctx;}
 let e=enemy();c.j.enemies=[e];volley();tick(120);assert.equal(e.hp,950);assert.equal(rolls,2);assert.equal(impacts,2,'front/back layers caused extra logical impacts');tick(120);assert.equal(rolls,2,'animation frames repeated damage');
