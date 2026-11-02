@@ -251,7 +251,7 @@
   if(ctx.sound&&dynamic)n351Missile(node.child,'fly',visualStart);
   else if(ctx.sound){n351Missile(node.child,'fly',visualStart);const first=pierce?n150Contacts(pos.x,pos.y,end.x,end.y,12)[0]:contacts[0];if(first)n351Missile(node.child,'hit',visualStart+(still?0:first.t*life));n351Missile(node.child,'van',visualStart+life)}
   // v386: the original raises the fly event on the launch frame too (life - start) % FlyEventTime === 0
-  if(node.ev.fly&&node.flyT>0)for(let f=ctx.root===1073?node.flyT:0;f<frames;f+=node.flyT){const r=still?0:f/frames,mark=j.fx.length;n150Cast(node.ev.fly,node.evLevel||level,{...ctx,role435:'fly',primary:false,parent:{x:pos.x+(end.x-pos.x)*r,y:pos.y+(end.y-pos.y)*r,dir}},start+f,0,depth+1);if(dynRec)dynRec.flies.push({r,events:j.fx.slice(mark)})}
+  if(node.ev.fly&&node.flyT>0)for(let f=ctx.root===1073?node.flyT:0;f<frames;f+=node.flyT){const r=still?0:f/frames,mark=j.fx.length;n150Cast(node.ev.fly,node.evLevel||level,{...ctx,role435:'fly',primary:false,parent:{x:pos.x+(end.x-pos.x)*r,y:pos.y+(end.y-pos.y)*r,dir}},start+f,0,depth+1);if(visual433)for(let i=mark;i<j.fx.length;i++)j.fx[i].__parentFlight451=visual433;if(dynRec)dynRec.flies.push({r,events:j.fx.slice(mark)})}
   if(!physical433&&node.ev.collide&&hit&&!pierce){const r=mis.colVan?1:hit.t;n150Cast(node.ev.collide,node.evLevel||level,{...ctx,primary:false,target:hit.enemy,parent:{x:pos.x+(end.x-pos.x)*r,y:pos.y+(end.y-pos.y)*r,dir}},start+Math.round(frames*r),0,depth+1)}
   if(!physical433&&node.ev.vanish&&!dynRec)n150Cast(node.ev.vanish,node.evLevel||level,{...ctx,primary:false,parent:{x:end.x,y:end.y,dir}},start+Math.round(frames),0,depth+1);
  }

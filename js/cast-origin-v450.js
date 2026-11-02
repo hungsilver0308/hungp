@@ -12,7 +12,8 @@
  function atCaster(g,x,y){return Math.abs(x-g.x)<.01&&[0,-6,-14,-20].some(off=>Math.abs(y-g.y-off)<.01);}
  function targetStart(g,x,y){return g.target&&Math.hypot(x-g.target.x,y-g.target.y)<.01&&!atCaster(g,x,y);}
  function geometry(g,e,locked,chain=false,anchor=e){if(chain){pathPoint(g,e,'x1','y1',true,anchor);pathPoint(g,e,'x2','y2',true,anchor);}else{point(g,e,'x1','y1');if(!locked)point(g,e,'x2','y2');}point(g,e,'x','y');}
- function record(g,r){if(!r||g.records.has(r))return;g.records.add(r);const moving=Math.hypot(r.x2-r.x1,r.y2-r.y1)>.01;
+ function linked(g,obj,parent){let root=parent;while(root.__parentFlight451)root=root.__parentFlight451;if(!near(g,root.x1,root.y1)||targetStart(g,root.x1,root.y1))return;g.captureUntil=Math.min(g.release,g.at+Math.max(0,-Number(root.t)||0));const locked=!!root.__phiLongLegs||!!root.__thienHaLegs||!!root.__collision433?.target||!!root.__follow352?.end||[357,359].includes(g.skill);if(locked){for(const [x,y]of [['x1','y1'],['x2','y2'],['x','y']])pathPoint(g,obj,x,y,true,root);}else geometry(g,obj,false);if(obj.path)for(const leg of obj.path)geometry(g,leg,false);if(obj.lastPoint)point(g,obj.lastPoint,'x','y');}
+ function record(g,r){if(!r||g.records.has(r))return;g.records.add(r);if(r.visual?.__parentFlight451){linked(g,r,r.visual.__parentFlight451);return;}const moving=Math.hypot(r.x2-r.x1,r.y2-r.y1)>.01;
   if(!near(g,r.x1,r.y1)||targetStart(g,r.x1,r.y1)||(!moving&&!atCaster(g,r.x1,r.y1)))return;
   g.captureUntil=Math.min(g.release,g.at+Math.max(0,-Number(r.age)||0));
   const chain=!!r.path,locked=chain||!!r.target||[357,359].includes(g.skill);geometry(g,r,locked,chain);
@@ -22,6 +23,7 @@
   if(r.follow?.target===g.actor)point(g,r.follow,'x','y');
  }
  function event(g,e){if(!e||g.events.has(e))return;g.events.add(e);g.captureUntil=g.release;
+  if(e.__parentFlight451){linked(g,e,e.__parentFlight451);if(e.__collision433)record(g,e.__collision433);return;}
   if(e.__terminalFollow343||e.__longChien315||e.__native351Hidden||e.k==='drop')return;
   const moving=Number.isFinite(e.x1)&&Number.isFinite(e.x2)&&Math.hypot(e.x2-e.x1,e.y2-e.y1)>.01;
   if(moving){if(!near(g,e.x1,e.y1)||targetStart(g,e.x1,e.y1))return;

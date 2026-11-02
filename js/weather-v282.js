@@ -94,7 +94,7 @@ function __jxWeather59(ctx){
   // v279: two smooth flashes (rise/decay) instead of hard on/off frames.
   const event=Math.floor(now/9000),cycle=now%9000,pulse=cycle<160?Math.sin(Math.PI*cycle/160):(cycle>260&&cycle<360?.8*Math.sin(Math.PI*(cycle-260)/100):0);if(pulse>.01){ctx.fillStyle='rgba(220,232,255,'+(.22*fade*pulse).toFixed(3)+')';ctx.fillRect(0,0,M.w,M.h);}if(cycle>=500&&cycle<1500&&state.thunder449!==event){state.thunder449=event;__jxThunder449();}
  }
- if(!saver&&(rain||snow))__jxWeatherParticles61(ctx,state,profile,mobile,fade,now);
+ if(snow||(!saver&&rain))__jxWeatherParticles61(ctx,state,profile,mobile,fade,now,saver);
  ctx.restore();
 }
 
@@ -103,7 +103,8 @@ function __jxWeather59(ctx){
 // Mobile: two layers, fewer streaks and lower update rate. No ground splashes.
 var __mist278=null;
 function __jxHash61(i,k){return (((i+1)*2654435761^(k*40503))>>>0)/4294967296;}
-function __jxWeatherParticles61(ctx,state,profile,mobile,fade,now){
+function __jxSnowHash451(i,k){let n=Math.imul(i+1,0x9e3779b1)^Math.imul(k+1,0x85ebca6b);n=Math.imul(n^(n>>>16),0x7feb352d);n=Math.imul(n^(n>>>15),0x846ca68b);return ((n^(n>>>16))>>>0)/4294967296;}
+function __jxWeatherParticles61(ctx,state,profile,mobile,fade,now,saver=false){
  const snow=state.kind==='snow',storm=state.kind==='storm',W=M.w,H=M.h;
  // v278: particles advance with the real frame clock (was stepped at 30/15 fps, which made snow and rain stutter).
  const t=now/1000;
@@ -111,7 +112,7 @@ function __jxWeatherParticles61(ctx,state,profile,mobile,fade,now){
  // Slow gusts change intensity and wind without any timers.
  const gust=.82+.18*Math.sin(t*.37+state.start*.001)+.06*Math.sin(t*1.9);
  const power=(state.power||1)*(storm?1.3:1)*gust*fade,windBase=(state.wind??.16)*(snow?3.8:storm?1.6:1),wind=windBase*(1+.6*Math.sin(t*.7)),drift=windBase*(t-.6/.7*Math.cos(t*.7));
- const layers=snow?(mobile?[[.55,45,1.1,.55],[1,75,1.9,.85]]:[[.45,95,.9,.45],[.75,140,1.5,.7],[1,180,2.3,.9]])
+ const layers=snow&&saver?[[.75,20,1.5,.7]]:snow?(mobile?[[.55,45,1.1,.55],[1,75,1.9,.85]]:[[.45,95,.9,.45],[.75,140,1.5,.7],[1,180,2.3,.9]])
   :(mobile?[[.6,60,1,.34],[1,42,1.3,.5]]:[[.5,120,.8,.18],[.75,95,1,.3],[1,70,1.3,.45]]);
  for(let L=0;L<layers.length;L++){
   const [depth,base,size,alpha]=layers[L],count=Math.floor(base*area*power);if(count<1)continue;
@@ -120,7 +121,7 @@ function __jxWeatherParticles61(ctx,state,profile,mobile,fade,now){
    ctx.globalAlpha=alpha*Math.min(1,fade*1.4);ctx.fillStyle='#f6faff';
    const fall=22+depth*38,span=W+80;
    for(let i=0;i<count;i++){
-    const a=__jxHash61(i,L*7+1),b=__jxHash61(i,L*7+2),c=__jxHash61(i,L*7+3);
+    const a=__jxSnowHash451(i,L*7+1),b=__jxSnowHash451(i,L*7+2),c=__jxSnowHash451(i,L*7+3);
     const sway=Math.sin(t*(.6+c*.8)+i)*(snow?28+depth*35:10+depth*16);
     const x=((a*span+drift*fall*3+sway)%span+span)%span-40,y=(b*(H+40)+t*fall*(.75+c*.5))%(H+40)-20;
     const r=size*(.7+c*.6);if(r*Kd<1.6)ctx.rect(x-r,y-r,r*2,r*2);else{ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,6.2832);}
@@ -157,7 +158,7 @@ function __jxThunder449(){
 }
 
 window.VLI_WEATHER={
- version:'20261102-v450',
+ version:'20261103-v451',
  source:'jxhungp world88 (ported)',
  install(bridge){runtime=bridge;},
  draw(ctx){if(!runtime)return;syncFrame();__jxWeather59(ctx);},
