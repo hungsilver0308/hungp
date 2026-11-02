@@ -1,0 +1,77 @@
+{
+  "version": 447,
+  "baseline": "2b1330982b8efc60a9e8dd68a3db40174f86423e",
+  "baselineFailingLegibilityCases": 720,
+  "cases": [
+    {
+      "fps": 15,
+      "casts": 1200,
+      "bad": 0,
+      "errors": [],
+      "withProc": 720,
+      "pairedFrames": 3120,
+      "minGap": 35.19999999999993,
+      "maxDamageDelta": 0,
+      "maxTimingDelta": 0
+    },
+    {
+      "fps": 60,
+      "casts": 1200,
+      "bad": 0,
+      "errors": [],
+      "withProc": 720,
+      "pairedFrames": 32460,
+      "minGap": 19.733333333332496,
+      "maxDamageDelta": 0,
+      "maxTimingDelta": 0
+    }
+  ],
+  "unchanged": [
+    {
+      "path": "js/advanced-renderer-v330.extension.js",
+      "sha256": "1c541e11c643640c398eb0af42089ca11575ceb34e9377493d672a190f735626"
+    },
+    {
+      "path": "js/cast-balance-v437.extension.js",
+      "sha256": "28b9cf5c69e15f0c71325d03794f98da97b33cd0d8d9c8fe80ce26c79da7ec61"
+    },
+    {
+      "path": "js/cai-bang-long-chien-fx.js",
+      "sha256": "5b75eb347f499c69ea1cd7b365755351dc8ef9167b633ac38f436de64264e6de"
+    },
+    {
+      "path": "js/phi-long-return.js",
+      "sha256": "4017a738ccddc59a9b2539823994afd567f07139a8520d23ca957d8fec5d0d10"
+    },
+    {
+      "path": "assets/game.hungp-v79.css",
+      "sha256": "1cb4fe9155b9a60952d3bf29f483ac2b1495761dc9ef4269c02882df39d6d7fa"
+    },
+    {
+      "path": "assets/panel-black-v446.css",
+      "sha256": "996b5462a995b90b21bb9853e3ccc2c9b317f677bbae7cf2600d5a54f2ce24ee"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "js/combat-text-v444.fragment.js",
+      "sha256": "1ebd3654855e2a77924b8cf6daa6a3b78495faf1af7777c3773b310eabb78e07"
+    },
+    {
+      "path": "assets/game.hungp-v294.js",
+      "sha256": "4d4132bf52f286df33c33a10ab790cfe56249dfe39f3f79bbdea601d83fd4731"
+    },
+    {
+      "path": "index.html",
+      "sha256": "3f57bf2855c617316f65b3a1e3192b03a3a4e92091d1dc9a3f60889cf9808aad"
+    },
+    {
+      "path": "js/priority-loading-v328.extension.js",
+      "sha256": "c556db9c5c29aaad7327b8b1185350f2bf9b96c850bed79a51473085bffe5f95"
+    },
+    {
+      "path": "version.json",
+      "sha256": "2ae0ad7495b0777065e30611dd932596bd9aae4b1f872b647d2ba74561a4b469"
+    }
+  ]
+}

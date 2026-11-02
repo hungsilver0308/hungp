@@ -1,10 +1,22 @@
 // v444: decorate existing HP-loss text and basic-hit visuals; never queue damage here.
+const __phiTextTargets447=new WeakMap;
 function __separateDamageText444(attack,target,hp,result,from){
- const component=attack.__damageComponent444,lanes={'phi-long':0,'long-chien':8,dragon:0,fireball:-8,'fire-ring':8,'dragon-impact':8},offset=lanes[component];if(offset===undefined||!(result>0))return;
+ const component=attack.__damageComponent444,lanes={'phi-long':0,'long-chien':16,dragon:0,fireball:-8,'fire-ring':8,'dragon-impact':8},offset=lanes[component];if(offset===undefined||!(result>0))return;
  const amount=Math.min(hp,result),prefix=d(result);for(let i=from;i<j.txt.length;i++){const text=j.txt[i];if(!String(text.t).startsWith(prefix))continue;
   // Use Thien Ha Vo Cau's native monster anchor. Only auxiliary numbers need a tiny nudge.
   const nativeY=text.y;text.x=target.x;text.y=nativeY+offset;
-  if(offset){const peers=j.txt.slice(0,from).filter(p=>p.life>0&&Math.abs(p.x-target.x)<1&&/^\d/.test(String(p.t)));const choices=[offset,-offset,0,16,-16];const free=choices.find(y=>peers.every(p=>Math.abs(p.y-nativeY-y)>=6));if(free!==undefined)text.y=nativeY+free;}
+  if(component==='phi-long'||component==='long-chien'){
+   // Keep the two existing damage sources readable, including when a returning dragon arrives last.
+   __phiTextTargets447.set(text,target);
+   const peers=j.txt.slice(0,from).filter(p=>p.life>0&&__phiTextTargets447.get(p)===target);
+   if(component==='long-chien'){
+    const mains=peers.filter(p=>p.component444==='phi-long'),gap=Math.max(16,(text.size||12)+2,...mains.map(p=>(p.size||12)+2));
+    text.y=Math.max(nativeY,...mains.map(p=>p.y))+gap;
+   }else for(const proc of peers.filter(p=>p.component444==='long-chien')){
+    const gap=Math.max(16,(text.size||12)+2,(proc.size||12)+2);
+    if(proc.y-text.y<gap){proc.x=target.x;proc.y=text.y+gap;}
+   }
+  }else if(offset){const peers=j.txt.slice(0,from).filter(p=>p.life>0&&Math.abs(p.x-target.x)<1&&/^\d/.test(String(p.t)));const choices=[offset,-offset,0,16,-16];const free=choices.find(y=>peers.every(p=>Math.abs(p.y-nativeY-y)>=6));if(free!==undefined)text.y=nativeY+free;}
   text.t=d(amount)+String(text.t).slice(prefix.length);text.component444=component;text.amount444=amount;
  }
 }
