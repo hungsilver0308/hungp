@@ -107,6 +107,11 @@
       "sha256": "981230b20144f2be24f92cad4a45fe39d32fd52f75f68a7cce8753d102c4a47b"
     },
     {
+      "path": "docs/map-previews-v325.json",
+      "bytes": 11463,
+      "sha256": "16001de1538ed2bb69ba446f4e37980e5192bc8e09fffef68a9161a8232a9c09"
+    },
+    {
       "path": "tools/verify-v278.cjs",
       "bytes": 4596,
       "sha256": "dd4fdee92dcadd8d447409cfaa8bee4d04dabc425c77b267f0b641a34017afbb"
