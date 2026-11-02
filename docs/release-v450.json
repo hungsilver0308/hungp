@@ -1,0 +1,148 @@
+{
+  "version": "20261103-v450",
+  "baseline": "2e6c43e3ffa2ba9f4d7ee7fa6574e9901f8bd70e",
+  "baselineFailures": 14,
+  "moving": [
+    {
+      "name": "60fps-desktop",
+      "cases": 36,
+      "bad": 0,
+      "errors": [],
+      "defaultRarity": 2,
+      "migrated": 2,
+      "custom": 3,
+      "remembered": 1,
+      "maxOriginError": 1.1368683772161603e-13,
+      "maxPhysicsError": 0
+    },
+    {
+      "name": "15fps-mobile",
+      "cases": 36,
+      "bad": 0,
+      "errors": [],
+      "defaultRarity": 2,
+      "migrated": 2,
+      "custom": 3,
+      "remembered": 1,
+      "maxOriginError": 1.1368683772161603e-13,
+      "maxPhysicsError": 0
+    }
+  ],
+  "budgets": [
+    {
+      "name": "magic-all-ranks-60fps-desktop",
+      "cases": 2875,
+      "bad": 0,
+      "errors": [],
+      "maxError": 1.8189894035458565e-12
+    },
+    {
+      "name": "physical-all-ranks-15fps-mobile",
+      "cases": 2875,
+      "bad": 0,
+      "errors": [],
+      "maxError": 4.547473508864641e-13
+    }
+  ],
+  "sweep": {
+    "cases": 230,
+    "bad": 0,
+    "errors": []
+  },
+  "endings": [
+    {
+      "name": "60fps-desktop",
+      "cases": 18,
+      "bad": 0,
+      "errors": []
+    },
+    {
+      "name": "15fps-mobile",
+      "cases": 18,
+      "bad": 0,
+      "errors": []
+    }
+  ],
+  "files": [
+    {
+      "path": "assets/game.hungp-v294.js",
+      "bytes": 8133704,
+      "sha256": "e5c6f388621906235c3fd6ad7fe013e308aa95e847d19f705cf524b4b33aa053"
+    },
+    {
+      "path": "index.html",
+      "bytes": 11908,
+      "sha256": "aff768949ae9bc5fbfa9cfaa344af44e42898a92d1edff9251e6c6551b065bc6"
+    },
+    {
+      "path": "version.json",
+      "bytes": 323,
+      "sha256": "77aec742ad9b06fe9df966b903c29a347bf9d2cc4eee5876fd4f66a5b56956c6"
+    },
+    {
+      "path": "js/priority-loading-v328.extension.js",
+      "bytes": 5086,
+      "sha256": "0ae66bf15a1b41f9bede12b0b715cb75e8d572800f9a8a5c86b8dc3a4021ae10"
+    },
+    {
+      "path": "js/cast-origin-v450.js",
+      "bytes": 5675,
+      "sha256": "dcca3b6443ce0d90522b9d069e6a771b0b7a43a876c5d1753da13f18d5fab8a7"
+    },
+    {
+      "path": "js/advanced-renderer-v330.extension.js",
+      "bytes": 683614,
+      "sha256": "be19df8491038c8703cc51fa119cabbf2064e4da68a54f054e408e9cde326bc3"
+    },
+    {
+      "path": "tools/verify-release-v446.cjs",
+      "bytes": 5739,
+      "sha256": "b62459645e8cdba4efe3b97b5e061d84bd52dd6b6e524b399dda640cce4bd379"
+    },
+    {
+      "path": "tools/verify-release-v448.cjs",
+      "bytes": 2741,
+      "sha256": "ac9cdb8a59fc308eac8ece0b2fcfdb9f07e537060849d2ea6e62a357a98bce3a"
+    },
+    {
+      "path": "js/weather-v282.js",
+      "bytes": 11149,
+      "sha256": "cab042f08af2323ec0499b93b45911e1e0acd0bf9aec9e35cfaa57aef380bdc5"
+    },
+    {
+      "path": "tools/verify-world-v449.cjs",
+      "bytes": 3398,
+      "sha256": "0cb2e00686957805cb5d84f7448970f6b8fbc1854e0ef48181143f8b4b597f57"
+    },
+    {
+      "path": "tools/verify-release-v450.cjs",
+      "bytes": 5187,
+      "sha256": "a93b3eebf7029b17cd474285622202027ed9752ca84cd98b0f9f01168771315c"
+    },
+    {
+      "path": "tools/test-moving-cast-v450-browser.cjs",
+      "bytes": 6726,
+      "sha256": "90abc3a5bd345ef93329b6ae65e4ec61432f1d36ecbaa4fdfad53b7b303747ef"
+    },
+    {
+      "path": "tools/test-cast-budget-v450-browser.cjs",
+      "bytes": 9341,
+      "sha256": "aa959337d42a3177bbe66bdac708ceb1560ab3aeaf21abb6e129c8d6caeb5dd3"
+    },
+    {
+      "path": "tools/test-bong-ending-v450-browser.cjs",
+      "bytes": 7218,
+      "sha256": "c73673ed9f1cafc5f44202b8f2a82794a4db92d172318293ef48eec188303e7f"
+    },
+    {
+      "path": "docs/skill-preservation-v450.json",
+      "bytes": 32298,
+      "sha256": "c6f422a8f795a3d0cc6804e8b7e2ec7b2e6b50cf1cd22f04143b059168cc06f7"
+    },
+    {
+      "path": ".github/workflows/deploy-pages.yml",
+      "bytes": 5061,
+      "sha256": "667ac0b2c2a1eb76bd90880be5ca2959ecdc60e1d2d420899b68130310441409"
+    }
+  ]
+}
