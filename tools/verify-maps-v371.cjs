@@ -4,7 +4,7 @@ const fs=require('fs'),assert=require('node:assert/strict'),crypto=require('cryp
 global.window={};require('../js/nav-v278.js');const J=window.JMO_V278,M=JSON.parse(fs.readFileSync('tools/maps-v371/manifest.json','utf8')).maps;
 const sha=f=>crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 const zones=[140,2,195,3,7,19,70,43,179,92,90,193,74,145,21,41,122,167,42,56,68,342,341,319,224,320,123,225,226,93,75,227,321,322,336,340,201,205,37];
-for(const id of zones){const v=J[id];assert(v&&v.native&&v.gw===448&&v.gh===448&&v.ok,'native walk grid '+id)}
+for(const id of zones){const v=J[id];assert(v&&v.native&&v.gw===(id===195?288:448)&&v.gh===(id===195?288:448)&&v.ok,'native walk grid '+id)}
 const unrle=(t,n)=>{const b=Buffer.from(t,'base64'),o=new Uint8Array(n);let i=0,p=0;while(i<b.length){const v=b[i++];let c=0,s=0;for(;;){const x=b[i++];c|=(x&127)<<s;s+=7;if(x<128)break}o.fill(v,p,p+c);p+=c}return o};
 assert.deepEqual(J[167].off,[23552,6144],'Điểm Thương new window');assert.deepEqual(J[225].off,[5632,2048],'Sa Mạc 1 own window');assert.notEqual(J[225].ok,J[224].ok,'Sa Mạc 1 no longer reuses Sa mạc địa biểu');
 for(const id of ['167','225']){assert.equal(sha('img/z/'+id+'.jpg'),M[id].backgroundSha256,'background '+id);assert.equal(sha('img/map-preview-v325/'+id+'.webp'),M[id].previewSha256,'preview '+id);

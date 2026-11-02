@@ -107,6 +107,11 @@
       "sha256": "dd4fdee92dcadd8d447409cfaa8bee4d04dabc425c77b267f0b641a34017afbb"
     },
     {
+      "path": "tools/verify-maps-v371.cjs",
+      "bytes": 4580,
+      "sha256": "4bbb350c5e9192deeeec05bb54c37cdc15c91cc056b7060a7da108e3223a1100"
+    },
+    {
       "path": "tools/verify-outdoor-v422.cjs",
       "bytes": 5099,
       "sha256": "9d3781e6b7cb436ee8d79ad9e22df631192626a38268c72842f99a73023510dd"
