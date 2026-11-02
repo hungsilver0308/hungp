@@ -53,8 +53,8 @@
     },
     {
       "path": "js/nav-v278.js",
-      "bytes": 459520,
-      "sha256": "2fa86d1a39d3c0ea09309e6550131f8f8cab2b336da38e5a50768b8c60a8d1bd"
+      "bytes": 459001,
+      "sha256": "c9681518b7896fa4c25bd6967ca3c462304303f44487071e096a31f8a1927c7d"
     },
     {
       "path": "js/weather-v282.js",
@@ -98,8 +98,8 @@
     },
     {
       "path": "docs/terrain-v449.json",
-      "bytes": 8584,
-      "sha256": "aa0db342e09310b655792103d9bcd7463f8f6472015553ee3612e85cce50f367"
+      "bytes": 12895,
+      "sha256": "981230b20144f2be24f92cad4a45fe39d32fd52f75f68a7cce8753d102c4a47b"
     },
     {
       "path": "tools/verify-v278.cjs",
@@ -118,8 +118,18 @@
     },
     {
       "path": "tools/verify-world-v449.cjs",
-      "bytes": 3171,
-      "sha256": "7f0ea1fc75692b572de820bac4fc3a49a4aacf40e11251652878405c954cfcc4"
+      "bytes": 3370,
+      "sha256": "ab3d3195fd99e942cbdc71d7ed7bd4df219a368d178b9e7eb2e29f59b1155676"
+    },
+    {
+      "path": "tools/verify-hoa-son-v449.cjs",
+      "bytes": 1797,
+      "sha256": "46f1155f6bb94a194af9c5b15045b3b552f8de349bb05228210ec99635825842"
+    },
+    {
+      "path": "tools/maps-v449/hoa-son-before.json",
+      "bytes": 9234,
+      "sha256": "96aaac7c3b9d663a4ef2207e35376ceeff70032cbce11d0e47c1c5ae43c485c8"
     },
     {
       "path": "tools/test-world-v449-browser.cjs",
@@ -128,8 +138,8 @@
     },
     {
       "path": ".github/workflows/deploy-pages.yml",
-      "bytes": 4971,
-      "sha256": "8848b8a2952e7ea0ee21756dda2c0ecddc04389ad0242dd9750a6af75cf2bdc9"
+      "bytes": 5016,
+      "sha256": "8c5f9e0b68a84e724e539b17e07fca2be178c6f758a2695796d15c8d25edb578"
     }
   ]
 }
