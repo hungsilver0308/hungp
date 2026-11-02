@@ -89,10 +89,10 @@ function __jxWeather59(ctx){
  }
  const veil=rain?fade*.1:snow?fade*.06:0;
  if(veil>.001){ctx.fillStyle=snow?'rgba(200,215,235,'+veil+')':'rgba(14,24,44,'+veil+')';ctx.fillRect(0,0,M.w,M.h);}
- if(storm&&!saver){
+ if(rain&&!saver){
   // Brief lightning flashes, derived from time only (no timers).
   // v279: two smooth flashes (rise/decay) instead of hard on/off frames.
-  const cycle=now%9000,pulse=cycle<160?Math.sin(Math.PI*cycle/160):(cycle>260&&cycle<360?.8*Math.sin(Math.PI*(cycle-260)/100):0);if(pulse>.01){ctx.fillStyle='rgba(220,232,255,'+(.22*fade*pulse).toFixed(3)+')';ctx.fillRect(0,0,M.w,M.h);}
+  const event=Math.floor(now/9000),cycle=now%9000,pulse=cycle<160?Math.sin(Math.PI*cycle/160):(cycle>260&&cycle<360?.8*Math.sin(Math.PI*(cycle-260)/100):0);if(pulse>.01){ctx.fillStyle='rgba(220,232,255,'+(.22*fade*pulse).toFixed(3)+')';ctx.fillRect(0,0,M.w,M.h);ctx.globalAlpha=fade*pulse;ctx.strokeStyle='#e9f2ff';ctx.lineWidth=mobile?1.3:2;ctx.beginPath();let x=M.w*(.2+.6*__jxHash61(event,39));ctx.moveTo(x,0);for(let i=1;i<=6;i++){x+=(__jxHash61(event+i,43)-.5)*65;ctx.lineTo(x,i*M.h*.075);}ctx.stroke();ctx.globalAlpha=1;}if(cycle>=500&&cycle<1500&&state.thunder449!==event){state.thunder449=event;__jxThunder449();}
  }
  if(!saver&&(rain||snow))__jxWeatherParticles61(ctx,state,profile,mobile,fade,now);
  ctx.restore();
@@ -110,7 +110,7 @@ function __jxWeatherParticles61(ctx,state,profile,mobile,fade,now){
  const area=Math.min(1.3,Math.max(.35,W*H/(mobile?320000:900000)));
  // Slow gusts change intensity and wind without any timers.
  const gust=.82+.18*Math.sin(t*.37+state.start*.001)+.06*Math.sin(t*1.9);
- const power=(state.power||1)*(storm?1.3:1)*gust*fade,wind=(state.wind??.16)*(storm?1.6:1)*(1+.25*Math.sin(t*.23));
+ const power=(state.power||1)*(storm?1.3:1)*gust*fade,windBase=(state.wind??.16)*(snow?3.8:storm?1.6:1),wind=windBase*(1+.6*Math.sin(t*.7)),drift=windBase*(t-.6/.7*Math.cos(t*.7));
  const layers=snow?(mobile?[[.55,45,1.1,.55],[1,75,1.9,.85]]:[[.45,95,.9,.45],[.75,140,1.5,.7],[1,180,2.3,.9]])
   :(mobile?[[.6,60,1,.34],[1,42,1.3,.5]]:[[.5,120,.8,.18],[.75,95,1,.3],[1,70,1.3,.45]]);
  for(let L=0;L<layers.length;L++){
@@ -121,8 +121,8 @@ function __jxWeatherParticles61(ctx,state,profile,mobile,fade,now){
    const fall=22+depth*38,span=W+80;
    for(let i=0;i<count;i++){
     const a=__jxHash61(i,L*7+1),b=__jxHash61(i,L*7+2),c=__jxHash61(i,L*7+3);
-    const sway=Math.sin(t*(.6+c*.8)+i)*(10+depth*16);
-    const x=((a*span+t*wind*fall*3+sway)%span+span)%span-40,y=(b*(H+40)+t*fall*(.75+c*.5))%(H+40)-20;
+    const sway=Math.sin(t*(.6+c*.8)+i)*(snow?28+depth*35:10+depth*16);
+    const x=((a*span+drift*fall*3+sway)%span+span)%span-40,y=(b*(H+40)+t*fall*(.75+c*.5))%(H+40)-20;
     const r=size*(.7+c*.6);if(r*Kd<1.6)ctx.rect(x-r,y-r,r*2,r*2);else{ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,6.2832);}
    }
    ctx.fill();
@@ -132,7 +132,7 @@ function __jxWeatherParticles61(ctx,state,profile,mobile,fade,now){
    ctx.globalAlpha=alpha*Math.min(1,fade*1.3);ctx.strokeStyle=L===layers.length-1?'#dbe9f5':'#b9cde0';ctx.lineWidth=size;ctx.lineCap='butt';
    for(let i=0;i<count;i++){
     const a=__jxHash61(i,L*5+1),b=__jxHash61(i,L*5+2),c=__jxHash61(i,L*5+3),v=speed*(.85+c*.3);
-    const y=(b*(H+80)+t*v)%(H+80)-40,x=((a*span+t*v*wind)%span+span)%span-60,l=len*(.8+c*.4);
+    const y=(b*(H+80)+t*v)%(H+80)-40,x=((a*span+v*drift)%span+span)%span-60,l=len*(.8+c*.4);
     ctx.moveTo(x,y);ctx.lineTo(x+dx*(l/len),y+l);
    }
    ctx.stroke();
@@ -148,8 +148,16 @@ function __jxWeatherParticles61(ctx,state,profile,mobile,fade,now){
 }
 
 
+
+let __thunder449=null;
+function __jxThunder449(){
+ const sound=runtime?.sound?.();if(!sound?.on||!(sound.vol>0)||document.hidden||!navigator.userActivation?.hasBeenActive)return;
+ try{if(!__thunder449){const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;const ctx=new Audio(),buffer=ctx.createBuffer(1,44100,22050),data=buffer.getChannelData(0);let seed=449;for(let k=0;k<data.length;k++){seed=(Math.imul(seed,1664525)+1013904223)|0;data[k]=(seed/2147483648)*Math.exp(-k/15000);}__thunder449={ctx,buffer};}
+ const {ctx,buffer}=__thunder449;if(ctx.state!=='running')return;const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();source.buffer=buffer;filter.type='lowpass';filter.frequency.value=280;gain.gain.setValueAtTime(0,ctx.currentTime);gain.gain.linearRampToValueAtTime(Math.min(1,sound.vol)*.45,ctx.currentTime+.12);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+1.9);source.connect(filter);filter.connect(gain);gain.connect(ctx.destination);source.onended=()=>{source.disconnect();filter.disconnect();gain.disconnect()};source.start();}catch{}
+}
+
 window.VLI_WEATHER={
- version:'20261028-v346',
+ version:'20261102-v449',
  source:'jxhungp world88 (ported)',
  install(bridge){runtime=bridge;},
  draw(ctx){if(!runtime)return;syncFrame();__jxWeather59(ctx);},
