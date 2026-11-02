@@ -12,13 +12,23 @@
     593,
     535
   ],
+  "baselineTrailFailures": 2,
+  "preview": {
+    "origin": "https://codex-v451-shadow-snow-trail.hungp.pages.dev/",
+    "artifactFiles": 5,
+    "artifactMismatch": 0,
+    "movingCases": 230,
+    "bad": 0,
+    "errors": [],
+    "fixtureNote": "Reset actor/combat fixture after awaiting sprite readiness; production map initialization can complete during that await."
+  },
   "snow": {
     "normalVerified": true,
     "forcedActualCanvas": true,
     "unseenAcrossAllMapsNotReproduced": true,
     "probabilitiesUnchanged": true,
     "snowDistributionMixed": true,
-    "saverLayerBound": 26
+    "saverLayerBound": 28
   },
   "moving": [
     {
@@ -115,11 +125,11 @@
     },
     {
       "path": "tools/test-all-moving-v451-browser.cjs",
-      "sha256": "10c0e0d5299ac04d961ba84fe4c3065b439f5f58f8c44631fb34dec464c491b3"
+      "sha256": "149760afb1161e97f80a2ffd9b2f1331ccafa5616694b0cfe43f2d45933c99f1"
     },
     {
       "path": "tools/test-dragon-v451-browser.cjs",
-      "sha256": "950a35b528f51c21c5debca2e9f6edd7e7e875f1e07de8eee67a83f505245b06"
+      "sha256": "2b188cfe2b40842491c8bd5a4b4b2e5d72066ac979b7d42c5d6b113c6b46da2f"
     },
     {
       "path": "docs/humanoid-shadows-v451.json",
