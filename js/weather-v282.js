@@ -110,7 +110,7 @@ function __jxWeatherParticles61(ctx,state,profile,mobile,fade,now){
  const area=Math.min(1.3,Math.max(.35,W*H/(mobile?320000:900000)));
  // Slow gusts change intensity and wind without any timers.
  const gust=.82+.18*Math.sin(t*.37+state.start*.001)+.06*Math.sin(t*1.9);
- const power=(state.power||1)*(storm?1.3:1)*gust*fade,wind=(state.wind??.16)*(snow?3.8:storm?1.6:1)*(1+.6*Math.sin(t*.7));
+ const power=(state.power||1)*(storm?1.3:1)*gust*fade,windBase=(state.wind??.16)*(snow?3.8:storm?1.6:1),wind=windBase*(1+.6*Math.sin(t*.7)),drift=windBase*(t-.6/.7*Math.cos(t*.7));
  const layers=snow?(mobile?[[.55,45,1.1,.55],[1,75,1.9,.85]]:[[.45,95,.9,.45],[.75,140,1.5,.7],[1,180,2.3,.9]])
   :(mobile?[[.6,60,1,.34],[1,42,1.3,.5]]:[[.5,120,.8,.18],[.75,95,1,.3],[1,70,1.3,.45]]);
  for(let L=0;L<layers.length;L++){
@@ -122,7 +122,7 @@ function __jxWeatherParticles61(ctx,state,profile,mobile,fade,now){
    for(let i=0;i<count;i++){
     const a=__jxHash61(i,L*7+1),b=__jxHash61(i,L*7+2),c=__jxHash61(i,L*7+3);
     const sway=Math.sin(t*(.6+c*.8)+i)*(snow?28+depth*35:10+depth*16);
-    const x=((a*span+t*wind*fall*3+sway)%span+span)%span-40,y=(b*(H+40)+t*fall*(.75+c*.5))%(H+40)-20;
+    const x=((a*span+drift*fall*3+sway)%span+span)%span-40,y=(b*(H+40)+t*fall*(.75+c*.5))%(H+40)-20;
     const r=size*(.7+c*.6);if(r*Kd<1.6)ctx.rect(x-r,y-r,r*2,r*2);else{ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,6.2832);}
    }
    ctx.fill();
@@ -132,7 +132,7 @@ function __jxWeatherParticles61(ctx,state,profile,mobile,fade,now){
    ctx.globalAlpha=alpha*Math.min(1,fade*1.3);ctx.strokeStyle=L===layers.length-1?'#dbe9f5':'#b9cde0';ctx.lineWidth=size;ctx.lineCap='butt';
    for(let i=0;i<count;i++){
     const a=__jxHash61(i,L*5+1),b=__jxHash61(i,L*5+2),c=__jxHash61(i,L*5+3),v=speed*(.85+c*.3);
-    const y=(b*(H+80)+t*v)%(H+80)-40,x=((a*span+t*v*wind)%span+span)%span-60,l=len*(.8+c*.4);
+    const y=(b*(H+80)+t*v)%(H+80)-40,x=((a*span+v*drift)%span+span)%span-60,l=len*(.8+c*.4);
     ctx.moveTo(x,y);ctx.lineTo(x+dx*(l/len),y+l);
    }
    ctx.stroke();
