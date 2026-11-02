@@ -1,0 +1,133 @@
+{
+  "baseline": "v450",
+  "models": [
+    {
+      "id": 144,
+      "name": "Hoa Bắc sơn tặc đầu lĩnh",
+      "anim": "enemy125",
+      "shadow": "embedded in sprite"
+    },
+    {
+      "id": 160,
+      "name": "Hoa Bắc sơn tặc 2",
+      "anim": "enemy141",
+      "shadow": "embedded in sprite"
+    },
+    {
+      "id": 535,
+      "name": "Tật Phong",
+      "anim": "enemy157",
+      "shadow": "embedded in sprite"
+    },
+    {
+      "id": 560,
+      "name": "Lưu Quang",
+      "anim": "enemy141",
+      "shadow": "embedded in sprite"
+    },
+    {
+      "id": 563,
+      "name": "Gia Luật Tị Ly",
+      "anim": "boss011",
+      "shadow": "embedded in sprite"
+    },
+    {
+      "id": 565,
+      "name": "Đoan Mộc Duệ",
+      "anim": "boss015",
+      "shadow": "embedded in sprite"
+    },
+    {
+      "id": 566,
+      "name": "Cổ Bách",
+      "anim": "boss018",
+      "shadow": "embedded in sprite"
+    },
+    {
+      "id": 567,
+      "name": "Chung Linh Tú",
+      "anim": "boss005",
+      "shadow": "embedded in sprite"
+    },
+    {
+      "id": 568,
+      "name": "Hà Linh Phiêu",
+      "anim": "boss002",
+      "shadow": "embedded in sprite"
+    },
+    {
+      "id": 593,
+      "name": "Tuyết ảnh",
+      "anim": "enemy141",
+      "shadow": "embedded in sprite"
+    },
+    {
+      "id": 602,
+      "name": "Phiến Khách",
+      "anim": "boss006",
+      "shadow": "embedded in sprite"
+    },
+    {
+      "id": 674,
+      "name": "Thủy Tặc",
+      "anim": "enemy205",
+      "shadow": "embedded in sprite"
+    },
+    {
+      "id": 711,
+      "name": "Phục Ba Kim sơn đảo",
+      "anim": "enemy205",
+      "shadow": "embedded in sprite"
+    }
+  ],
+  "changed": [
+    "enemy205",
+    "enemy141",
+    "enemy157"
+  ],
+  "unchanged": [
+    {
+      "id": 144,
+      "name": "Hoa Bắc sơn tặc đầu lĩnh",
+      "anim": "enemy125",
+      "shadow": "embedded in sprite"
+    },
+    {
+      "id": 563,
+      "name": "Gia Luật Tị Ly",
+      "anim": "boss011",
+      "shadow": "embedded in sprite"
+    },
+    {
+      "id": 565,
+      "name": "Đoan Mộc Duệ",
+      "anim": "boss015",
+      "shadow": "embedded in sprite"
+    },
+    {
+      "id": 566,
+      "name": "Cổ Bách",
+      "anim": "boss018",
+      "shadow": "embedded in sprite"
+    },
+    {
+      "id": 567,
+      "name": "Chung Linh Tú",
+      "anim": "boss005",
+      "shadow": "embedded in sprite"
+    },
+    {
+      "id": 568,
+      "name": "Hà Linh Phiêu",
+      "anim": "boss002",
+      "shadow": "embedded in sprite"
+    },
+    {
+      "id": 602,
+      "name": "Phiến Khách",
+      "anim": "boss006",
+      "shadow": "embedded in sprite"
+    }
+  ],
+  "note": "Restores the existing synthetic ellipse; no original sprite files are erased or replaced."
+}

@@ -1,0 +1,143 @@
+{
+  "version": "20261103-v451",
+  "baseline": "bdff2d7eeff341d729d093981e56fdff523db2c4",
+  "skillDataSha256": "1eceb2cac2f67f23c23749a4fdefdac57dd32c911b8d732fdc55e61a65660983",
+  "baselineRendererSha256": "be19df8491038c8703cc51fa119cabbf2064e4da68a54f054e408e9cde326bc3",
+  "flightChildPatch": "if(visual433)for(let i=mark;i<j.fx.length;i++)j.fx[i].__parentFlight451=visual433;",
+  "shadowTemplates": [
+    674,
+    711,
+    160,
+    560,
+    593,
+    535
+  ],
+  "baselineTrailFailures": 2,
+  "preview": {
+    "origin": "https://codex-v451-shadow-snow-trail.hungp.pages.dev/",
+    "artifactFiles": 5,
+    "artifactMismatch": 0,
+    "movingCases": 230,
+    "bad": 0,
+    "errors": [],
+    "fixtureNote": "Reset actor/combat fixture after awaiting sprite readiness; production map initialization can complete during that await."
+  },
+  "snow": {
+    "normalVerified": true,
+    "forcedActualCanvas": true,
+    "unseenAcrossAllMapsNotReproduced": true,
+    "probabilitiesUnchanged": true,
+    "snowDistributionMixed": true,
+    "saverLayerBound": 28
+  },
+  "moving": [
+    {
+      "name": "60fps-desktop",
+      "cases": 230,
+      "bad": 0,
+      "errors": [],
+      "linkedSkills": [
+        337,
+        1058,
+        1065,
+        1070,
+        1073
+      ],
+      "maxTrailError": 1.1368683772161603e-13
+    },
+    {
+      "name": "15fps-mobile",
+      "cases": 230,
+      "bad": 0,
+      "errors": [],
+      "linkedSkills": [
+        337,
+        1058,
+        1065,
+        1070,
+        1073
+      ],
+      "maxTrailError": 1.1368683772161603e-13
+    }
+  ],
+  "budgets": [
+    {
+      "name": "magic-all-ranks-60fps-desktop",
+      "cases": 2875,
+      "bad": 0,
+      "errors": []
+    },
+    {
+      "name": "physical-all-ranks-15fps-mobile",
+      "cases": 2875,
+      "bad": 0,
+      "errors": []
+    }
+  ],
+  "files": [
+    {
+      "path": "assets/game.hungp-v294.js",
+      "sha256": "b21a12b7ea2a8e079cd605caa1edd6060e5a115e783f50713198ec9d094c43f0"
+    },
+    {
+      "path": "index.html",
+      "sha256": "a903e6f7085e0959d6aa2dc75bb69d792d1a9a66290dc7c5a4707300d196dc4c"
+    },
+    {
+      "path": "version.json",
+      "sha256": "51f293e00334b73ac94eaa943cb088be86f06581c1cf1c843b7511e0eea2c0ca"
+    },
+    {
+      "path": "js/weather-v282.js",
+      "sha256": "15c7d5dfd1b269098312737c4424f94af68ff9989e1297e5197f4535a91e84cc"
+    },
+    {
+      "path": "js/cast-origin-v450.js",
+      "sha256": "18fb221b6b19c2d0760953bae2f81db8484ae14f74dd526913fbe1a740eb1dc5"
+    },
+    {
+      "path": "js/monster-shadows-v412.extension.js",
+      "sha256": "398b20b7a8825f0eff4460cc8085953a71ada864ca8ce96884fc9bd04275b4a0"
+    },
+    {
+      "path": "js/priority-loading-v328.extension.js",
+      "sha256": "1ce53b2292952a62cf4841a92b261aff5e2170cc5a9a750737995838c0186f8e"
+    },
+    {
+      "path": "js/advanced-renderer-v330.extension.js",
+      "sha256": "e24c610b6c3fe550ea7eb2f03ef72f90f24a1bdb70d089e1bdcab47510953065"
+    },
+    {
+      "path": "tools/verify-release-v446.cjs",
+      "sha256": "6825bad5d08d5760561d9e559618a3da1e2e1f553487124bee6f84ca31f52abd"
+    },
+    {
+      "path": "tools/verify-release-v448.cjs",
+      "sha256": "9c4b4c6008c2a038f7e9ea90c05f767abd40c280408a95cf954256a6058b86d1"
+    },
+    {
+      "path": "tools/verify-release-v450.cjs",
+      "sha256": "32470591ec0d938aa244849508665b69dd2a42622b712f54193083ccee7753ca"
+    },
+    {
+      "path": "tools/verify-v451.cjs",
+      "sha256": "8337043da8d1b556a758717b08a3bbcd2e39ee0c0648af53e0b95ae6b9b1a5fb"
+    },
+    {
+      "path": "tools/test-all-moving-v451-browser.cjs",
+      "sha256": "149760afb1161e97f80a2ffd9b2f1331ccafa5616694b0cfe43f2d45933c99f1"
+    },
+    {
+      "path": "tools/test-dragon-v451-browser.cjs",
+      "sha256": "2b188cfe2b40842491c8bd5a4b4b2e5d72066ac979b7d42c5d6b113c6b46da2f"
+    },
+    {
+      "path": "docs/humanoid-shadows-v451.json",
+      "sha256": "e7f7903c3127873a1e70787b25e773b6bc9119945a6fac27830eaed116a91002"
+    },
+    {
+      "path": ".github/workflows/deploy-pages.yml",
+      "sha256": "5da47ffe02271dff5525e1c71e77133c93fe1f61f3853403fe3446eb29bd3569"
+    }
+  ]
+}

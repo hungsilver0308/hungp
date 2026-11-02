@@ -33,6 +33,7 @@ const __shadow412=(()=>{
   const native=window.VLI_ANIMAL_SHADOW431?.geometry(actor,scale,tid);if(native)return native;
   const model=T[tid];if(!model||!(scale>0))return null;
   const baseY=actor.y-(model.height||0);
+  if(['enemy205','enemy141','enemy157'].includes(model.anim))return null;
   if(nativeShadows.has(model.anim))return {x:actor.x,y:baseY,rx:0,ry:0,kind:'native',anim:model.anim,baseY};
   if(sharedShadows.profiles[model.anim])return {x:actor.x,y:baseY,rx:0,ry:0,kind:'shared-native',anim:model.anim,baseY,scale};
   const p=footprints[model.anim];if(!p)return null;
