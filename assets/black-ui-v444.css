@@ -1,0 +1,11 @@
+/* v444: black surfaces, with the existing light/dark hierarchy and semantic accents. */
+#top,#tabs,#panel,.mbox,.mainui-panel-header{background-image:linear-gradient(180deg,#232323,#141414)}
+#panel,.mbox{background-image:linear-gradient(145deg,#202020,#191919)}
+button:not(:disabled):focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+body.mobile-landscape #top,body.mobile-landscape #tabs{background-image:linear-gradient(180deg,#232323,#141414)!important}
+#bridgeAuthPill{background-color:var(--panel)!important}
+#bridgeAuthModal>div{background:linear-gradient(145deg,#202020,#191919)!important;color:var(--text)!important}
+#bridgeAuthModal input{background:var(--panel2)!important;border-color:var(--line2)!important;color:var(--text)!important}
+#bridgeAuthModal button[style*="#27272a"],#bridgeAuthModal button[style*="rgb(39, 39, 42)"]{background:var(--panel2)!important;color:var(--dim)!important}
+#btnManualSaveBridge{background:#595959!important}

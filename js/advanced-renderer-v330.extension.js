@@ -647,6 +647,8 @@
   if(plan.existing){event=r.visual;if(event)event.__contact435Await=false;}
   else if(plan.generated)event=push({k:'adv310-contact435',x:enemy.x,y:enemy.y-14,t:0,life:.18,scale:1,rate:1,__terminalFollow343:{target:enemy,x:enemy.x,y:enemy.y}});
   else{const first=j.fx.length;n150Impact(enemy,plan.layers,0,r.scale435||sf,r.dir435||0,r.rate||1,off);event=j.fx[first];}
+  // Hàng Long Bất Vũ keeps its cast art and uses Kim Cang's hit sprite on the victim.
+  if(logical&&r.ctx.id===14){const hit=B.m?.[B.f?.[10]?.c||B.s?.[10]]?.hit;if(hit){const first=j.fx.length;n150Impact(enemy,[hit],0,r.scale435||sf,0,r.rate||1,{x:0,y:-14});event=j.fx[first];}}
   if(logical){collisionStats433.impacts++;if(event){const receipt=event.__logicalImpact435||(event.__logicalImpact435={skill:r.ctx.id,targets:new Set});receipt.targets.add(enemy);}}
   else if(event)event.__impactLayer436=true;
  }
@@ -660,6 +662,7 @@
   if(!claim435(r.ctx,enemy,key,Infinity)){r.contactReceipt436=receipts.get(key)||null;
    // v434 drew one burst per arriving fan ray. Preserve those layers without multiplying damage.
    if((r.ctx.id===1071||plan.existing)&&r.contactReceipt436?.hit)showImpact436(r,enemy,plan,off,false);return null;}
+  r.ctx.damageComponent444=r.ctx.id===1073?(r.extra437==='fireball1101'?'fireball':r.extra437?'dragon-impact':'dragon'):r.ctx.id===357?'phi-long':null;
   const receipt={enemy,hit:damage433(r.ctx,enemy)};r.contactReceipt436=receipt;receipts.set(key,receipt);if(!receipt.hit)return false;
   const previous=cast433;cast433=r.ctx;try{showImpact436(r,enemy,plan,off,true);}finally{cast433=previous;}
   return true;
@@ -680,7 +683,7 @@
  };
  function damage433(ctx,enemy){if(!enemy||enemy.dead||!(enemy.hp>0)||enemy.isPlayer||ctx.map!==Ht.key)return false;
   const hp=enemy.hp,poison=Math.max(0,enemy.poison||0)*Math.max(0,enemy.poisonDmg||0),attack={...ctx.attack};
-  delete attack.__contactCast426;delete attack.__collision433;attack.__collision433Event=true;
+  delete attack.__contactCast426;delete attack.__collision433;attack.__collision433Event=true;attack.__damageComponent444=ctx.damageComponent444;
   collisionStats433.attempts++;
   Jc({attack,target:enemy,P:ctx.offense,source:ctx.source,__collision433Event:true});
   const applied=Math.max(0,hp-enemy.hp)+Math.max(0,Math.max(0,enemy.poison||0)*Math.max(0,enemy.poisonDmg||0)-poison);

@@ -1,0 +1,14 @@
+{
+  "background": "#121212",
+  "panel": "#1b1b1b",
+  "panel2": "#252525",
+  "line": "#383838",
+  "line2": "#5b5b5b",
+  "text": "#e6e6e6",
+  "dim": "#b6b6b6",
+  "semanticColorsPreserved": [
+    "--hp:#b8322a",
+    "--mp:#2f64b8",
+    "--xp:#c9a23a"
+  ]
+}

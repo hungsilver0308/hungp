@@ -1,0 +1,395 @@
+{
+  "version": "20261102-v444",
+  "baseline": "f1451dbceccb7cf596796fdbfa5f150f7f0fcdb2",
+  "balanceSha256": "1034453dd2cb47ba70a2d1d364cdea0b0ae3de211d8c282a2f86d95bd1853a74",
+  "targeted": [
+    {
+      "fps": 15,
+      "cases": 600,
+      "bad": 0,
+      "errors": [],
+      "basics": [
+        {
+          "mode": "hit",
+          "lost": 100,
+          "calls": 1,
+          "effects": 1,
+          "correctSprite": true,
+          "follows": true
+        },
+        {
+          "mode": "miss",
+          "lost": 0,
+          "calls": 1,
+          "effects": 0,
+          "correctSprite": true,
+          "follows": true
+        },
+        {
+          "mode": "quiet",
+          "lost": 100,
+          "calls": 1,
+          "effects": 0,
+          "correctSprite": true,
+          "follows": true
+        },
+        {
+          "mode": "kill",
+          "lost": 100,
+          "calls": 1,
+          "effects": 1,
+          "correctSprite": true,
+          "follows": true
+        }
+      ]
+    },
+    {
+      "fps": 60,
+      "cases": 600,
+      "bad": 0,
+      "errors": [],
+      "basics": [
+        {
+          "mode": "hit",
+          "lost": 100,
+          "calls": 1,
+          "effects": 1,
+          "correctSprite": true,
+          "follows": true
+        },
+        {
+          "mode": "miss",
+          "lost": 0,
+          "calls": 1,
+          "effects": 0,
+          "correctSprite": true,
+          "follows": true
+        },
+        {
+          "mode": "quiet",
+          "lost": 100,
+          "calls": 1,
+          "effects": 0,
+          "correctSprite": true,
+          "follows": true
+        },
+        {
+          "mode": "kill",
+          "lost": 100,
+          "calls": 1,
+          "effects": 1,
+          "correctSprite": true,
+          "follows": true
+        }
+      ]
+    }
+  ],
+  "allSkills": [
+    {
+      "build": "magic",
+      "fps": 30,
+      "cases": 2875,
+      "bad": 0,
+      "errors": [],
+      "maxRelativeError": 5.626839745544021e-16
+    },
+    {
+      "build": "physical",
+      "fps": 60,
+      "cases": 2875,
+      "bad": 0,
+      "errors": [],
+      "maxRelativeError": 5.954156832047397e-16
+    }
+  ],
+  "baselineComparison": {
+    "cases": 600,
+    "maxAbsoluteDamageDelta": 0
+  },
+  "realSizePiercing": {
+    "fps": 60,
+    "cases": 200,
+    "monsters": 1200,
+    "bad": 0,
+    "errors": []
+  },
+  "ui": [
+    {
+      "device": "desktop",
+      "colors": {
+        "bg": "#121212",
+        "panel": "#1b1b1b",
+        "top": "linear-gradient(rgb(35, 35, 35), rgb(20, 20, 20))",
+        "panelImage": "linear-gradient(145deg, rgb(32, 32, 32), rgb(25, 25, 25))"
+      },
+      "tabs": [
+        {
+          "tab": "log",
+          "visible": true,
+          "scroll": 339,
+          "width": 339
+        },
+        {
+          "tab": "skill",
+          "visible": true,
+          "scroll": 339,
+          "width": 339
+        },
+        {
+          "tab": "inv",
+          "visible": true,
+          "scroll": 339,
+          "width": 339
+        },
+        {
+          "tab": "more",
+          "visible": true,
+          "scroll": 339,
+          "width": 339
+        }
+      ],
+      "voHinhDoc": "Vô Hình Độc\n20/20\n\nTâm pháp độc môn của Ngũ Độc, tạo vòng sáng quanh nhân vật và gây độc cho nhiều đối phương xung quanh. Có thể bật hoặc tắt vòng sáng trong bảng Võ công.\n\nVòng sáng\nYÊU CẦU\nCấp 30\nGIỚI HẠN\nCấp 20 · Theo cấp nhân vật\nVòng sáng độc · mỗi 4s\nHiệu quả hiện tại\nCấp 20\nĐộc sát mỗi lần phát\n49\nChu kỳ phát độc\n4 giây\nPhạm vi vòng sáng\n130\nMục tiêu\ncác đối phương trong phạm vi\nTiêu hao nội lực\n0\nVòng sáng\n+ Cộng điểm\n− Rút điểm · 2000 lượng",
+      "errors": []
+    },
+    {
+      "device": "mobile",
+      "colors": {
+        "bg": "#121212",
+        "panel": "#1b1b1b",
+        "top": "linear-gradient(rgb(35, 35, 35), rgb(20, 20, 20))",
+        "panelImage": "linear-gradient(145deg, rgb(32, 32, 32), rgb(25, 25, 25))"
+      },
+      "tabs": [
+        {
+          "tab": "log",
+          "visible": true,
+          "scroll": 488,
+          "width": 488
+        },
+        {
+          "tab": "skill",
+          "visible": true,
+          "scroll": 488,
+          "width": 488
+        },
+        {
+          "tab": "inv",
+          "visible": true,
+          "scroll": 488,
+          "width": 488
+        },
+        {
+          "tab": "more",
+          "visible": true,
+          "scroll": 488,
+          "width": 488
+        }
+      ],
+      "voHinhDoc": "Vô Hình Độc\n20/20\n\nTâm pháp độc môn của Ngũ Độc, tạo vòng sáng quanh nhân vật và gây độc cho nhiều đối phương xung quanh. Có thể bật hoặc tắt vòng sáng trong bảng Võ công.\n\nVòng sáng\nYÊU CẦU\nCấp 30\nGIỚI HẠN\nCấp 20 · Theo cấp nhân vật\nVòng sáng độc · mỗi 4s\nHiệu quả hiện tại\nCấp 20\nĐộc sát mỗi lần phát\n49\nChu kỳ phát độc\n4 giây\nPhạm vi vòng sáng\n130\nMục tiêu\ncác đối phương trong phạm vi\nTiêu hao nội lực\n0\nVòng sáng\n+ Cộng điểm\n− Rút điểm · 2000 lượng",
+      "errors": []
+    },
+    {
+      "device": "landscape",
+      "colors": {
+        "bg": "#121212",
+        "panel": "#1b1b1b",
+        "top": "linear-gradient(rgb(35, 35, 35), rgb(20, 20, 20))",
+        "panelImage": "linear-gradient(140deg, rgba(38, 38, 38, 0.973), rgba(21, 21, 21, 0.98))"
+      },
+      "tabs": [
+        {
+          "tab": "log",
+          "visible": true,
+          "scroll": 678,
+          "width": 678
+        },
+        {
+          "tab": "skill",
+          "visible": true,
+          "scroll": 678,
+          "width": 678
+        },
+        {
+          "tab": "inv",
+          "visible": true,
+          "scroll": 678,
+          "width": 678
+        },
+        {
+          "tab": "more",
+          "visible": true,
+          "scroll": 678,
+          "width": 678
+        }
+      ],
+      "voHinhDoc": "Vô Hình Độc\n20/20\n\nTâm pháp độc môn của Ngũ Độc, tạo vòng sáng quanh nhân vật và gây độc cho nhiều đối phương xung quanh. Có thể bật hoặc tắt vòng sáng trong bảng Võ công.\n\nVòng sáng\nYÊU CẦU\nCấp 30\nGIỚI HẠN\nCấp 20 · Theo cấp nhân vật\nVòng sáng độc · mỗi 4s\nHiệu quả hiện tại\nCấp 20\nĐộc sát mỗi lần phát\n49\nChu kỳ phát độc\n4 giây\nPhạm vi vòng sáng\n130\nMục tiêu\ncác đối phương trong phạm vi\nTiêu hao nội lực\n0\nVòng sáng\n+ Cộng điểm\n− Rút điểm · 2000 lượng",
+      "errors": []
+    }
+  ],
+  "sample": [
+    {
+      "id": 14,
+      "name": "Hàng Long Bất Vũ",
+      "budget": 495.81043290775847,
+      "total": 495.81043290775847,
+      "impacts": [
+        {
+          "files": [
+            "fx/frame-fix-v195/m63_hit.webp"
+          ],
+          "follows": true
+        }
+      ],
+      "hits": [
+        {
+          "event": false,
+          "at": 0.7833333333326209,
+          "damage": 495.81043290775847,
+          "numbers": [
+            {
+              "text": "496",
+              "x": 700,
+              "y": -2406
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 357,
+      "name": "Phi Long Tại Thiên",
+      "budget": 2977.3545965690955,
+      "total": 2977.3545965690955,
+      "impacts": [],
+      "hits": [
+        {
+          "event": false,
+          "at": 0.5000000000063665,
+          "damage": 992.4515321896986,
+          "numbers": [
+            {
+              "text": "992",
+              "x": 660,
+              "y": -2406,
+              "component": "phi-long",
+              "amount": 992.4515321896986
+            }
+          ]
+        },
+        {
+          "event": false,
+          "at": 0.9000000000114596,
+          "damage": 992.4515321896986,
+          "numbers": [
+            {
+              "text": "992",
+              "x": 660,
+              "y": -2406,
+              "component": "phi-long",
+              "amount": 992.4515321896986
+            }
+          ]
+        },
+        {
+          "event": true,
+          "at": 1.2333333333490373,
+          "damage": 992.4515321896986,
+          "numbers": [
+            {
+              "text": "992",
+              "x": 740,
+              "y": -2434,
+              "component": "long-chien",
+              "amount": 992.4515321896986
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1073,
+      "name": "Thời Thặng Lục Long",
+      "budget": 2998.284499127313,
+      "total": 2998.2844991273128,
+      "impacts": [],
+      "hits": [
+        {
+          "event": false,
+          "at": 0.7833333333219343,
+          "damage": 999.428166375771,
+          "numbers": [
+            {
+              "text": "999",
+              "x": 654,
+              "y": -2406,
+              "component": "dragon",
+              "amount": 999.428166375771
+            }
+          ]
+        },
+        {
+          "event": false,
+          "at": 0.7833333333219343,
+          "damage": 999.428166375771,
+          "numbers": [
+            {
+              "text": "999",
+              "x": 746,
+              "y": -2430,
+              "component": "fireball",
+              "amount": 999.428166375771
+            }
+          ]
+        },
+        {
+          "event": false,
+          "at": 1.0666666666511446,
+          "damage": 999.428166375771,
+          "numbers": [
+            {
+              "text": "999",
+              "x": 700,
+              "y": -2458,
+              "component": "dragon-impact",
+              "amount": 999.428166375771
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "assets/game.hungp-v294.js",
+      "sha256": "b4c5b2069a05f754b0294767c25a368c732d4669a55e2c392b9692e92933efdc"
+    },
+    {
+      "path": "js/advanced-renderer-v330.extension.js",
+      "sha256": "b0db17553d720d94f73648c322a975b0939e368bdb272625a4babeff122a1e08"
+    },
+    {
+      "path": "js/combat-text-v444.fragment.js",
+      "sha256": "7595c0752e65a46c84c490e4ec0e911c7f4d9d7095ecc510a2535e643ed5e6e1"
+    },
+    {
+      "path": "assets/game.hungp-v79.css",
+      "sha256": "7989b9b01f5ca4cb0c2f31700ff02e86e58e2ab8a414c41ae8b9d2c67ecf28e3"
+    },
+    {
+      "path": "assets/black-ui-v444.css",
+      "sha256": "c8f9d1180d707189aee27413a6715b3629e605117f68bd34e44c82e0dea12773"
+    },
+    {
+      "path": "assets/manifest.N3640dwC.json",
+      "sha256": "6d5030d2d68035d773ea164ce53a58387492afd63529b90b2ba93bf72aa06597"
+    },
+    {
+      "path": "index.html",
+      "sha256": "826185869a23891e6126feccf80bdd767ad203018d2ab3cdd4f858ed6a88db4a"
+    },
+    {
+      "path": "js/priority-loading-v328.extension.js",
+      "sha256": "1c9de2ab49894e68760d154e6125695c9890b1cf7b974f4f2b012915c7312b8e"
+    }
+  ]
+}
