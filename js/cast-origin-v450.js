@@ -1,0 +1,53 @@
+/* Keep the cast origin on the actor during wind-up, then freeze its launched geometry. */
+(()=>{
+ 'use strict';
+ if(window.VLI_CAST_ORIGIN450)return;
+ const pending=new Set,stats={casts:0,reanchored:0,cancelled:0};let installed=false,active=null,last=null;
+ const clock=()=>window.VLI_SKILL_TIMING?.status().simulationTime||0;
+ const scene=()=>window.VLI_NAV?.status().map;
+ function group(skill,primary){const actor=window.H;return {skill:Number(skill.id),actor,x:actor.x,y:actor.y,map:scene(),at:clock(),release:clock()+(window.VLI_ATTACK_RELEASE?.releaseDelay(skill)||0),target:primary?{x:primary.x,y:primary.y-14}:null,points:[],keys:new WeakMap,events:new WeakSet,records:new WeakSet};}
+ function point(g,obj,x,y,weight=1){if((g.captureUntil??g.release)<=g.at+1e-9)return;if(!obj||!Number.isFinite(obj[x])||!Number.isFinite(obj[y])||weight<=1e-9)return;let keys=g.keys.get(obj);if(!keys)g.keys.set(obj,keys=new Set);const key=x+':'+y;if(keys.has(key))return;keys.add(key);g.points.push({obj,x,y,sx:obj[x],sy:obj[y],weight,until:g.captureUntil??g.release,done:false});}
+ function pathPoint(g,obj,x,y,locked,anchor){let weight=1;if(locked&&g.target){const ax=anchor?.x1??g.x,ay=anchor?.y1??g.y-20,dx=g.target.x-ax,dy=g.target.y-ay,length=dx*dx+dy*dy;weight=length>1e-9?1-Math.max(0,Math.min(1,((obj[x]-ax)*dx+(obj[y]-ay)*dy)/length)):1;}point(g,obj,x,y,weight);}
+ function near(g,x,y){return Number.isFinite(x)&&Number.isFinite(y)&&Math.hypot(x-g.x,y-(g.y-20))<=160;}
+ function atCaster(g,x,y){return Math.abs(x-g.x)<.01&&[0,-6,-14,-20].some(off=>Math.abs(y-g.y-off)<.01);}
+ function targetStart(g,x,y){return g.target&&Math.hypot(x-g.target.x,y-g.target.y)<.01&&!atCaster(g,x,y);}
+ function geometry(g,e,locked,chain=false,anchor=e){if(chain){pathPoint(g,e,'x1','y1',true,anchor);pathPoint(g,e,'x2','y2',true,anchor);}else{point(g,e,'x1','y1');if(!locked)point(g,e,'x2','y2');}point(g,e,'x','y');}
+ function record(g,r){if(!r||g.records.has(r))return;g.records.add(r);const moving=Math.hypot(r.x2-r.x1,r.y2-r.y1)>.01;
+  if(!near(g,r.x1,r.y1)||targetStart(g,r.x1,r.y1)||(!moving&&!atCaster(g,r.x1,r.y1)))return;
+  g.captureUntil=Math.min(g.release,g.at+Math.max(0,-Number(r.age)||0));
+  const chain=!!r.path,locked=chain||!!r.target||[357,359].includes(g.skill);geometry(g,r,locked,chain);
+  if(r.path)for(const leg of r.path)geometry(g,leg,true,true,r.visual||r.path[0]);
+  if(r.off?.launch)point(g,r.off.launch,'x','y');
+  if(r.lastPoint)point(g,r.lastPoint,'x','y');
+  if(r.follow?.target===g.actor)point(g,r.follow,'x','y');
+ }
+ function event(g,e){if(!e||g.events.has(e))return;g.events.add(e);g.captureUntil=g.release;
+  if(e.__terminalFollow343||e.__longChien315||e.__native351Hidden||e.k==='drop')return;
+  const moving=Number.isFinite(e.x1)&&Number.isFinite(e.x2)&&Math.hypot(e.x2-e.x1,e.y2-e.y1)>.01;
+  if(moving){if(!near(g,e.x1,e.y1)||targetStart(g,e.x1,e.y1))return;
+   g.captureUntil=Math.min(g.release,g.at+Math.max(0,-Number(e.t)||0));
+   const legs=e.__phiLongLegs||e.__thienHaLegs,locked=!!legs||!!e.__collision433?.target||!!e.__follow352?.end||[357,359].includes(g.skill);
+   // Free fan rays keep their authored vector; homing and return paths retain their target anchor.
+   geometry(g,e,locked,!!legs);if(legs)for(const leg of legs)geometry(g,leg,true,true);
+   if(e.__collision433)record(g,e.__collision433);
+  }else if(atCaster(g,e.x??e.x1,e.y??e.y1)&&!e.__follow352&&!e.__follow353){geometry(g,e,false);if(e.__collision433)record(g,e.__collision433);}
+ }
+ function sync(){if(!pending.size)return;const now=clock(),runtime=window.R;for(const g of pending){if(scene()!==g.map||runtime.deadT>0||runtime.town){pending.delete(g);if(last===g)last=null;stats.cancelled++;continue;}
+  const dx=g.actor.x-g.x,dy=g.actor.y-g.y;for(const p of g.points){if(p.done)continue;if(dx||dy){p.obj[p.x]=p.sx+dx*p.weight;p.obj[p.y]=p.sy+dy*p.weight;}if(now+1e-9>=p.until)p.done=true;}if(dx||dy)stats.reanchored++;
+  if(now+1e-9>=g.release){pending.delete(g);if(last===g)last=null;}
+ }}
+ function wrap(previous,stage=false){const fn=function(skill){const runtime=window.R,primary=stage?arguments[1]:arguments[2]||arguments[1]?.[0];if(!skill||runtime?.quiet||runtime?.aiCastSource||primary?.isPlayer||primary?.avatar)return previous.apply(this,arguments);
+   const old=active,g=stage&&last?.skill===Number(skill.id)&&Math.abs(last.at-clock())<1e-7?last:group(skill,primary),start=runtime.fx.length;active=g;let result;
+   try{result=previous.apply(this,arguments);}finally{active=old;for(let i=start;i<runtime.fx.length;i++)event(g,runtime.fx[i]);if(g.points.length&&g.release>clock()){pending.add(g);if(pending.size>64)pending.delete(pending.values().next().value);}if(!stage){last=g;stats.casts++;}}
+   return result;
+  };if(previous.__collision433Wrapper)fn.__collision433Wrapper=true;return fn;
+ }
+ function install(){if(installed)return true;const engine=window.VLI_COLLISION433,perf=window.VLI_RUNTIME_PERF;
+  if(!engine||!perf||!window.strikeTargets?.__collision433Wrapper||!window.VLI_KHANG_LONG_PIERCE?.status().installed||!window.VLI_PHI_LONG_RETURN?.status().installed||!window.VLI_THIEN_HA_VO_CAU?.status().installed)return false;
+  const end=engine.end;engine.end=function(ctx){try{return end.apply(this,arguments)}finally{if(active&&!ctx.source)for(const r of ctx.records||[])record(active,r);}};
+  window.strikeTargets=wrap(window.strikeTargets);window.skillEventStage2=wrap(window.skillEventStage2,true);
+  installed=true;return true;
+ }
+ window.VLI_CAST_ORIGIN450={status:()=>({installed,pending:pending.size,...stats}),sync};
+ if(!install()){let attempts=0;const timer=setInterval(()=>{if(install()||++attempts>=600)clearInterval(timer)},50);}
+})();

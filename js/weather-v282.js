@@ -92,7 +92,7 @@ function __jxWeather59(ctx){
  if(rain&&!saver){
   // Brief lightning flashes, derived from time only (no timers).
   // v279: two smooth flashes (rise/decay) instead of hard on/off frames.
-  const event=Math.floor(now/9000),cycle=now%9000,pulse=cycle<160?Math.sin(Math.PI*cycle/160):(cycle>260&&cycle<360?.8*Math.sin(Math.PI*(cycle-260)/100):0);if(pulse>.01){ctx.fillStyle='rgba(220,232,255,'+(.22*fade*pulse).toFixed(3)+')';ctx.fillRect(0,0,M.w,M.h);ctx.globalAlpha=fade*pulse;ctx.strokeStyle='#e9f2ff';ctx.lineWidth=mobile?1.3:2;ctx.beginPath();let x=M.w*(.2+.6*__jxHash61(event,39));ctx.moveTo(x,0);for(let i=1;i<=6;i++){x+=(__jxHash61(event+i,43)-.5)*65;ctx.lineTo(x,i*M.h*.075);}ctx.stroke();ctx.globalAlpha=1;}if(cycle>=500&&cycle<1500&&state.thunder449!==event){state.thunder449=event;__jxThunder449();}
+  const event=Math.floor(now/9000),cycle=now%9000,pulse=cycle<160?Math.sin(Math.PI*cycle/160):(cycle>260&&cycle<360?.8*Math.sin(Math.PI*(cycle-260)/100):0);if(pulse>.01){ctx.fillStyle='rgba(220,232,255,'+(.22*fade*pulse).toFixed(3)+')';ctx.fillRect(0,0,M.w,M.h);}if(cycle>=500&&cycle<1500&&state.thunder449!==event){state.thunder449=event;__jxThunder449();}
  }
  if(!saver&&(rain||snow))__jxWeatherParticles61(ctx,state,profile,mobile,fade,now);
  ctx.restore();
@@ -157,7 +157,7 @@ function __jxThunder449(){
 }
 
 window.VLI_WEATHER={
- version:'20261102-v449',
+ version:'20261102-v450',
  source:'jxhungp world88 (ported)',
  install(bridge){runtime=bridge;},
  draw(ctx){if(!runtime)return;syncFrame();__jxWeather59(ctx);},

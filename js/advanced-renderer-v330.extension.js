@@ -554,6 +554,7 @@
  // v437: an authored auxiliary skill of tier 150 is one independent contact group.
  function tier150Aux437(ctx){return Number(ADV310.skills[ctx.id]?.tier)===150;}
  function endpoint437(ctx,event,point){
+  if(ctx.id===1074){const layers=[event.meta?.van,event.meta?.vanb].filter(Boolean);if(layers.length){const visual=burst(layers,point.x,point.y,0,event.scale||sf,event.dir||0,event.rate||1);if(visual)visual.__bongEndpoint450=true;}return;}
   if(ctx.id!==1071)return;const layers=[event.meta?.van,event.meta?.vanb].filter(Boolean);if(!layers.length)return;
   const plan=plan435(layers,{existing:true}),life=plan.window,visual=burst(layers,point.x,point.y,0,event.scale||sf,event.dir||0,event.rate||1);
   if(visual)visual.__endpoint437=true;
@@ -795,7 +796,7 @@
    else r.done=true;break;
   }
  }
- function tick433(){const clock=now(),dt=Math.max(0,clock-collisionLast433);collisionLast433=clock;if(!dt)return;
+ function tick433(){window.VLI_CAST_ORIGIN450?.sync();const clock=now(),dt=Math.max(0,clock-collisionLast433);collisionLast433=clock;if(!dt)return;
   // The shared 128 px spatial buckets are rebuilt once per simulation tick, never per bullet.
   for(const r of [...flights433]){if(r.ctx.map!==Ht.key||j.quiet){flights433.delete(r);continue}
    const elapsed=Math.max(0,clock-r.lastClock);r.lastClock=clock;move433(r,elapsed);if(r.done){flights433.delete(r);if(r.finish&&r.lastPoint){const prev=cast433;cast433=r.ctx;try{r.finish(r.lastPoint)}finally{cast433=prev}}}}
