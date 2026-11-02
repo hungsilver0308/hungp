@@ -49,12 +49,17 @@
     {
       "path": "assets/game.hungp-v294.js",
       "bytes": 8133295,
-      "sha256": "4d78a62b9537968c8740b9d4e4340fa943c1609a78e9bad99100e791e22b8a4d"
+      "sha256": "c1845ce2cab07aff0c3baecc5855d81dd512b5b0080962355eaa94b08e5828a6"
     },
     {
       "path": "js/nav-v278.js",
       "bytes": 459001,
       "sha256": "c9681518b7896fa4c25bd6967ca3c462304303f44487071e096a31f8a1927c7d"
+    },
+    {
+      "path": "js/priority-loading-v328.extension.js",
+      "bytes": 5086,
+      "sha256": "f59971fac396864ad5d40a411b0408596ad93cf7ad5d4a12ce11e0461ae3dafa"
     },
     {
       "path": "js/weather-v282.js",
