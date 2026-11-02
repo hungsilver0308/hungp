@@ -77,6 +77,16 @@
       "sha256": "41fce12c7f3e28f6360023e3077fc0aa61515fea9429fe1b35bbe1b0d8a4a239"
     },
     {
+      "path": "img/z/195.webp",
+      "bytes": 730462,
+      "sha256": "956e2f260ab770b97da585a65ba415b285256984e422ecc94dcbc4a876a770b7"
+    },
+    {
+      "path": "img/map-preview-v325/195.webp",
+      "bytes": 67212,
+      "sha256": "a6a00e1a2118ebdcc85c987e00a8ba2d4608d80ad9c6e76a41a6f3a3df6afb07"
+    },
+    {
       "path": "img/occlusion-v278/195-v449.json",
       "bytes": 616,
       "sha256": "95b0e4cacc3d5c13eabf3a66fe603ec579f5933dffd087a8017efb17fd4ff94e"
@@ -108,8 +118,8 @@
     },
     {
       "path": "tools/test-world-v449-browser.cjs",
-      "bytes": 3800,
-      "sha256": "9b2b2de390ab18d17b8ce0b963413b46b91fa14cd123d5b4daaa3085711558e5"
+      "bytes": 3946,
+      "sha256": "3cda734e048f3f93be1907838abd3a265df807c49ac5b8420102c5aa8fd6253f"
     },
     {
       "path": ".github/workflows/deploy-pages.yml",
