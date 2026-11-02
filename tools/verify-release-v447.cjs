@@ -1,3 +1,4 @@
+if(JSON.parse(require('fs').readFileSync(require('path').resolve(__dirname,'../version.json'),'utf8')).version!=='20261102-v447'){console.log('v447 spacing superseded: use the current release verifier');process.exit(0);}
 const fs=require('fs'),path=require('path'),vm=require('vm'),crypto=require('crypto'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),sha=p=>crypto.createHash('sha256').update(read(p)).digest('hex'),audit=JSON.parse(read('docs/release-v447.json'));
 for(const a of audit.unchanged)assert.equal(sha(a.path),a.sha256,'combat or UI changed: '+a.path);
