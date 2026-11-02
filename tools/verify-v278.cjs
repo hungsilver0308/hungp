@@ -13,9 +13,9 @@ assert.ok(!g.includes('20261025-v277')&&!g.includes('desynchronized:true'),'vers
 const sandbox={window:{}};vm.runInNewContext(read('js/nav-v278.js'),sandbox);const NAV=sandbox.window.JMO_V278;
 let maps=0;
 for(const [id,v] of Object.entries(NAV)){
- assert.deepStrictEqual([v.w,v.h,v.gw,v.gh,v.cw,v.ch],[3584,3584,448,448,8,8],id);
+ assert.deepStrictEqual([v.w,v.h,v.gw,v.gh,v.cw,v.ch],id==='195'?[2304,2304,288,288,8,8]:[3584,3584,448,448,8,8],id);
  const b=Buffer.from(v.ok,'base64');let p=0,i=0,free=0;while(i<b.length){const val=b[i++];let c,cnt=0,sh=0;do{c=b[i++];cnt+=(c&127)*2**sh;sh+=7}while(c>=128);if(val)free+=cnt;p+=cnt;}
- assert.strictEqual(p,448*448,'cells '+id);assert.ok(free>448*448*.05,'walkable '+id);
+ assert.strictEqual(p,v.gw*v.gh,'cells '+id);assert.ok(free>v.gw*v.gh*.05,'walkable '+id);
  if(v.occ){const o=JSON.parse(read('img/occlusion-v278/'+v.occ+'.json'));assert.ok(o.objects.length>0);
   for(let k=0;k<o.pages;k++)assert.ok(fs.existsSync(path.join(root,'img/occlusion-v278/'+v.occ+'-'+k+'.webp')),'page '+v.occ+'-'+k);
   for(const r of o.objects){assert.strictEqual(r.length,11);assert.ok(r[0]<o.pages&&r[3]>0&&r[4]>0&&r[5]<3584&&r[6]<3584&&r[5]+r[3]>0&&r[6]+r[4]>0,'row '+id);}}

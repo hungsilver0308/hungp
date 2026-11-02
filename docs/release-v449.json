@@ -1,0 +1,120 @@
+{
+  "version": "20261102-v449",
+  "baseline": "60c1384baaa658239df2d374b06c823a4fb98fb5",
+  "browser": [
+    {
+      "device": "desktop",
+      "errors": 0,
+      "thresholds": 37,
+      "maps": 29
+    },
+    {
+      "device": "mobile",
+      "errors": 0,
+      "thresholds": 37,
+      "maps": 29
+    }
+  ],
+  "unchangedGrids": {
+    "3": "13b908148d5a6effc7a6fc3e9d7e63c1c11ed4a233099e0fc45fb06c7cee917a",
+    "4": "59155fb78c2c249137e39b30a29d2e93fbdaf872f7d1ec9f1cd2409d66a2d2a1",
+    "8": "db17b505e3cd8cc11962591faf3e918ccc81e294d3396a84b567d6eb8e1d8aa9",
+    "37": "6cd93891655b2a8db163e88f02f46f282d97db11cdd0f81330368c598cc1ffdd",
+    "41": "66a7f170c01bae5f6d4991ec8bef9e50d91f29902d7b339b4df0a45fafa01545",
+    "42": "e8e62ad5cbe169308030516f6c82ca143f6b880b5986a903af18f0f3c560fb42",
+    "43": "bf3489bf87d0262235c7e39bd61632eaf4a173e0097c84d36e77f714af190066",
+    "50": "9d1f2fd21945bf2fc35365f359a621d37dcd79bca7658f10a49fe7decdfd9596",
+    "74": "acfd00c921170fb354db146cc1a752481723507be0c56240a206a701c23a0977",
+    "75": "cc0c672d12afdeb0ecd93bd24cde1ec5a0afe902816d1237e616568fbeb39623",
+    "93": "3b2a12e1c1588e8d5beab9972d58d83f67d7f59ca9c18c3965ab871920b6f810",
+    "123": "251cf57f0796d43ab921df86136f9a651817b378334a4ea0fcc8f851717aa12f",
+    "141": "090d43832da82b3d545a4152466155abddcf76edc42fda9b82c1f3ec488923ea",
+    "145": "b5842a0150cd00fc497f0904a11ad755a72b935f14ba439d356906c03d332d1a",
+    "201": "3786fdf9a00134e811eb6c4bddf70b0b3185befca9e5fe3a0f5cb514673703db",
+    "205": "bf20ea06e11967d287abae70ceffb39170ad0b08869602c93a3ebe08aabf1315",
+    "206": "53fa44b07f13be18c9fc6b1aa1c021cd1613d1331e7abd445f2207f689316af1",
+    "212": "0ca8384415ec2787f1f252526fa8f61d6e575f8989656035177b1137964eccfa",
+    "225": "9b8b98287725df14f9f3ca811543a90efe50cb9b2841a5ba7c1f611b76bec63f",
+    "226": "4dcaa9187af9afe47ad0b2bf3b35381bcba5de83b60e575c3409c3944485e9ed",
+    "227": "08897c351d8017853e3fb65e031786fe7b710a815d5d92243ad8e2b6e6242925",
+    "319": "16750675f4f15e0b33fe82e95075ae425633f6fbbae33b2e2b59a77faa1aa639",
+    "320": "7d12be6e4f19d04af7175e4c01bdbd59f5d88337096145456deeb08f4db91688",
+    "322": "f1e1d795c345e28a1b92fd4c3fa67a04c6d57d1e654b3ed66c2fb37152c2c454",
+    "336": "40d6633d5bd084f0b05ed68e2b9bb2150348d04d4e92aae59391285f6d941293",
+    "340": "13e4b184c3062d0537a9366c64727dadbe87653e6afcf718f49ec32796049177",
+    "341": "b6b7ff9ce3416e96548deea73e567e2988929ffe48b45c88310400ce3591b0bd",
+    "342": "18496418d8078b815bb7ad9af59f29ae8a5c966abf8c2525f167ab2a18331ffe"
+  },
+  "files": [
+    {
+      "path": "assets/game.hungp-v294.js",
+      "bytes": 8133295,
+      "sha256": "4d78a62b9537968c8740b9d4e4340fa943c1609a78e9bad99100e791e22b8a4d"
+    },
+    {
+      "path": "js/nav-v278.js",
+      "bytes": 459520,
+      "sha256": "2fa86d1a39d3c0ea09309e6550131f8f8cab2b336da38e5a50768b8c60a8d1bd"
+    },
+    {
+      "path": "js/weather-v282.js",
+      "bytes": 11357,
+      "sha256": "2abf726352ae170e279f4e8d44f375cd48df809d57aa219fed1334f145ec26ac"
+    },
+    {
+      "path": "index.html",
+      "bytes": 11841,
+      "sha256": "d0ce5ab26a423fbf53e445702a7a9166e632254dc10ca5b316c0bc17d2aa2087"
+    },
+    {
+      "path": "version.json",
+      "bytes": 195,
+      "sha256": "d531d9f128a2f2c3826f1e7af9048f623d262d8823323714de4c630c72559c71"
+    },
+    {
+      "path": "img/z/195.jpg",
+      "bytes": 2513253,
+      "sha256": "41fce12c7f3e28f6360023e3077fc0aa61515fea9429fe1b35bbe1b0d8a4a239"
+    },
+    {
+      "path": "img/occlusion-v278/195-v449.json",
+      "bytes": 616,
+      "sha256": "95b0e4cacc3d5c13eabf3a66fe603ec579f5933dffd087a8017efb17fd4ff94e"
+    },
+    {
+      "path": "img/occlusion-v278/195-v449-0.webp",
+      "bytes": 520496,
+      "sha256": "50d5ee6c87aeb9f67e3c9fe276ef7a5e1401a46b10f86c53760d645f370e0f31"
+    },
+    {
+      "path": "docs/terrain-v449.json",
+      "bytes": 8584,
+      "sha256": "aa0db342e09310b655792103d9bcd7463f8f6472015553ee3612e85cce50f367"
+    },
+    {
+      "path": "tools/verify-v278.cjs",
+      "bytes": 4596,
+      "sha256": "dd4fdee92dcadd8d447409cfaa8bee4d04dabc425c77b267f0b641a34017afbb"
+    },
+    {
+      "path": "tools/verify-outdoor-v422.cjs",
+      "bytes": 5099,
+      "sha256": "9d3781e6b7cb436ee8d79ad9e22df631192626a38268c72842f99a73023510dd"
+    },
+    {
+      "path": "tools/verify-world-v449.cjs",
+      "bytes": 3171,
+      "sha256": "7f0ea1fc75692b572de820bac4fc3a49a4aacf40e11251652878405c954cfcc4"
+    },
+    {
+      "path": "tools/test-world-v449-browser.cjs",
+      "bytes": 3800,
+      "sha256": "9b2b2de390ab18d17b8ce0b963413b46b91fa14cd123d5b4daaa3085711558e5"
+    },
+    {
+      "path": ".github/workflows/deploy-pages.yml",
+      "bytes": 4971,
+      "sha256": "8848b8a2952e7ea0ee21756dda2c0ecddc04389ad0242dd9750a6af75cf2bdc9"
+    }
+  ]
+}

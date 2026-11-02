@@ -1,0 +1,596 @@
+{
+  "crop": {
+    "sourceTile": "195/7-2.jpg",
+    "tileLeft": 1536,
+    "tileTop": 768,
+    "size": 2304,
+    "off": [
+      30208,
+      8960
+    ]
+  },
+  "cliffs": [
+    [
+      [
+        218,
+        135
+      ],
+      [
+        260,
+        105
+      ],
+      [
+        325,
+        110
+      ],
+      [
+        390,
+        140
+      ],
+      [
+        450,
+        190
+      ],
+      [
+        450,
+        260
+      ],
+      [
+        520,
+        250
+      ],
+      [
+        570,
+        240
+      ],
+      [
+        620,
+        260
+      ],
+      [
+        645,
+        305
+      ],
+      [
+        615,
+        340
+      ],
+      [
+        550,
+        355
+      ],
+      [
+        490,
+        330
+      ],
+      [
+        430,
+        310
+      ],
+      [
+        375,
+        300
+      ],
+      [
+        315,
+        280
+      ],
+      [
+        260,
+        270
+      ],
+      [
+        218,
+        260
+      ]
+    ],
+    [
+      [
+        218,
+        330
+      ],
+      [
+        285,
+        315
+      ],
+      [
+        340,
+        340
+      ],
+      [
+        400,
+        335
+      ],
+      [
+        460,
+        370
+      ],
+      [
+        520,
+        395
+      ],
+      [
+        590,
+        430
+      ],
+      [
+        645,
+        450
+      ],
+      [
+        700,
+        495
+      ],
+      [
+        765,
+        520
+      ],
+      [
+        805,
+        565
+      ],
+      [
+        850,
+        615
+      ],
+      [
+        830,
+        655
+      ],
+      [
+        770,
+        655
+      ],
+      [
+        720,
+        635
+      ],
+      [
+        650,
+        600
+      ],
+      [
+        610,
+        570
+      ],
+      [
+        540,
+        540
+      ],
+      [
+        490,
+        505
+      ],
+      [
+        425,
+        490
+      ],
+      [
+        360,
+        470
+      ],
+      [
+        300,
+        450
+      ],
+      [
+        260,
+        430
+      ],
+      [
+        218,
+        410
+      ]
+    ],
+    [
+      [
+        610,
+        0
+      ],
+      [
+        1200,
+        0
+      ],
+      [
+        1200,
+        25
+      ],
+      [
+        1110,
+        85
+      ],
+      [
+        1035,
+        120
+      ],
+      [
+        970,
+        150
+      ],
+      [
+        885,
+        180
+      ],
+      [
+        815,
+        175
+      ],
+      [
+        760,
+        155
+      ],
+      [
+        710,
+        130
+      ],
+      [
+        650,
+        115
+      ],
+      [
+        615,
+        80
+      ]
+    ],
+    [
+      [
+        218,
+        660
+      ],
+      [
+        250,
+        665
+      ],
+      [
+        285,
+        700
+      ],
+      [
+        315,
+        745
+      ],
+      [
+        335,
+        805
+      ],
+      [
+        365,
+        850
+      ],
+      [
+        370,
+        915
+      ],
+      [
+        345,
+        965
+      ],
+      [
+        295,
+        982
+      ],
+      [
+        218,
+        982
+      ]
+    ],
+    [
+      [
+        510,
+        982
+      ],
+      [
+        540,
+        960
+      ],
+      [
+        610,
+        935
+      ],
+      [
+        670,
+        925
+      ],
+      [
+        725,
+        950
+      ],
+      [
+        770,
+        970
+      ],
+      [
+        810,
+        982
+      ]
+    ]
+  ],
+  "rootPoints": [
+    [
+      300,
+      520
+    ],
+    [
+      405,
+      620
+    ],
+    [
+      675,
+      600
+    ],
+    [
+      840,
+      660
+    ],
+    [
+      1010,
+      800
+    ],
+    [
+      650,
+      975
+    ],
+    [
+      350,
+      970
+    ],
+    [
+      1140,
+      950
+    ],
+    [
+      1140,
+      70
+    ],
+    [
+      900,
+      205
+    ],
+    [
+      1100,
+      190
+    ],
+    [
+      550,
+      70
+    ],
+    [
+      230,
+      60
+    ],
+    [
+      1180,
+      420
+    ],
+    [
+      440,
+      765
+    ]
+  ],
+  "maps": [
+    {
+      "id": 2,
+      "name": "Hoa Sơn",
+      "cliffMarginCells": 0,
+      "voidCells": 1,
+      "freeBefore": 175347,
+      "freeAfter": 175346
+    },
+    {
+      "id": 3,
+      "name": "Kiếm Các Tây Bắc",
+      "cliffMarginCells": 0,
+      "voidCells": 0,
+      "freeBefore": 181829,
+      "freeAfter": 181829
+    },
+    {
+      "id": 7,
+      "name": "Tần Lăng",
+      "cliffMarginCells": 3588,
+      "voidCells": 0,
+      "freeBefore": 141179,
+      "freeAfter": 137591
+    },
+    {
+      "id": 19,
+      "name": "Kiếm Các Tây Nam",
+      "cliffMarginCells": 795,
+      "voidCells": 0,
+      "freeBefore": 179052,
+      "freeAfter": 178257
+    },
+    {
+      "id": 21,
+      "name": "Thanh Thành sơn",
+      "cliffMarginCells": 1761,
+      "voidCells": 0,
+      "freeBefore": 179559,
+      "freeAfter": 177798
+    },
+    {
+      "id": 37,
+      "name": "Thành thị",
+      "cliffMarginCells": 0,
+      "voidCells": 0,
+      "freeBefore": 94380,
+      "freeAfter": 94380
+    },
+    {
+      "id": 41,
+      "name": "Phục Ngưu Sơn Tây",
+      "cliffMarginCells": 0,
+      "voidCells": 0,
+      "freeBefore": 182825,
+      "freeAfter": 182825
+    },
+    {
+      "id": 43,
+      "name": "Kiếm Các Trung Nguyên",
+      "cliffMarginCells": 0,
+      "voidCells": 0,
+      "freeBefore": 184067,
+      "freeAfter": 184067
+    },
+    {
+      "id": 56,
+      "name": "Hoành Sơn Phái",
+      "cliffMarginCells": 7759,
+      "voidCells": 0,
+      "freeBefore": 158965,
+      "freeAfter": 151206
+    },
+    {
+      "id": 68,
+      "name": "Thanh Loa đảo",
+      "cliffMarginCells": 173,
+      "voidCells": 0,
+      "freeBefore": 183179,
+      "freeAfter": 183006
+    },
+    {
+      "id": 70,
+      "name": "Vũ Lăng sơn",
+      "cliffMarginCells": 6046,
+      "voidCells": 0,
+      "freeBefore": 139898,
+      "freeAfter": 133852
+    },
+    {
+      "id": 74,
+      "name": "Miêu Lĩnh",
+      "cliffMarginCells": 0,
+      "voidCells": 0,
+      "freeBefore": 180422,
+      "freeAfter": 180422
+    },
+    {
+      "id": 90,
+      "name": "Phục Ngưu Sơn Đông",
+      "cliffMarginCells": 653,
+      "voidCells": 0,
+      "freeBefore": 175432,
+      "freeAfter": 174779
+    },
+    {
+      "id": 92,
+      "name": "Thục Cương sơn",
+      "cliffMarginCells": 1057,
+      "voidCells": 0,
+      "freeBefore": 182945,
+      "freeAfter": 181888
+    },
+    {
+      "id": 122,
+      "name": "Hoàng Hà Nguyên Đầu",
+      "cliffMarginCells": 1731,
+      "voidCells": 0,
+      "freeBefore": 160036,
+      "freeAfter": 158305
+    },
+    {
+      "id": 140,
+      "name": "Dược Vương Cốc",
+      "cliffMarginCells": 4306,
+      "voidCells": 0,
+      "freeBefore": 139818,
+      "freeAfter": 135512
+    },
+    {
+      "id": 167,
+      "name": "Điểm Thương sơn",
+      "cliffMarginCells": 2073,
+      "voidCells": 0,
+      "freeBefore": 162699,
+      "freeAfter": 160626
+    },
+    {
+      "id": 179,
+      "name": "La Tiêu sơn",
+      "cliffMarginCells": 1180,
+      "voidCells": 0,
+      "freeBefore": 169446,
+      "freeAfter": 168266
+    },
+    {
+      "id": 193,
+      "name": "Vũ Di sơn",
+      "cliffMarginCells": 4238,
+      "voidCells": 0,
+      "freeBefore": 158402,
+      "freeAfter": 154164
+    },
+    {
+      "id": 224,
+      "name": "Sa mạc địa biểu",
+      "cliffMarginCells": 4701,
+      "voidCells": 0,
+      "freeBefore": 171998,
+      "freeAfter": 167297
+    },
+    {
+      "id": 319,
+      "name": "Lâm Du Quan",
+      "cliffMarginCells": 0,
+      "voidCells": 0,
+      "freeBefore": 173960,
+      "freeAfter": 173960
+    },
+    {
+      "id": 320,
+      "name": "Chân núi Trường Bạch",
+      "cliffMarginCells": 0,
+      "voidCells": 0,
+      "freeBefore": 194600,
+      "freeAfter": 194600
+    },
+    {
+      "id": 321,
+      "name": "Trường Bạch sơn Nam",
+      "cliffMarginCells": 1687,
+      "voidCells": 0,
+      "freeBefore": 193855,
+      "freeAfter": 192168
+    },
+    {
+      "id": 322,
+      "name": "Trường Bạch sơn Bắc",
+      "cliffMarginCells": 0,
+      "voidCells": 0,
+      "freeBefore": 168961,
+      "freeAfter": 168961
+    },
+    {
+      "id": 336,
+      "name": "Phong Lăng độ",
+      "cliffMarginCells": 0,
+      "voidCells": 0,
+      "freeBefore": 195387,
+      "freeAfter": 195387
+    },
+    {
+      "id": 341,
+      "name": "Mạc Bắc Thảo Nguyên",
+      "cliffMarginCells": 0,
+      "voidCells": 0,
+      "freeBefore": 166057,
+      "freeAfter": 166057
+    },
+    {
+      "id": 342,
+      "name": "Vi sơn đảo",
+      "cliffMarginCells": 0,
+      "voidCells": 0,
+      "freeBefore": 173488,
+      "freeAfter": 173488
+    },
+    {
+      "id": 340,
+      "name": "Mạc Cao Quật",
+      "cliffMarginCells": 0,
+      "voidCells": 0,
+      "freeBefore": 194780,
+      "freeAfter": 194780
+    }
+  ]
+}
