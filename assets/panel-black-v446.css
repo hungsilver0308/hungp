@@ -1,0 +1,6 @@
+/* v399 UI: only the main bars and panel backgrounds change to black. */
+#top,#tabs,.mainui-panel-header{background-color:#111;background-image:linear-gradient(#1c1c1c,#101010)}
+#panel,.mbox{background-color:#111;background-image:linear-gradient(145deg,#181818,#101010)}
+body.mobile-landscape #top,body.mobile-landscape #tabs{background-color:#111!important;background-image:linear-gradient(#1c1c1c,#101010)!important}
+body.mobile-landscape #panel{background-color:#111!important;background-image:linear-gradient(145deg,#181818,#101010)!important}
+#bridgeAuthModal>div{background:#111!important}

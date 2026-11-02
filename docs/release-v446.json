@@ -1,0 +1,729 @@
+{
+  "version": "20261102-v446",
+  "baseline": "6cff5b33c588e309a6923b103436201b637dba82",
+  "uiReference": {
+    "version": 399,
+    "commit": "e91ccbf36fc1f839ffee0c9e11fe5d5cfdefd6eb",
+    "cssSha256": "1cb4fe9155b9a60952d3bf29f483ac2b1495761dc9ef4269c02882df39d6d7fa"
+  },
+  "anchors": [
+    {
+      "fps": 15,
+      "cases": 600,
+      "bad": 0,
+      "errors": []
+    },
+    {
+      "fps": 60,
+      "cases": 600,
+      "bad": 0,
+      "errors": []
+    }
+  ],
+  "ring": [
+    {
+      "fps": 15,
+      "cases": 200,
+      "bad": 0,
+      "errors": [],
+      "level1": {
+        "name": "near",
+        "total": 234.5179819093846,
+        "hpLost": 234.51798191666603,
+        "hits": [
+          {
+            "at": 0.7999999999999999,
+            "target": "near",
+            "node": 1073,
+            "aux": 0,
+            "damage": 117.25899095833302,
+            "hit": true,
+            "x": 655,
+            "y": 600,
+            "radius": 18,
+            "numbers": [
+              {
+                "x": 655,
+                "y": 576,
+                "t": "117",
+                "component": "dragon",
+                "amount": 117.2589909546923
+              }
+            ]
+          },
+          {
+            "at": 0.7999999999999999,
+            "target": "near",
+            "node": 1101,
+            "aux": "fireball1101",
+            "damage": 117.25899095833302,
+            "hit": true,
+            "x": 655,
+            "y": 600,
+            "radius": 18,
+            "numbers": [
+              {
+                "x": 655,
+                "y": 568,
+                "t": "117",
+                "component": "fireball",
+                "amount": 117.2589909546923
+              }
+            ]
+          }
+        ]
+      },
+      "highLevel": {
+        "name": "near",
+        "total": 2998.2844991273128,
+        "hpLost": 2998.2844991236925,
+        "hits": [
+          {
+            "at": 0.7999999999992724,
+            "target": "near",
+            "node": 1073,
+            "aux": 0,
+            "damage": 999.4281663745642,
+            "hit": true,
+            "x": 655,
+            "y": 600,
+            "radius": 18,
+            "numbers": [
+              {
+                "x": 655,
+                "y": 576,
+                "t": "999",
+                "component": "dragon",
+                "amount": 999.428166375771
+              }
+            ]
+          },
+          {
+            "at": 0.7999999999992724,
+            "target": "near",
+            "node": 1101,
+            "aux": "fireball1101",
+            "damage": 999.4281663745642,
+            "hit": true,
+            "x": 655,
+            "y": 600,
+            "radius": 18,
+            "numbers": [
+              {
+                "x": 655,
+                "y": 568,
+                "t": "999",
+                "component": "fireball",
+                "amount": 999.428166375771
+              }
+            ]
+          },
+          {
+            "at": 1.1333333333323026,
+            "target": "near",
+            "node": 1072,
+            "aux": 1072,
+            "damage": 999.4281663745642,
+            "hit": true,
+            "x": 655,
+            "y": 600,
+            "radius": 18,
+            "numbers": [
+              {
+                "x": 655,
+                "y": 584,
+                "t": "999",
+                "component": "fire-ring",
+                "amount": 999.428166375771
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fps": 60,
+      "cases": 200,
+      "bad": 0,
+      "errors": [],
+      "level1": {
+        "name": "near",
+        "total": 234.5179819093846,
+        "hpLost": 234.51798191666603,
+        "hits": [
+          {
+            "at": 0.7833333333333341,
+            "target": "near",
+            "node": 1073,
+            "aux": 0,
+            "damage": 117.25899095833302,
+            "hit": true,
+            "x": 655,
+            "y": 600,
+            "radius": 18,
+            "numbers": [
+              {
+                "x": 655,
+                "y": 576,
+                "t": "117",
+                "component": "dragon",
+                "amount": 117.2589909546923
+              }
+            ]
+          },
+          {
+            "at": 0.7833333333333341,
+            "target": "near",
+            "node": 1101,
+            "aux": "fireball1101",
+            "damage": 117.25899095833302,
+            "hit": true,
+            "x": 655,
+            "y": 600,
+            "radius": 18,
+            "numbers": [
+              {
+                "x": 655,
+                "y": 568,
+                "t": "117",
+                "component": "fireball",
+                "amount": 117.2589909546923
+              }
+            ]
+          }
+        ]
+      },
+      "highLevel": {
+        "name": "near",
+        "total": 2998.2844991273128,
+        "hpLost": 2998.2844991236925,
+        "hits": [
+          {
+            "at": 0.7833333333326209,
+            "target": "near",
+            "node": 1073,
+            "aux": 0,
+            "damage": 999.4281663745642,
+            "hit": true,
+            "x": 655,
+            "y": 600,
+            "radius": 18,
+            "numbers": [
+              {
+                "x": 655,
+                "y": 576,
+                "t": "999",
+                "component": "dragon",
+                "amount": 999.428166375771
+              }
+            ]
+          },
+          {
+            "at": 0.7833333333326209,
+            "target": "near",
+            "node": 1101,
+            "aux": "fireball1101",
+            "damage": 999.4281663745642,
+            "hit": true,
+            "x": 655,
+            "y": 600,
+            "radius": 18,
+            "numbers": [
+              {
+                "x": 655,
+                "y": 568,
+                "t": "999",
+                "component": "fireball",
+                "amount": 999.428166375771
+              }
+            ]
+          },
+          {
+            "at": 1.0666666666656965,
+            "target": "near",
+            "node": 1072,
+            "aux": 1072,
+            "damage": 999.4281663745642,
+            "hit": true,
+            "x": 655,
+            "y": 600,
+            "radius": 18,
+            "numbers": [
+              {
+                "x": 655,
+                "y": 584,
+                "t": "999",
+                "component": "fire-ring",
+                "amount": 999.428166375771
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "allSkills": [
+    {
+      "build": "magic",
+      "fps": 30,
+      "cases": 2875,
+      "bad": 0,
+      "errors": [],
+      "maxRelativeError": 5.626839745544021e-16
+    },
+    {
+      "build": "physical",
+      "fps": 60,
+      "cases": 2875,
+      "bad": 0,
+      "errors": [],
+      "maxRelativeError": 5.954156832047397e-16
+    }
+  ],
+  "ui": [
+    {
+      "device": "desktop",
+      "controlsMatch": true,
+      "layoutMatch": true,
+      "panelsOnly": true,
+      "reference": {
+        "activeTab": {
+          "background": "linear-gradient(rgb(185, 141, 59), rgb(128, 96, 32))",
+          "color": "rgb(255, 243, 204)",
+          "border": "rgb(240, 210, 134)",
+          "shadow": "rgba(255, 244, 198, 0.533) 0px 1px 0px 0px inset, rgba(73, 51, 15, 0.533) 0px -2px 0px 0px inset, rgba(230, 198, 122, 0.333) 0px 0px 12px 0px",
+          "font": "11px"
+        },
+        "difficulty": {
+          "background": "none",
+          "color": "rgb(243, 229, 194)",
+          "border": "rgb(184, 154, 86)",
+          "shadow": "none",
+          "font": "11px"
+        },
+        "account": {
+          "background": "none",
+          "color": "rgb(230, 198, 122)",
+          "border": "rgb(168, 134, 74)",
+          "shadow": "none",
+          "font": "12px"
+        },
+        "skillToggle": {
+          "background": "linear-gradient(rgb(74, 56, 24), rgb(35, 26, 11))",
+          "color": "rgb(255, 233, 174)",
+          "border": "rgb(230, 198, 122)",
+          "shadow": "rgba(230, 198, 122, 0.267) 0px 0px 7px 0px",
+          "font": "11px"
+        },
+        "panels": {
+          "top": "linear-gradient(rgb(26, 37, 33), rgb(15, 22, 19))",
+          "tabs": "linear-gradient(rgb(26, 37, 33), rgb(15, 22, 19))",
+          "panel": "none"
+        },
+        "modal": {
+          "background": "linear-gradient(135deg, rgba(21, 29, 26, 0.82), rgba(12, 18, 16, 0.88)), url(\"https://hungp.pages.dev/assets/modal-jade-texture.6eP92CRw.webp?v=20261004-v2\")",
+          "color": "rgb(233, 226, 208)",
+          "border": "rgb(74, 95, 85)",
+          "shadow": "rgba(0, 0, 0, 0.667) 0px 16px 48px 0px, rgba(255, 255, 255, 0.04) 0px 1px 0px 0px inset",
+          "font": "14px"
+        },
+        "description": "Vô Hình Độc\n20/20\n\nTâm pháp độc môn của Ngũ Độc, tạo vòng sáng quanh nhân vật và gây độc cho nhiều đối phương xung quanh. Có thể bật hoặc tắt vòng sáng trong bảng Võ công.\n\nVòng sáng\nYÊU CẦU\nCấp 30\nGIỚI HẠN\nCấp 20 · Theo cấp nhân vật\nVòng sáng độc · mỗi 4s\nHiệu quả hiện tại\nCấp 20\nĐộc sát mỗi lần phát\n49\nChu kỳ phát độc\n4 giây\nPhạm vi vòng sáng\n130\nMục tiêu\ncác đối phương trong phạm vi\nTiêu hao nội lực\n0\nVòng sáng\n+ Cộng điểm\n− Rút điểm · 2000 lượng",
+        "tabs": [
+          {
+            "tab": "log",
+            "width": 339,
+            "scroll": 339
+          },
+          {
+            "tab": "skill",
+            "width": 339,
+            "scroll": 339
+          },
+          {
+            "tab": "inv",
+            "width": 339,
+            "scroll": 339
+          },
+          {
+            "tab": "more",
+            "width": 339,
+            "scroll": 339
+          }
+        ],
+        "errors": []
+      },
+      "actual": {
+        "activeTab": {
+          "background": "linear-gradient(rgb(185, 141, 59), rgb(128, 96, 32))",
+          "color": "rgb(255, 243, 204)",
+          "border": "rgb(240, 210, 134)",
+          "shadow": "rgba(255, 244, 198, 0.533) 0px 1px 0px 0px inset, rgba(73, 51, 15, 0.533) 0px -2px 0px 0px inset, rgba(230, 198, 122, 0.333) 0px 0px 12px 0px",
+          "font": "11px"
+        },
+        "difficulty": {
+          "background": "none",
+          "color": "rgb(243, 229, 194)",
+          "border": "rgb(184, 154, 86)",
+          "shadow": "none",
+          "font": "11px"
+        },
+        "account": {
+          "background": "none",
+          "color": "rgb(230, 198, 122)",
+          "border": "rgb(168, 134, 74)",
+          "shadow": "none",
+          "font": "12px"
+        },
+        "skillToggle": {
+          "background": "linear-gradient(rgb(74, 56, 24), rgb(35, 26, 11))",
+          "color": "rgb(255, 233, 174)",
+          "border": "rgb(230, 198, 122)",
+          "shadow": "rgba(230, 198, 122, 0.267) 0px 0px 7px 0px",
+          "font": "11px"
+        },
+        "panels": {
+          "top": "linear-gradient(rgb(28, 28, 28), rgb(16, 16, 16))",
+          "tabs": "linear-gradient(rgb(28, 28, 28), rgb(16, 16, 16))",
+          "panel": "linear-gradient(145deg, rgb(24, 24, 24), rgb(16, 16, 16))"
+        },
+        "modal": {
+          "background": "linear-gradient(145deg, rgb(24, 24, 24), rgb(16, 16, 16))",
+          "color": "rgb(233, 226, 208)",
+          "border": "rgb(74, 95, 85)",
+          "shadow": "rgba(0, 0, 0, 0.667) 0px 16px 48px 0px, rgba(255, 255, 255, 0.04) 0px 1px 0px 0px inset",
+          "font": "14px"
+        },
+        "description": "Vô Hình Độc\n20/20\n\nTâm pháp độc môn của Ngũ Độc, tạo vòng sáng quanh nhân vật và gây độc cho nhiều đối phương xung quanh. Có thể bật hoặc tắt vòng sáng trong bảng Võ công.\n\nVòng sáng\nYÊU CẦU\nCấp 30\nGIỚI HẠN\nCấp 20 · Theo cấp nhân vật\nVòng sáng độc · mỗi 4s\nHiệu quả hiện tại\nCấp 20\nĐộc sát mỗi lần phát\n49\nChu kỳ phát độc\n4 giây\nPhạm vi vòng sáng\n130\nMục tiêu\ncác đối phương trong phạm vi\nTiêu hao nội lực\n0\nVòng sáng\n+ Cộng điểm\n− Rút điểm · 2000 lượng",
+        "tabs": [
+          {
+            "tab": "log",
+            "width": 339,
+            "scroll": 339
+          },
+          {
+            "tab": "skill",
+            "width": 339,
+            "scroll": 339
+          },
+          {
+            "tab": "inv",
+            "width": 339,
+            "scroll": 339
+          },
+          {
+            "tab": "more",
+            "width": 339,
+            "scroll": 339
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "device": "mobile",
+      "controlsMatch": true,
+      "layoutMatch": true,
+      "panelsOnly": true,
+      "reference": {
+        "activeTab": {
+          "background": "linear-gradient(rgb(185, 141, 59), rgb(128, 96, 32))",
+          "color": "rgb(255, 243, 204)",
+          "border": "rgb(240, 210, 134)",
+          "shadow": "rgba(255, 244, 198, 0.533) 0px 1px 0px 0px inset, rgba(73, 51, 15, 0.533) 0px -2px 0px 0px inset, rgba(230, 198, 122, 0.333) 0px 0px 12px 0px",
+          "font": "10px"
+        },
+        "difficulty": {
+          "background": "none",
+          "color": "rgb(243, 229, 194)",
+          "border": "rgb(184, 154, 86)",
+          "shadow": "none",
+          "font": "11px"
+        },
+        "account": {
+          "background": "none",
+          "color": "rgb(230, 198, 122)",
+          "border": "rgb(168, 134, 74)",
+          "shadow": "none",
+          "font": "12px"
+        },
+        "skillToggle": {
+          "background": "linear-gradient(rgb(74, 56, 24), rgb(35, 26, 11))",
+          "color": "rgb(255, 233, 174)",
+          "border": "rgb(230, 198, 122)",
+          "shadow": "rgba(230, 198, 122, 0.267) 0px 0px 7px 0px",
+          "font": "11px"
+        },
+        "panels": {
+          "top": "linear-gradient(rgb(26, 37, 33), rgb(15, 22, 19))",
+          "tabs": "linear-gradient(rgb(26, 37, 33), rgb(15, 22, 19))",
+          "panel": "none"
+        },
+        "modal": {
+          "background": "linear-gradient(135deg, rgba(21, 29, 26, 0.82), rgba(12, 18, 16, 0.88)), url(\"https://hungp.pages.dev/assets/modal-jade-texture.6eP92CRw.webp?v=20261004-v2\")",
+          "color": "rgb(233, 226, 208)",
+          "border": "rgb(74, 95, 85)",
+          "shadow": "rgba(0, 0, 0, 0.667) 0px 16px 48px 0px, rgba(255, 255, 255, 0.04) 0px 1px 0px 0px inset",
+          "font": "14px"
+        },
+        "description": "Vô Hình Độc\n20/20\n\nTâm pháp độc môn của Ngũ Độc, tạo vòng sáng quanh nhân vật và gây độc cho nhiều đối phương xung quanh. Có thể bật hoặc tắt vòng sáng trong bảng Võ công.\n\nVòng sáng\nYÊU CẦU\nCấp 30\nGIỚI HẠN\nCấp 20 · Theo cấp nhân vật\nVòng sáng độc · mỗi 4s\nHiệu quả hiện tại\nCấp 20\nĐộc sát mỗi lần phát\n49\nChu kỳ phát độc\n4 giây\nPhạm vi vòng sáng\n130\nMục tiêu\ncác đối phương trong phạm vi\nTiêu hao nội lực\n0\nVòng sáng\n+ Cộng điểm\n− Rút điểm · 2000 lượng",
+        "tabs": [
+          {
+            "tab": "log",
+            "width": 488,
+            "scroll": 488
+          },
+          {
+            "tab": "skill",
+            "width": 488,
+            "scroll": 488
+          },
+          {
+            "tab": "inv",
+            "width": 488,
+            "scroll": 488
+          },
+          {
+            "tab": "more",
+            "width": 488,
+            "scroll": 488
+          }
+        ],
+        "errors": []
+      },
+      "actual": {
+        "activeTab": {
+          "background": "linear-gradient(rgb(185, 141, 59), rgb(128, 96, 32))",
+          "color": "rgb(255, 243, 204)",
+          "border": "rgb(240, 210, 134)",
+          "shadow": "rgba(255, 244, 198, 0.533) 0px 1px 0px 0px inset, rgba(73, 51, 15, 0.533) 0px -2px 0px 0px inset, rgba(230, 198, 122, 0.333) 0px 0px 12px 0px",
+          "font": "10px"
+        },
+        "difficulty": {
+          "background": "none",
+          "color": "rgb(243, 229, 194)",
+          "border": "rgb(184, 154, 86)",
+          "shadow": "none",
+          "font": "11px"
+        },
+        "account": {
+          "background": "none",
+          "color": "rgb(230, 198, 122)",
+          "border": "rgb(168, 134, 74)",
+          "shadow": "none",
+          "font": "12px"
+        },
+        "skillToggle": {
+          "background": "linear-gradient(rgb(74, 56, 24), rgb(35, 26, 11))",
+          "color": "rgb(255, 233, 174)",
+          "border": "rgb(230, 198, 122)",
+          "shadow": "rgba(230, 198, 122, 0.267) 0px 0px 7px 0px",
+          "font": "11px"
+        },
+        "panels": {
+          "top": "linear-gradient(rgb(28, 28, 28), rgb(16, 16, 16))",
+          "tabs": "linear-gradient(rgb(28, 28, 28), rgb(16, 16, 16))",
+          "panel": "linear-gradient(145deg, rgb(24, 24, 24), rgb(16, 16, 16))"
+        },
+        "modal": {
+          "background": "linear-gradient(145deg, rgb(24, 24, 24), rgb(16, 16, 16))",
+          "color": "rgb(233, 226, 208)",
+          "border": "rgb(74, 95, 85)",
+          "shadow": "rgba(0, 0, 0, 0.667) 0px 16px 48px 0px, rgba(255, 255, 255, 0.04) 0px 1px 0px 0px inset",
+          "font": "14px"
+        },
+        "description": "Vô Hình Độc\n20/20\n\nTâm pháp độc môn của Ngũ Độc, tạo vòng sáng quanh nhân vật và gây độc cho nhiều đối phương xung quanh. Có thể bật hoặc tắt vòng sáng trong bảng Võ công.\n\nVòng sáng\nYÊU CẦU\nCấp 30\nGIỚI HẠN\nCấp 20 · Theo cấp nhân vật\nVòng sáng độc · mỗi 4s\nHiệu quả hiện tại\nCấp 20\nĐộc sát mỗi lần phát\n49\nChu kỳ phát độc\n4 giây\nPhạm vi vòng sáng\n130\nMục tiêu\ncác đối phương trong phạm vi\nTiêu hao nội lực\n0\nVòng sáng\n+ Cộng điểm\n− Rút điểm · 2000 lượng",
+        "tabs": [
+          {
+            "tab": "log",
+            "width": 488,
+            "scroll": 488
+          },
+          {
+            "tab": "skill",
+            "width": 488,
+            "scroll": 488
+          },
+          {
+            "tab": "inv",
+            "width": 488,
+            "scroll": 488
+          },
+          {
+            "tab": "more",
+            "width": 488,
+            "scroll": 488
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "device": "landscape",
+      "controlsMatch": true,
+      "layoutMatch": true,
+      "panelsOnly": true,
+      "reference": {
+        "activeTab": {
+          "background": "linear-gradient(rgb(185, 141, 59), rgb(128, 96, 32))",
+          "color": "rgb(255, 243, 204)",
+          "border": "rgb(240, 210, 134)",
+          "shadow": "rgba(255, 244, 198, 0.533) 0px 1px 0px 0px inset, rgba(73, 51, 15, 0.533) 0px -2px 0px 0px inset, rgba(230, 198, 122, 0.333) 0px 0px 12px 0px",
+          "font": "11px"
+        },
+        "difficulty": {
+          "background": "none",
+          "color": "rgb(243, 229, 194)",
+          "border": "rgb(184, 154, 86)",
+          "shadow": "none",
+          "font": "11px"
+        },
+        "account": {
+          "background": "none",
+          "color": "rgb(230, 198, 122)",
+          "border": "rgb(168, 134, 74)",
+          "shadow": "none",
+          "font": "12px"
+        },
+        "skillToggle": {
+          "background": "linear-gradient(rgb(74, 56, 24), rgb(35, 26, 11))",
+          "color": "rgb(255, 233, 174)",
+          "border": "rgb(230, 198, 122)",
+          "shadow": "rgba(230, 198, 122, 0.267) 0px 0px 7px 0px",
+          "font": "11px"
+        },
+        "panels": {
+          "top": "none",
+          "tabs": "linear-gradient(rgba(37, 51, 40, 0.937), rgba(10, 19, 14, 0.95))",
+          "panel": "linear-gradient(140deg, rgba(29, 42, 34, 0.973), rgba(14, 23, 18, 0.98))"
+        },
+        "modal": {
+          "background": "linear-gradient(135deg, rgba(21, 29, 26, 0.82), rgba(12, 18, 16, 0.88)), url(\"https://hungp.pages.dev/assets/modal-jade-texture.6eP92CRw.webp?v=20261004-v2\")",
+          "color": "rgb(233, 226, 208)",
+          "border": "rgb(74, 95, 85)",
+          "shadow": "rgba(0, 0, 0, 0.667) 0px 16px 48px 0px, rgba(255, 255, 255, 0.04) 0px 1px 0px 0px inset",
+          "font": "14px"
+        },
+        "description": "Vô Hình Độc\n20/20\n\nTâm pháp độc môn của Ngũ Độc, tạo vòng sáng quanh nhân vật và gây độc cho nhiều đối phương xung quanh. Có thể bật hoặc tắt vòng sáng trong bảng Võ công.\n\nVòng sáng\nYÊU CẦU\nCấp 30\nGIỚI HẠN\nCấp 20 · Theo cấp nhân vật\nVòng sáng độc · mỗi 4s\nHiệu quả hiện tại\nCấp 20\nĐộc sát mỗi lần phát\n49\nChu kỳ phát độc\n4 giây\nPhạm vi vòng sáng\n130\nMục tiêu\ncác đối phương trong phạm vi\nTiêu hao nội lực\n0\nVòng sáng\n+ Cộng điểm\n− Rút điểm · 2000 lượng",
+        "tabs": [
+          {
+            "tab": "log",
+            "width": 678,
+            "scroll": 678
+          },
+          {
+            "tab": "skill",
+            "width": 678,
+            "scroll": 678
+          },
+          {
+            "tab": "inv",
+            "width": 678,
+            "scroll": 678
+          },
+          {
+            "tab": "more",
+            "width": 678,
+            "scroll": 678
+          }
+        ],
+        "errors": []
+      },
+      "actual": {
+        "activeTab": {
+          "background": "linear-gradient(rgb(185, 141, 59), rgb(128, 96, 32))",
+          "color": "rgb(255, 243, 204)",
+          "border": "rgb(240, 210, 134)",
+          "shadow": "rgba(255, 244, 198, 0.533) 0px 1px 0px 0px inset, rgba(73, 51, 15, 0.533) 0px -2px 0px 0px inset, rgba(230, 198, 122, 0.333) 0px 0px 12px 0px",
+          "font": "11px"
+        },
+        "difficulty": {
+          "background": "none",
+          "color": "rgb(243, 229, 194)",
+          "border": "rgb(184, 154, 86)",
+          "shadow": "none",
+          "font": "11px"
+        },
+        "account": {
+          "background": "none",
+          "color": "rgb(230, 198, 122)",
+          "border": "rgb(168, 134, 74)",
+          "shadow": "none",
+          "font": "12px"
+        },
+        "skillToggle": {
+          "background": "linear-gradient(rgb(74, 56, 24), rgb(35, 26, 11))",
+          "color": "rgb(255, 233, 174)",
+          "border": "rgb(230, 198, 122)",
+          "shadow": "rgba(230, 198, 122, 0.267) 0px 0px 7px 0px",
+          "font": "11px"
+        },
+        "panels": {
+          "top": "linear-gradient(rgb(28, 28, 28), rgb(16, 16, 16))",
+          "tabs": "linear-gradient(rgb(28, 28, 28), rgb(16, 16, 16))",
+          "panel": "linear-gradient(145deg, rgb(24, 24, 24), rgb(16, 16, 16))"
+        },
+        "modal": {
+          "background": "linear-gradient(145deg, rgb(24, 24, 24), rgb(16, 16, 16))",
+          "color": "rgb(233, 226, 208)",
+          "border": "rgb(74, 95, 85)",
+          "shadow": "rgba(0, 0, 0, 0.667) 0px 16px 48px 0px, rgba(255, 255, 255, 0.04) 0px 1px 0px 0px inset",
+          "font": "14px"
+        },
+        "description": "Vô Hình Độc\n20/20\n\nTâm pháp độc môn của Ngũ Độc, tạo vòng sáng quanh nhân vật và gây độc cho nhiều đối phương xung quanh. Có thể bật hoặc tắt vòng sáng trong bảng Võ công.\n\nVòng sáng\nYÊU CẦU\nCấp 30\nGIỚI HẠN\nCấp 20 · Theo cấp nhân vật\nVòng sáng độc · mỗi 4s\nHiệu quả hiện tại\nCấp 20\nĐộc sát mỗi lần phát\n49\nChu kỳ phát độc\n4 giây\nPhạm vi vòng sáng\n130\nMục tiêu\ncác đối phương trong phạm vi\nTiêu hao nội lực\n0\nVòng sáng\n+ Cộng điểm\n− Rút điểm · 2000 lượng",
+        "tabs": [
+          {
+            "tab": "log",
+            "width": 678,
+            "scroll": 678
+          },
+          {
+            "tab": "skill",
+            "width": 678,
+            "scroll": 678
+          },
+          {
+            "tab": "inv",
+            "width": 678,
+            "scroll": 678
+          },
+          {
+            "tab": "more",
+            "width": 678,
+            "scroll": 678
+          }
+        ],
+        "errors": []
+      }
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "assets/game.hungp-v294.js",
+      "sha256": "5b181ae7633402780f597444112cee6eb0d9f3d7f257cddf810be503ecf4f4d5"
+    },
+    {
+      "path": "assets/game.hungp-v79.css",
+      "sha256": "1cb4fe9155b9a60952d3bf29f483ac2b1495761dc9ef4269c02882df39d6d7fa"
+    },
+    {
+      "path": "assets/panel-black-v446.css",
+      "sha256": "996b5462a995b90b21bb9853e3ccc2c9b317f677bbae7cf2600d5a54f2ce24ee"
+    },
+    {
+      "path": "js/advanced-renderer-v330.extension.js",
+      "sha256": "1c541e11c643640c398eb0af42089ca11575ceb34e9377493d672a190f735626"
+    },
+    {
+      "path": "js/combat-text-v444.fragment.js",
+      "sha256": "0301587bf83a7f78b7e5b5e63b040de1a1199cb9dc06b92a3515058fe7a53c2d"
+    },
+    {
+      "path": "index.html",
+      "sha256": "5ae3a5505859420900e09fdec3621f2037afaf6d34cb0f6b08523eee5bbeac92"
+    },
+    {
+      "path": "js/priority-loading-v328.extension.js",
+      "sha256": "ab3cfde8f93285ec691908f6dadff91fb4f4d0f1a8ca981547aebccea4cbbade"
+    }
+  ]
+}

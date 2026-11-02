@@ -1,7 +1,12 @@
 // v444: decorate existing HP-loss text and basic-hit visuals; never queue damage here.
 function __separateDamageText444(attack,target,hp,result,from){
- const component=attack.__damageComponent444,lanes={'phi-long':[-40,0],'long-chien':[40,-28],dragon:[0,0],fireball:[0,-24],'dragon-impact':[0,-48]},lane=lanes[component];if(!lane||!(result>0))return;
- const amount=Math.min(hp,result),prefix=d(result);for(let i=from;i<j.txt.length;i++){const text=j.txt[i];if(!String(text.t).startsWith(prefix))continue;text.x+=lane[0];text.y+=lane[1];text.t=d(amount)+String(text.t).slice(prefix.length);text.component444=component;text.amount444=amount;}
+ const component=attack.__damageComponent444,lanes={'phi-long':0,'long-chien':8,dragon:0,fireball:-8,'fire-ring':8,'dragon-impact':8},offset=lanes[component];if(offset===undefined||!(result>0))return;
+ const amount=Math.min(hp,result),prefix=d(result);for(let i=from;i<j.txt.length;i++){const text=j.txt[i];if(!String(text.t).startsWith(prefix))continue;
+  // Use Thien Ha Vo Cau's native monster anchor. Only auxiliary numbers need a tiny nudge.
+  const nativeY=text.y;text.x=target.x;text.y=nativeY+offset;
+  if(offset){const peers=j.txt.slice(0,from).filter(p=>p.life>0&&Math.abs(p.x-target.x)<1&&/^\d/.test(String(p.t)));const choices=[offset,-offset,0,16,-16];const free=choices.find(y=>peers.every(p=>Math.abs(p.y-nativeY-y)>=6));if(free!==undefined)text.y=nativeY+free;}
+  text.t=d(amount)+String(text.t).slice(prefix.length);text.component444=component;text.amount444=amount;
+ }
 }
 function __basicImpact444(attack,target){
  if(j.quiet||Number(attack.id)!==0||target.isPlayer||target.avatar)return;

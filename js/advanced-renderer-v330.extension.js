@@ -662,7 +662,7 @@
   if(!claim435(r.ctx,enemy,key,Infinity)){r.contactReceipt436=receipts.get(key)||null;
    // v434 drew one burst per arriving fan ray. Preserve those layers without multiplying damage.
    if((r.ctx.id===1071||plan.existing)&&r.contactReceipt436?.hit)showImpact436(r,enemy,plan,off,false);return null;}
-  r.ctx.damageComponent444=r.ctx.id===1073?(r.extra437==='fireball1101'?'fireball':r.extra437?'dragon-impact':'dragon'):r.ctx.id===357?'phi-long':null;
+  r.ctx.damageComponent444=r.ctx.id===1073?(r.extra437==='fireball1101'?'fireball':Number(r.extra437)===1072?'fire-ring':r.extra437?'dragon-impact':'dragon'):r.ctx.id===357?'phi-long':null;
   const receipt={enemy,hit:damage433(r.ctx,enemy)};r.contactReceipt436=receipt;receipts.set(key,receipt);if(!receipt.hit)return false;
   const previous=cast433;cast433=r.ctx;try{showImpact436(r,enemy,plan,off,true);}finally{cast433=previous;}
   return true;
