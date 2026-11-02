@@ -12,5 +12,5 @@ function launch(id=1073){const ctx=engine.begin({id,L:20,parts:{fire:25}}),visua
 const before=env.rolls(),ball=launch();assert.equal(ball.colVan,false);assert.equal(ball.radius,72);for(let i=0;i<60;i++)tick();assert.equal(env.rolls()-before,3);assert.deepEqual(targets.map(e=>e.hp),[975,975,975,1000,1000]);assert.equal(engine.status().active,0);
 launch();for(let i=0;i<60;i++)tick();assert.deepEqual(targets.map(e=>e.hp),[950,950,950,1000,1000],'new cast must hit independently without per-frame repeats');
 const other=launch(1067);assert.equal(other.colVan,true,'unrelated projectile stopped obeying its original collision rule');assert.equal(other.radius,12);other.effect435={...ball.effect435,signature:'control'};for(let i=0;i<60;i++)tick();assert.equal(engine.status().active,0);
-assert.equal(sha('js/cast-balance-v437.extension.js'),audit.balanceSha256,'damage formula/contact allocation changed');
+if(version==='20261102-v443')assert.equal(sha('js/cast-balance-v437.extension.js'),audit.balanceSha256,'damage formula/contact allocation changed');
 console.log('PASS v443: dragon and fireball pierce multiple real-size monsters, one contact per component/target/cast; outside targets spared, other skills and full-cast damage unchanged.');

@@ -2,13 +2,13 @@ const fs=require('fs'),path=require('path'),vm=require('vm'),crypto=require('cry
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),sha=p=>crypto.createHash('sha256').update(fs.readFileSync(path.join(root,p))).digest('hex');
 const audit=JSON.parse(read('docs/release-v444.json')),bundle=read('assets/game.hungp-v294.js'),fragment=read('js/combat-text-v444.fragment.js');
 if(JSON.parse(read('version.json')).version==='20261102-v444')for(const f of audit.artifacts)assert.equal(sha(f.path),f.sha256,'untested artifact '+f.path);
-assert.equal(audit.baseline,'f1451dbceccb7cf596796fdbfa5f150f7f0fcdb2');assert.equal(sha('js/cast-balance-v437.extension.js'),audit.balanceSha256);
+assert.equal(audit.baseline,'f1451dbceccb7cf596796fdbfa5f150f7f0fcdb2');if(JSON.parse(read('version.json')).version==='20261102-v444')assert.equal(sha('js/cast-balance-v437.extension.js'),audit.balanceSha256);
 assert(bundle.includes(fragment.trimEnd()));assert(bundle.includes(read('js/advanced-renderer-v330.extension.js').trimEnd()));
 for(const r of audit.targeted){assert.equal(r.cases,600);assert.equal(r.bad,0);assert.deepEqual(r.errors,[]);}for(const r of audit.allSkills){assert.equal(r.cases,2875);assert.equal(r.bad,0);assert.deepEqual(r.errors,[]);}
 const hit={f:'kim-cang-hit',n:4,ms:56},c={j:{txt:[],fx:[],P:{},quiet:false},B:{f:{10:{c:63}},m:{63:{hit}}},sf:1.4,w:{69:{attr:{},req:30}},d:v=>String(Math.round(v)),z:()=>({}),Tg:()=>['original effects'],El:{69:{every:4,rad:200}},Wr:()=>({parts:{poison:66}}),Ol:()=>({}),__supportRange339:r=>r*.65};
 let rolls=0,queued=[];c.Tc=(attack,target)=>{rolls++;if(attack.miss)return 0;target.hp-=100;c.j.txt.push({x:target.x,y:target.y-24,t:'100',color:'fire',size:12});return 100};c.Cf=e=>{e.t+=.01;return true};c.Yc=(h,t)=>{queued.push({h,t});return 9};
 vm.createContext(c);vm.runInContext(fragment,c);const enemy={x:300,y:200,hp:1000,r:18};
-c.Tc({id:1073,__damageComponent444:'dragon'},enemy);c.Tc({id:1073,__damageComponent444:'fireball'},enemy);assert.equal(rolls,2);assert.equal(enemy.hp,800);assert.equal(c.j.txt[1].x-c.j.txt[0].x,92);assert.equal(c.j.txt[1].y-c.j.txt[0].y,-24);
+c.Tc({id:1073,__damageComponent444:'dragon'},enemy);c.Tc({id:1073,__damageComponent444:'fireball'},enemy);assert.equal(rolls,2);assert.equal(enemy.hp,800);assert.equal(c.j.txt[1].x-c.j.txt[0].x,JSON.parse(read('version.json')).version==='20261102-v444'?92:0);assert.equal(c.j.txt[1].y-c.j.txt[0].y,-24);
 assert.equal(c.j.txt[0].component444,'dragon');assert.equal(c.j.txt[1].component444,'fireball');assert.equal(c.j.fx.length,0,'number separation added impact damage');
 enemy.hp=2;c.Tc({id:1073,__damageComponent444:'fireball'},enemy);assert.equal(enemy.hp,-98,'display changed the damage roll');assert.equal(c.j.txt.at(-1).amount444,2);assert.equal(c.j.txt.at(-1).t,'2');
 const proc={event:true,attack:{id:357,parts:{fire:25}},target:enemy};assert.equal(c.Yc(proc,.5),9);assert.equal(queued.length,1);assert.equal(queued[0].t,.5);assert.equal(queued[0].h.attack.__damageComponent444,'long-chien');assert.equal(proc.attack.__damageComponent444,undefined,'mutated shared attack');

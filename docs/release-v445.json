@@ -1,0 +1,307 @@
+{
+  "version": "20261102-v445",
+  "baseline": "ee478ad9c7c94b83b0d37bf4379cd88fa92584b8",
+  "reproduced": {
+    "version": "20261102-v444",
+    "missingLowRankHeadCases": 320,
+    "level1": {
+      "name": "near",
+      "total": 234.5179819093846,
+      "hpLost": 234.51798191666603,
+      "hits": [
+        {
+          "at": 0.7833333333333341,
+          "target": "near",
+          "node": 1101,
+          "aux": "fireball1101",
+          "damage": 234.51798191666603,
+          "hit": true,
+          "x": 655,
+          "y": 600,
+          "radius": 18,
+          "numbers": [
+            {
+              "x": 701,
+              "y": 552,
+              "t": "235",
+              "component": "fireball",
+              "amount": 234.5179819093846
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "piercing": [
+    {
+      "fps": 15,
+      "cases": 200,
+      "bad": 0,
+      "errors": [],
+      "level1": {
+        "name": "near",
+        "total": 234.5179819093846,
+        "hpLost": 234.51798191666603,
+        "hits": [
+          {
+            "at": 0.7999999999999999,
+            "target": "near",
+            "node": 1073,
+            "aux": 0,
+            "damage": 117.25899095833302,
+            "hit": true,
+            "x": 655,
+            "y": 600,
+            "radius": 18,
+            "numbers": [
+              {
+                "x": 655,
+                "y": 576,
+                "t": "117",
+                "component": "dragon",
+                "amount": 117.2589909546923
+              }
+            ]
+          },
+          {
+            "at": 0.7999999999999999,
+            "target": "near",
+            "node": 1101,
+            "aux": "fireball1101",
+            "damage": 117.25899095833302,
+            "hit": true,
+            "x": 655,
+            "y": 600,
+            "radius": 18,
+            "numbers": [
+              {
+                "x": 655,
+                "y": 552,
+                "t": "117",
+                "component": "fireball",
+                "amount": 117.2589909546923
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fps": 60,
+      "cases": 200,
+      "bad": 0,
+      "errors": [],
+      "level1": {
+        "name": "near",
+        "total": 234.5179819093846,
+        "hpLost": 234.51798191666603,
+        "hits": [
+          {
+            "at": 0.7833333333333341,
+            "target": "near",
+            "node": 1073,
+            "aux": 0,
+            "damage": 117.25899095833302,
+            "hit": true,
+            "x": 655,
+            "y": 600,
+            "radius": 18,
+            "numbers": [
+              {
+                "x": 655,
+                "y": 576,
+                "t": "117",
+                "component": "dragon",
+                "amount": 117.2589909546923
+              }
+            ]
+          },
+          {
+            "at": 0.7833333333333341,
+            "target": "near",
+            "node": 1101,
+            "aux": "fireball1101",
+            "damage": 117.25899095833302,
+            "hit": true,
+            "x": 655,
+            "y": 600,
+            "radius": 18,
+            "numbers": [
+              {
+                "x": 655,
+                "y": 552,
+                "t": "117",
+                "component": "fireball",
+                "amount": 117.2589909546923
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "allSkills": [
+    {
+      "build": "magic",
+      "fps": 30,
+      "cases": 2875,
+      "bad": 0,
+      "errors": [],
+      "maxRelativeError": 5.626839745544021e-16
+    },
+    {
+      "build": "physical",
+      "fps": 60,
+      "cases": 2875,
+      "bad": 0,
+      "errors": [],
+      "maxRelativeError": 5.954156832047397e-16
+    }
+  ],
+  "ui": [
+    {
+      "device": "desktop",
+      "colors": {
+        "bg": "#121212",
+        "panel": "#1b1b1b",
+        "top": "linear-gradient(rgb(35, 35, 35), rgb(20, 20, 20))",
+        "panelImage": "linear-gradient(145deg, rgb(32, 32, 32), rgb(25, 25, 25))"
+      },
+      "tabs": [
+        {
+          "tab": "log",
+          "visible": true,
+          "scroll": 339,
+          "width": 339
+        },
+        {
+          "tab": "skill",
+          "visible": true,
+          "scroll": 339,
+          "width": 339
+        },
+        {
+          "tab": "inv",
+          "visible": true,
+          "scroll": 339,
+          "width": 339
+        },
+        {
+          "tab": "more",
+          "visible": true,
+          "scroll": 339,
+          "width": 339
+        }
+      ],
+      "activeTab": "linear-gradient(rgb(185, 104, 30), rgb(116, 56, 8))",
+      "activeSkill": "linear-gradient(rgb(168, 94, 27), rgb(102, 49, 11))",
+      "errors": []
+    },
+    {
+      "device": "mobile",
+      "colors": {
+        "bg": "#121212",
+        "panel": "#1b1b1b",
+        "top": "linear-gradient(rgb(35, 35, 35), rgb(20, 20, 20))",
+        "panelImage": "linear-gradient(145deg, rgb(32, 32, 32), rgb(25, 25, 25))"
+      },
+      "tabs": [
+        {
+          "tab": "log",
+          "visible": true,
+          "scroll": 488,
+          "width": 488
+        },
+        {
+          "tab": "skill",
+          "visible": true,
+          "scroll": 488,
+          "width": 488
+        },
+        {
+          "tab": "inv",
+          "visible": true,
+          "scroll": 488,
+          "width": 488
+        },
+        {
+          "tab": "more",
+          "visible": true,
+          "scroll": 488,
+          "width": 488
+        }
+      ],
+      "activeTab": "linear-gradient(rgb(185, 104, 30), rgb(116, 56, 8))",
+      "activeSkill": "linear-gradient(rgb(168, 94, 27), rgb(102, 49, 11))",
+      "errors": []
+    },
+    {
+      "device": "landscape",
+      "colors": {
+        "bg": "#121212",
+        "panel": "#1b1b1b",
+        "top": "linear-gradient(rgb(35, 35, 35), rgb(20, 20, 20))",
+        "panelImage": "linear-gradient(140deg, rgba(38, 38, 38, 0.973), rgba(21, 21, 21, 0.98))"
+      },
+      "tabs": [
+        {
+          "tab": "log",
+          "visible": true,
+          "scroll": 678,
+          "width": 678
+        },
+        {
+          "tab": "skill",
+          "visible": true,
+          "scroll": 678,
+          "width": 678
+        },
+        {
+          "tab": "inv",
+          "visible": true,
+          "scroll": 678,
+          "width": 678
+        },
+        {
+          "tab": "more",
+          "visible": true,
+          "scroll": 678,
+          "width": 678
+        }
+      ],
+      "activeTab": "linear-gradient(rgb(185, 104, 30), rgb(116, 56, 8))",
+      "activeSkill": "linear-gradient(rgb(168, 94, 27), rgb(102, 49, 11))",
+      "errors": []
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "assets/game.hungp-v294.js",
+      "sha256": "c9ca3ed0466dd6a8c07954defc5fe2a72b57bb4677f4dd7b11d5b40b9e28d89e"
+    },
+    {
+      "path": "js/advanced-renderer-v330.extension.js",
+      "sha256": "0131190949825b5395ed672439ba39caaad325a88d72e931016869293aa66ebb"
+    },
+    {
+      "path": "js/cast-balance-v437.extension.js",
+      "sha256": "28b9cf5c69e15f0c71325d03794f98da97b33cd0d8d9c8fe80ce26c79da7ec61"
+    },
+    {
+      "path": "js/combat-text-v444.fragment.js",
+      "sha256": "1fd614e7517814f65ee59a72d682bfc8e8f728e63c6a756b3db01942145c9001"
+    },
+    {
+      "path": "assets/active-orange-v445.css",
+      "sha256": "b0ddadec3cc6a95b05ef34c3e59c8a7b01007467dbd2ab497c910a93d179d92c"
+    },
+    {
+      "path": "index.html",
+      "sha256": "0e053d5e7a1d02f70a0fbf41ef6bdd4104adb74b1dadade8ebf285063a352fb7"
+    },
+    {
+      "path": "js/priority-loading-v328.extension.js",
+      "sha256": "70536ed3200ddf17073808b36471a2f9c981c9cf2b98b8980ecf65238592d618"
+    }
+  ]
+}

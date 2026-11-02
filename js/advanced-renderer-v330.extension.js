@@ -708,6 +708,8 @@
   const moving=Math.hypot(end.x-pos.x,end.y-pos.y)>.01;
   const role=nctx.collisionOnly433?'collide':nctx.role435||(nctx.primary?'root':'start');
   let effect435=originalPlan435(ctx,meta,role,!moving,node);
+  // v445: the three dragon visuals retain one shared head contact at every learned rank.
+  if(ctx.id===1073&&node.id===1073&&nctx.primary&&!effect435)effect435={layers:[],signature:'generated:1073',window:.18,generated:true};
   // v442: the visible leading fireball owns its own projectile contact.
   if(ctx.id===1073&&node.id===1101)effect435={layers:[],signature:'fireball442:1101',window:.18,generated:true};
 

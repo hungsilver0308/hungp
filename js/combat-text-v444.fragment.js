@@ -1,6 +1,6 @@
 // v444: decorate existing HP-loss text and basic-hit visuals; never queue damage here.
 function __separateDamageText444(attack,target,hp,result,from){
- const component=attack.__damageComponent444,lanes={'phi-long':[-40,0],'long-chien':[40,-28],dragon:[-46,0],fireball:[46,-24],'dragon-impact':[0,-52]},lane=lanes[component];if(!lane||!(result>0))return;
+ const component=attack.__damageComponent444,lanes={'phi-long':[-40,0],'long-chien':[40,-28],dragon:[0,0],fireball:[0,-24],'dragon-impact':[0,-48]},lane=lanes[component];if(!lane||!(result>0))return;
  const amount=Math.min(hp,result),prefix=d(result);for(let i=from;i<j.txt.length;i++){const text=j.txt[i];if(!String(text.t).startsWith(prefix))continue;text.x+=lane[0];text.y+=lane[1];text.t=d(amount)+String(text.t).slice(prefix.length);text.component444=component;text.amount444=amount;}
 }
 function __basicImpact444(attack,target){

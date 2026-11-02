@@ -1,0 +1,12 @@
+/* Orange marks selected/enabled controls; black surfaces and meter colors stay unchanged. */
+:root{--active:#e98b2b;--active-border:#f6ae50;--active-text:#fff0cc}
+#tabs button.on{color:var(--active-text);background:linear-gradient(#b9681e,#743808);border-color:#f6ae50 #e59a3c #9b5015;box-shadow:inset 0 1px #ffd99a88,inset 0 -2px #48200088,0 0 12px #e98b2b55}
+.skill-mode-toggle.on,#ctrlBtn.autotoggle.on{color:var(--active-text);background:linear-gradient(#a85e1b,#66310b);border-color:var(--active-border);box-shadow:0 0 7px #e98b2b44}
+.ios-switch-row input:checked+.ios-switch,.auto-skill input:checked+.auto-mini-switch,.skill-mode-toggle.on .ios-switch,#ctrlBtn.autotoggle.on .ios-switch{background:#c67321;border-color:var(--active-border);box-shadow:0 0 6px #e98b2b55,inset 0 0 0 1px #fff2}
+.setting-segment button.on,.account-segment button.on,.item-segment button.on,.difficulty-option.on,.loot-mode button.on,.ground-loot-tabs button.on,.chip.on,.rank-tab.active,.rank-mode.active,.event-tabs button.on,.event-rank.on,.tyvo-mode-switch button.on,.tyvo-difficulty button.on{color:var(--active-text);background:linear-gradient(145deg,#82420f,#4a2309);border-color:#d18a3b;box-shadow:inset 0 1px #f6ae5022}
+.btn.on,.dtabs button.on,.wc-tab.active,.petgroup-grid button.active,.petgroup-grid button.active:not(.on),.petgroup-grid button.on,.skl .slots button.on{border-color:var(--active-border);color:var(--active-text);box-shadow:inset 0 0 0 1px #e98b2b55,0 0 7px #e98b2b22}
+.chip2 input[type=checkbox]:checked{background:linear-gradient(#e98b2b,#8d4510);border-color:var(--active-border);box-shadow:0 0 6px #e98b2b55}
+.event-rank.on .rank-current{color:#ffda91;background:#b9681e33;border-color:#e98b2b66}
+.rank-tab.active,.rank-mode.active{box-shadow:inset 0 -2px var(--active)}
+input[type=checkbox],input[type=radio]{accent-color:var(--active)}
+button:not(:disabled):focus-visible{outline-color:var(--active-border)}
