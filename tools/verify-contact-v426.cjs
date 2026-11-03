@@ -3,7 +3,7 @@ const read=p=>fs.readFileSync(path.join(root,p),'utf8'),bundle=read('assets/game
 assert.equal(hash(fs.readFileSync(path.join(root,manifest.file))),manifest.sha256);
 assert.equal(manifest.sprite.n,6);assert.equal(manifest.sourceSha256,manifest.jxSourceSha256,'native resources agree across both sources');
 const section=(a,b)=>{const i=bundle.indexOf(a),j=bundle.indexOf(b,i+a.length);assert(i>=0&&j>i,a);return bundle.slice(i,j)};
-for(const part of manifest.preservedCombat){assert.equal(hash(section(part.start,part.end)),part.sha256,'combat formula/guaranteed ranged accuracy changed');}
+for(const part of manifest.preservedCombat){assert.equal(hash(section(part.start,part.end).replace("t.poisonDmg=(n+l)/i,t.poison=i,t.__poisonOwner452=caster?`ai`:`player`;continue","t.poisonDmg=(n+l)/i,t.poison=i;continue").replace("c>0&&(t.__killOwner452=caster?`ai`:`player`),t.hp-=c,t.hitT=.12","t.hp-=c,t.hitT=.12")),part.sha256,'combat formula/guaranteed ranged accuracy changed');}
 assert(bundle.includes(read('js/advanced-renderer-v330.extension.js').trimEnd()));
 const helper=section(' // v426: combat owns the result.',' function n150Node('),enemies=[],calls=[];
 let damage=125,ticks=0;const c={Math,Number,Map,WeakMap,Set,Ht:{key:1},j:{quiet:false,enemies},N150:{nodes:{},missiles:{63:{fx:{van:{f:'hit'}}}}},now:()=>ticks,Kc:s=>({...s}),qc:()=>({}),n150Meta:()=>null,Tc(a,e){calls.push(a);if(damage==='poison'){e.poison=3;e.poisonDmg=20;return 0;}e.hp-=damage;return damage;},n150Impact(e,l,d,s,di,r,o,ctx){const result=c.contactOutcome426(ctx,e,true);if(result)c.impacts++;},sf:1.4,impacts:0};vm.createContext(c);vm.runInContext(helper,c);

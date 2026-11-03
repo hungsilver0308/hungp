@@ -873,6 +873,10 @@
       "sha256": "2ec88bbd2c6ca75fbab1fe71e5b73855ebd447cc08cfb3c252090cdf12b9e7c9"
     },
     {
+      "path": "tools/verify-contact-v426.cjs",
+      "sha256": "23bf9493a59a249dae01cd1f84d74042e0c547c86430e820534d89df35e5fbed"
+    },
+    {
       "path": "tools/verify-release-v441.cjs",
       "sha256": "5a356eefee23201377b7538a8a0827c2a8ec0c24ed76de549c16c84ae24990b0"
     },
@@ -930,7 +934,7 @@
     },
     {
       "path": ".github/workflows/deploy-pages.yml",
-      "sha256": "14f5da51f8ca34332cc4530b979028118ff42263aa2913d728849195907ebea2"
+      "sha256": "32fee5d4cbeede545d9b47e65bb6943e575a33fa9010ba2dc6d169ae51c0ea3e"
     }
   ]
 }
