@@ -1,0 +1,75 @@
+{
+  "version": "20261103-v453",
+  "base": "b767bf55a690038fe73da0d4f18224f0eab3a633",
+  "approach": "Keep existing illustrated backgrounds. Repair Wu Yi cliff-foot traces and open two separated, 56px-wide crossings for disconnected outdoor regions. Existing indoor largest-region policy retained; all 45 runtime grids verified connected. No change to skills, population caps, movement or AI logic.",
+  "browser": [
+    {
+      "device": "desktop",
+      "maps": 45,
+      "routes": 50,
+      "segments": 1654,
+      "spawnPositions": 4451,
+      "bad": 0,
+      "errors": []
+    },
+    {
+      "device": "mobile",
+      "maps": 45,
+      "routes": 50,
+      "segments": 1654,
+      "spawnPositions": 4451,
+      "bad": 0,
+      "errors": []
+    }
+  ],
+  "files": [
+    {
+      "path": "assets/game.hungp-v294.js",
+      "sha256": "c448a229c5137b316a3f519e3624e11a7fc10ff3b6eaa931ed5e81a3acf5c908"
+    },
+    {
+      "path": "index.html",
+      "sha256": "9376231cfe7a3e3dc091c4ec3be80d1d02bb627e34b4253cd9cfa9a6215756da"
+    },
+    {
+      "path": "version.json",
+      "sha256": "334cbd64414472a279905be62c6ef7415e5253d6fdc9fa374660bcc80aa2d8cc"
+    },
+    {
+      "path": "js/priority-loading-v328.extension.js",
+      "sha256": "5560d14d4ed59731a526b19f93512cbede5cee18bd234b048a01a5fef2d7ede5"
+    },
+    {
+      "path": "js/nav-v278.js",
+      "sha256": "925ab197a7f1fc419c7333da306165428d34a8f90f442cad31210fc0f816f4e1"
+    },
+    {
+      "path": "tools/verify-outdoor-v422.cjs",
+      "sha256": "59f206fff6f3e29484c5173924dff944ab633a710b7275ca457a34787e180afb"
+    },
+    {
+      "path": "tools/verify-world-v449.cjs",
+      "sha256": "91662343b45e3fa3ec1966359d712fcc49ecfb3bc9f64bcbba9ff6272df7cc47"
+    },
+    {
+      "path": "tools/verify-release-v452.cjs",
+      "sha256": "567ab21b9cf42801befd4891ff3726458d58bb60c434622b62ab0e2556600dd5"
+    },
+    {
+      "path": "tools/verify-release-v453.cjs",
+      "sha256": "07d78ead9a3714f42d9aa56e486aa3b88d27f17dd454171539ca8a841fed864a"
+    },
+    {
+      "path": "tools/test-connectivity-v453-browser.cjs",
+      "sha256": "4938bc0464de2418e7ebe88e310c52f0461eb7b50177bc228df92334fe2f274d"
+    },
+    {
+      "path": "docs/connectivity-v453.json",
+      "sha256": "126804bbc1a25c489298c9622926a5f0dece0444a400948a3f8d86e614dc9807"
+    },
+    {
+      "path": ".github/workflows/deploy-pages.yml",
+      "sha256": "fb32af5d2048809b4627f0e33094fa075a40e1666095118e4b541791f02f5621"
+    }
+  ]
+}

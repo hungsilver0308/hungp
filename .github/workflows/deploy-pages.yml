@@ -106,6 +106,7 @@ jobs:
           node tools/verify-release-v450.cjs
           node tools/verify-v451.cjs
           node tools/verify-release-v452.cjs
+          node tools/verify-release-v453.cjs
           node tools/verify-release-v452.cjs
           node tools/verify-release-v452.cjs
           node tools/verify-release-v452.cjs
