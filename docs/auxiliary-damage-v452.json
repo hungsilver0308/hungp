@@ -1,0 +1,3303 @@
+{
+  "condition": "Same stats, all contacts and full poison duration; original critical/evasion/resistance preserved",
+  "skills": [
+    {
+      "id": 10,
+      "name": "Kim Cang Phục Ma",
+      "school": "shaolin",
+      "tier": 10,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 10,
+          "damage": 767.8572848844456,
+          "poison": 0
+        }
+      ],
+      "total": 767.8572848844456,
+      "expected": 767.8572848844456
+    },
+    {
+      "id": 11,
+      "name": "Hoành Tảo Lục Hợp",
+      "school": "shaolin",
+      "tier": 60,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 11,
+          "damage": 1939.4275806937853,
+          "poison": 0
+        }
+      ],
+      "total": 1939.4275806937853,
+      "expected": 1939.4275806937856
+    },
+    {
+      "id": 14,
+      "name": "Hàng Long Bất Vũ",
+      "school": "shaolin",
+      "tier": 20,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 14,
+          "damage": 717.900725995366,
+          "poison": 0
+        }
+      ],
+      "total": 717.900725995366,
+      "expected": 717.900725995366
+    },
+    {
+      "id": 19,
+      "name": "Ma Ha Vô Lượng",
+      "school": "shaolin",
+      "tier": 60,
+      "contacts": 2,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 19,
+          "damage": 969.7137903468928,
+          "poison": 0
+        },
+        {
+          "id": 19,
+          "damage": 969.7137903468928,
+          "poison": 0
+        }
+      ],
+      "total": 1939.4275806937856,
+      "expected": 1939.4275806937856
+    },
+    {
+      "id": 20,
+      "name": "Sư Tử Hống",
+      "school": "shaolin",
+      "tier": 50,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 20,
+          "damage": 3095,
+          "poison": 0
+        }
+      ],
+      "total": 3095,
+      "expected": 3095
+    },
+    {
+      "id": 29,
+      "name": "Trảm Long quyết",
+      "school": "tianwang",
+      "tier": 10,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 29,
+          "damage": 767.8572848844456,
+          "poison": 0
+        }
+      ],
+      "total": 767.8572848844456,
+      "expected": 767.8572848844456
+    },
+    {
+      "id": 30,
+      "name": "Hồi Phong Lạc Nhạn",
+      "school": "tianwang",
+      "tier": 20,
+      "contacts": 2,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 30,
+          "damage": 358.950362997683,
+          "poison": 0
+        },
+        {
+          "id": 30,
+          "damage": 358.950362997683,
+          "poison": 0
+        }
+      ],
+      "total": 717.900725995366,
+      "expected": 717.900725995366
+    },
+    {
+      "id": 31,
+      "name": "Hàng Vân Quyết",
+      "school": "tianwang",
+      "tier": 40,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 31,
+          "damage": 1222.949427828598,
+          "poison": 0
+        }
+      ],
+      "total": 1222.949427828598,
+      "expected": 1222.949427828598
+    },
+    {
+      "id": 32,
+      "name": "Vô Tâm Trảm",
+      "school": "tianwang",
+      "tier": 70,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 32,
+          "damage": 4107.4409159981205,
+          "poison": 0
+        }
+      ],
+      "total": 4107.4409159981205,
+      "expected": 4107.4409159981205
+    },
+    {
+      "id": 34,
+      "name": "Kinh Lôi Trảm",
+      "school": "tianwang",
+      "tier": 20,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 34,
+          "damage": 717.900725995366,
+          "poison": 0
+        }
+      ],
+      "total": 717.900725995366,
+      "expected": 717.900725995366
+    },
+    {
+      "id": 35,
+      "name": "Dương Quan Tam Điệp",
+      "school": "tianwang",
+      "tier": 40,
+      "contacts": 3,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 35,
+          "damage": 407.6498092761993,
+          "poison": 0
+        },
+        {
+          "id": 35,
+          "damage": 407.6498092761993,
+          "poison": 0
+        },
+        {
+          "id": 35,
+          "damage": 407.6498092761993,
+          "poison": 0
+        }
+      ],
+      "total": 1222.949427828598,
+      "expected": 1222.949427828598
+    },
+    {
+      "id": 37,
+      "name": "Bát Phong Trảm",
+      "school": "tianwang",
+      "tier": 40,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 37,
+          "damage": 1222.949427828598,
+          "poison": 0
+        }
+      ],
+      "total": 1222.949427828598,
+      "expected": 1222.949427828598
+    },
+    {
+      "id": 40,
+      "name": "Đoạn Hồn Thích",
+      "school": "tianwang",
+      "tier": 50,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 40,
+          "damage": 3095,
+          "poison": 0
+        }
+      ],
+      "total": 3095,
+      "expected": 3095
+    },
+    {
+      "id": 41,
+      "name": "Huyết Chiến Bát Phương",
+      "school": "tianwang",
+      "tier": 70,
+      "contacts": 4,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 41,
+          "damage": 1026.8602289995301,
+          "poison": 0
+        },
+        {
+          "id": 41,
+          "damage": 1026.8602289995301,
+          "poison": 0
+        },
+        {
+          "id": 41,
+          "damage": 1026.8602289995301,
+          "poison": 0
+        },
+        {
+          "id": 41,
+          "damage": 1026.8602289995301,
+          "poison": 0
+        }
+      ],
+      "total": 4107.4409159981205,
+      "expected": 4107.4409159981205
+    },
+    {
+      "id": 45,
+      "name": "Phích Lịch đơn",
+      "school": "tangmen",
+      "tier": 10,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 45,
+          "damage": 34.624864305134146,
+          "poison": 733.2324205793115
+        }
+      ],
+      "total": 767.8572848844456,
+      "expected": 767.8572848844456
+    },
+    {
+      "id": 47,
+      "name": "Đoạt Hồn Tiêu",
+      "school": "tangmen",
+      "tier": 40,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 47,
+          "damage": 51.081425732398436,
+          "poison": 1171.8680020961992
+        }
+      ],
+      "total": 1222.9494278285977,
+      "expected": 1222.949427828598
+    },
+    {
+      "id": 50,
+      "name": "Truy Tâm Tiễn",
+      "school": "tangmen",
+      "tier": 40,
+      "contacts": 2,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 50,
+          "damage": 34.576888872686396,
+          "poison": 576.8978250416126
+        },
+        {
+          "id": 50,
+          "damage": 34.576888872686396,
+          "poison": 576.8978250416126
+        }
+      ],
+      "total": 1222.949427828598,
+      "expected": 1222.949427828598
+    },
+    {
+      "id": 54,
+      "name": "Mạn Thiên Hoa Vũ",
+      "school": "tangmen",
+      "tier": 40,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 54,
+          "damage": 69.15377774537278,
+          "poison": 1153.7956500832252
+        }
+      ],
+      "total": 1222.949427828598,
+      "expected": 1222.949427828598
+    },
+    {
+      "id": 58,
+      "name": "Thiên La Địa Võng",
+      "school": "tangmen",
+      "tier": 70,
+      "contacts": 2,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 58,
+          "damage": 82.4932166425902,
+          "poison": 1971.2272413564701
+        },
+        {
+          "id": 58,
+          "damage": 82.4932166425902,
+          "poison": 1971.2272413564701
+        }
+      ],
+      "total": 4107.4409159981205,
+      "expected": 4107.4409159981205
+    },
+    {
+      "id": 63,
+      "name": "Độc Sa chưởng",
+      "school": "wudu",
+      "tier": 10,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 63,
+          "damage": 0,
+          "poison": 767.8572848844456
+        }
+      ],
+      "total": 767.8572848844456,
+      "expected": 767.8572848844456
+    },
+    {
+      "id": 65,
+      "name": "Huyết Đao Độc Sát",
+      "school": "wudu",
+      "tier": 20,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 65,
+          "damage": 18.575817872026214,
+          "poison": 699.3249081233398
+        }
+      ],
+      "total": 717.900725995366,
+      "expected": 717.900725995366
+    },
+    {
+      "id": 68,
+      "name": "U Minh Khô Lâu",
+      "school": "wudu",
+      "tier": 40,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 68,
+          "damage": 0,
+          "poison": 1222.949427828598
+        }
+      ],
+      "total": 1222.949427828598,
+      "expected": 1222.949427828598
+    },
+    {
+      "id": 71,
+      "name": "Thiên Cương Địa Sát",
+      "school": "wudu",
+      "tier": 70,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 71,
+          "damage": 0,
+          "poison": 4107.4409159981205
+        }
+      ],
+      "total": 4107.4409159981205,
+      "expected": 4107.4409159981205
+    },
+    {
+      "id": 74,
+      "name": "Chu Cáp Thanh Minh",
+      "school": "wudu",
+      "tier": 70,
+      "contacts": 2,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 74,
+          "damage": 44.5767682832882,
+          "poison": 2009.143689715772
+        },
+        {
+          "id": 74,
+          "damage": 44.5767682832882,
+          "poison": 2009.143689715772
+        }
+      ],
+      "total": 4107.4409159981205,
+      "expected": 4107.4409159981205
+    },
+    {
+      "id": 80,
+      "name": "Phiêu Tuyết Xuyên Vân",
+      "school": "emei",
+      "tier": 10,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 80,
+          "damage": 767.8572848844457,
+          "poison": 0
+        }
+      ],
+      "total": 767.8572848844457,
+      "expected": 767.8572848844456
+    },
+    {
+      "id": 82,
+      "name": "Tứ Tượng Đồng Quy",
+      "school": "emei",
+      "tier": 40,
+      "contacts": 2,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 82,
+          "damage": 611.474713914299,
+          "poison": 0
+        },
+        {
+          "id": 82,
+          "damage": 611.474713914299,
+          "poison": 0
+        }
+      ],
+      "total": 1222.949427828598,
+      "expected": 1222.949427828598
+    },
+    {
+      "id": 85,
+      "name": "Nhất Diệp Tri Thu",
+      "school": "emei",
+      "tier": 20,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 85,
+          "damage": 717.9007259953659,
+          "poison": 0
+        }
+      ],
+      "total": 717.9007259953659,
+      "expected": 717.900725995366
+    },
+    {
+      "id": 88,
+      "name": "Bất Diệt Bất Tuyệt",
+      "school": "emei",
+      "tier": 70,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 88,
+          "damage": 4107.4409159981205,
+          "poison": 0
+        }
+      ],
+      "total": 4107.4409159981205,
+      "expected": 4107.4409159981205
+    },
+    {
+      "id": 91,
+      "name": "Phật Quang Phổ Chiếu",
+      "school": "emei",
+      "tier": 70,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 91,
+          "damage": 4107.4409159981205,
+          "poison": 0
+        }
+      ],
+      "total": 4107.4409159981205,
+      "expected": 4107.4409159981205
+    },
+    {
+      "id": 99,
+      "name": "Phong Hoa Tuyết Nguyệt",
+      "school": "cuiyan",
+      "tier": 10,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 99,
+          "damage": 767.8572848844456,
+          "poison": 0
+        }
+      ],
+      "total": 767.8572848844456,
+      "expected": 767.8572848844456
+    },
+    {
+      "id": 102,
+      "name": "Phong Quyển Tàn Tuyết",
+      "school": "cuiyan",
+      "tier": 20,
+      "contacts": 16,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 102,
+          "damage": 44.868795374710366,
+          "poison": 0
+        },
+        {
+          "id": 102,
+          "damage": 44.868795374710366,
+          "poison": 0
+        },
+        {
+          "id": 102,
+          "damage": 44.868795374710366,
+          "poison": 0
+        },
+        {
+          "id": 102,
+          "damage": 44.868795374710366,
+          "poison": 0
+        },
+        {
+          "id": 102,
+          "damage": 44.868795374710366,
+          "poison": 0
+        },
+        {
+          "id": 102,
+          "damage": 44.868795374710366,
+          "poison": 0
+        },
+        {
+          "id": 102,
+          "damage": 44.868795374710366,
+          "poison": 0
+        },
+        {
+          "id": 102,
+          "damage": 44.868795374710366,
+          "poison": 0
+        },
+        {
+          "id": 102,
+          "damage": 44.868795374710366,
+          "poison": 0
+        },
+        {
+          "id": 102,
+          "damage": 44.868795374710366,
+          "poison": 0
+        },
+        {
+          "id": 102,
+          "damage": 44.868795374710366,
+          "poison": 0
+        },
+        {
+          "id": 102,
+          "damage": 44.868795374710366,
+          "poison": 0
+        },
+        {
+          "id": 102,
+          "damage": 44.868795374710366,
+          "poison": 0
+        },
+        {
+          "id": 102,
+          "damage": 44.868795374710366,
+          "poison": 0
+        },
+        {
+          "id": 102,
+          "damage": 44.868795374710366,
+          "poison": 0
+        },
+        {
+          "id": 102,
+          "damage": 44.868795374710366,
+          "poison": 0
+        }
+      ],
+      "total": 717.9007259953656,
+      "expected": 717.900725995366
+    },
+    {
+      "id": 105,
+      "name": "Vũ Đả Lê Hoa",
+      "school": "cuiyan",
+      "tier": 40,
+      "contacts": 16,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 105,
+          "damage": 76.43433923928737,
+          "poison": 0
+        },
+        {
+          "id": 105,
+          "damage": 76.43433923928737,
+          "poison": 0
+        },
+        {
+          "id": 105,
+          "damage": 76.43433923928737,
+          "poison": 0
+        },
+        {
+          "id": 105,
+          "damage": 76.43433923928737,
+          "poison": 0
+        },
+        {
+          "id": 105,
+          "damage": 76.43433923928737,
+          "poison": 0
+        },
+        {
+          "id": 105,
+          "damage": 76.43433923928737,
+          "poison": 0
+        },
+        {
+          "id": 105,
+          "damage": 76.43433923928737,
+          "poison": 0
+        },
+        {
+          "id": 105,
+          "damage": 76.43433923928737,
+          "poison": 0
+        },
+        {
+          "id": 105,
+          "damage": 76.43433923928737,
+          "poison": 0
+        },
+        {
+          "id": 105,
+          "damage": 76.43433923928737,
+          "poison": 0
+        },
+        {
+          "id": 105,
+          "damage": 76.43433923928737,
+          "poison": 0
+        },
+        {
+          "id": 105,
+          "damage": 76.43433923928737,
+          "poison": 0
+        },
+        {
+          "id": 105,
+          "damage": 76.43433923928737,
+          "poison": 0
+        },
+        {
+          "id": 105,
+          "damage": 76.43433923928737,
+          "poison": 0
+        },
+        {
+          "id": 105,
+          "damage": 76.43433923928737,
+          "poison": 0
+        },
+        {
+          "id": 105,
+          "damage": 76.43433923928737,
+          "poison": 0
+        }
+      ],
+      "total": 1222.949427828598,
+      "expected": 1222.949427828598
+    },
+    {
+      "id": 108,
+      "name": "Mục Dã Lưu Tinh",
+      "school": "cuiyan",
+      "tier": 70,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 108,
+          "damage": 4107.4409159981205,
+          "poison": 0
+        }
+      ],
+      "total": 4107.4409159981205,
+      "expected": 4107.4409159981205
+    },
+    {
+      "id": 111,
+      "name": "Bích Hải Triều Sinh",
+      "school": "cuiyan",
+      "tier": 70,
+      "contacts": 10,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 111,
+          "damage": 410.74409159981207,
+          "poison": 0
+        },
+        {
+          "id": 111,
+          "damage": 410.74409159981207,
+          "poison": 0
+        },
+        {
+          "id": 111,
+          "damage": 410.74409159981207,
+          "poison": 0
+        },
+        {
+          "id": 111,
+          "damage": 410.74409159981207,
+          "poison": 0
+        },
+        {
+          "id": 111,
+          "damage": 410.74409159981207,
+          "poison": 0
+        },
+        {
+          "id": 111,
+          "damage": 410.74409159981207,
+          "poison": 0
+        },
+        {
+          "id": 111,
+          "damage": 410.74409159981207,
+          "poison": 0
+        },
+        {
+          "id": 111,
+          "damage": 410.74409159981207,
+          "poison": 0
+        },
+        {
+          "id": 111,
+          "damage": 410.74409159981207,
+          "poison": 0
+        },
+        {
+          "id": 111,
+          "damage": 410.74409159981207,
+          "poison": 0
+        }
+      ],
+      "total": 4107.440915998121,
+      "expected": 4107.4409159981205
+    },
+    {
+      "id": 113,
+      "name": "Phù Vân Tán Tuyết",
+      "school": "cuiyan",
+      "tier": 40,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 113,
+          "damage": 1222.949427828598,
+          "poison": 0
+        }
+      ],
+      "total": 1222.949427828598,
+      "expected": 1222.949427828598
+    },
+    {
+      "id": 119,
+      "name": "Diên Môn Thác Bát",
+      "school": "gaibang",
+      "tier": 10,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 119,
+          "damage": 767.8572848844456,
+          "poison": 0
+        }
+      ],
+      "total": 767.8572848844456,
+      "expected": 767.8572848844456
+    },
+    {
+      "id": 122,
+      "name": "Kiến Nhân Thần Thủ",
+      "school": "gaibang",
+      "tier": 20,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 122,
+          "damage": 717.900725995366,
+          "poison": 0
+        }
+      ],
+      "total": 717.900725995366,
+      "expected": 717.900725995366
+    },
+    {
+      "id": 125,
+      "name": "Bổng Đả ác Cẩu",
+      "school": "gaibang",
+      "tier": 60,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 125,
+          "damage": 1939.4275806937856,
+          "poison": 0
+        }
+      ],
+      "total": 1939.4275806937856,
+      "expected": 1939.4275806937856
+    },
+    {
+      "id": 128,
+      "name": "Kháng Long Hữu Hối",
+      "school": "gaibang",
+      "tier": 60,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 128,
+          "damage": 1939.4275806937856,
+          "poison": 0
+        }
+      ],
+      "total": 1939.4275806937856,
+      "expected": 1939.4275806937856
+    },
+    {
+      "id": 135,
+      "name": "Tàn Dương Như Huyết",
+      "school": "tianren",
+      "tier": 10,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 135,
+          "damage": 767.8572848844456,
+          "poison": 0
+        }
+      ],
+      "total": 767.8572848844456,
+      "expected": 767.8572848844456
+    },
+    {
+      "id": 138,
+      "name": "Thôi sơn Điền Hải",
+      "school": "tianren",
+      "tier": 40,
+      "contacts": 4,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 138,
+          "damage": 305.7373569571495,
+          "poison": 0
+        },
+        {
+          "id": 138,
+          "damage": 305.7373569571495,
+          "poison": 0
+        },
+        {
+          "id": 138,
+          "damage": 305.7373569571495,
+          "poison": 0
+        },
+        {
+          "id": 138,
+          "damage": 305.7373569571495,
+          "poison": 0
+        }
+      ],
+      "total": 1222.949427828598,
+      "expected": 1222.949427828598
+    },
+    {
+      "id": 141,
+      "name": "Liệt Hỏa Tình Thiên",
+      "school": "tianren",
+      "tier": 40,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 141,
+          "damage": 1222.949427828598,
+          "poison": 0
+        }
+      ],
+      "total": 1222.949427828598,
+      "expected": 1222.949427828598
+    },
+    {
+      "id": 142,
+      "name": "Thâu Thiên Hoán Nhật",
+      "school": "tianren",
+      "tier": 70,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 142,
+          "damage": 4107.4409159981205,
+          "poison": 0
+        }
+      ],
+      "total": 4107.4409159981205,
+      "expected": 4107.4409159981205
+    },
+    {
+      "id": 145,
+      "name": "Đơn Chỉ Liệt Diệm",
+      "school": "tianren",
+      "tier": 20,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 145,
+          "damage": 717.900725995366,
+          "poison": 0
+        }
+      ],
+      "total": 717.900725995366,
+      "expected": 717.900725995366
+    },
+    {
+      "id": 148,
+      "name": "Ma Diệm Thất Sát",
+      "school": "tianren",
+      "tier": 70,
+      "contacts": 2,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 148,
+          "damage": 2053.7204579990603,
+          "poison": 0
+        },
+        {
+          "id": 148,
+          "damage": 2053.7204579990603,
+          "poison": 0
+        }
+      ],
+      "total": 4107.4409159981205,
+      "expected": 4107.4409159981205
+    },
+    {
+      "id": 153,
+      "name": "Nộ Lôi Chỉ",
+      "school": "wudang",
+      "tier": 10,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 153,
+          "damage": 767.8572848844456,
+          "poison": 0
+        }
+      ],
+      "total": 767.8572848844456,
+      "expected": 767.8572848844456
+    },
+    {
+      "id": 155,
+      "name": "Thương Hải Minh Nguyệt",
+      "school": "wudang",
+      "tier": 20,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 155,
+          "damage": 717.9007259953661,
+          "poison": 0
+        }
+      ],
+      "total": 717.9007259953661,
+      "expected": 717.900725995366
+    },
+    {
+      "id": 158,
+      "name": "Kiếm Phi Kinh Thiên",
+      "school": "wudang",
+      "tier": 40,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 158,
+          "damage": 1222.9494278285977,
+          "poison": 0
+        }
+      ],
+      "total": 1222.9494278285977,
+      "expected": 1222.949427828598
+    },
+    {
+      "id": 164,
+      "name": "Bác Cấp Nhi Phục",
+      "school": "wudang",
+      "tier": 40,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 164,
+          "damage": 1222.949427828598,
+          "poison": 0
+        }
+      ],
+      "total": 1222.949427828598,
+      "expected": 1222.949427828598
+    },
+    {
+      "id": 165,
+      "name": "Vô Ngã Vô Kiếm",
+      "school": "wudang",
+      "tier": 70,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 165,
+          "damage": 4107.4409159981205,
+          "poison": 0
+        }
+      ],
+      "total": 4107.4409159981205,
+      "expected": 4107.4409159981205
+    },
+    {
+      "id": 169,
+      "name": "Hô Phong Pháp",
+      "school": "kunlun",
+      "tier": 10,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 169,
+          "damage": 767.8572848844456,
+          "poison": 0
+        }
+      ],
+      "total": 767.8572848844456,
+      "expected": 767.8572848844456
+    },
+    {
+      "id": 172,
+      "name": "Thiên Tế Tấn Lôi",
+      "school": "kunlun",
+      "tier": 40,
+      "contacts": 6,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 172,
+          "damage": 203.82490463809964,
+          "poison": 0
+        },
+        {
+          "id": 172,
+          "damage": 203.82490463809964,
+          "poison": 0
+        },
+        {
+          "id": 172,
+          "damage": 203.82490463809964,
+          "poison": 0
+        },
+        {
+          "id": 172,
+          "damage": 203.82490463809964,
+          "poison": 0
+        },
+        {
+          "id": 172,
+          "damage": 203.82490463809964,
+          "poison": 0
+        },
+        {
+          "id": 172,
+          "damage": 203.82490463809964,
+          "poison": 0
+        }
+      ],
+      "total": 1222.949427828598,
+      "expected": 1222.949427828598
+    },
+    {
+      "id": 176,
+      "name": "Cuồng Phong Sậu Điện",
+      "school": "kunlun",
+      "tier": 60,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 176,
+          "damage": 1939.4275806937856,
+          "poison": 0
+        }
+      ],
+      "total": 1939.4275806937856,
+      "expected": 1939.4275806937856
+    },
+    {
+      "id": 179,
+      "name": "Cuồng Lôi Chấn Địa",
+      "school": "kunlun",
+      "tier": 20,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 179,
+          "damage": 717.900725995366,
+          "poison": 0
+        }
+      ],
+      "total": 717.900725995366,
+      "expected": 717.900725995366
+    },
+    {
+      "id": 182,
+      "name": "Ngũ Lôi Chánh Pháp",
+      "school": "kunlun",
+      "tier": 70,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 182,
+          "damage": 4107.4409159981205,
+          "poison": 0
+        }
+      ],
+      "total": 4107.4409159981205,
+      "expected": 4107.4409159981205
+    },
+    {
+      "id": 249,
+      "name": "Tiểu Lý Phi Đao",
+      "school": "tangmen",
+      "tier": 70,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 249,
+          "damage": 168.0649479105557,
+          "poison": 3939.3759680875646
+        }
+      ],
+      "total": 4107.4409159981205,
+      "expected": 4107.4409159981205
+    },
+    {
+      "id": 267,
+      "name": "Tam Hoàn Thao Nguyệt",
+      "school": "wudang",
+      "tier": 70,
+      "contacts": 3,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 267,
+          "damage": 1369.1469719993734,
+          "poison": 0
+        },
+        {
+          "id": 267,
+          "damage": 1369.1469719993734,
+          "poison": 0
+        },
+        {
+          "id": 267,
+          "damage": 1369.1469719993734,
+          "poison": 0
+        }
+      ],
+      "total": 4107.4409159981205,
+      "expected": 4107.4409159981205
+    },
+    {
+      "id": 271,
+      "name": "Long Trảo Hổ Trảo",
+      "school": "shaolin",
+      "tier": 60,
+      "contacts": 2,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 271,
+          "damage": 969.7137903468928,
+          "poison": 0
+        },
+        {
+          "id": 271,
+          "damage": 969.7137903468928,
+          "poison": 0
+        }
+      ],
+      "total": 1939.4275806937856,
+      "expected": 1939.4275806937856
+    },
+    {
+      "id": 302,
+      "name": "Bạo Vũ Lê Hoa",
+      "school": "tangmen",
+      "tier": 90,
+      "contacts": 2,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 302,
+          "damage": 260.40864618520834,
+          "poison": 3442.1031179380398
+        },
+        {
+          "id": 302,
+          "damage": 0,
+          "poison": 555.376764618487
+        }
+      ],
+      "total": 4257.888528741735,
+      "expected": 4257.888528741735
+    },
+    {
+      "id": 303,
+      "name": "Độc Thích Cốt",
+      "school": "tangmen",
+      "tier": 30,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 303,
+          "damage": 0,
+          "poison": 4884.844067858181
+        }
+      ],
+      "total": 4884.844067858181,
+      "expected": 4884.844067858181
+    },
+    {
+      "id": 318,
+      "name": "Đạt Ma Độ Giang",
+      "school": "shaolin",
+      "tier": 90,
+      "contacts": 2,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 318,
+          "damage": 2128.944264370868,
+          "poison": 0
+        },
+        {
+          "id": 318,
+          "damage": 2128.944264370868,
+          "poison": 0
+        }
+      ],
+      "total": 4257.888528741736,
+      "expected": 4257.888528741735
+    },
+    {
+      "id": 319,
+      "name": "Hoành Tảo Thiên Quân",
+      "school": "shaolin",
+      "tier": 90,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 319,
+          "damage": 4257.888528741736,
+          "poison": 0
+        }
+      ],
+      "total": 4257.888528741736,
+      "expected": 4257.888528741735
+    },
+    {
+      "id": 321,
+      "name": "Vô Tướng Trảm",
+      "school": "shaolin",
+      "tier": 90,
+      "contacts": 2,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 321,
+          "damage": 2128.9442643708676,
+          "poison": 0
+        },
+        {
+          "id": 321,
+          "damage": 2128.9442643708676,
+          "poison": 0
+        }
+      ],
+      "total": 4257.888528741735,
+      "expected": 4257.888528741735
+    },
+    {
+      "id": 322,
+      "name": "Phá Thiên Trảm",
+      "school": "tianwang",
+      "tier": 90,
+      "contacts": 3,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 322,
+          "damage": 1419.296176247245,
+          "poison": 0
+        },
+        {
+          "id": 322,
+          "damage": 1419.296176247245,
+          "poison": 0
+        },
+        {
+          "id": 322,
+          "damage": 1419.296176247245,
+          "poison": 0
+        }
+      ],
+      "total": 4257.888528741735,
+      "expected": 4257.888528741735
+    },
+    {
+      "id": 323,
+      "name": "Truy Tinh Trục Nguyệt",
+      "school": "tianwang",
+      "tier": 90,
+      "contacts": 5,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 323,
+          "damage": 851.577705748347,
+          "poison": 0
+        },
+        {
+          "id": 323,
+          "damage": 851.577705748347,
+          "poison": 0
+        },
+        {
+          "id": 323,
+          "damage": 851.577705748347,
+          "poison": 0
+        },
+        {
+          "id": 323,
+          "damage": 851.577705748347,
+          "poison": 0
+        },
+        {
+          "id": 323,
+          "damage": 851.577705748347,
+          "poison": 0
+        }
+      ],
+      "total": 4257.888528741734,
+      "expected": 4257.888528741735
+    },
+    {
+      "id": 324,
+      "name": "Thừa Long Quyết",
+      "school": "tianwang",
+      "tier": 70,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 324,
+          "damage": 4107.4409159981205,
+          "poison": 0
+        }
+      ],
+      "total": 4107.4409159981205,
+      "expected": 4107.4409159981205
+    },
+    {
+      "id": 325,
+      "name": "Truy Phong Quyết",
+      "school": "tianwang",
+      "tier": 90,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 325,
+          "damage": 4257.888528741735,
+          "poison": 0
+        }
+      ],
+      "total": 4257.888528741735,
+      "expected": 4257.888528741735
+    },
+    {
+      "id": 328,
+      "name": "Tam Nga Tề Tuyết",
+      "school": "emei",
+      "tier": 90,
+      "contacts": 4,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 328,
+          "damage": 1271.011501116936,
+          "poison": 0
+        },
+        {
+          "id": 328,
+          "damage": 1271.011501116936,
+          "poison": 0
+        },
+        {
+          "id": 328,
+          "damage": 1271.011501116936,
+          "poison": 0
+        },
+        {
+          "id": 328,
+          "damage": 444.8540253909276,
+          "poison": 0
+        }
+      ],
+      "total": 4257.888528741735,
+      "expected": 4257.888528741735
+    },
+    {
+      "id": 336,
+      "name": "Băng Tung Vô ảnh",
+      "school": "cuiyan",
+      "tier": 90,
+      "contacts": 2,
+      "auxiliary": [
+        {
+          "root": 336,
+          "node": 382,
+          "aux": 382,
+          "role": "collide",
+          "shared": true,
+          "confirmed": true
+        }
+      ],
+      "parts": [
+        {
+          "id": 336,
+          "damage": 3406.310822993388,
+          "poison": 0
+        },
+        {
+          "id": 336,
+          "damage": 851.577705748347,
+          "poison": 0
+        }
+      ],
+      "total": 4257.888528741734,
+      "expected": 4257.888528741735
+    },
+    {
+      "id": 337,
+      "name": "Băng Tâm Tiên Tử",
+      "school": "cuiyan",
+      "tier": 90,
+      "contacts": 2,
+      "auxiliary": [
+        {
+          "root": 337,
+          "node": 338,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 337,
+          "node": 338,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 337,
+          "node": 338,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 337,
+          "node": 338,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        }
+      ],
+      "parts": [
+        {
+          "id": 337,
+          "damage": 3153.991502771655,
+          "poison": 0
+        },
+        {
+          "id": 337,
+          "damage": 1103.8970259700793,
+          "poison": 0
+        }
+      ],
+      "total": 4257.888528741734,
+      "expected": 4257.888528741735
+    },
+    {
+      "id": 339,
+      "name": "Nhiếp Hồn Nguyệt ảnh",
+      "school": "tangmen",
+      "tier": 90,
+      "contacts": 2,
+      "auxiliary": [
+        {
+          "root": 339,
+          "node": 340,
+          "aux": 340,
+          "role": "collide",
+          "shared": false,
+          "confirmed": false
+        }
+      ],
+      "parts": [
+        {
+          "id": 339,
+          "damage": 73.39077295782815,
+          "poison": 2292.1028541209134
+        },
+        {
+          "id": 339,
+          "damage": 1892.3949016629933,
+          "poison": 0
+        }
+      ],
+      "total": 4257.888528741735,
+      "expected": 4257.888528741735
+    },
+    {
+      "id": 341,
+      "name": "Tán Hoa Tiêu",
+      "school": "tangmen",
+      "tier": 70,
+      "contacts": 2,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 341,
+          "damage": 71.65068323708518,
+          "poison": 1982.069774761975
+        },
+        {
+          "id": 341,
+          "damage": 71.65068323708518,
+          "poison": 1982.069774761975
+        }
+      ],
+      "total": 4107.4409159981205,
+      "expected": 4107.4409159981205
+    },
+    {
+      "id": 342,
+      "name": "Cửu Cung Phi Tinh",
+      "school": "tangmen",
+      "tier": 90,
+      "contacts": 10,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 342,
+          "damage": 14.306167126363949,
+          "poison": 411.48268574780946
+        },
+        {
+          "id": 342,
+          "damage": 14.306167126363949,
+          "poison": 411.48268574780946
+        },
+        {
+          "id": 342,
+          "damage": 14.306167126363949,
+          "poison": 411.48268574780946
+        },
+        {
+          "id": 342,
+          "damage": 14.306167126363949,
+          "poison": 411.48268574780946
+        },
+        {
+          "id": 342,
+          "damage": 14.306167126363949,
+          "poison": 411.4826857478097
+        },
+        {
+          "id": 342,
+          "damage": 14.306167126363949,
+          "poison": 411.4826857478097
+        },
+        {
+          "id": 342,
+          "damage": 14.306167126363949,
+          "poison": 411.4826857478097
+        },
+        {
+          "id": 342,
+          "damage": 14.306167126363949,
+          "poison": 411.4826857478097
+        },
+        {
+          "id": 342,
+          "damage": 14.306167126363949,
+          "poison": 411.48268574781014
+        },
+        {
+          "id": 342,
+          "damage": 14.306167126363949,
+          "poison": 411.4826857478092
+        }
+      ],
+      "total": 4257.888528741736,
+      "expected": 4257.888528741735
+    },
+    {
+      "id": 343,
+      "name": "Xuyên Tâm Thích",
+      "school": "tangmen",
+      "tier": 40,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 343,
+          "damage": 1222.949427828598,
+          "poison": 0
+        }
+      ],
+      "total": 1222.949427828598,
+      "expected": 1222.949427828598
+    },
+    {
+      "id": 345,
+      "name": "Hàn Băng Thích",
+      "school": "tangmen",
+      "tier": 50,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 345,
+          "damage": 3095,
+          "poison": 0
+        }
+      ],
+      "total": 3095,
+      "expected": 3095
+    },
+    {
+      "id": 347,
+      "name": "Địa Diệm Hỏa",
+      "school": "tangmen",
+      "tier": 20,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 347,
+          "damage": 717.900725995366,
+          "poison": 0
+        }
+      ],
+      "total": 717.900725995366,
+      "expected": 717.900725995366
+    },
+    {
+      "id": 349,
+      "name": "Lôi Kích Thuật",
+      "school": "tangmen",
+      "tier": 60,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 349,
+          "damage": 1939.4275806937856,
+          "poison": 0
+        }
+      ],
+      "total": 1939.4275806937856,
+      "expected": 1939.4275806937856
+    },
+    {
+      "id": 351,
+      "name": "Loạn Hoàn Kích",
+      "school": "tangmen",
+      "tier": 90,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 351,
+          "damage": 3335.6659687213814,
+          "poison": 922.2225600203535
+        }
+      ],
+      "total": 4257.888528741735,
+      "expected": 4257.888528741735
+    },
+    {
+      "id": 353,
+      "name": "Âm Phong Thực Cốt",
+      "school": "wudu",
+      "tier": 90,
+      "contacts": 3,
+      "auxiliary": [
+        {
+          "root": 353,
+          "node": 354,
+          "aux": 0,
+          "role": "",
+          "shared": false,
+          "confirmed": false
+        }
+      ],
+      "parts": [
+        {
+          "id": 353,
+          "damage": 0,
+          "poison": 1774.1202203090565
+        },
+        {
+          "id": 353,
+          "damage": 532.2360660927169,
+          "poison": 177.41202203090552
+        },
+        {
+          "id": 353,
+          "damage": 0,
+          "poison": 1774.1202203090565
+        }
+      ],
+      "total": 4257.888528741736,
+      "expected": 4257.888528741735
+    },
+    {
+      "id": 355,
+      "name": "Huyền Âm Trảm",
+      "school": "wudu",
+      "tier": 90,
+      "contacts": 3,
+      "auxiliary": [
+        {
+          "root": 355,
+          "node": 383,
+          "aux": 383,
+          "role": "collide",
+          "shared": true,
+          "confirmed": true
+        }
+      ],
+      "parts": [
+        {
+          "id": 355,
+          "damage": 17.325088075230813,
+          "poison": 1794.5423709638053
+        },
+        {
+          "id": 355,
+          "damage": 0,
+          "poison": 634.1536106636627
+        },
+        {
+          "id": 355,
+          "damage": 17.325088075230813,
+          "poison": 1794.5423709638058
+        }
+      ],
+      "total": 4257.888528741735,
+      "expected": 4257.888528741735
+    },
+    {
+      "id": 357,
+      "name": "Phi Long Tại Thiên",
+      "school": "gaibang",
+      "tier": 90,
+      "contacts": 3,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 357,
+          "damage": 1419.296176247245,
+          "poison": 0
+        },
+        {
+          "id": 357,
+          "damage": 1419.296176247245,
+          "poison": 0
+        },
+        {
+          "id": 357,
+          "damage": 1419.296176247245,
+          "poison": 0
+        }
+      ],
+      "total": 4257.888528741735,
+      "expected": 4257.888528741735
+    },
+    {
+      "id": 359,
+      "name": "Thiên Hạ Vô Cẩu",
+      "school": "gaibang",
+      "tier": 90,
+      "contacts": 2,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 359,
+          "damage": 2128.9442643708676,
+          "poison": 0
+        },
+        {
+          "id": 359,
+          "damage": 2128.9442643708676,
+          "poison": 0
+        }
+      ],
+      "total": 4257.888528741735,
+      "expected": 4257.888528741735
+    },
+    {
+      "id": 361,
+      "name": "Vân Long Kích",
+      "school": "tianren",
+      "tier": 90,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 361,
+          "damage": 4257.888528741736,
+          "poison": 0
+        }
+      ],
+      "total": 4257.888528741736,
+      "expected": 4257.888528741735
+    },
+    {
+      "id": 362,
+      "name": "Thiên Ngoại Lưu Tinh",
+      "school": "tianren",
+      "tier": 90,
+      "contacts": 2,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 362,
+          "damage": 2128.9442643708676,
+          "poison": 0
+        },
+        {
+          "id": 362,
+          "damage": 2128.9442643708676,
+          "poison": 0
+        }
+      ],
+      "total": 4257.888528741735,
+      "expected": 4257.888528741735
+    },
+    {
+      "id": 365,
+      "name": "Thiên Địa Vô Cực",
+      "school": "wudang",
+      "tier": 90,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 365,
+          "damage": 4257.888528741735,
+          "poison": 0
+        }
+      ],
+      "total": 4257.888528741735,
+      "expected": 4257.888528741735
+    },
+    {
+      "id": 368,
+      "name": "Nhân Kiếm Hợp Nhất",
+      "school": "wudang",
+      "tier": 90,
+      "contacts": 6,
+      "auxiliary": [
+        {
+          "root": 368,
+          "node": 162,
+          "aux": 162,
+          "role": "collide",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 368,
+          "node": 162,
+          "aux": 162,
+          "role": "collide",
+          "shared": false,
+          "confirmed": false
+        }
+      ],
+      "parts": [
+        {
+          "id": 368,
+          "damage": 510.48400052468554,
+          "poison": 0
+        },
+        {
+          "id": 368,
+          "damage": 1705.4685261183079,
+          "poison": 0
+        },
+        {
+          "id": 368,
+          "damage": 510.48400052468554,
+          "poison": 0
+        },
+        {
+          "id": 368,
+          "damage": 510.48400052468554,
+          "poison": 0
+        },
+        {
+          "id": 368,
+          "damage": 510.48400052468554,
+          "poison": 0
+        },
+        {
+          "id": 368,
+          "damage": 510.48400052468554,
+          "poison": 0
+        }
+      ],
+      "total": 4257.888528741735,
+      "expected": 4257.888528741735
+    },
+    {
+      "id": 372,
+      "name": "Ngạo Tuyết Tiêu Phong",
+      "school": "kunlun",
+      "tier": 90,
+      "contacts": 2,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 372,
+          "damage": 3153.991502771656,
+          "poison": 0
+        },
+        {
+          "id": 372,
+          "damage": 1103.8970259700795,
+          "poison": 0
+        }
+      ],
+      "total": 4257.888528741736,
+      "expected": 4257.888528741735
+    },
+    {
+      "id": 375,
+      "name": "Lôi động Cửu Thiên",
+      "school": "kunlun",
+      "tier": 90,
+      "contacts": 2,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 375,
+          "damage": 3153.9915027716556,
+          "poison": 0
+        },
+        {
+          "id": 375,
+          "damage": 1103.8970259700793,
+          "poison": 0
+        }
+      ],
+      "total": 4257.888528741735,
+      "expected": 4257.888528741735
+    },
+    {
+      "id": 380,
+      "name": "Phong Sương Toái ảnh",
+      "school": "emei",
+      "tier": 90,
+      "contacts": 3,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 380,
+          "damage": 1811.8674590390358,
+          "poison": 0
+        },
+        {
+          "id": 380,
+          "damage": 634.1536106636626,
+          "poison": 0
+        },
+        {
+          "id": 380,
+          "damage": 1811.8674590390358,
+          "poison": 0
+        }
+      ],
+      "total": 4257.888528741734,
+      "expected": 4257.888528741735
+    },
+    {
+      "id": 384,
+      "name": "Bách Độc Xuyên Tâm",
+      "school": "wudu",
+      "tier": 40,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 384,
+          "damage": 24.89295123587111,
+          "poison": 1198.0564765927268
+        }
+      ],
+      "total": 1222.949427828598,
+      "expected": 1222.949427828598
+    },
+    {
+      "id": 385,
+      "name": "Thôi Song Vọng Nguyệt",
+      "school": "emei",
+      "tier": 40,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 385,
+          "damage": 1222.949427828598,
+          "poison": 0
+        }
+      ],
+      "total": 1222.949427828598,
+      "expected": 1222.949427828598
+    },
+    {
+      "id": 1055,
+      "name": "Đại Lực Kim Cang Chưởng",
+      "school": "shaolin",
+      "tier": 150,
+      "contacts": 2,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 1055,
+          "damage": 2352.045389750453,
+          "poison": 0
+        },
+        {
+          "id": 1055,
+          "damage": 2352.045389750453,
+          "poison": 0
+        }
+      ],
+      "total": 4704.090779500906,
+      "expected": 4704.090779500906
+    },
+    {
+      "id": 1056,
+      "name": "Vi Đà Hiến Xử",
+      "school": "shaolin",
+      "tier": 150,
+      "contacts": 2,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 1056,
+          "damage": 2352.045389750453,
+          "poison": 0
+        },
+        {
+          "id": 1056,
+          "damage": 2352.045389750453,
+          "poison": 0
+        }
+      ],
+      "total": 4704.090779500906,
+      "expected": 4704.090779500906
+    },
+    {
+      "id": 1057,
+      "name": "Tam Giới Quy Thiền",
+      "school": "shaolin",
+      "tier": 150,
+      "contacts": 2,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 1057,
+          "damage": 2352.0453897504526,
+          "poison": 0
+        },
+        {
+          "id": 1057,
+          "damage": 2352.0453897504526,
+          "poison": 0
+        }
+      ],
+      "total": 4704.090779500905,
+      "expected": 4704.090779500906
+    },
+    {
+      "id": 1058,
+      "name": "Hào Hùng Trảm",
+      "school": "tianwang",
+      "tier": 150,
+      "contacts": 2,
+      "auxiliary": [
+        {
+          "root": 1058,
+          "node": 1077,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1058,
+          "node": 1077,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1058,
+          "node": 1077,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1058,
+          "node": 1077,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1058,
+          "node": 1086,
+          "aux": 1086,
+          "role": "collide",
+          "shared": false,
+          "confirmed": false
+        }
+      ],
+      "parts": [
+        {
+          "id": 1058,
+          "damage": 2352.045389750453,
+          "poison": 0
+        },
+        {
+          "id": 1058,
+          "damage": 2352.045389750453,
+          "poison": 0
+        }
+      ],
+      "total": 4704.090779500906,
+      "expected": 4704.090779500906
+    },
+    {
+      "id": 1059,
+      "name": "Tung Hoành Bát Hoang",
+      "school": "tianwang",
+      "tier": 150,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 1059,
+          "damage": 4704.090779500906,
+          "poison": 0
+        }
+      ],
+      "total": 4704.090779500906,
+      "expected": 4704.090779500906
+    },
+    {
+      "id": 1060,
+      "name": "Bá Vương Tạm Kim",
+      "school": "tianwang",
+      "tier": 150,
+      "contacts": 15,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 1060,
+          "damage": 313.6060519667271,
+          "poison": 0
+        },
+        {
+          "id": 1060,
+          "damage": 313.6060519667271,
+          "poison": 0
+        },
+        {
+          "id": 1060,
+          "damage": 313.6060519667271,
+          "poison": 0
+        },
+        {
+          "id": 1060,
+          "damage": 313.6060519667271,
+          "poison": 0
+        },
+        {
+          "id": 1060,
+          "damage": 313.6060519667271,
+          "poison": 0
+        },
+        {
+          "id": 1060,
+          "damage": 313.6060519667271,
+          "poison": 0
+        },
+        {
+          "id": 1060,
+          "damage": 313.6060519667271,
+          "poison": 0
+        },
+        {
+          "id": 1060,
+          "damage": 313.6060519667271,
+          "poison": 0
+        },
+        {
+          "id": 1060,
+          "damage": 313.6060519667271,
+          "poison": 0
+        },
+        {
+          "id": 1060,
+          "damage": 313.6060519667271,
+          "poison": 0
+        },
+        {
+          "id": 1060,
+          "damage": 313.6060519667271,
+          "poison": 0
+        },
+        {
+          "id": 1060,
+          "damage": 313.6060519667271,
+          "poison": 0
+        },
+        {
+          "id": 1060,
+          "damage": 313.6060519667271,
+          "poison": 0
+        },
+        {
+          "id": 1060,
+          "damage": 313.6060519667271,
+          "poison": 0
+        },
+        {
+          "id": 1060,
+          "damage": 313.6060519667271,
+          "poison": 0
+        }
+      ],
+      "total": 4704.090779500906,
+      "expected": 4704.090779500906
+    },
+    {
+      "id": 1061,
+      "name": "Kiếm Hoa Vãn Tinh",
+      "school": "emei",
+      "tier": 150,
+      "contacts": 4,
+      "auxiliary": [
+        {
+          "root": 1061,
+          "node": 1091,
+          "aux": 0,
+          "role": "",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1061,
+          "node": 1091,
+          "aux": 0,
+          "role": "",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1061,
+          "node": 1091,
+          "aux": 0,
+          "role": "",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1061,
+          "node": 1091,
+          "aux": 0,
+          "role": "",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1061,
+          "node": 1091,
+          "aux": 0,
+          "role": "",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1061,
+          "node": 1091,
+          "aux": 0,
+          "role": "",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1061,
+          "node": 1091,
+          "aux": 0,
+          "role": "",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1061,
+          "node": 1091,
+          "aux": 0,
+          "role": "",
+          "shared": false,
+          "confirmed": false
+        }
+      ],
+      "parts": [
+        {
+          "id": 1061,
+          "damage": 1176.0226948752265,
+          "poison": 0
+        },
+        {
+          "id": 1061,
+          "damage": 1176.0226948752265,
+          "poison": 0
+        },
+        {
+          "id": 1061,
+          "damage": 1176.0226948752265,
+          "poison": 0
+        },
+        {
+          "id": 1061,
+          "damage": 1176.0226948752265,
+          "poison": 0
+        }
+      ],
+      "total": 4704.090779500906,
+      "expected": 4704.090779500906
+    },
+    {
+      "id": 1062,
+      "name": "Băng Vũ Lạc Tinh",
+      "school": "emei",
+      "tier": 150,
+      "contacts": 2,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 1062,
+          "damage": 2352.045389750453,
+          "poison": 0
+        },
+        {
+          "id": 1062,
+          "damage": 2352.045389750453,
+          "poison": 0
+        }
+      ],
+      "total": 4704.090779500906,
+      "expected": 4704.090779500906
+    },
+    {
+      "id": 1063,
+      "name": "Băng Tước Hoạt Kỳ",
+      "school": "cuiyan",
+      "tier": 150,
+      "contacts": 2,
+      "auxiliary": [
+        {
+          "root": 1063,
+          "node": 1064,
+          "aux": 1064,
+          "role": "collide",
+          "shared": false,
+          "confirmed": false
+        }
+      ],
+      "parts": [
+        {
+          "id": 1063,
+          "damage": 2352.045389750453,
+          "poison": 0
+        },
+        {
+          "id": 1063,
+          "damage": 2352.045389750453,
+          "poison": 0
+        }
+      ],
+      "total": 4704.090779500906,
+      "expected": 4704.090779500906
+    },
+    {
+      "id": 1065,
+      "name": "Thủy Anh Man Tú",
+      "school": "cuiyan",
+      "tier": 150,
+      "contacts": 1,
+      "auxiliary": [
+        {
+          "root": 1065,
+          "node": 1093,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1065,
+          "node": 1093,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1065,
+          "node": 1093,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1065,
+          "node": 1093,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1065,
+          "node": 1093,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1065,
+          "node": 1093,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1065,
+          "node": 1093,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        }
+      ],
+      "parts": [
+        {
+          "id": 1065,
+          "damage": 4704.090779500905,
+          "poison": 0
+        }
+      ],
+      "total": 4704.090779500905,
+      "expected": 4704.090779500906
+    },
+    {
+      "id": 1066,
+      "name": "Hình Tiêu Cốt Lập",
+      "school": "wudu",
+      "tier": 150,
+      "contacts": 3,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 1066,
+          "damage": 0,
+          "poison": 1568.0302598336352
+        },
+        {
+          "id": 1066,
+          "damage": 0,
+          "poison": 1568.0302598336352
+        },
+        {
+          "id": 1066,
+          "damage": 0,
+          "poison": 1568.0302598336357
+        }
+      ],
+      "total": 4704.090779500906,
+      "expected": 4704.090779500906
+    },
+    {
+      "id": 1067,
+      "name": "U Hồn Phệ Ảnh",
+      "school": "wudu",
+      "tier": 150,
+      "contacts": 3,
+      "auxiliary": [
+        {
+          "root": 1067,
+          "node": 1095,
+          "aux": 1095,
+          "role": "collide",
+          "shared": false,
+          "confirmed": false
+        }
+      ],
+      "parts": [
+        {
+          "id": 1067,
+          "damage": 6.971652779994083,
+          "poison": 1561.0586070536415
+        },
+        {
+          "id": 1067,
+          "damage": 6.971652779994083,
+          "poison": 1561.0586070536415
+        },
+        {
+          "id": 1067,
+          "damage": 6.971652779994083,
+          "poison": 1561.058607053642
+        }
+      ],
+      "total": 4704.090779500907,
+      "expected": 4704.090779500906
+    },
+    {
+      "id": 1069,
+      "name": "Vô Ảnh Xuyên",
+      "school": "tangmen",
+      "tier": 150,
+      "contacts": 3,
+      "auxiliary": [
+        {
+          "root": 1069,
+          "node": 1097,
+          "aux": 1097,
+          "role": "collide",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1069,
+          "node": 340,
+          "aux": 340,
+          "role": "collide",
+          "shared": false,
+          "confirmed": false
+        }
+      ],
+      "parts": [
+        {
+          "id": 1069,
+          "damage": 52.48284563967958,
+          "poison": 1515.5474141939558
+        },
+        {
+          "id": 1069,
+          "damage": 52.48284563967958,
+          "poison": 1515.5474141939558
+        },
+        {
+          "id": 1069,
+          "damage": 52.48284563967958,
+          "poison": 1515.5474141939558
+        }
+      ],
+      "total": 4704.090779500906,
+      "expected": 4704.090779500906
+    },
+    {
+      "id": 1070,
+      "name": "Thiết Liên Tứ Sát",
+      "school": "tangmen",
+      "tier": 150,
+      "contacts": 2,
+      "auxiliary": [
+        {
+          "root": 1070,
+          "node": 1098,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1070,
+          "node": 1098,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        }
+      ],
+      "parts": [
+        {
+          "id": 1070,
+          "damage": 162.39878951729273,
+          "poison": 2189.6466002331604
+        },
+        {
+          "id": 1070,
+          "damage": 162.39878951729273,
+          "poison": 2189.6466002331604
+        }
+      ],
+      "total": 4704.090779500906,
+      "expected": 4704.090779500906
+    },
+    {
+      "id": 1071,
+      "name": "Càn Khôn Nhất Trịch",
+      "school": "tangmen",
+      "tier": 150,
+      "contacts": 2,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 1071,
+          "damage": 88.81301061138237,
+          "poison": 2263.2323791390704
+        },
+        {
+          "id": 1071,
+          "damage": 88.81301061138237,
+          "poison": 2263.2323791390704
+        }
+      ],
+      "total": 4704.090779500905,
+      "expected": 4704.090779500906
+    },
+    {
+      "id": 1073,
+      "name": "Thời Thặng Lục Long",
+      "school": "gaibang",
+      "tier": 150,
+      "contacts": 3,
+      "auxiliary": [
+        {
+          "root": 1073,
+          "node": 1103,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1073,
+          "node": 1103,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1073,
+          "node": 1103,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1073,
+          "node": 1103,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1073,
+          "node": 1103,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1073,
+          "node": 1103,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1073,
+          "node": 1103,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1073,
+          "node": 1103,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1073,
+          "node": 1103,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1073,
+          "node": 1103,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1073,
+          "node": 1103,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1073,
+          "node": 1103,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1073,
+          "node": 1103,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1073,
+          "node": 1103,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1073,
+          "node": 1103,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1073,
+          "node": 1103,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1073,
+          "node": 1103,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1073,
+          "node": 1103,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1073,
+          "node": 1103,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1073,
+          "node": 1103,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1073,
+          "node": 1103,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1073,
+          "node": 1103,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1073,
+          "node": 1103,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1073,
+          "node": 1103,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1073,
+          "node": 1103,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1073,
+          "node": 1103,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1073,
+          "node": 1103,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1073,
+          "node": 1103,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1073,
+          "node": 1103,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1073,
+          "node": 1103,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1073,
+          "node": 1103,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1073,
+          "node": 1103,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1073,
+          "node": 1103,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1073,
+          "node": 1072,
+          "aux": 1072,
+          "role": "collide",
+          "shared": false,
+          "confirmed": false
+        }
+      ],
+      "parts": [
+        {
+          "id": 1073,
+          "damage": 1568.0302598336355,
+          "poison": 0
+        },
+        {
+          "id": 1073,
+          "damage": 1568.0302598336355,
+          "poison": 0
+        },
+        {
+          "id": 1073,
+          "damage": 1568.0302598336355,
+          "poison": 0
+        }
+      ],
+      "total": 4704.090779500906,
+      "expected": 4704.090779500906
+    },
+    {
+      "id": 1074,
+      "name": "Bổng Huýnh Lược Địa",
+      "school": "gaibang",
+      "tier": 150,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 1074,
+          "damage": 4704.090779500906,
+          "poison": 0
+        }
+      ],
+      "total": 4704.090779500906,
+      "expected": 4704.090779500906
+    },
+    {
+      "id": 1075,
+      "name": "Giang Hải Nộ Lan",
+      "school": "tianren",
+      "tier": 150,
+      "contacts": 2,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 1075,
+          "damage": 2352.0453897504526,
+          "poison": 0
+        },
+        {
+          "id": 1075,
+          "damage": 2352.0453897504526,
+          "poison": 0
+        }
+      ],
+      "total": 4704.090779500905,
+      "expected": 4704.090779500906
+    },
+    {
+      "id": 1076,
+      "name": "Tật Hỏa Liệu Nguyên",
+      "school": "tianren",
+      "tier": 150,
+      "contacts": 2,
+      "auxiliary": [
+        {
+          "root": 1076,
+          "node": 363,
+          "aux": 363,
+          "role": "collide",
+          "shared": false,
+          "confirmed": false
+        },
+        {
+          "root": 1076,
+          "node": 363,
+          "aux": 0,
+          "role": "",
+          "shared": false,
+          "confirmed": false
+        }
+      ],
+      "parts": [
+        {
+          "id": 1076,
+          "damage": 2352.045389750453,
+          "poison": 0
+        },
+        {
+          "id": 1076,
+          "damage": 2352.045389750453,
+          "poison": 0
+        }
+      ],
+      "total": 4704.090779500906,
+      "expected": 4704.090779500906
+    },
+    {
+      "id": 1078,
+      "name": "Tạo Hóa Thái Thanh",
+      "school": "wudang",
+      "tier": 150,
+      "contacts": 1,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 1078,
+          "damage": 4704.090779500906,
+          "poison": 0
+        }
+      ],
+      "total": 4704.090779500906,
+      "expected": 4704.090779500906
+    },
+    {
+      "id": 1079,
+      "name": "Kiếm Thùy Tinh Hà",
+      "school": "wudang",
+      "tier": 150,
+      "contacts": 2,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 1079,
+          "damage": 2352.045389750453,
+          "poison": 0
+        },
+        {
+          "id": 1079,
+          "damage": 2352.045389750453,
+          "poison": 0
+        }
+      ],
+      "total": 4704.090779500906,
+      "expected": 4704.090779500906
+    },
+    {
+      "id": 1080,
+      "name": "Cửu Thiên Cương Phong",
+      "school": "kunlun",
+      "tier": 150,
+      "contacts": 1,
+      "auxiliary": [
+        {
+          "root": 1080,
+          "node": 1108,
+          "aux": 1108,
+          "role": "collide",
+          "shared": false,
+          "confirmed": false
+        }
+      ],
+      "parts": [
+        {
+          "id": 1080,
+          "damage": 4704.090779500906,
+          "poison": 0
+        }
+      ],
+      "total": 4704.090779500906,
+      "expected": 4704.090779500906
+    },
+    {
+      "id": 1081,
+      "name": "Thiên Lôi Chấn Nhạc",
+      "school": "kunlun",
+      "tier": 150,
+      "contacts": 3,
+      "auxiliary": [],
+      "parts": [
+        {
+          "id": 1081,
+          "damage": 1568.0302598336355,
+          "poison": 0
+        },
+        {
+          "id": 1081,
+          "damage": 1568.0302598336355,
+          "poison": 0
+        },
+        {
+          "id": 1081,
+          "damage": 1568.0302598336355,
+          "poison": 0
+        }
+      ],
+      "total": 4704.090779500906,
+      "expected": 4704.090779500906
+    },
+    {
+      "id": 1114,
+      "name": "Ngọc Tuyền Tâm Kinh",
+      "school": "emei",
+      "tier": 150,
+      "contacts": 1,
+      "auxiliary": [
+        {
+          "root": 1114,
+          "node": 1115,
+          "aux": 0,
+          "role": "fly",
+          "shared": false,
+          "confirmed": false
+        }
+      ],
+      "parts": [
+        {
+          "id": 1114,
+          "damage": 4704.090779500906,
+          "poison": 0
+        }
+      ],
+      "total": 4704.090779500906,
+      "expected": 4704.090779500906
+    }
+  ],
+  "ai": {
+    "cases": 2875,
+    "sameImpactFiles": 2875
+  },
+  "audits": [
+    {
+      "name": "balance-magic-all-ranks-60fps-desktop-collision-v450",
+      "cases": 2875,
+      "bad": 0,
+      "errors": []
+    },
+    {
+      "name": "balance-physical-all-ranks-15fps-mobile-collision-v450",
+      "cases": 2875,
+      "bad": 0,
+      "errors": []
+    },
+    {
+      "name": "ai-balance-magic-all-ranks-15fps-mobile-collision-v450",
+      "cases": 2875,
+      "bad": 0,
+      "errors": []
+    }
+  ]
+}

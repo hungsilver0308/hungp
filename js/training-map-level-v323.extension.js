@@ -5,5 +5,5 @@
 function __canAdvanceTraining323(){
  const next=I.stage+1;
  if(next>ct||rc(next)===rc(I.stage))return true;
- return I.lvl>=ic(next).lo;
+ const allowed=I.lvl>=ic(next).lo;j.waitStage452=allowed?null:{stage:next,level:ic(next).lo};return allowed;
 }
