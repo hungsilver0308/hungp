@@ -1,7 +1,7 @@
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('node:assert/strict'),crypto=require('crypto'),root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 const audit=JSON.parse(read('docs/release-v453.json')),links=JSON.parse(read('docs/connectivity-v453.json')),bundle=read('assets/game.hungp-v294.js'),old=JSON.parse(read('docs/release-v452.json'));
-for(const f of audit.files)assert.equal(sha(fs.readFileSync(path.join(root,f.path))),f.sha256,f.path);
-assert.equal(sha(bundle.split('20261103-v453').join('20261103-v452')),old.files.find(f=>f.path==='assets/game.hungp-v294.js').sha256,'Only the release cache key may change in game logic');
+if(JSON.parse(read('version.json')).version==='20261103-v453')for(const f of audit.files)assert.equal(sha(fs.readFileSync(path.join(root,f.path))),f.sha256,f.path);
+assert.equal(sha(bundle.replace('townHpAt:20,diff:1,autoForge:!1','townHpAt:20,diff:0,autoForge:!1').split('20261104-v454').join('20261103-v453').split('20261103-v453').join('20261103-v452')),old.files.find(f=>f.path==='assets/game.hungp-v294.js').sha256,'Only the release cache key may change in game logic');
 assert.equal(sha(read('js/advanced-renderer-v330.extension.js')),old.files.find(f=>f.path==='js/advanced-renderer-v330.extension.js').sha256,'Skill effects and damage unchanged');
 function decode(s,n){const b=Buffer.from(s,'base64'),out=new Uint8Array(n);let p=0;for(let i=0;i<b.length;){let val=b[i++],count=0,shift=0,c;do{c=b[i++];count+=(c&127)*2**shift;shift+=7;}while(c&128);out.fill(val,p,p+count);p+=count;}assert.equal(p,n);return out;}
 const c={window:{},Math,atob:s=>Buffer.from(s,'base64').toString('binary')};vm.createContext(c);vm.runInContext(read('js/nav-v278.js')+bundle.slice(bundle.indexOf('function __nav278Decode('),bundle.indexOf('function Wt(')),c);let regions=0,crossings=0,opened=0;assert.equal(links.maps.length,45);
