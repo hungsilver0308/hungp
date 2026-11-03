@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -11,7 +14,7 @@ permissions:
   deployments: write
 
 concurrency:
-  group: hungp-pages-production
+  group: hungp-pages-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -102,6 +105,11 @@ jobs:
           node tools/verify-hoa-son-v449.cjs
           node tools/verify-release-v450.cjs
           node tools/verify-v451.cjs
+          node tools/verify-release-v452.cjs
+          node tools/verify-release-v452.cjs
+          node tools/verify-release-v452.cjs
+          node tools/verify-release-v452.cjs
+          node tools/verify-release-v452.cjs
           node tools/verify-cloud-save-v434.cjs
           node tools/verify-long-trao-v427.cjs
           node tools/verify-v351.cjs
@@ -121,6 +129,7 @@ jobs:
         run: node tools/prepare-pages-v318.cjs
 
       - name: Deploy to Cloudflare Pages
+        if: github.event_name != 'pull_request'
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}

@@ -1,0 +1,936 @@
+{
+  "version": "20261103-v452",
+  "base": "168cb4b81ce752ad01852ca7ddec44e2213a4444",
+  "core": {
+    "report": {
+      "hp": [
+        {
+          "L": 1,
+          "diff": 0,
+          "cls": "normal",
+          "ratio": 0.25,
+          "damageRatio": 0.5
+        },
+        {
+          "L": 1,
+          "diff": 0,
+          "cls": "elite",
+          "ratio": 0.25,
+          "damageRatio": 0.5
+        },
+        {
+          "L": 1,
+          "diff": 0,
+          "cls": "boss",
+          "ratio": 0.25,
+          "damageRatio": 0.5
+        },
+        {
+          "L": 1,
+          "diff": 1,
+          "cls": "normal",
+          "ratio": 0.5,
+          "damageRatio": 1
+        },
+        {
+          "L": 1,
+          "diff": 1,
+          "cls": "elite",
+          "ratio": 0.5,
+          "damageRatio": 1
+        },
+        {
+          "L": 1,
+          "diff": 1,
+          "cls": "boss",
+          "ratio": 0.5,
+          "damageRatio": 1
+        },
+        {
+          "L": 1,
+          "diff": 2,
+          "cls": "normal",
+          "ratio": 1,
+          "damageRatio": 2
+        },
+        {
+          "L": 1,
+          "diff": 2,
+          "cls": "elite",
+          "ratio": 1,
+          "damageRatio": 2
+        },
+        {
+          "L": 1,
+          "diff": 2,
+          "cls": "boss",
+          "ratio": 1,
+          "damageRatio": 2
+        },
+        {
+          "L": 10,
+          "diff": 0,
+          "cls": "normal",
+          "ratio": 0.25,
+          "damageRatio": 0.5
+        },
+        {
+          "L": 10,
+          "diff": 0,
+          "cls": "elite",
+          "ratio": 0.25,
+          "damageRatio": 0.5
+        },
+        {
+          "L": 10,
+          "diff": 0,
+          "cls": "boss",
+          "ratio": 0.25,
+          "damageRatio": 0.5
+        },
+        {
+          "L": 10,
+          "diff": 1,
+          "cls": "normal",
+          "ratio": 0.5,
+          "damageRatio": 1
+        },
+        {
+          "L": 10,
+          "diff": 1,
+          "cls": "elite",
+          "ratio": 0.5,
+          "damageRatio": 1
+        },
+        {
+          "L": 10,
+          "diff": 1,
+          "cls": "boss",
+          "ratio": 0.5,
+          "damageRatio": 1
+        },
+        {
+          "L": 10,
+          "diff": 2,
+          "cls": "normal",
+          "ratio": 1,
+          "damageRatio": 2
+        },
+        {
+          "L": 10,
+          "diff": 2,
+          "cls": "elite",
+          "ratio": 1,
+          "damageRatio": 2
+        },
+        {
+          "L": 10,
+          "diff": 2,
+          "cls": "boss",
+          "ratio": 1,
+          "damageRatio": 2
+        },
+        {
+          "L": 11,
+          "diff": 0,
+          "cls": "normal",
+          "ratio": 0.25,
+          "damageRatio": 0.5
+        },
+        {
+          "L": 11,
+          "diff": 0,
+          "cls": "elite",
+          "ratio": 0.25,
+          "damageRatio": 0.5
+        },
+        {
+          "L": 11,
+          "diff": 0,
+          "cls": "boss",
+          "ratio": 0.25,
+          "damageRatio": 0.5
+        },
+        {
+          "L": 11,
+          "diff": 1,
+          "cls": "normal",
+          "ratio": 0.5,
+          "damageRatio": 1
+        },
+        {
+          "L": 11,
+          "diff": 1,
+          "cls": "elite",
+          "ratio": 0.5,
+          "damageRatio": 1
+        },
+        {
+          "L": 11,
+          "diff": 1,
+          "cls": "boss",
+          "ratio": 0.5,
+          "damageRatio": 1
+        },
+        {
+          "L": 11,
+          "diff": 2,
+          "cls": "normal",
+          "ratio": 1,
+          "damageRatio": 2
+        },
+        {
+          "L": 11,
+          "diff": 2,
+          "cls": "elite",
+          "ratio": 1,
+          "damageRatio": 2
+        },
+        {
+          "L": 11,
+          "diff": 2,
+          "cls": "boss",
+          "ratio": 1,
+          "damageRatio": 2
+        },
+        {
+          "L": 59,
+          "diff": 0,
+          "cls": "normal",
+          "ratio": 0.25,
+          "damageRatio": 0.5
+        },
+        {
+          "L": 59,
+          "diff": 0,
+          "cls": "elite",
+          "ratio": 0.25,
+          "damageRatio": 0.5
+        },
+        {
+          "L": 59,
+          "diff": 0,
+          "cls": "boss",
+          "ratio": 0.25,
+          "damageRatio": 0.5
+        },
+        {
+          "L": 59,
+          "diff": 1,
+          "cls": "normal",
+          "ratio": 0.5,
+          "damageRatio": 1
+        },
+        {
+          "L": 59,
+          "diff": 1,
+          "cls": "elite",
+          "ratio": 0.5,
+          "damageRatio": 1
+        },
+        {
+          "L": 59,
+          "diff": 1,
+          "cls": "boss",
+          "ratio": 0.5,
+          "damageRatio": 1
+        },
+        {
+          "L": 59,
+          "diff": 2,
+          "cls": "normal",
+          "ratio": 1,
+          "damageRatio": 2
+        },
+        {
+          "L": 59,
+          "diff": 2,
+          "cls": "elite",
+          "ratio": 1,
+          "damageRatio": 2
+        },
+        {
+          "L": 59,
+          "diff": 2,
+          "cls": "boss",
+          "ratio": 1,
+          "damageRatio": 2
+        },
+        {
+          "L": 60,
+          "diff": 0,
+          "cls": "normal",
+          "ratio": 0.75,
+          "damageRatio": 0.5
+        },
+        {
+          "L": 60,
+          "diff": 0,
+          "cls": "elite",
+          "ratio": 0.75,
+          "damageRatio": 0.5
+        },
+        {
+          "L": 60,
+          "diff": 0,
+          "cls": "boss",
+          "ratio": 0.75,
+          "damageRatio": 0.5
+        },
+        {
+          "L": 60,
+          "diff": 1,
+          "cls": "normal",
+          "ratio": 1.5,
+          "damageRatio": 1
+        },
+        {
+          "L": 60,
+          "diff": 1,
+          "cls": "elite",
+          "ratio": 1.5,
+          "damageRatio": 1
+        },
+        {
+          "L": 60,
+          "diff": 1,
+          "cls": "boss",
+          "ratio": 1.5,
+          "damageRatio": 1
+        },
+        {
+          "L": 60,
+          "diff": 2,
+          "cls": "normal",
+          "ratio": 3,
+          "damageRatio": 2
+        },
+        {
+          "L": 60,
+          "diff": 2,
+          "cls": "elite",
+          "ratio": 3,
+          "damageRatio": 2
+        },
+        {
+          "L": 60,
+          "diff": 2,
+          "cls": "boss",
+          "ratio": 3,
+          "damageRatio": 2
+        },
+        {
+          "L": 259,
+          "diff": 0,
+          "cls": "normal",
+          "ratio": 0.75,
+          "damageRatio": 0.5
+        },
+        {
+          "L": 259,
+          "diff": 0,
+          "cls": "elite",
+          "ratio": 0.75,
+          "damageRatio": 0.5
+        },
+        {
+          "L": 259,
+          "diff": 0,
+          "cls": "boss",
+          "ratio": 0.75,
+          "damageRatio": 0.5
+        },
+        {
+          "L": 259,
+          "diff": 1,
+          "cls": "normal",
+          "ratio": 1.5,
+          "damageRatio": 1
+        },
+        {
+          "L": 259,
+          "diff": 1,
+          "cls": "elite",
+          "ratio": 1.5,
+          "damageRatio": 1
+        },
+        {
+          "L": 259,
+          "diff": 1,
+          "cls": "boss",
+          "ratio": 1.5,
+          "damageRatio": 1
+        },
+        {
+          "L": 259,
+          "diff": 2,
+          "cls": "normal",
+          "ratio": 3,
+          "damageRatio": 2
+        },
+        {
+          "L": 259,
+          "diff": 2,
+          "cls": "elite",
+          "ratio": 3,
+          "damageRatio": 2
+        },
+        {
+          "L": 259,
+          "diff": 2,
+          "cls": "boss",
+          "ratio": 3,
+          "damageRatio": 2
+        },
+        {
+          "L": 260,
+          "diff": 0,
+          "cls": "normal",
+          "ratio": 1,
+          "damageRatio": 0.5
+        },
+        {
+          "L": 260,
+          "diff": 0,
+          "cls": "elite",
+          "ratio": 1,
+          "damageRatio": 0.5
+        },
+        {
+          "L": 260,
+          "diff": 0,
+          "cls": "boss",
+          "ratio": 1,
+          "damageRatio": 0.5
+        },
+        {
+          "L": 260,
+          "diff": 1,
+          "cls": "normal",
+          "ratio": 2,
+          "damageRatio": 1
+        },
+        {
+          "L": 260,
+          "diff": 1,
+          "cls": "elite",
+          "ratio": 2,
+          "damageRatio": 1
+        },
+        {
+          "L": 260,
+          "diff": 1,
+          "cls": "boss",
+          "ratio": 2,
+          "damageRatio": 1
+        },
+        {
+          "L": 260,
+          "diff": 2,
+          "cls": "normal",
+          "ratio": 4,
+          "damageRatio": 2
+        },
+        {
+          "L": 260,
+          "diff": 2,
+          "cls": "elite",
+          "ratio": 4,
+          "damageRatio": 2
+        },
+        {
+          "L": 260,
+          "diff": 2,
+          "cls": "boss",
+          "ratio": 4,
+          "damageRatio": 2
+        },
+        {
+          "L": 500,
+          "diff": 0,
+          "cls": "normal",
+          "ratio": 1,
+          "damageRatio": 0.5
+        },
+        {
+          "L": 500,
+          "diff": 0,
+          "cls": "elite",
+          "ratio": 1,
+          "damageRatio": 0.5
+        },
+        {
+          "L": 500,
+          "diff": 0,
+          "cls": "boss",
+          "ratio": 1,
+          "damageRatio": 0.5
+        },
+        {
+          "L": 500,
+          "diff": 1,
+          "cls": "normal",
+          "ratio": 2,
+          "damageRatio": 1
+        },
+        {
+          "L": 500,
+          "diff": 1,
+          "cls": "elite",
+          "ratio": 2,
+          "damageRatio": 1
+        },
+        {
+          "L": 500,
+          "diff": 1,
+          "cls": "boss",
+          "ratio": 2,
+          "damageRatio": 1
+        },
+        {
+          "L": 500,
+          "diff": 2,
+          "cls": "normal",
+          "ratio": 4,
+          "damageRatio": 2
+        },
+        {
+          "L": 500,
+          "diff": 2,
+          "cls": "elite",
+          "ratio": 4,
+          "damageRatio": 2
+        },
+        {
+          "L": 500,
+          "diff": 2,
+          "cls": "boss",
+          "ratio": 4,
+          "damageRatio": 2
+        }
+      ],
+      "exp": [
+        {
+          "L": 1,
+          "base": 100,
+          "req": 50,
+          "after": 2,
+          "xp": 0
+        },
+        {
+          "L": 2,
+          "base": 461,
+          "req": 230.5,
+          "after": 3,
+          "xp": 0
+        },
+        {
+          "L": 9,
+          "base": 12796,
+          "req": 6398,
+          "after": 10,
+          "xp": 0
+        },
+        {
+          "L": 10,
+          "base": 16165,
+          "req": 8082.5,
+          "after": 11,
+          "xp": 0
+        },
+        {
+          "L": 11,
+          "base": 19976,
+          "req": 19976,
+          "after": 12,
+          "xp": 0
+        },
+        {
+          "L": 59,
+          "base": 879662,
+          "req": 879662,
+          "after": 60,
+          "xp": 0
+        },
+        {
+          "L": 500,
+          "base": 173286210,
+          "req": 173286210,
+          "after": 500,
+          "xp": 0
+        }
+      ],
+      "progression": [
+        {
+          "stage": 44,
+          "wave": 2
+        },
+        {
+          "stage": 44,
+          "wave": 3
+        },
+        {
+          "stage": 44,
+          "wave": 4
+        },
+        {
+          "stage": 45,
+          "wave": 1
+        },
+        {
+          "stage": 45,
+          "wave": 2
+        },
+        {
+          "stage": 45,
+          "wave": 3
+        },
+        {
+          "stage": 45,
+          "wave": 4
+        },
+        {
+          "stage": 46,
+          "wave": 1
+        },
+        {
+          "stage": 46,
+          "wave": 2
+        },
+        {
+          "stage": 46,
+          "wave": 3
+        },
+        {
+          "stage": 46,
+          "wave": 4
+        },
+        {
+          "stage": 47,
+          "wave": 1
+        }
+      ],
+      "kills": [
+        {
+          "owner": "ai",
+          "count": 0,
+          "respawn": true
+        },
+        {
+          "owner": "player",
+          "count": 1,
+          "respawn": true
+        }
+      ],
+      "defaults": {
+        "boss": true,
+        "gold": true
+      },
+      "migration": [
+        {
+          "boss": true,
+          "gold": true
+        },
+        {
+          "boss": false,
+          "gold": false
+        }
+      ],
+      "modal": {
+        "hidden": true,
+        "unchanged": true
+      },
+      "gate": {
+        "blocked": true,
+        "pending": {
+          "stage": 46,
+          "level": 90
+        },
+        "allowed": true
+      },
+      "owners": [
+        "player",
+        "ai"
+      ],
+      "offline": {
+        "earned": true,
+        "unchanged": true,
+        "second": true
+      },
+      "aiAssets": {
+        "coldReady": false,
+        "warmReady": true
+      }
+    },
+    "errors": []
+  },
+  "specific": [
+    {
+      "device": "60fps-desktop",
+      "cases": 10,
+      "rows": [
+        {
+          "id": 138,
+          "level": 1,
+          "explosions": 0,
+          "groundCount": 15,
+          "groundShift": 0,
+          "calls": 4
+        },
+        {
+          "id": 138,
+          "level": 10,
+          "explosions": 0,
+          "groundCount": 15,
+          "groundShift": 0,
+          "calls": 4
+        },
+        {
+          "id": 138,
+          "level": 11,
+          "explosions": 0,
+          "groundCount": 15,
+          "groundShift": 0,
+          "calls": 4
+        },
+        {
+          "id": 138,
+          "level": 20,
+          "explosions": 0,
+          "groundCount": 15,
+          "groundShift": 0,
+          "calls": 4
+        },
+        {
+          "id": 138,
+          "level": 25,
+          "explosions": 0,
+          "groundCount": 15,
+          "groundShift": 0,
+          "calls": 4
+        },
+        {
+          "id": 375,
+          "level": 1,
+          "explosions": 0,
+          "groundCount": 0,
+          "groundShift": 0,
+          "calls": 1
+        },
+        {
+          "id": 375,
+          "level": 10,
+          "explosions": 0,
+          "groundCount": 0,
+          "groundShift": 0,
+          "calls": 1
+        },
+        {
+          "id": 375,
+          "level": 11,
+          "explosions": 1,
+          "groundCount": 0,
+          "groundShift": 0,
+          "calls": 2
+        },
+        {
+          "id": 375,
+          "level": 20,
+          "explosions": 1,
+          "groundCount": 0,
+          "groundShift": 0,
+          "calls": 2
+        },
+        {
+          "id": 375,
+          "level": 25,
+          "explosions": 1,
+          "groundCount": 0,
+          "groundShift": 0,
+          "calls": 2
+        }
+      ],
+      "errors": []
+    },
+    {
+      "device": "15fps-mobile",
+      "cases": 10,
+      "rows": [
+        {
+          "id": 138,
+          "level": 1,
+          "explosions": 0,
+          "groundCount": 15,
+          "groundShift": 0,
+          "calls": 4
+        },
+        {
+          "id": 138,
+          "level": 10,
+          "explosions": 0,
+          "groundCount": 15,
+          "groundShift": 0,
+          "calls": 4
+        },
+        {
+          "id": 138,
+          "level": 11,
+          "explosions": 0,
+          "groundCount": 15,
+          "groundShift": 0,
+          "calls": 4
+        },
+        {
+          "id": 138,
+          "level": 20,
+          "explosions": 0,
+          "groundCount": 15,
+          "groundShift": 0,
+          "calls": 4
+        },
+        {
+          "id": 138,
+          "level": 25,
+          "explosions": 0,
+          "groundCount": 15,
+          "groundShift": 0,
+          "calls": 4
+        },
+        {
+          "id": 375,
+          "level": 1,
+          "explosions": 0,
+          "groundCount": 0,
+          "groundShift": 0,
+          "calls": 1
+        },
+        {
+          "id": 375,
+          "level": 10,
+          "explosions": 0,
+          "groundCount": 0,
+          "groundShift": 0,
+          "calls": 1
+        },
+        {
+          "id": 375,
+          "level": 11,
+          "explosions": 1,
+          "groundCount": 0,
+          "groundShift": 0,
+          "calls": 2
+        },
+        {
+          "id": 375,
+          "level": 20,
+          "explosions": 1,
+          "groundCount": 0,
+          "groundShift": 0,
+          "calls": 2
+        },
+        {
+          "id": 375,
+          "level": 25,
+          "explosions": 1,
+          "groundCount": 0,
+          "groundShift": 0,
+          "calls": 2
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "stageFinding": "Stages are consecutive. 45->46 waits for level 90; 50->51 waits for level100. Preserve level gate and add clear status.",
+  "bossFinding": "Orange boss is wave4 at end-of-map stage. Count only player/pet credited field kills; AI kills still respawn slots. Golden boss timer unchanged.",
+  "terrainScope": "29 outdoor navigation grids checked; add 8px cliff-foot safety margin where traced cliff data exists, plus detailed La Tieu rock-foot traces. Never open prior blocked roots/props. Cave and maze grids unchanged. 100 runtime field spawn slots/map regenerated from walkability.",
+  "files": [
+    {
+      "path": "assets/game.hungp-v294.js",
+      "sha256": "4f48e1ea43cbf6a06d7f2e3da00060d5ead921a2e55bc90f89d59860cb13f96a"
+    },
+    {
+      "path": "index.html",
+      "sha256": "a2222b26cee07bfb76daa869dfa0a50e7d3ee574f506d8bbcab7bad0a7ed78cf"
+    },
+    {
+      "path": "version.json",
+      "sha256": "9507ade04637b9660162ae78ceaed1dbfb6d9cb967fae0101fe0e2f73c76fa1b"
+    },
+    {
+      "path": "js/priority-loading-v328.extension.js",
+      "sha256": "3ea030332771789f6ed5295f787acd9733716e4ecd34f86010a27b42239ed64e"
+    },
+    {
+      "path": "js/advanced-renderer-v330.extension.js",
+      "sha256": "4d141b54e585be47ae27312fe98ca37293acfb7648712068b07043416a21780c"
+    },
+    {
+      "path": "js/nav-v278.js",
+      "sha256": "7a0865b0e45596b969d9e4d2406ffc8be8aa5c2f21db4691896737b740893779"
+    },
+    {
+      "path": "js/training-map-level-v323.extension.js",
+      "sha256": "2ec88bbd2c6ca75fbab1fe71e5b73855ebd447cc08cfb3c252090cdf12b9e7c9"
+    },
+    {
+      "path": "tools/verify-release-v441.cjs",
+      "sha256": "5a356eefee23201377b7538a8a0827c2a8ec0c24ed76de549c16c84ae24990b0"
+    },
+    {
+      "path": "tools/verify-release-v446.cjs",
+      "sha256": "52d543a0071c1f98458bdd7759d1ded775e067e214d86b00693d1c81c50ccd23"
+    },
+    {
+      "path": "tools/verify-release-v448.cjs",
+      "sha256": "47b3c1c55b0e5e0068b23115ad6a21f7bcc5eafdadc2f61e7d0d151b3ff17c2b"
+    },
+    {
+      "path": "tools/verify-release-v450.cjs",
+      "sha256": "70263bcfe4707bda12fb4f838e182ccbf8c9dbce0f1fd3b7463428fd9dd4c7f9"
+    },
+    {
+      "path": "tools/verify-v451.cjs",
+      "sha256": "a26e53b96485ca4fe576935402b54da33b7be528748c81947f4e45b257616c33"
+    },
+    {
+      "path": "tools/verify-storm-damage-v436.cjs",
+      "sha256": "42ea0ac4053d1a5d54f395ad217120e4771605487a21f775a20bfa4d1eb3808a"
+    },
+    {
+      "path": "tools/verify-world-v449.cjs",
+      "sha256": "90e54dc26d6069fadef4e72481168748ef95aa1866810e4c7b0a5cb9c66cdcea"
+    },
+    {
+      "path": "tools/test-world-v449-browser.cjs",
+      "sha256": "e8a0f08c28ee42efa1f688cbbcec2ace25e885264e2fc92a6c95ca3b502d1eb4"
+    },
+    {
+      "path": "tools/test-core-v452-browser.cjs",
+      "sha256": "ae3507b93b571d1c0eb41b5b0164344cad08c5dfbbb910e558c42406db0f3a5b"
+    },
+    {
+      "path": "tools/test-ai-impact-v452-browser.cjs",
+      "sha256": "089dbe838f1ee44e4d3c3cd42b007a1a895ee4913e630f1fc276093d3d8eafb0"
+    },
+    {
+      "path": "tools/test-fx-specific-v452-browser.cjs",
+      "sha256": "a92c25a4da1f032f7fa4596fab0b8026070ba2caec807a9170a5dee0227a3ebc"
+    },
+    {
+      "path": "tools/verify-release-v452.cjs",
+      "sha256": "4a2105a65b46adf836c6d81fe7e1254191dad642c2cdab5bcac641b6182571e5"
+    },
+    {
+      "path": "docs/cliff-foot-v452.json",
+      "sha256": "6cbc8f39d553c08e5f3d91d1ce97acd6d5437336eda09ec93b5ced027585423d"
+    },
+    {
+      "path": "docs/auxiliary-damage-v452.json",
+      "sha256": "97e4f4961044133c68f8f211cc5a43158241e2d4002bb0d28cea8bf8a4578d5c"
+    },
+    {
+      "path": ".github/workflows/deploy-pages.yml",
+      "sha256": "14f5da51f8ca34332cc4530b979028118ff42263aa2913d728849195907ebea2"
+    }
+  ]
+}

@@ -34,6 +34,8 @@
   return state.ready?im:null;
  }
  function prepare(attack){if(j.quiet||window.JXAFK||document.hidden)return true;if(advancedSkill310(attack?.id)?.tier!==150&&!N150legacy.has(Number(attack?.id))&&!N150custom.has(Number(attack?.id)))return true;let ready=true;for(const file of filesFor(attack.id))if(!image(file))ready=false;if(attack?.id===1073){const hit=thoiImpact330();if(hit){const im=z(hit.f);if(im)im.fetchPriority='high';if(!nf(im))ready=false;}}if(!ready)stats.waits++;return ready}
+ const impactFiles452=new Map;
+ function prepareImpact452(attack){if(j.quiet||document.hidden||window.JXAFK)return true;let files=impactFiles452.get(attack.id);if(!files){const set=new Set(filesFor(attack.id));for(const f of n150Files(Number(attack.id)))set.add(f);const rule=B.f?.[attack.id],metas=[B.m?.[rule?.c||B.s?.[attack.id]],B.m?.[rule?.ev2c]];for(const meta of metas)for(const key of ['fly','flyb','hit','hitb','van','vanb'])if(meta?.[key]?.f)set.add(meta[key].f);files=[...set];impactFiles452.set(attack.id,files);}let ready=true;for(const file of files){if(ADV_ASSETS310[file]){if(!image(file))ready=false;}else if(!nf(z(file)))ready=false;}return ready;}
  function visible(x,y,sprite,scale){let size=extents.get(sprite);if(size===undefined){size=Math.max(sprite?.w||0,sprite?.h||0);if(sprite?.rects)for(let i=0;i<sprite.rects.length;i+=6)size=Math.max(size,sprite.rects[i+2],sprite.rects[i+3]);extents.set(sprite,size)}const extent=size*scale;return x+extent>V.x-160&&x-extent<V.x+M.w+160&&y+extent>V.y-160&&y-extent<V.y+M.h+160}
  function sprite(sprite,dir,time,x,y,loop,scale){
   if(!sprite||time<0)return false;
@@ -568,6 +570,7 @@
   const targets=ctx.stormTargets436||(ctx.stormTargets436=new WeakSet);if(targets.has(enemy))return true;targets.add(enemy);
   const fx=B.m?.[B.f?.[ctx.id]?.c||B.s?.[ctx.id]],sprite=ctx.id===375?B.m?.[160]?.hit:fx?.hit;
   if(!sprite)return false;
+  if(ctx.id===375){const pos=hit.__stormOrigin436||{x:enemy.x,y:enemy.y-14};register433(ctx,{visual:null,x1:pos.x,y1:pos.y,x2:pos.x,y2:pos.y,life:duration(sprite),delay:0,meta:{},still:true,radius:30,onlyTarget436:enemy,effect435:{layers:[],signature:'storm-main452',window:duration(sprite),existing:true}});return true;}
   const pos=hit.__stormOrigin436||{x:enemy.x,y:enemy.y-14},life=duration(sprite),scale=ctx.id===375?.98*1.2:sf;
   const visual=push({k:'adv310-static',sprites:[sprite],x:pos.x,y:pos.y,t:0,life,dir:0,scale,rate:1,__noFollow352:true,__contact435Await:true});
   register433(ctx,{visual,x1:pos.x,y1:pos.y,x2:pos.x,y2:pos.y,life,delay:0,meta:{},still:true,radius:30,onlyTarget436:enemy,
@@ -650,6 +653,7 @@
   else{const first=j.fx.length;n150Impact(enemy,plan.layers,0,r.scale435||sf,r.dir435||0,r.rate||1,off);event=j.fx[first];}
   // Hàng Long Bất Vũ keeps its cast art and uses Kim Cang's hit sprite on the victim.
   if(logical&&r.ctx.id===14){const hit=B.m?.[B.f?.[10]?.c||B.s?.[10]]?.hit;if(hit){const first=j.fx.length;n150Impact(enemy,[hit],0,r.scale435||sf,0,r.rate||1,{x:0,y:-14});event=j.fx[first];}}
+  if(event&&r.ctx.id===138){event.__noFollow352=true;delete event.__terminalFollow343;delete event.__follow352;delete event.__follow353;}
   if(logical){collisionStats433.impacts++;if(event){const receipt=event.__logicalImpact435||(event.__logicalImpact435={skill:r.ctx.id,targets:new Set});receipt.targets.add(enemy);}}
   else if(event)event.__impactLayer436=true;
  }
@@ -755,7 +759,7 @@
  }
  function begin433(skill){const previous=cast433,ctx=collisionContext433(skill);cast433=ctx;ctx.previous=previous;ctx.startFx=j.fx.length;collisionStats433.casts++;return ctx;}
  function end433(ctx){
-  try{for(const event of j.fx.slice(ctx.startFx))registerLegacy433(ctx,event);
+  try{for(const event of j.fx.slice(ctx.startFx)){if(ctx.id===138){event.__noFollow352=true;delete event.__terminalFollow343;delete event.__follow352;delete event.__follow353;}registerLegacy433(ctx,event);}
    ctx.sealed=true;for(const r of ctx.records)sealRecord433(r);
    // These old handlers queued a target burst before checking the projectile; only the real contact can emit it now.
    if(ctx.physical&&[357,359].includes(ctx.id)){const fx=B.m?.[B.f?.[ctx.id]?.c||B.s?.[ctx.id]];
@@ -840,6 +844,6 @@
  wf=function(event){if(event.__contact435Await)return false;return event.__advanced310?draw(event):oldDraw.apply(this,arguments)};
  const after=window.VLI_RUNTIME_PERF.afterTick;
  window.VLI_RUNTIME_PERF.afterTick=function(){const result=after.apply(this,arguments);if(active.size){epoch++;j.fx=window.VLI_RUNTIME_PERF.compact(j.fx,event=>{if(!event.__advanced310)return true;event.__advanced310.epoch=epoch;const alive=step(event);if(!alive)active.delete(event);return alive});for(const event of active)if(event.__advanced310.epoch!==epoch)active.delete(event)}stepThoi330();tick433();return result};
- window.VLI_ADVANCED_SKILLS={collisionVersion:'438',contactVersion:'426',contactStats:()=>({...contactStats426}),version:'313',performanceVersion:'342',terminalImpactVersion:'343',thunderDamageVersion:'344',endpointVersion:'345',endpointSkills:()=>[1071,1073,1074],thunderBeats:thunderBeats344,balance:{referenceLevel:150,target:balanceTarget,skills:balanceAudit},readySprite:s=>!!image(s.f),visualScale:5/7,minimumFPS:minimumFPS330,tuning329:{kunlunSwordRate:2,dragonRays:3,dragonFanDegrees:60,staffCount:6,thoiThangPiercing:true,forwardTier150Piercing:true},piercingSkills:()=>Object.values(ADV310.skills).filter(s=>s.tier===150&&s.enemy&&forwardNodes339(s.id).size).map(s=>s.id),source:'play.htz.vn',data:ADV310,prepare,filesFor,drawSprite:sprite,emitNode,emitPassive(id,from){const pre=ADV310.fx.c[ADV310.fx.f[id]?.pre];if(pre)burst([pre],from.x,from.y-6,0,sf);},status:()=>({skills:Object.keys(ADV310.skills).length,active:active.size,piercingGroups:thoiFlights330.size,pendingDecode:decoding+decodeQueue.length,...stats})};
+ window.VLI_ADVANCED_SKILLS={collisionVersion:'438',contactVersion:'426',contactStats:()=>({...contactStats426}),version:'313',performanceVersion:'342',terminalImpactVersion:'343',thunderDamageVersion:'344',endpointVersion:'345',endpointSkills:()=>[1071,1073,1074],thunderBeats:thunderBeats344,balance:{referenceLevel:150,target:balanceTarget,skills:balanceAudit},readySprite:s=>!!image(s.f),visualScale:5/7,minimumFPS:minimumFPS330,tuning329:{kunlunSwordRate:2,dragonRays:3,dragonFanDegrees:60,staffCount:6,thoiThangPiercing:true,forwardTier150Piercing:true},piercingSkills:()=>Object.values(ADV310.skills).filter(s=>s.tier===150&&s.enemy&&forwardNodes339(s.id).size).map(s=>s.id),source:'play.htz.vn',data:ADV310,prepare,prepareImpact452,filesFor,drawSprite:sprite,emitNode,emitPassive(id,from){const pre=ADV310.fx.c[ADV310.fx.f[id]?.pre];if(pre)burst([pre],from.x,from.y-6,0,sf);},status:()=>({skills:Object.keys(ADV310.skills).length,active:active.size,piercingGroups:thoiFlights330.size,pendingDecode:decoding+decodeQueue.length,...stats})};
 })();
 

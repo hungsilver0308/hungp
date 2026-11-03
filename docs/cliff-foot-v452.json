@@ -1,0 +1,412 @@
+{
+  "base": "v451",
+  "outdoor": [
+    {
+      "id": 2,
+      "name": "Hoa Sơn",
+      "marginCells": 0,
+      "refinedCells": 0,
+      "before": 172706,
+      "after": 172706
+    },
+    {
+      "id": 3,
+      "name": "Kiếm Các Tây Bắc",
+      "marginCells": 0,
+      "refinedCells": 0,
+      "before": 181829,
+      "after": 181829
+    },
+    {
+      "id": 7,
+      "name": "Tần Lăng",
+      "marginCells": 1957,
+      "refinedCells": 0,
+      "before": 137591,
+      "after": 135634
+    },
+    {
+      "id": 19,
+      "name": "Kiếm Các Tây Nam",
+      "marginCells": 461,
+      "refinedCells": 0,
+      "before": 178257,
+      "after": 177796
+    },
+    {
+      "id": 21,
+      "name": "Thanh Thành sơn",
+      "marginCells": 954,
+      "refinedCells": 0,
+      "before": 177798,
+      "after": 176844
+    },
+    {
+      "id": 37,
+      "name": "Biện Kinh",
+      "marginCells": 0,
+      "refinedCells": 0,
+      "before": 94380,
+      "after": 94380
+    },
+    {
+      "id": 41,
+      "name": "Phục Ngưu Sơn Tây",
+      "marginCells": 0,
+      "refinedCells": 0,
+      "before": 182825,
+      "after": 182825
+    },
+    {
+      "id": 43,
+      "name": "Kiếm Các Trung Nguyên",
+      "marginCells": 0,
+      "refinedCells": 0,
+      "before": 184067,
+      "after": 184067
+    },
+    {
+      "id": 56,
+      "name": "Hoành Sơn Phái",
+      "marginCells": 3718,
+      "refinedCells": 0,
+      "before": 151206,
+      "after": 147488
+    },
+    {
+      "id": 68,
+      "name": "Thanh Loa đảo",
+      "marginCells": 114,
+      "refinedCells": 0,
+      "before": 183006,
+      "after": 182892
+    },
+    {
+      "id": 70,
+      "name": "Vũ Lăng sơn",
+      "marginCells": 3473,
+      "refinedCells": 0,
+      "before": 133852,
+      "after": 130379
+    },
+    {
+      "id": 74,
+      "name": "Miêu Lĩnh",
+      "marginCells": 0,
+      "refinedCells": 0,
+      "before": 180422,
+      "after": 180422
+    },
+    {
+      "id": 90,
+      "name": "Phục Ngưu Sơn Đông",
+      "marginCells": 340,
+      "refinedCells": 0,
+      "before": 174779,
+      "after": 174439
+    },
+    {
+      "id": 92,
+      "name": "Thục Cương sơn",
+      "marginCells": 625,
+      "refinedCells": 0,
+      "before": 181888,
+      "after": 181263
+    },
+    {
+      "id": 122,
+      "name": "Hoàng Hà Nguyên Đầu",
+      "marginCells": 1002,
+      "refinedCells": 0,
+      "before": 158305,
+      "after": 157303
+    },
+    {
+      "id": 140,
+      "name": "Dược Vương Cốc",
+      "marginCells": 2200,
+      "refinedCells": 0,
+      "before": 135512,
+      "after": 133312
+    },
+    {
+      "id": 167,
+      "name": "Điểm Thương sơn",
+      "marginCells": 1178,
+      "refinedCells": 0,
+      "before": 160626,
+      "after": 159448
+    },
+    {
+      "id": 179,
+      "name": "La Tiêu sơn",
+      "marginCells": 659,
+      "refinedCells": 2096,
+      "before": 168266,
+      "after": 165511
+    },
+    {
+      "id": 193,
+      "name": "Vũ Di sơn",
+      "marginCells": 2239,
+      "refinedCells": 0,
+      "before": 154164,
+      "after": 151925
+    },
+    {
+      "id": 224,
+      "name": "Sa mạc địa biểu",
+      "marginCells": 2610,
+      "refinedCells": 0,
+      "before": 167297,
+      "after": 164687
+    },
+    {
+      "id": 319,
+      "name": "Lâm Du Quan",
+      "marginCells": 0,
+      "refinedCells": 0,
+      "before": 173960,
+      "after": 173960
+    },
+    {
+      "id": 320,
+      "name": "Chân núi Trường Bạch",
+      "marginCells": 0,
+      "refinedCells": 0,
+      "before": 194600,
+      "after": 194600
+    },
+    {
+      "id": 321,
+      "name": "Trường Bạch sơn Nam",
+      "marginCells": 1123,
+      "refinedCells": 0,
+      "before": 192168,
+      "after": 191045
+    },
+    {
+      "id": 322,
+      "name": "Trường Bạch sơn Bắc",
+      "marginCells": 0,
+      "refinedCells": 0,
+      "before": 168961,
+      "after": 168961
+    },
+    {
+      "id": 336,
+      "name": "Phong Lăng độ",
+      "marginCells": 0,
+      "refinedCells": 0,
+      "before": 195387,
+      "after": 195387
+    },
+    {
+      "id": 341,
+      "name": "Mạc Bắc Thảo Nguyên",
+      "marginCells": 0,
+      "refinedCells": 0,
+      "before": 166057,
+      "after": 166057
+    },
+    {
+      "id": 342,
+      "name": "Vi sơn đảo",
+      "marginCells": 0,
+      "refinedCells": 0,
+      "before": 173488,
+      "after": 173488
+    },
+    {
+      "id": 340,
+      "name": "Mạc Cao Quật",
+      "marginCells": 0,
+      "refinedCells": 0,
+      "before": 194780,
+      "after": 194780
+    },
+    {
+      "id": 195,
+      "name": "Nhạn Đãng sơn",
+      "marginCells": 3277,
+      "refinedCells": 0,
+      "before": 61173,
+      "after": 57896
+    }
+  ],
+  "marginWorldPixels": 24,
+  "laTieu": {
+    "previewSize": 1100,
+    "polygons": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          1100,
+          0
+        ],
+        [
+          1100,
+          120
+        ],
+        [
+          1070,
+          112
+        ],
+        [
+          1025,
+          140
+        ],
+        [
+          960,
+          140
+        ],
+        [
+          930,
+          165
+        ],
+        [
+          900,
+          175
+        ],
+        [
+          850,
+          158
+        ],
+        [
+          800,
+          124
+        ],
+        [
+          740,
+          98
+        ],
+        [
+          680,
+          76
+        ],
+        [
+          600,
+          55
+        ],
+        [
+          540,
+          52
+        ],
+        [
+          490,
+          72
+        ],
+        [
+          450,
+          100
+        ],
+        [
+          420,
+          140
+        ],
+        [
+          380,
+          155
+        ],
+        [
+          360,
+          155
+        ],
+        [
+          325,
+          144
+        ],
+        [
+          290,
+          126
+        ],
+        [
+          250,
+          114
+        ],
+        [
+          220,
+          100
+        ],
+        [
+          180,
+          80
+        ],
+        [
+          140,
+          62
+        ],
+        [
+          90,
+          48
+        ],
+        [
+          50,
+          20
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      [
+        [
+          0,
+          750
+        ],
+        [
+          50,
+          780
+        ],
+        [
+          85,
+          805
+        ],
+        [
+          130,
+          825
+        ],
+        [
+          170,
+          850
+        ],
+        [
+          187,
+          880
+        ],
+        [
+          180,
+          910
+        ],
+        [
+          165,
+          960
+        ],
+        [
+          140,
+          1000
+        ],
+        [
+          110,
+          1000
+        ],
+        [
+          100,
+          970
+        ],
+        [
+          40,
+          947
+        ],
+        [
+          0,
+          937
+        ]
+      ]
+    ]
+  },
+  "notes": "Only adds blocking cells along reviewed cliff terrain; roots and props unchanged; existing walkable-spawn sampler regenerates positions from repaired grid."
+}
