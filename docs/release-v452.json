@@ -878,7 +878,7 @@
     },
     {
       "path": "tools/verify-release-v441.cjs",
-      "sha256": "5a356eefee23201377b7538a8a0827c2a8ec0c24ed76de549c16c84ae24990b0"
+      "sha256": "17d29250491138ec8ffe37b6f2dda3615f6e17b0f53bc03ad7c54c8af7b4b2d7"
     },
     {
       "path": "tools/verify-release-v446.cjs",
@@ -934,7 +934,7 @@
     },
     {
       "path": ".github/workflows/deploy-pages.yml",
-      "sha256": "32fee5d4cbeede545d9b47e65bb6943e575a33fa9010ba2dc6d169ae51c0ea3e"
+      "sha256": "77e28906bbdc96961a9ad2187ebd15b6d2c5b60e1ea64fb03e336671bdf081b4"
     }
   ]
 }
