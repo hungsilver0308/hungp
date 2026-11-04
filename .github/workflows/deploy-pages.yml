@@ -38,6 +38,7 @@ jobs:
           node tools/verify-all-map-audit-v368.cjs
           node tools/verify-maps-v371.cjs
           node tools/verify-outdoor-v422.cjs
+          node tools/verify-terrain-v456.cjs
           node tools/verify-v379.cjs
           node tools/verify-v386.cjs
           node tools/test-skill-timing.cjs
