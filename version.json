@@ -1,4 +1,4 @@
 {
-  "version": "20261104-v456",
-  "message": "Map ngoài trời: vách núi, chân núi, tường và bờ sông/hồ chặn đúng theo hình; các lối thông cũ được giữ và nới rộng khoảng 100 px."
+  "version": "20261104-v457",
+  "message": "Hang động và mê cung: nối các vùng sàn bị tách rời bằng lối rộng 100 px, nới các lối xuyên vách cũ; mở lại 2 ô bị chặn nhầm trên đường ở map 212."
 }
