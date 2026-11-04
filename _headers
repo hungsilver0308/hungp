@@ -1,2 +1,38 @@
 /version.json
   Cache-Control: no-store, max-age=0
+
+/
+  Cache-Control: no-cache
+
+/index.html
+  Cache-Control: no-cache
+
+/js/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+
+/assets/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+
+/img/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+
+/doll/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+
+/fx/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+
+/ui/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+
+/snd/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+
+/music/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+
+/graphics/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+
+/fonts/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800

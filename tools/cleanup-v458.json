@@ -1,0 +1,1239 @@
+{
+"version": 458,
+"reason": "Not loaded by the game, not deployed (or deployed only because a comment named them) and not used by any CI check or build tool: superseded game bundles, the pre-Vite legacy scripts and one-off tools that only read those bundles.",
+"bytes": 275897812,
+"removed": [
+{
+"p": "assets/game.hungp-v162.js",
+"bytes": 5058892
+},
+{
+"p": "assets/game.hungp-v178.js",
+"bytes": 5061685
+},
+{
+"p": "assets/game.hungp-v188.js",
+"bytes": 5136161
+},
+{
+"p": "assets/game.hungp-v196.js",
+"bytes": 5135086
+},
+{
+"p": "assets/game.hungp-v197.js",
+"bytes": 5146071
+},
+{
+"p": "assets/game.hungp-v198.js",
+"bytes": 5145987
+},
+{
+"p": "assets/game.hungp-v199.js",
+"bytes": 5135086
+},
+{
+"p": "assets/game.hungp-v200.js",
+"bytes": 5135041
+},
+{
+"p": "assets/game.hungp-v201.js",
+"bytes": 5135483
+},
+{
+"p": "assets/game.hungp-v204.js",
+"bytes": 5135483
+},
+{
+"p": "assets/game.hungp-v205.js",
+"bytes": 5144113
+},
+{
+"p": "assets/game.hungp-v207.js",
+"bytes": 5155304
+},
+{
+"p": "assets/game.hungp-v208.js",
+"bytes": 5156150
+},
+{
+"p": "assets/game.hungp-v209.js",
+"bytes": 5156153
+},
+{
+"p": "assets/game.hungp-v210.js",
+"bytes": 5156155
+},
+{
+"p": "assets/game.hungp-v211.js",
+"bytes": 5156182
+},
+{
+"p": "assets/game.hungp-v212.js",
+"bytes": 5156395
+},
+{
+"p": "assets/game.hungp-v213.js",
+"bytes": 5158925
+},
+{
+"p": "assets/game.hungp-v214.js",
+"bytes": 5159549
+},
+{
+"p": "assets/game.hungp-v215.js",
+"bytes": 5161350
+},
+{
+"p": "assets/game.hungp-v216.js",
+"bytes": 5170838
+},
+{
+"p": "assets/game.hungp-v217.js",
+"bytes": 5181310
+},
+{
+"p": "assets/game.hungp-v218.js",
+"bytes": 5322377
+},
+{
+"p": "assets/game.hungp-v219.js",
+"bytes": 5322057
+},
+{
+"p": "assets/game.hungp-v220.js",
+"bytes": 5322476
+},
+{
+"p": "assets/game.hungp-v221.js",
+"bytes": 5322159
+},
+{
+"p": "assets/game.hungp-v222.js",
+"bytes": 5329205
+},
+{
+"p": "assets/game.hungp-v223.js",
+"bytes": 5329288
+},
+{
+"p": "assets/game.hungp-v224.js",
+"bytes": 5329451
+},
+{
+"p": "assets/game.hungp-v225.js",
+"bytes": 5330858
+},
+{
+"p": "assets/game.hungp-v226.js",
+"bytes": 5331004
+},
+{
+"p": "assets/game.hungp-v227.js",
+"bytes": 5331388
+},
+{
+"p": "assets/game.hungp-v228.js",
+"bytes": 5353133
+},
+{
+"p": "assets/game.hungp-v229.js",
+"bytes": 5375093
+},
+{
+"p": "assets/game.hungp-v230.js",
+"bytes": 5376582
+},
+{
+"p": "assets/game.hungp-v231.js",
+"bytes": 5377770
+},
+{
+"p": "assets/game.hungp-v271.js",
+"bytes": 5378269
+},
+{
+"p": "assets/game.hungp-v272.js",
+"bytes": 5378613
+},
+{
+"p": "assets/game.hungp-v273.js",
+"bytes": 5379197
+},
+{
+"p": "assets/game.hungp-v277.js",
+"bytes": 5387325
+},
+{
+"p": "assets/game.hungp-v284.js",
+"bytes": 5437744
+},
+{
+"p": "assets/game.hungp-v285.js",
+"bytes": 5441144
+},
+{
+"p": "assets/game.hungp-v286.js",
+"bytes": 5441821
+},
+{
+"p": "assets/game.hungp-v287.js",
+"bytes": 5443497
+},
+{
+"p": "assets/game.hungp-v288.js",
+"bytes": 5445217
+},
+{
+"p": "assets/game.hungp-v289.js",
+"bytes": 5587329
+},
+{
+"p": "assets/game.hungp-v291.js",
+"bytes": 5835213
+},
+{
+"p": "assets/game.hungp-v292.js",
+"bytes": 5835700
+},
+{
+"p": "assets/game.hungp-v293.js",
+"bytes": 5839774
+},
+{
+"p": "assets/game.hungp-v83.js",
+"bytes": 5028555
+},
+{
+"p": "assets/game.qgMu3pAn.js",
+"bytes": 5028214
+},
+{
+"p": "data.js",
+"bytes": 3554112
+},
+{
+"p": "fx.js",
+"bytes": 19522
+},
+{
+"p": "fx2.js",
+"bytes": 7163
+},
+{
+"p": "fx3.js",
+"bytes": 8360
+},
+{
+"p": "jmo2.js",
+"bytes": 108017
+},
+{
+"p": "js/activity.js",
+"bytes": 14474
+},
+{
+"p": "js/admin.js",
+"bytes": 32964
+},
+{
+"p": "js/advanced-passives-v310.extension.js",
+"bytes": 5144
+},
+{
+"p": "js/anti_cheat.js",
+"bytes": 9588
+},
+{
+"p": "js/arcade.js",
+"bytes": 18464
+},
+{
+"p": "js/attack-lunge.js",
+"bytes": 71
+},
+{
+"p": "js/audio.js",
+"bytes": 2882
+},
+{
+"p": "js/auto.js",
+"bytes": 39661
+},
+{
+"p": "js/blackmarket.js",
+"bytes": 9021
+},
+{
+"p": "js/builds.js",
+"bytes": 3084
+},
+{
+"p": "js/casino_games.js",
+"bytes": 27250
+},
+{
+"p": "js/cloak_meridian.js",
+"bytes": 24936
+},
+{
+"p": "js/combat.js",
+"bytes": 47412
+},
+{
+"p": "js/companion.js",
+"bytes": 31726
+},
+{
+"p": "js/control.js",
+"bytes": 26097
+},
+{
+"p": "js/core.js",
+"bytes": 8682
+},
+{
+"p": "js/datau.js",
+"bytes": 10603
+},
+{
+"p": "js/depth.js",
+"bytes": 13801
+},
+{
+"p": "js/dia-diem-native.extension.js",
+"bytes": 623
+},
+{
+"p": "js/doll.js",
+"bytes": 12194
+},
+{
+"p": "js/donkho.js",
+"bytes": 8584
+},
+{
+"p": "js/dungeon.js",
+"bytes": 21090
+},
+{
+"p": "js/epdo.js",
+"bytes": 26419
+},
+{
+"p": "js/equip_res.js",
+"bytes": 12193
+},
+{
+"p": "js/equip_shard.js",
+"bytes": 30430
+},
+{
+"p": "js/events.js",
+"bytes": 13747
+},
+{
+"p": "js/field.js",
+"bytes": 4391
+},
+{
+"p": "js/forge.js",
+"bytes": 10737
+},
+{
+"p": "js/forge_hub.js",
+"bytes": 12827
+},
+{
+"p": "js/gameconfig.js",
+"bytes": 5978
+},
+{
+"p": "js/gcfg/drops.js",
+"bytes": 3323
+},
+{
+"p": "js/gcfg/exp.js",
+"bytes": 1619
+},
+{
+"p": "js/gcfg/maps.js",
+"bytes": 4210
+},
+{
+"p": "js/gcfg/monsters.js",
+"bytes": 6349
+},
+{
+"p": "js/gcfg/player-edit.js",
+"bytes": 8334
+},
+{
+"p": "js/gcfg/shops.js",
+"bytes": 5796
+},
+{
+"p": "js/gcfgdata.js",
+"bytes": 1052
+},
+{
+"p": "js/gear_policy.js",
+"bytes": 9891
+},
+{
+"p": "js/giangho.js",
+"bytes": 21395
+},
+{
+"p": "js/gold-set-only.extension.js",
+"bytes": 845
+},
+{
+"p": "js/guide.js",
+"bytes": 15032
+},
+{
+"p": "js/horse-death-assets.json",
+"bytes": 36172
+},
+{
+"p": "js/horse.js",
+"bytes": 18702
+},
+{
+"p": "js/item_tooltip.js",
+"bytes": 30120
+},
+{
+"p": "js/jxmis.js",
+"bytes": 5898
+},
+{
+"p": "js/jxstate.js",
+"bytes": 2835
+},
+{
+"p": "js/kunlun-impact.extension.js",
+"bytes": 1939
+},
+{
+"p": "js/kunlun-legacy.extension.js",
+"bytes": 7042
+},
+{
+"p": "js/kytran.js",
+"bytes": 16417
+},
+{
+"p": "js/look.js",
+"bytes": 4514
+},
+{
+"p": "js/loot.js",
+"bytes": 20183
+},
+{
+"p": "js/main.js",
+"bytes": 12430
+},
+{
+"p": "js/map_expansion.js",
+"bytes": 16457
+},
+{
+"p": "js/mapobs.js",
+"bytes": 11311
+},
+{
+"p": "js/maptravel.js",
+"bytes": 17278
+},
+{
+"p": "js/migu.js",
+"bytes": 11027
+},
+{
+"p": "js/modes.js",
+"bytes": 6581
+},
+{
+"p": "js/mutations.js",
+"bytes": 8443
+},
+{
+"p": "js/npcshop.js",
+"bytes": 20366
+},
+{
+"p": "js/party.js",
+"bytes": 32313
+},
+{
+"p": "js/partyui.js",
+"bytes": 11808
+},
+{
+"p": "js/potion_policy.js",
+"bytes": 2706
+},
+{
+"p": "js/potsel.js",
+"bytes": 4158
+},
+{
+"p": "js/proc-text-timing.extension.js",
+"bytes": 2581
+},
+{
+"p": "js/pvk_upgrade.js",
+"bytes": 55210
+},
+{
+"p": "js/quick.js",
+"bytes": 16766
+},
+{
+"p": "js/recipes.js",
+"bytes": 85295
+},
+{
+"p": "js/render.js",
+"bytes": 45384
+},
+{
+"p": "js/rewards.js",
+"bytes": 36947
+},
+{
+"p": "js/ride.js",
+"bytes": 2456
+},
+{
+"p": "js/sets.js",
+"bytes": 6764
+},
+{
+"p": "js/shared-cast-fx.extension.js",
+"bytes": 1317
+},
+{
+"p": "js/shop.js",
+"bytes": 5047
+},
+{
+"p": "js/siege.js",
+"bytes": 9358
+},
+{
+"p": "js/signin.js",
+"bytes": 14980
+},
+{
+"p": "js/skill_tooltip.js",
+"bytes": 10658
+},
+{
+"p": "js/skillfx.js",
+"bytes": 2199
+},
+{
+"p": "js/skillsys.js",
+"bytes": 7826
+},
+{
+"p": "js/stage_policy.js",
+"bytes": 1020
+},
+{
+"p": "js/stall.js",
+"bytes": 12491
+},
+{
+"p": "js/stash.js",
+"bytes": 14003
+},
+{
+"p": "js/stash_io.js",
+"bytes": 8551
+},
+{
+"p": "js/stats.js",
+"bytes": 31034
+},
+{
+"p": "js/survival.js",
+"bytes": 38817
+},
+{
+"p": "js/svfinal.js",
+"bytes": 9484
+},
+{
+"p": "js/tabs2.js",
+"bytes": 5989
+},
+{
+"p": "js/tangmen-skill-frames.extension.js",
+"bytes": 9920
+},
+{
+"p": "js/tangmen-traps-native.extension.js",
+"bytes": 1800
+},
+{
+"p": "js/teambar.js",
+"bytes": 14753
+},
+{
+"p": "js/test-access.extension.js",
+"bytes": 1450
+},
+{
+"p": "js/thanhanh.js",
+"bytes": 26387
+},
+{
+"p": "js/thanma.js",
+"bytes": 8056
+},
+{
+"p": "js/thuyen.js",
+"bytes": 5672
+},
+{
+"p": "js/title.js",
+"bytes": 9802
+},
+{
+"p": "js/today_journal.js",
+"bytes": 11884
+},
+{
+"p": "js/tongkim.js",
+"bytes": 21245
+},
+{
+"p": "js/town_npc.js",
+"bytes": 25232
+},
+{
+"p": "js/trade.js",
+"bytes": 11774
+},
+{
+"p": "js/trap-render-budget.extension.js",
+"bytes": 10983
+},
+{
+"p": "js/ui.js",
+"bytes": 156419
+},
+{
+"p": "js/ui20win.js",
+"bytes": 42651
+},
+{
+"p": "js/vip_dungeon.js",
+"bytes": 27349
+},
+{
+"p": "js/vocong.js",
+"bytes": 4222
+},
+{
+"p": "js/war.js",
+"bytes": 25425
+},
+{
+"p": "js/weapon_policy.js",
+"bytes": 1962
+},
+{
+"p": "js/wudang-attack-fx.extension.js",
+"bytes": 605
+},
+{
+"p": "js/wudang-cast.extension.js",
+"bytes": 334
+},
+{
+"p": "jxmon.js",
+"bytes": 25731
+},
+{
+"p": "jxstate.js",
+"bytes": 2835
+},
+{
+"p": "rdata.js",
+"bytes": 12012
+},
+{
+"p": "setfix.js",
+"bytes": 4863
+},
+{
+"p": "setvi.js",
+"bytes": 31654
+},
+{
+"p": "shopdata.js",
+"bytes": 70379
+},
+{
+"p": "thanhanh_dest.js",
+"bytes": 21981
+},
+{
+"p": "tools/assemble-ten-factions-native.cjs",
+"bytes": 1730
+},
+{
+"p": "tools/audit-fx-playback-browser.cjs",
+"bytes": 5023
+},
+{
+"p": "tools/audit-fx-playback-v218-browser.cjs",
+"bytes": 5050
+},
+{
+"p": "tools/audit-fx-playback-v226-browser.cjs",
+"bytes": 5050
+},
+{
+"p": "tools/audit-fx-playback-v227-browser.cjs",
+"bytes": 5050
+},
+{
+"p": "tools/audit-fx-playback-v234-browser.cjs",
+"bytes": 5050
+},
+{
+"p": "tools/audit-fx-playback-v235-browser.cjs",
+"bytes": 5088
+},
+{
+"p": "tools/audit-fx-playback-v236-browser.cjs",
+"bytes": 5131
+},
+{
+"p": "tools/audit-fx-playback-v238-browser.cjs",
+"bytes": 5224
+},
+{
+"p": "tools/audit-fx-playback-v239-browser.cjs",
+"bytes": 5563
+},
+{
+"p": "tools/audit-fx-playback-v240-browser.cjs",
+"bytes": 5563
+},
+{
+"p": "tools/audit-fx-playback-v241-browser.cjs",
+"bytes": 5563
+},
+{
+"p": "tools/audit-fx-playback-v242-browser.cjs",
+"bytes": 5563
+},
+{
+"p": "tools/audit-fx-playback-v243-browser.cjs",
+"bytes": 5606
+},
+{
+"p": "tools/audit-fx-playback-v251-browser.cjs",
+"bytes": 5771
+},
+{
+"p": "tools/audit-proc-effects-browser.cjs",
+"bytes": 2275
+},
+{
+"p": "tools/audit-skill-frames-browser.cjs",
+"bytes": 6192
+},
+{
+"p": "tools/audit-skill-timing-browser.cjs",
+"bytes": 2894
+},
+{
+"p": "tools/audit-visual-combat-browser.cjs",
+"bytes": 4768
+},
+{
+"p": "tools/benchmark-authored-timelines-v242-browser.cjs",
+"bytes": 3719
+},
+{
+"p": "tools/benchmark-fan-physics-v243-browser.cjs",
+"bytes": 3398
+},
+{
+"p": "tools/benchmark-runtime-perf-browser.cjs",
+"bytes": 4470
+},
+{
+"p": "tools/benchmark-tangmen-skills-browser.cjs",
+"bytes": 3594
+},
+{
+"p": "tools/benchmark-tangmen-traps-browser.cjs",
+"bytes": 3264
+},
+{
+"p": "tools/benchmark-ten-factions-before-browser.cjs",
+"bytes": 3790
+},
+{
+"p": "tools/benchmark-ten-factions-browser.cjs",
+"bytes": 3719
+},
+{
+"p": "tools/benchmark-viewport-performance-browser.cjs",
+"bytes": 5248
+},
+{
+"p": "tools/build-actor-stream-v321.cjs",
+"bytes": 3157
+},
+{
+"p": "tools/build-authored-timelines-v242.cjs",
+"bytes": 3174
+},
+{
+"p": "tools/build-bong-da-range.cjs",
+"bytes": 554
+},
+{
+"p": "tools/build-fan-pierce-v243.cjs",
+"bytes": 1058
+},
+{
+"p": "tools/build-full-hit-damage.cjs",
+"bytes": 671
+},
+{
+"p": "tools/build-graphics-hq-v251.cjs",
+"bytes": 1836
+},
+{
+"p": "tools/build-manual-cast-v322.cjs",
+"bytes": 1782
+},
+{
+"p": "tools/build-monster-hq-v250.cjs",
+"bytes": 1197
+},
+{
+"p": "tools/build-mounted-cloak-seat-v308.cjs",
+"bytes": 2776
+},
+{
+"p": "tools/build-mounted-cloak-v320.cjs",
+"bytes": 989
+},
+{
+"p": "tools/build-playtime-buffs-v306.cjs",
+"bytes": 2617
+},
+{
+"p": "tools/build-runtime-performance.cjs",
+"bytes": 2146
+},
+{
+"p": "tools/build-save-refresh-v307.cjs",
+"bytes": 2489
+},
+{
+"p": "tools/build-update-canonical-v311.cjs",
+"bytes": 1695
+},
+{
+"p": "tools/build-update-state-v309.cjs",
+"bytes": 1054
+},
+{
+"p": "tools/build-viewport-performance.cjs",
+"bytes": 2687
+},
+{
+"p": "tools/build-visual-combat.cjs",
+"bytes": 958
+},
+{
+"p": "tools/check-account-tabs-v247-browser.cjs",
+"bytes": 2930
+},
+{
+"p": "tools/check-animation-hq-v251-browser.cjs",
+"bytes": 6437
+},
+{
+"p": "tools/check-graphics-hq-v251-browser.cjs",
+"bytes": 4236
+},
+{
+"p": "tools/check-graphics-load-v251-browser.cjs",
+"bytes": 3374
+},
+{
+"p": "tools/check-monster-hq-fallback-v250-browser.cjs",
+"bytes": 3668
+},
+{
+"p": "tools/check-monster-hq-scene-v250-browser.cjs",
+"bytes": 3388
+},
+{
+"p": "tools/check-monster-hq-v250-browser.cjs",
+"bytes": 6281
+},
+{
+"p": "tools/check-monster-series-v249-browser.cjs",
+"bytes": 3994
+},
+{
+"p": "tools/check-status-color-v248-browser.cjs",
+"bytes": 3815
+},
+{
+"p": "tools/check_bundle.js",
+"bytes": 795
+},
+{
+"p": "tools/download_vinarpg.js",
+"bytes": 4256
+},
+{
+"p": "tools/inspect-dia-diem-browser.cjs",
+"bytes": 1667
+},
+{
+"p": "tools/inspect-fan-skills-v243-browser.cjs",
+"bytes": 2402
+},
+{
+"p": "tools/inspect-tangmen-all-browser.cjs",
+"bytes": 2088
+},
+{
+"p": "tools/inspect-tangmen-traps-browser.cjs",
+"bytes": 1999
+},
+{
+"p": "tools/inspect-ten-factions-native-browser.cjs",
+"bytes": 2883
+},
+{
+"p": "tools/inspect-ten-factions-v239-browser.cjs",
+"bytes": 2978
+},
+{
+"p": "tools/inspect-ten-factions-v240-browser.cjs",
+"bytes": 2978
+},
+{
+"p": "tools/inspect-ten-factions-v241-browser.cjs",
+"bytes": 2978
+},
+{
+"p": "tools/inspect-ten-factions-v242-browser.cjs",
+"bytes": 2978
+},
+{
+"p": "tools/inspect-ten-factions-v243-browser.cjs",
+"bytes": 3022
+},
+{
+"p": "tools/inspect_vinarpg.js",
+"bytes": 733
+},
+{
+"p": "tools/probe-viewport-browser.cjs",
+"bytes": 1434
+},
+{
+"p": "tools/scan_assets.js",
+"bytes": 1964
+},
+{
+"p": "tools/test-ai-cast-overlay-browser.cjs",
+"bytes": 1920
+},
+{
+"p": "tools/test-ai-cast-overlay-v226-browser.cjs",
+"bytes": 1920
+},
+{
+"p": "tools/test-ai-cast-overlay-v227-browser.cjs",
+"bytes": 1968
+},
+{
+"p": "tools/test-ai-target-performance.cjs",
+"bytes": 2146
+},
+{
+"p": "tools/test-all-authored-timelines-v242-browser.cjs",
+"bytes": 5045
+},
+{
+"p": "tools/test-bong-da-collision-browser.cjs",
+"bytes": 2678
+},
+{
+"p": "tools/test-bong-da-collision-v220-browser.cjs",
+"bytes": 2678
+},
+{
+"p": "tools/test-bong-da-range-damage-browser.cjs",
+"bytes": 5845
+},
+{
+"p": "tools/test-bong-da-range-damage-v227-browser.cjs",
+"bytes": 5848
+},
+{
+"p": "tools/test-bong-da-volley-browser.cjs",
+"bytes": 2750
+},
+{
+"p": "tools/test-camera-margin-browser.cjs",
+"bytes": 6688
+},
+{
+"p": "tools/test-daily-buffs-labels-v306-browser.cjs",
+"bytes": 6679
+},
+{
+"p": "tools/test-dia-diem-native-browser.cjs",
+"bytes": 3919
+},
+{
+"p": "tools/test-dragon-origin-browser.cjs",
+"bytes": 3678
+},
+{
+"p": "tools/test-fan-geometry-v243-browser.cjs",
+"bytes": 4924
+},
+{
+"p": "tools/test-fan-pierce-v243-browser.cjs",
+"bytes": 7852
+},
+{
+"p": "tools/test-fan-return-v252-browser.cjs",
+"bytes": 9219
+},
+{
+"p": "tools/test-fan-return-v253-browser.cjs",
+"bytes": 10246
+},
+{
+"p": "tools/test-full-hit-damage-browser.cjs",
+"bytes": 3996
+},
+{
+"p": "tools/test-full-hit-damage-v222-browser.cjs",
+"bytes": 4314
+},
+{
+"p": "tools/test-full-hit-damage-v226-browser.cjs",
+"bytes": 4359
+},
+{
+"p": "tools/test-full-hit-damage-v227-browser.cjs",
+"bytes": 4362
+},
+{
+"p": "tools/test-full-hit-damage-v238-browser.cjs",
+"bytes": 4439
+},
+{
+"p": "tools/test-full-hit-damage-v239-browser.cjs",
+"bytes": 4482
+},
+{
+"p": "tools/test-full-hit-damage-v240-browser.cjs",
+"bytes": 4482
+},
+{
+"p": "tools/test-full-hit-damage-v241-browser.cjs",
+"bytes": 4482
+},
+{
+"p": "tools/test-full-hit-damage-v242-browser.cjs",
+"bytes": 4482
+},
+{
+"p": "tools/test-full-hit-damage-v243-browser.cjs",
+"bytes": 4596
+},
+{
+"p": "tools/test-gold-set-only-browser.cjs",
+"bytes": 2486
+},
+{
+"p": "tools/test-graphics-quality.cjs",
+"bytes": 3922
+},
+{
+"p": "tools/test-kunlun-impact-browser.cjs",
+"bytes": 2602
+},
+{
+"p": "tools/test-kunlun-legacy-browser.cjs",
+"bytes": 2266
+},
+{
+"p": "tools/test-legacy-damage-v220-browser.cjs",
+"bytes": 3782
+},
+{
+"p": "tools/test-mounted-cloak-seat-v308-browser.cjs",
+"bytes": 12725
+},
+{
+"p": "tools/test-mounted-cloak-v320-browser.cjs",
+"bytes": 5812
+},
+{
+"p": "tools/test-no-normal-set-drops.cjs",
+"bytes": 1799
+},
+{
+"p": "tools/test-normal-drop-rates.cjs",
+"bytes": 1655
+},
+{
+"p": "tools/test-player-layer-v244-browser.cjs",
+"bytes": 2953
+},
+{
+"p": "tools/test-proc-cache-v239-browser.cjs",
+"bytes": 5132
+},
+{
+"p": "tools/test-proc-cache-v240-browser.cjs",
+"bytes": 5132
+},
+{
+"p": "tools/test-proc-cache-v241-browser.cjs",
+"bytes": 5132
+},
+{
+"p": "tools/test-proc-cache-v242-browser.cjs",
+"bytes": 5132
+},
+{
+"p": "tools/test-proc-cache-v243-browser.cjs",
+"bytes": 5176
+},
+{
+"p": "tools/test-proc-cache-v251-browser.cjs",
+"bytes": 5345
+},
+{
+"p": "tools/test-proc-effects-browser.cjs",
+"bytes": 4545
+},
+{
+"p": "tools/test-proc-effects-v238-browser.cjs",
+"bytes": 4622
+},
+{
+"p": "tools/test-proc-effects-v239-browser.cjs",
+"bytes": 5220
+},
+{
+"p": "tools/test-runtime-performance-browser.cjs",
+"bytes": 4000
+},
+{
+"p": "tools/test-runtime-performance-v227-browser.cjs",
+"bytes": 4003
+},
+{
+"p": "tools/test-save-refresh-v307-browser.cjs",
+"bytes": 8480
+},
+{
+"p": "tools/test-save-validation-v227-browser.cjs",
+"bytes": 2636
+},
+{
+"p": "tools/test-scene-depth-v245-browser.cjs",
+"bytes": 4605
+},
+{
+"p": "tools/test-set-drop-rates.cjs",
+"bytes": 1461
+},
+{
+"p": "tools/test-shared-cast-browser.cjs",
+"bytes": 3843
+},
+{
+"p": "tools/test-tangmen-render-parity-browser.cjs",
+"bytes": 3940
+},
+{
+"p": "tools/test-tangmen-skill-timing-browser.cjs",
+"bytes": 3438
+},
+{
+"p": "tools/test-tangmen-traps-native-browser.cjs",
+"bytes": 4234
+},
+{
+"p": "tools/test-ten-factions-native-timing-browser.cjs",
+"bytes": 3438
+},
+{
+"p": "tools/test-ten-factions-render-parity-browser.cjs",
+"bytes": 4142
+},
+{
+"p": "tools/test-test-access-v246-browser.cjs",
+"bytes": 4334
+},
+{
+"p": "tools/test-trap-render-parity-browser.cjs",
+"bytes": 3714
+},
+{
+"p": "tools/test-viewport-budget-browser.cjs",
+"bytes": 5732
+},
+{
+"p": "tools/test-visual-combat-fps-browser.cjs",
+"bytes": 2606
+},
+{
+"p": "tools/test-visual-combat-load-browser.cjs",
+"bytes": 3527
+},
+{
+"p": "tools/test-wudang-attack-fx-browser.cjs",
+"bytes": 2690
+},
+{
+"p": "tools/test-wudang-cast-browser.cjs",
+"bytes": 1729
+},
+{
+"p": "tools/test_assets.js",
+"bytes": 2523
+},
+{
+"p": "tools/v278/build-v278.cjs",
+"bytes": 8785
+},
+{
+"p": "vinarpg_raw.html",
+"bytes": 13211
+},
+{
+"p": "zones2.js",
+"bytes": 9630
+}
+]
+}

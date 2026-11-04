@@ -1,4 +1,4 @@
 {
-  "version": "20261104-v457",
-  "message": "Hang động và mê cung: nối các vùng sàn bị tách rời bằng lối rộng 100 px, nới các lối xuyên vách cũ; mở lại 2 ô bị chặn nhầm trên đường ở map 212."
+  "version": "20261104-v458",
+  "message": "Tối ưu tải game: hiện giao diện ngay thay vì chờ 9 MB dữ liệu ngựa/bản đồ, lưu đệm tài nguyên giữa các lần vào game, gỡ 308 tệp thừa."
 }
