@@ -1,0 +1,16 @@
+{
+  "shadowCases": 720,
+  "rows": [
+    {
+      "saver": false,
+      "particles": 367,
+      "kind": "snow"
+    },
+    {
+      "saver": true,
+      "particles": 17,
+      "kind": "snow"
+    }
+  ],
+  "indoorSnow": 0
+}
