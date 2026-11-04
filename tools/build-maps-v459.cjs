@@ -17,7 +17,7 @@ patch('push:!0,mapLayoutV:2,uid:1','push:!0,mapLayoutV:3,uid:1','default');
 patch('ic=e=>nt[rc(e)],','ic=e=>j.free459||nt[rc(e)],','ic');
 patch('function sc(e){if(e>ct)','function sc(e){if(j.free459)return u(I.lvl,1,Ee);if(e>ct)','sc');
 code=code.replace('I.push&&!j.free459&&__canAdvanceTraining323()&&(I.stage++','I.push&&__canAdvanceTraining323()&&(I.stage++');patch('I.wave<st){I.wave++,j.spawnT=1.2;return}I.wave=1,!I.push&&','I.wave<st){I.wave++,j.spawnT=1.2;return}if(j.free459){I.wave=1;return}I.wave=1,!I.push&&','advance');
-patch('if(pending&&I.stage>1){I.stage--;','if(pending&&!j.free459&&I.stage>1){I.stage--;','retreat');
+code=code.replace('if(pending&&!j.free459&&I.stage>1){I.stage--;','if(pending&&!j.free459&&oc(I.stage)>1&&I.stage>1){I.stage--;');patch('if(pending&&I.stage>1){I.stage--;','if(pending&&!j.free459&&oc(I.stage)>1&&I.stage>1){I.stage--;','retreat')
 patch('if(!j.__levelTravel449||!I?.fac||','if(!j.__levelTravel449||j.free459||!I?.fac||','travel');
 patch('function _g(e){if(j.dg||j.tower||j.tk||j.tyvo||$.on){K(`Hãy rời trận trước khi đổi bản đồ`);return}if(e=u(e,1,__lvOpen380(!1)),e===I.stage&&!j.town)return;let t=ic(Math.min(I.stage,ct)),n=j.town;',
  'function _g(e,fz){if(j.dg||j.tower||j.tk||j.tyvo||$.on){K(`Hãy rời trận trước khi đổi bản đồ`);return}const was459=j.free459||null;if(e=u(e,1,__lvOpen380(!1)),e===I.stage&&!j.town&&!was459&&!fz)return;if(fz&&was459&&fz.id===was459.id&&!j.town)return;let t=ic(Math.min(I.stage,ct)),n=j.town;j.free459=fz||null;','goto');
@@ -29,6 +29,9 @@ patch('<h3>Bản đồ luyện công</h3><div class="zlist">${n}</div>`,',
  '<h3>Bản đồ luyện công</h3><div class="zlist">${n}</div><h3>Chiến trường · Công thành · Lôi đài</h3><div class="zlist">${(a.free459||[]).map((e,n)=>`<button class="zrow free459${j.free459&&j.free459.id===e.id?` cur`:``}" data-free="${n}" ${t?`disabled`:``}><b>${y(e.n)}</b><span>Quái theo cấp nhân vật · không tính vượt ải</span></button>`).join(``)}</div>`,','list');
 patch('document.querySelectorAll(`.zrow`).forEach(e=>e.onclick=()=>_g(+e.dataset.z*ot+1))}',
  'document.querySelectorAll(`.zrow:not(.free459)`).forEach(e=>e.onclick=()=>_g(+e.dataset.z*ot+1)),document.querySelectorAll(`.zrow.free459`).forEach(e=>e.onclick=()=>{_g(I.stage,a.free459[+e.dataset.free]);hg()})}','click');
+// v460: a map picked by hand is kept; level travel only moves on when the level reaches a map not yet reached or declined.
+patch('const stage=index*ot+1;if(rc(I.stage)>=index)return false;','const stage=index*ot+1;if(rc(I.stage)>=index||index<=(I.lvTravel459??-1))return false;I.lvTravel459=index;','travel460');
+patch('let t=ic(Math.min(I.stage,ct)),n=j.town;j.free459=fz||null;','let t=ic(Math.min(I.stage,ct)),n=j.town;j.free459=fz||null;{let x=0;for(let k=0;k<nt.length;k++)if(I.lvl>=nt[k].lo&&nt[k].lo>=nt[x].lo)x=k;I.lvTravel459=Math.max(I.lvTravel459??-1,x)}','manual460');
 if(RUN){fs.writeFileSync(file,code);
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('v459 maps',{chain:CHAIN.length,free:FREE.length});}

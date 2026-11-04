@@ -1,4 +1,4 @@
 {
-  "version": "20261104-v459",
-  "message": "Thêm 15 bản đồ từ game gốc: 10 thành thị, thôn trấn, môn phái xen vào chuỗi luyện công; Chiến trường Tống Kim (cao cấp), Công thành, Cổ thành và 2 Lôi đài ở mục riêng (quái theo cấp nhân vật)."
+  "version": "20261104-v460",
+  "message": "Sửa lỗi bị đẩy về bản đồ trước: chết ở ải đầu không lùi sang bản đồ cũ, và bản đồ tự chọn không bị kéo đi khi nhận kinh nghiệm."
 }
