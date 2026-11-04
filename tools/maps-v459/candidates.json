@@ -1,0 +1,530 @@
+{
+"1": {
+"n": "Phượng Tường",
+"path": "西北南区\\凤翔",
+"type": "City",
+"rect": [
+72,
+82,
+121,
+114
+],
+"mini": "f10_12.bin"
+},
+"11": {
+"n": "Thành Đô",
+"path": "西南北区\\成都\\成都",
+"type": "City",
+"rect": [
+165,
+141,
+215,
+172
+],
+"mini": "f5_6.bin"
+},
+"78": {
+"n": "Tương Dương",
+"path": "中原南区\\襄阳\\襄阳",
+"type": "City",
+"rect": [
+78,
+88,
+117,
+113
+],
+"mini": "f7_9.bin"
+},
+"80": {
+"n": "Dương Châu",
+"path": "中原南区\\扬州",
+"type": "City",
+"rect": [
+82,
+86,
+127,
+109
+],
+"mini": "f13_15.bin"
+},
+"162": {
+"n": "Đại Lý phủ",
+"path": "西南南区\\大理\\大理府",
+"type": "City",
+"rect": [
+74,
+89,
+117,
+112
+],
+"mini": "f8_10.bin"
+},
+"176": {
+"n": "Lâm An",
+"path": "江南区\\临安\\临安",
+"type": "Capital",
+"rect": [
+54,
+70,
+122,
+116
+],
+"mini": "f11_13.bin"
+},
+"20": {
+"n": "Giang Tân Thôn",
+"path": "西南北区\\江津村",
+"type": "Country",
+"rect": [
+208,
+174,
+241,
+203
+],
+"mini": "f9_11.bin"
+},
+"53": {
+"n": "Ba Lăng huyện",
+"path": "两湖区\\巴陵县",
+"type": "Country",
+"rect": [
+82,
+89,
+114,
+108
+],
+"mini": "f6_8.bin"
+},
+"54": {
+"n": "Nam Nhạc trấn",
+"path": "两湖区\\南岳镇",
+"type": "Country",
+"rect": [
+85,
+88,
+110,
+102
+],
+"mini": "f12_14.bin"
+},
+"99": {
+"n": "Vĩnh Lạc trấn",
+"path": "西北南区\\永乐镇",
+"type": "Country",
+"rect": [
+84,
+85,
+118,
+115
+],
+"mini": "f14_16.bin"
+},
+"100": {
+"n": "Chu Tiên trấn",
+"path": "中原北区\\朱仙镇",
+"type": "Country",
+"rect": [
+79,
+86,
+121,
+109
+],
+"mini": "f16_18.bin"
+},
+"101": {
+"n": "Đạo Hương thôn",
+"path": "中原南区\\稻香村",
+"type": "Country",
+"rect": [
+80,
+84,
+120,
+109
+],
+"mini": "f15_17.bin"
+},
+"121": {
+"n": "Long Môn trấn",
+"path": "西北北区\\龙门镇",
+"type": "Country",
+"rect": [
+105,
+123,
+145,
+149
+],
+"mini": "f17_19.bin"
+},
+"153": {
+"n": "Thạch Cổ trấn",
+"path": "西南南区\\石鼓镇",
+"type": "Country",
+"rect": [
+84,
+87,
+118,
+112
+],
+"mini": "f19_21.bin"
+},
+"174": {
+"n": "Long Tuyền thôn",
+"path": "江南区\\龙泉",
+"type": "Country",
+"rect": [
+84,
+90,
+115,
+112
+],
+"mini": "f20_22.bin"
+},
+"175": {
+"n": "Tây Sơn thôn",
+"path": "江南区\\西山村",
+"type": "Country",
+"rect": [
+97,
+94,
+109,
+102
+],
+"mini": "f18_20.bin"
+},
+"13": {
+"n": "Nga My phái",
+"path": "西南北区\\峨嵋派\\峨嵋派",
+"type": "Tong",
+"rect": [
+100,
+144,
+169,
+172
+],
+"mini": "f22_24.bin"
+},
+"25": {
+"n": "Đường Môn",
+"path": "西南北区\\唐门\\唐门",
+"type": "Tong",
+"rect": [
+218,
+142,
+273,
+183
+],
+"mini": "f23_25.bin"
+},
+"45": {
+"n": "Thiên Nhẫn giáo",
+"path": "中原北区\\天忍教\\天忍教室外",
+"type": "Tong",
+"rect": [
+95,
+94,
+108,
+103
+],
+"mini": "f21_23.bin"
+},
+"59": {
+"n": "Thiên Vương Bang",
+"path": "两湖区\\天王帮\\天王帮",
+"type": "Tong",
+"rect": [
+85,
+88,
+124,
+110
+],
+"mini": "f24_26.bin"
+},
+"81": {
+"n": "Võ Đang phái",
+"path": "中原南区\\武当派\\武当派",
+"type": "Tong",
+"rect": [
+89,
+86,
+122,
+115
+],
+"mini": "f25_27.bin"
+},
+"103": {
+"n": "Thiếu Lâm phái",
+"path": "中原北区\\少林派\\少林派",
+"type": "Tong",
+"rect": [
+78,
+81,
+124,
+113
+],
+"mini": "f27_29.bin"
+},
+"115": {
+"n": "Cái Bang",
+"path": "中原南区\\丐帮\\丐帮",
+"type": "Tong",
+"rect": [
+79,
+85,
+110,
+126
+],
+"mini": "f26_28.bin"
+},
+"131": {
+"n": "Côn Lôn phái",
+"path": "西北北区\\昆仑派\\昆仑派",
+"type": "Tong",
+"rect": [
+83,
+92,
+123,
+115
+],
+"mini": "f28_30.bin"
+},
+"154": {
+"n": "Thúy Yên môn",
+"path": "西南南区\\翠烟门\\翠烟",
+"type": "Tong",
+"rect": [
+4,
+17,
+69,
+59
+],
+"mini": "f29_31.bin"
+},
+"183": {
+"n": "Ngũ Độc Giáo",
+"path": "江南区\\五毒教\\五毒",
+"type": "Tong",
+"rect": [
+54,
+66,
+115,
+116
+],
+"mini": "f32_34.bin"
+},
+"332": {
+"n": "Thiên Long Tự",
+"path": "西南南区\\天龙寺\\天龙寺",
+"type": "Tong",
+"rect": [
+66,
+77,
+99,
+100
+],
+"mini": "f30_32.bin"
+},
+"333": {
+"n": "Hoa Sơn phái",
+"path": "西北南区\\华山派\\华山派",
+"type": "Tong",
+"rect": [
+74,
+84,
+102,
+105
+],
+"mini": "f31_33.bin"
+},
+"44": {
+"n": "Chiến trường Tống Kim",
+"path": "中原北区\\宋金战场",
+"type": "Battlefield",
+"rect": [
+52,
+97,
+106,
+143
+],
+"mini": "f34_36.bin"
+},
+"326": {
+"n": "Khu vực bình nguyên (sơ cấp)",
+"path": "特殊用地\\平原战场",
+"type": "Battlefield",
+"rect": [
+67,
+75,
+100,
+101
+],
+"mini": "f33_35.bin"
+},
+"329": {
+"n": "Khu vực Hà Tân (sơ cấp)",
+"path": "特殊用地\\河滨战场",
+"type": "Battlefield",
+"rect": [
+69,
+70,
+101,
+100
+],
+"mini": "f35_37.bin"
+},
+"344": {
+"n": "Thành trấn (sơ cấp)",
+"path": "特殊用地\\城镇战场",
+"type": "Battlefield",
+"rect": [
+96,
+96,
+136,
+130
+],
+"mini": "f37_39.bin"
+},
+"347": {
+"n": "Sơn cốc (sơ cấp)",
+"path": "特殊用地\\山谷战场",
+"type": "Battlefield",
+"rect": [
+67,
+75,
+101,
+101
+],
+"mini": "f36_38.bin"
+},
+"350": {
+"n": "Thâm lâm (sơ cấp)",
+"path": "特殊用地\\森林战场",
+"type": "Battlefield",
+"rect": [
+72,
+79,
+101,
+101
+],
+"mini": "f38_40.bin"
+},
+"353": {
+"n": "Doanh trại (sơ cấp)",
+"path": "特殊用地\\营寨战场",
+"type": "Battlefield",
+"rect": [
+68,
+72,
+101,
+100
+],
+"mini": "f40_42.bin"
+},
+"384": {
+"n": "Cầu ranh giới (sơ cấp)",
+"path": "特殊用地\\界桥战场",
+"type": "Battlefield",
+"rect": [
+83,
+68,
+99,
+99
+],
+"mini": "f39_41.bin"
+},
+"876": {
+"n": "Cổ thành (sơ cấp)",
+"path": "特殊用地\\古城战场",
+"type": "Battlefield",
+"rect": [
+92,
+97,
+140,
+126
+],
+"mini": "f42_43.bin"
+},
+"580": {
+"n": "Chiến trường phe Tống",
+"path": "特殊用地\\卫国战争\\烽火连城新地图",
+"type": "",
+"rect": [
+87,
+75,
+151,
+108
+],
+"mini": "f47_43.bin"
+},
+"221": {
+"n": "Công thành chiến trường",
+"path": "特殊用地\\剑门关",
+"type": "",
+"rect": [
+93,
+98,
+122,
+114
+],
+"mini": "f43_43.bin"
+},
+"926": {
+"n": "Chiến trường Thành Đô",
+"path": "特殊用地\\qichengdazhan\\chengduzhanchang",
+"type": "",
+"rect": [
+95,
+97,
+126,
+116
+],
+"mini": "f44_43.bin"
+},
+"335": {
+"n": "Tỷ võ trường",
+"path": "特殊用地\\比武场",
+"type": "",
+"mini": null
+},
+"213": {
+"n": "Lôi đài Bang hội 1",
+"path": "特殊用地\\帮会擂台",
+"type": "",
+"rect": [
+94,
+98,
+104,
+104
+],
+"mini": "f45_43.bin"
+},
+"841": {
+"n": "Lôi đài hào kiệt 1",
+"path": "特殊用地\\精英擂台",
+"type": "",
+"mini": null
+},
+"960": {
+"n": "Lôi Đài Hoàng Thành Tư",
+"path": "特殊用地\\leitai",
+"type": "",
+"rect": [
+95,
+91,
+119,
+105
+],
+"mini": "f48_43.bin"
+},
+"377": {
+"n": "Chiến trường Tống Kim (cao cấp)",
+"path": "中原北区\\宋金战场",
+"type": "Battlefield",
+"rect": [
+52,
+97,
+106,
+143
+],
+"mini": "f34_36.bin"
+}
+}
