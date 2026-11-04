@@ -57,7 +57,7 @@ def run(k):
     tgt=np.where(l==main,cum,np.inf);end=np.unravel_index(np.argmin(tgt),tgt.shape)
     if not np.isfinite(tgt[end]): G[l==c]=False;continue
     p=np.array(m.traceback(end));pm=np.zeros_like(G);pm[p[:,0],p[:,1]]=True
-    op=nd.binary_dilation(pm&~G,disk(6))&~void;op[:2,:]=op[-2:,:]=op[:,:2]=op[:,-2:]=False
+    op=nd.binary_dilation(pm&~G,disk(12))&~void;op[:2,:]=op[-2:,:]=op[:,:2]=op[:,-2:]=False
     G|=op|nd.binary_dilation(pm,disk(1))&~void;joined.append(int(s[c]))
   l,n=nd.label(G)
   nav['ok']=rle(G);json.dump(nav,open('out/%s/nav.json'%k,'w'),separators=(',',':'))

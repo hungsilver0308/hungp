@@ -5,18 +5,22 @@ let code=fs.readFileSync(file,'utf8');const RUN=require.main===module;
 // v461: all 28 town/village/sect maps (index = position in the 38-map base chain they follow) and every Song-Jin battlefield,
 // siege and arena map. Windows are centred on a gate between the built-up area and the open ground.
 const ORDER=[[53,'Ba Lăng huyện'],[20,'Giang Tân thôn'],[1,'Phượng Tường'],[99,'Vĩnh Lạc trấn'],[13,'Nga My phái'],[100,'Chu Tiên trấn'],[11,'Thành Đô'],[45,'Thiên Nhẫn giáo'],[54,'Nam Nhạc trấn'],[59,'Thiên Vương bang'],[78,'Tương Dương'],[101,'Đạo Hương thôn'],[25,'Đường Môn'],[121,'Long Môn trấn'],[80,'Dương Châu'],[81,'Võ Đang phái'],[153,'Thạch Cổ trấn'],[103,'Thiếu Lâm phái'],[162,'Đại Lý phủ'],[131,'Côn Lôn phái'],[174,'Long Tuyền thôn'],[115,'Cái Bang'],[176,'Lâm An'],[154,'Thúy Yên môn'],[175,'Tây Sơn thôn'],[183,'Ngũ Độc giáo'],[332,'Thiên Long tự'],[333,'Hoa Sơn phái']];
-const CHAIN=ORDER.map(([id,n],k)=>[id,n,Math.round(k*37/27)]);
+const CHAIN461=ORDER.map(([id,n],k)=>[id,n,Math.round(k*37/27)]);
+// v462: Ba Lăng huyện opens the chain (new characters start there, lowest monsters); the other 27 spread over the 38 base maps.
+const CHAIN=ORDER.map(([id,n],k)=>[id,n,k?Math.round((k-1)*37/26):-1]);
+const BASE38=[140,2,195,3,7,19,70,43,179,92,90,193,74,145,21,41,122,167,42,56,68,342,341,319,224,320,123,225,226,93,75,227,321,322,336,340,201,205];
+const V4=(()=>{const l=BASE38.slice();for(const [id,,at] of CHAIN461.slice().sort((x,y)=>y[2]-x[2]))l.splice(at+1,0,id);return l})();
 const FREE=[[377,'Tống Kim · Chiến trường cao cấp',56],[326,'Tống Kim · Bình nguyên',56],[329,'Tống Kim · Hà Tân',56],[344,'Tống Kim · Thành trấn',56],[347,'Tống Kim · Sơn cốc',56],[350,'Tống Kim · Thâm lâm',56],[353,'Tống Kim · Doanh trại',56],[384,'Tống Kim · Cầu ranh giới',56],[378,'Tống Kim · Xung phong',56],[580,'Tống Kim · Phong Hỏa Liên Thành',56],[221,'Công thành · Kiếm Môn Quan',21],[926,'Công thành · Thành Đô',21],[876,'Công thành · Cổ thành',92],[960,'Lôi đài Hoàng Thành Tư',2],[213,'Lôi đài Bang hội',41]];
 const V3=[140,2,53,195,3,101,7,121,19,78,70,43,179,92,80,90,131,193,74,145,21,81,41,11,122,103,167,42,56,68,342,341,319,224,332,320,123,225,226,93,75,227,321,322,336,340,201,205];
 function patch(a,b,tag){if(!RUN&&!code.includes(b))throw Error('v459 missing '+tag);if(code.includes(b))return;if(code.split(a).length!==2)throw Error('v459 anchor '+tag);code=code.replace(a,b);}
 // 1. chain: insert after the named map, take its monsters and the upper half of its level range; remember old->new indexes.
 patch('if(i.length!==a.length)return;',
- 'if(i.length!==a.length)return;{const add='+JSON.stringify(CHAIN.map(([id,n,at])=>({id,n,at})))+',old=i.map(e=>e.id);for(const z of add.slice().sort((x,y)=>y.at-x.at||1)){const k=z.at,p=i[k],r=a[k],mid=Math.round((r[0]+r[1])/2);i.splice(k+1,0,Object.assign(t(p),{id:z.id,n:z.n,bg:`img/z/${z.id}.jpg`,city459:1}));a.splice(k,1,[r[0],mid],[mid,r[1]])}e.zoneLayouts459={2:old,3:'+JSON.stringify(V3)+'}}','chain');
-patch('e.zoneStages=5,e.zoneProgressionVersion=2','e.zoneStages=5,e.zoneProgressionVersion=e.zoneLayouts459?4:2,e.free459='+JSON.stringify(FREE.map(([id,n,from])=>({id,n,from})))+'.map(z=>{const p=i.find(e=>e.id===z.from)||i[0];return Object.assign(t(p),{id:z.id,n:z.n,bg:`img/z/${z.id}.jpg`,free459:1})})','version');
+ 'if(i.length!==a.length)return;{const add='+JSON.stringify(CHAIN.map(([id,n,at])=>({id,n,at})))+',old=i.map(e=>e.id);for(const z of add.slice().sort((x,y)=>y.at-x.at||1)){const k=Math.max(0,z.at),p=i[k],r=a[k],mid=Math.round((r[0]+r[1])/2),N=Object.assign(t(p),{id:z.id,n:z.n,bg:`img/z/${z.id}.jpg`,city459:1});z.at<0?i.splice(0,0,N):i.splice(k+1,0,N);a.splice(k,1,[r[0],mid],[mid,r[1]])}for(const r of a){r[0]=r[0]<=1?1:r[0]*2;r[1]=r[1]*2}e.zoneLayouts459={2:old,3:'+JSON.stringify(V3)+',4:'+JSON.stringify(V4)+'}}','chain');
+patch('e.zoneStages=5,e.zoneProgressionVersion=2','e.zoneStages=5,e.zoneProgressionVersion=e.zoneLayouts459?5:2,e.free459='+JSON.stringify(FREE.map(([id,n,from])=>({id,n,from})))+'.map(z=>{const p=i.find(e=>e.id===z.from)||i[0];return Object.assign(t(p),{id:z.id,n:z.n,bg:`img/z/${z.id}.jpg`,free459:1})})','version');
 // 2. saves made with the 38-map layout keep their map: stage indexes are remapped once.
 patch('let o=Math.max(2,Math.floor(+a.zoneProgressionVersion)||2);if(!(Math.floor(+e.mapLayoutV)>=o)){',
- 'let o=Math.max(2,Math.floor(+a.zoneProgressionVersion)||2),L459=a.zoneLayouts459&&a.zoneLayouts459[Math.floor(+e.mapLayoutV)];if(L459&&o>=4){const ids=nt.map(e=>e.id),Z=a.zoneStages||5,R=s=>{s=Tu(s);const k=Math.floor((s-1)/Z);if(k>=L459.length)return s+(nt.length-L459.length)*Z;const n=ids.indexOf(L459[k]);return(n<0?k:n)*Z+(s-1)%Z+1};t.stage=R(e.stage),t.maxStage=Math.max(t.stage,R(e.maxStage)),e.lvOpen380&&(t.lvOpen380=R(e.lvOpen380)),delete t.lvTravel459,t.mapLayoutV=o}else if(!(Math.floor(+e.mapLayoutV)>=o)){','save');
-patch('push:!0,mapLayoutV:2,uid:1','push:!0,mapLayoutV:4,uid:1','default');
+ 'let o=Math.max(2,Math.floor(+a.zoneProgressionVersion)||2),L459=a.zoneLayouts459&&a.zoneLayouts459[Math.floor(+e.mapLayoutV)];if(L459&&o>=5){const ids=nt.map(e=>e.id),Z=a.zoneStages||5,R=s=>{s=Tu(s);const k=Math.floor((s-1)/Z);if(k>=L459.length)return s+(nt.length-L459.length)*Z;const n=ids.indexOf(L459[k]);return(n<0?k:n)*Z+(s-1)%Z+1};t.stage=R(e.stage),t.maxStage=Math.max(t.stage,R(e.maxStage)),e.lvOpen380&&(t.lvOpen380=R(e.lvOpen380)),delete t.lvTravel459,t.mapLayoutV=o}else if(!(Math.floor(+e.mapLayoutV)>=o)){','save');
+patch('push:!0,mapLayoutV:2,uid:1','push:!0,mapLayoutV:5,uid:1','default');
 // 3. separate maps: the zone comes from j.free459, monsters at the player's level, no stage advance or retreat.
 patch('ic=e=>nt[rc(e)],','ic=e=>j.free459||nt[rc(e)],','ic');
 patch('function sc(e){if(e>ct)','function sc(e){if(j.free459)return u(I.lvl,1,Ee);if(e>ct)','sc');
@@ -36,6 +40,17 @@ patch('document.querySelectorAll(`.zrow`).forEach(e=>e.onclick=()=>_g(+e.dataset
 // v460: a map picked by hand is kept; level travel only moves on when the level reaches a map not yet reached or declined.
 patch('const stage=index*ot+1;if(rc(I.stage)>=index)return false;','const stage=index*ot+1;if(rc(I.stage)>=index||index<=(I.lvTravel459??-1))return false;I.lvTravel459=index;','travel460');
 patch('let t=ic(Math.min(I.stage,ct)),n=j.town;j.free459=fz||null;','let t=ic(Math.min(I.stage,ct)),n=j.town;j.free459=fz||null;{let x=0;for(let k=0;k<nt.length;k++)if(I.lvl>=nt[k].lo&&nt[k].lo>=nt[x].lo)x=k;I.lvTravel459=Math.max(I.lvTravel459??-1,x)}','manual460');
+// v462: level cap 1000; unlimited rebirths, every 50 levels from 100 up to 1000, then each needs level 1000; rebirth opens from Giang hồ.
+patch('we=1,Te=500,Ee=9999','we=1,Te=1000,Ee=9999','cap');
+patch('Pv=25,Fv=10,Iv=5,Lv=e=>Nv+Pv*u(Math.floor(+e||0),0,Fv)','Pv=50,Fv=1e6,Iv=5,Lv=e=>Math.min(1e3,Nv+Pv*Math.max(0,Math.floor(+e||0)))','reborn');
+patch('Mốc chuyển sinh: ${Array.from({length:Fv},(e,t)=>Lv(t)).join(` · `)}.','Mốc chuyển sinh: ${Array.from({length:19},(e,t)=>Lv(t)).join(` · `)}, từ lần thứ 19 trở đi mỗi lần cần cấp 1000.','rebornText');
+patch('+10% sát thương vĩnh viễn (tối đa ${Fv} lần).','+10% sát thương vĩnh viễn (không giới hạn số lần).','rebornMax');
+patch('[`tx`,`Tài Xỉu`],[`reborn`,`Chuyển sinh`]].concat(DS,[[`clan`,`Gia tộc`]]).filter(([e])=>!Eb.has(e));q(`<h3>Phần thưởng <small>Phúc Duyên ${t.fd}</small></h3><div class="dtabs" id="giftTabs">${n.map(([e,t])=>`<button data-g="${e}" class="${e===wb?`on`:``}">${t}</button>`).join(``)}</div>',
+ '[`tx`,`Tài Xỉu`]].concat(DS,[[`clan`,`Gia tộc`]]).filter(([e])=>!Eb.has(e));q(`${wb===`reborn`?`<h3>Chuyển sinh <small>Phúc Duyên ${t.fd}</small></h3><div id="giftTabs" hidden></div>`:`<h3>Phần thưởng <small>Phúc Duyên ${t.fd}</small></h3><div class="dtabs" id="giftTabs">${n.map(([e,t])=>`<button data-g="${e}" class="${e===wb?`on`:``}">${t}</button>`).join(``)}</div>`}','rebornTab');
+patch('o(`#giftBtn`).onclick=()=>{I.fac&&(Pm(`click`),Gb())}','o(`#giftBtn`).onclick=()=>{I.fac&&(Pm(`click`),wb===`reborn`&&(wb=`login`),Gb())}','giftBtn');
+patch('Sb()&&e.push({k:`gift`,t:`Có quà chờ nhận`,go:()=>Gb()})','Sb()&&e.push({k:`gift`,t:`Có quà chờ nhận`,go:()=>(wb===`reborn`&&(wb=`login`),Gb())})','giftHint');
+patch('[`graphics/hq-v251/img/ep/knb.png`,`Kỳ Trân Các`,()=>zs(),``]]','[`graphics/hq-v251/img/ep/knb.png`,`Kỳ Trân Các`,()=>zs(),``],[`ui/quick/reborn.png`,`Chuyển sinh`,()=>Xw(`reborn`),I.lvl>=Lv(Z().stat.reborn)?`!`:``]]','quick');
+patch('rồi vào Phần thưởng → Chuyển sinh','rồi vào Giang hồ → Chuyển sinh','achText');
 if(RUN){fs.writeFileSync(file,code);
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('v459 maps',{chain:CHAIN.length,free:FREE.length});}

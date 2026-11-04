@@ -42,6 +42,7 @@ jobs:
           node tools/verify-indoor-v457.cjs
           node tools/verify-perf-v458.cjs
           node tools/verify-maps-v459.cjs
+          node tools/verify-v462.cjs
           node tools/verify-v379.cjs
           node tools/verify-v386.cjs
           node tools/test-skill-timing.cjs

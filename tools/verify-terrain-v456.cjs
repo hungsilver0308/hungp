@@ -2,10 +2,10 @@
 const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('node:assert/strict'),root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const {decode}=require('./build-outdoor-v422.cjs'),{navV453}=require('./nav-v456-base.cjs');
 const ctx={window:{}};vm.runInNewContext(read('js/nav-v278.js'),ctx);const J=ctx.window.JMO_V278,doc=JSON.parse(read('docs/terrain-v456.json')),links=JSON.parse(read('docs/connectivity-v453.json'));
-assert(/^\/\* v4(5[679]|61):/.test(read('js/nav-v278.js')));assert.equal(navV453(read('js/nav-v278.js')).length>1e5,true);
+assert(/^\/\* v4(5[679]|6[12]):/.test(read('js/nav-v278.js')));assert.equal(navV453(read('js/nav-v278.js')).length>1e5,true);
 let blocked=0,opened=0,crossPts=0,wide=0;const W=448;
 for(const m of doc.maps){const v=J[m.id];assert(v&&v.terrain456&&v.outdoor422,'map '+m.id);assert.notEqual(m.id,37,'town untouched');assert.notEqual(m.id,195,'Nhan Dang untouched');
- const now=decode(v.ok),base=decode(m.base453),op=decode(m.opened);let b=0,o=0;
+ const now=decode(require('./nav-v456-base.cjs').ok462(m.id,v)),base=decode(m.base453),op=decode(m.opened);let b=0,o=0;
  for(let k=0;k<now.length;k++){if(base[k]&&!now[k])b++;if(now[k]&&!base[k]){o++;assert(op[k],'unlisted opening '+m.id+' '+k);}}
  assert.equal(b,m.blockedCells);assert.equal(o,m.openedCells);blocked+=b;opened+=o;
  const seen=new Uint8Array(now.length),q=new Int32Array(now.length);let comps=0;for(let k=0;k<now.length;k++){if(!now[k]||seen[k])continue;let h=0,t=0;q[t++]=k;seen[k]=1;while(h<t){const a=q[h++],x=a%W,y=a/W|0;for(const n of [x?a-1:-1,x<W-1?a+1:-1,y?a-W:-1,y<W-1?a+W:-1])if(n>=0&&now[n]&&!seen[n]){seen[n]=1;q[t++]=n;}}if(t>=64)comps++;}
