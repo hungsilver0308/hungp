@@ -35,6 +35,13 @@ def run(k):
   G[:2,:]=G[-2:,:]=False;G[:,:2]=G[:,-2:]=False
   bg=np.asarray(Image.open('out/%s/bg.jpg'%k).convert('L').resize((448,448),Image.BOX)).astype(float)
   cov=coverage(k);void=bg<10
+  rgb=np.asarray(Image.open('out/%s/bg.jpg'%k).convert('RGB').resize((448,448),Image.BOX)).astype(float);R_,G_,B_=rgb[...,0],rgb[...,1],rgb[...,2]
+  water=(G_-R_>=14)&(B_-R_>=6)&(G_-B_>=3)&(G_-B_<=28)&(G_>70)
+  full=np.asarray(Image.open('out/%s/bg.jpg'%k).convert('L')).astype(float).reshape(448,8,448,8);sd=full.std((1,3))
+  water|=(G_-R_>=4)&(G_-R_<14)&(R_-B_>=8)&(R_-B_<=22)&(G_>100)&(sd<13)
+  water=nd.binary_opening(water,np.ones((3,3)));water=nd.binary_closing(water,np.ones((3,3)))
+  lab_w,nw=nd.label(water);sw=np.bincount(lab_w.ravel());sw[0]=0;water=np.isin(lab_w,np.flatnonzero(sw>=40))
+  G&=~water;void=void|water
   l,n=nd.label(G);s=np.bincount(l.ravel());s[0]=0
   cv=nd.mean(cov,l,np.arange(n+1));roofs=0;dropped=0;joined=[]
   for c in range(1,n+1):

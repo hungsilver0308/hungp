@@ -526,5 +526,17 @@
 143
 ],
 "mini": "f34_36.bin"
+},
+"378": {
+"n": "Xung phong (cao cấp)",
+"path": "特殊用地\\冲锋战场",
+"type": "Battlefield",
+"rect": [
+72,
+93,
+109,
+113
+],
+"mini": "f50_2.bin"
 }
 }
