@@ -53,6 +53,10 @@ patch('[`graphics/hq-v251/img/ep/knb.png`,`Kỳ Trân Các`,()=>zs(),``]]','[`gr
 patch('rồi vào Phần thưởng → Chuyển sinh','rồi vào Giang hồ → Chuyển sinh','achText');
 // v467: backgrounds of the new and repaired maps carry the release version, so a changed image is fetched again.
 {const ids=[...new Set([...CHAIN,...FREE].map(m=>m[0]).concat([100,101,121,13,154,162,183,19,3,320,329,332,333,350,377,7,78,960,99]))],r=(code.match(/occlusion-v278\/'\+id\+'\.json\?v=(20\d{6}-v\d{3})/)||[,'x'])[1];patch("Qd=new Map([['img/z/226.jpg','20261029-v368'],","Qd=new Map([..."+JSON.stringify(ids)+".map(e=>[`img/z/`+e+`.jpg`,`"+r+"`]),[`img/z/`+`town.jpg`,`"+r+"`],['img/z/226.jpg','20261029-v368'],",'bgver')}
+// v468: map background JPEGs were requested without any version (only .webp got ?v=), so browsers and the Pages cache kept old
+// images while the walk grid was already new. Backgrounds now get ?v= (per-map release version from Qd, else the release).
+{const r=(code.match(/occlusion-v278\/'\+id\+'\.json\?v=(20\d{6}-v\d{3})/)||[,'x'])[1];patch("function $d(e){if(/\\.png(?=$|[?#])/i.test(e))return r(e);if(!/\\.webp(?=$|[?#])/i.test(e)||","function $d(e){if(/\\.png(?=$|[?#])/i.test(e))return r(e);if(/^img\\/z\\/[^?#]+\\.(?:jpg|webp)$/i.test(e)){let i=e.replace(/\\.webp$/i,`.jpg`);return`${e}?v=${Qd.get(i)||`"+r+"`}`}if(!/\\.webp(?=$|[?#])/i.test(e)||",'jpgver')}
+patch('r.fallbackTried=!0,n.src=e.replace(/\\.webp$/i,`.jpg`);return}','r.fallbackTried=!0,n.src=$d(e.replace(/\\.webp$/i,`.jpg`));return}','jpgfallback');
 if(RUN){fs.writeFileSync(file,code);
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('v459 maps',{chain:CHAIN.length,free:FREE.length});}

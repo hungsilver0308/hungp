@@ -1,4 +1,4 @@
 {
-  "version": "20261105-v467",
-  "message": "Thành thị lấy trọn sân nha môn, tránh tường thành ngoài; Lâm An lấy cổng kinh thành; Ba Lăng huyện dời về tây nam lấy cổng nam. Ảnh nền bản đồ mới tải lại đúng khi có cập nhật (trước đây trình duyệt giữ ảnh cũ)."
+  "version": "20261105-v468",
+  "message": "Sửa lỗi ảnh nền bản đồ không cập nhật: ảnh nền .jpg trước đây tải không kèm mã phiên bản nên trình duyệt giữ ảnh cũ trong khi lưới đi đã mới. Nay mỗi bản phát hành ảnh nền được tải lại."
 }

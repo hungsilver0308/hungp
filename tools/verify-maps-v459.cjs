@@ -10,4 +10,5 @@ for(const [id] of [...CHAIN,...FREE]){for(const f of ['img/z/'+id+'.jpg','img/ma
 for(const id of [53,377,221,960,213])assert([...CHAIN,...FREE].some(m=>m[0]===id),'required map '+id);
 {const g=read('assets/game.hungp-v294.js');assert(g.includes('if(pending&&!j.free459&&oc(I.stage)>1&&I.stage>1){I.stage--;'),'death retreat stays in the map');assert(g.includes('index<=(I.lvTravel459??-1))return false;I.lvTravel459=index;'),'hand-picked map kept');}
 {const g=read('assets/game.hungp-v294.js'),r=g.match(/occlusion-v278\/'\+id\+'\.json\?v=(20\d{6}-v\d{3})/)[1],m=g.match(/Qd=new Map\(\[\.\.\.\[([\d,]+)\]\.map\(e=>\[`img\/z\/`\+e\+`\.jpg`,`([^`]+)`\]\)/);assert(m&&m[2]===r,'bg version = release');for(const [id] of [...CHAIN,...FREE])assert(m[1].split(',').includes(String(id)),'bg version '+id);}
+{const g=read('assets/game.hungp-v294.js');assert(g.includes('if(/^img\\/z\\/[^?#]+\\.(?:jpg|webp)$/i.test(e)){let i=e.replace('),'map backgrounds are versioned');}
 console.log(JSON.stringify({version:459,chain:CHAIN.map(m=>m[1]),separate:FREE.map(m=>m[1]),walkableCells:cells}));
