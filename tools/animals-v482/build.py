@@ -14,6 +14,7 @@ def spr(m, a):
 MS = dict(st=143, run=71, at=62, hurt=83, die=100)
 SRC = dict(st='st01', run='wlk', at='at', hurt='bat', die='die')
 MODELS = {'ani068': 'Thỏ trắng', 'ani069': 'Tuần Lộc'}
+SIZE = {'ani069': .55}  # v490: Tuần Lộc drawn the size of Hươu đốm (ani061)
 out = dict(anim={}, shadow={}, files=[])
 for m in MODELS:
     st = spr(m, 'st01'); Y = 0
@@ -21,7 +22,7 @@ for m in MODELS:
         if f['img'] is None: continue
         ys = np.where((f['img'][:, :, 3] == 255).any(1))[0]
         if len(ys): Y = max(Y, f['y'] + ys.max() + 1)
-    Y = int(Y) - 4; X = 160
+    Y = int(Y) - 4; X = 160; D = .6 * SIZE.get(m, 1)
     states = {}
     for act, a in SRC.items():
         s = spr(m, a); n0 = s['count'] // 8; sel = list(range(n0)) if act == 'st' else list(range(0, n0, 2))
@@ -33,16 +34,16 @@ for m in MODELS:
         for d in range(8):
             for k, f in enumerate(fr[d]):
                 if f['img'] is not None: A.alpha_composite(Image.fromarray(f['img']), (k * w + f['x'] - x0, d * h + f['y'] - y0))
-        sc = round(w * .6) / w
-        A.resize((round(A.width * .6), round(A.height * .6)), Image.LANCZOS).save(os.path.join(ROOT, 'img/a/%s_%s.webp' % (m, act)), quality=90, method=6)
+        sc = round(w * D) / w
+        A.resize((round(A.width * D), round(A.height * D)), Image.LANCZOS).save(os.path.join(ROOT, 'img/a/%s_%s.webp' % (m, act)), quality=90, method=6)
         out['files'].append('img/a/%s_%s.webp' % (m, act))
         states[act] = dict(f='%s_%s.webp' % (m, act), n=n, d=8, w=w, h=h, ax=X - x0, ay=Y - y0, ms=MS[act], s=sc, fixed=1)
         if act == 'st':  # icon: first standing frame of direction 0 at display density
-            f = fr[0][0]; ic = Image.fromarray(f['img']); ic = ic.resize((max(1, round(ic.width * .6)), max(1, round(ic.height * .6))), Image.LANCZOS)
+            f = fr[0][0]; ic = Image.fromarray(f['img']); ic = ic.resize((max(1, round(ic.width * D)), max(1, round(ic.height * D))), Image.LANCZOS)
             ic.save(os.path.join(ROOT, 'img/m/%s.png' % m)); out['files'].append('img/m/%s.png' % m); out.setdefault('icon', {})[m] = [ic.width, ic.height]
     out['anim'][m] = states
     # shadows: walking from *_wlkb.spr; other actions keep the shadow drawn in their own art (empty cells)
-    sb = spr(m, 'wlkb'); n0 = sb['count'] // 8; sel = list(range(0, n0, 2)); sc = .6
+    sb = spr(m, 'wlkb'); n0 = sb['count'] // 8; sel = list(range(0, n0, 2)); sc = D
     cells = []; pics = []
     for d in range(8):
         for k in sel:
