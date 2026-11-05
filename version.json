@@ -1,4 +1,4 @@
 {
-  "version": "20261105-v498",
-  "message": "Tống Kim: sửa lỗi bị văng ra giữa trận; hiện thông báo từng đợt và số quân còn lại; hạ hết quân của đợt mới qua đợt."
+  "version": "20261105-v499",
+  "message": "Tống Kim: mỗi đợt vẫn đủ quân nhưng chỉ cần hạ 50% số quân là qua đợt (đợt cuối phải hạ cả Tướng Kim)."
 }
