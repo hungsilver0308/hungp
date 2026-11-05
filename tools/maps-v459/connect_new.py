@@ -41,6 +41,7 @@ def run(k):
   water|=(G_-R_>=4)&(G_-R_<14)&(R_-B_>=8)&(R_-B_<=22)&(G_>100)&(sd<13)
   water=nd.binary_opening(water,np.ones((2,2)));water=nd.binary_closing(water,np.ones((3,3)))
   lab_w,nw=nd.label(water);sw=np.bincount(lab_w.ravel());sw[0]=0;water=np.isin(lab_w,np.flatnonzero(sw>=40))
+  if k in ('59',): water[:]=False  # v485: bluish ground patches are not water here
   G&=~water;void=void|water
   CARVE={'176':[((1110,1030),(1250,780)),((1250,780),(1340,520))],'213':[((1536,1736),(1946,2069)),((2253,1403),(2714,1762))]}
   for (x0,y0),(x1,y1) in CARVE.get(k,[]):
