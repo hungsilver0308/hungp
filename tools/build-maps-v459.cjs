@@ -51,6 +51,8 @@ patch('o(`#giftBtn`).onclick=()=>{I.fac&&(Pm(`click`),Gb())}','o(`#giftBtn`).onc
 patch('Sb()&&e.push({k:`gift`,t:`Có quà chờ nhận`,go:()=>Gb()})','Sb()&&e.push({k:`gift`,t:`Có quà chờ nhận`,go:()=>(wb===`reborn`&&(wb=`login`),Gb())})','giftHint');
 patch('[`graphics/hq-v251/img/ep/knb.png`,`Kỳ Trân Các`,()=>zs(),``]]','[`graphics/hq-v251/img/ep/knb.png`,`Kỳ Trân Các`,()=>zs(),``],[`ui/quick/reborn.png`,`Chuyển sinh`,()=>Xw(`reborn`),I.lvl>=Lv(Z().stat.reborn)?`!`:``]]','quick');
 patch('rồi vào Phần thưởng → Chuyển sinh','rồi vào Giang hồ → Chuyển sinh','achText');
+// v467: backgrounds of the new and repaired maps carry the release version, so a changed image is fetched again.
+{const ids=[...new Set([...CHAIN,...FREE].map(m=>m[0]).concat([100,101,121,13,154,162,183,19,3,320,329,332,333,350,377,7,78,960,99]))],r=(code.match(/occlusion-v278\/'\+id\+'\.json\?v=(20\d{6}-v\d{3})/)||[,'x'])[1];patch("Qd=new Map([['img/z/226.jpg','20261029-v368'],","Qd=new Map([..."+JSON.stringify(ids)+".map(e=>[`img/z/`+e+`.jpg`,`"+r+"`]),[`img/z/`+`town.jpg`,`"+r+"`],['img/z/226.jpg','20261029-v368'],",'bgver')}
 if(RUN){fs.writeFileSync(file,code);
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('v459 maps',{chain:CHAIN.length,free:FREE.length});}
