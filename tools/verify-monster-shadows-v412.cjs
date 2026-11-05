@@ -19,7 +19,7 @@ for(const model of catalogue){const p=data[model.anim];for(const hq of [false,tr
  }}
 assert.equal(api.geometry({tid:-1,x:0,y:0},1),null);
 const code=fs.readFileSync('assets/game.hungp-v294.js','utf8').replace(/\r\n/g,'\n');assert(code.includes(script.trimEnd()));
-const advance='sp(n,e,n.moving?`run`:`st`);',start=code.indexOf('if(!i&&!rp.has(n.tid)&&!__shadow412');
+const advance='sp(n,e,n.moving?`run`:`st`);',start=code.indexOf('if(!i&&(r||!rp.has(n.tid))&&(r||!__shadow412');
 assert(start>0&&code.lastIndexOf(advance,start)>code.lastIndexOf('let r=!!n.tvFighter',start),'pose advances before its shadow is drawn');
 assert(code.includes('if(!__shadow412(e,r,i,n.tid))'),'companion shares the same shadow renderer');
 assert(code.includes('__shadow412(t,n,r*qd);let i=$f(n)'),'survival uses the same renderer');

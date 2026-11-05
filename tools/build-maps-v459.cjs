@@ -99,6 +99,10 @@ patch("let t=Math.max(1,I.lvl),n=ic(Math.min(I.stage,ct));Ht.key!==n.id&&Wt(n.id
 patch("if(!near)return find&&j.field&&!j.tower&&!j.tk?move||nearest:null;","if(!near)return find&&(j.field&&!j.tower&&!j.tk||j.tk&&j.tk.map)?move||nearest:null;",'tk494hunt');
 // v495: a newly created character first appears on the paved square before the yamen in Ba Lăng huyện (map px 2733,1278).
 patch("I.main=i.starter),y_(),j.dirty=!0,F(),j.life=j.P.life,j.mana=j.P.mana,Jv(),typeof rx==`function`&&rx(),Cb(),J(!0),","I.main=i.starter),y_(),j.dirty=!0,F(),j.life=j.P.life,j.mana=j.P.mana,Jv(),typeof rx==`function`&&rx(),Cb(),I.stage===1&&ic(1).id===53&&(N.x=2733,N.y=1278,Ht.key===53&&([N.x,N.y]=__spawn379(N.x,N.y))),J(!0),",'spawn495');
+// v496: a Tỷ Võ opponent is a person: never draw the shadow of the monster template it was built from (birds, animals); it gets the
+// player's round foot shadow until its paper doll (with its own shadow) is ready.
+patch("if(!i&&!rp.has(n.tid)&&!__shadow412(t,n,o*qd)){","if(!i&&(r||!rp.has(n.tid))&&(r||!__shadow412(t,n,o*qd))){",'tvshadow496');
+patch("function lS(e,t){return{fac:e.factionKey,factionKey:e.factionKey,sex:e.sex||0,__noShadow:!0,eq:t}}","function lS(e,t){return{fac:e.factionKey,factionKey:e.factionKey,sex:e.sex||0,__noShadow:!1,eq:t}}",'tvshadow496doll');
 if(RUN){fs.writeFileSync(file,code);
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('v459 maps',{chain:CHAIN.length,free:FREE.length});}
