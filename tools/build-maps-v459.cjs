@@ -70,6 +70,29 @@ patch("let key=itemSpeedKey331(speedItem331,r),limit=key&&speedPlan331[key];if(l
 // v488: locked hidden/set speed lines in the item tooltip show the halved value too (horses unchanged).
 patch("  p[0] = Math.min(100, p[0]);\n  lines.push(['h', He(name, p) + ' (ẩn'","  if (item.d !== 10 && p[0] > 0) p[0] *= .25;\n  p[0] = Math.min(100, Math.round(p[0] * 100) / 100);\n  lines.push(['h', He(name, p) + ' (ẩn'",'speedline488a');
 patch("  p[0] = Math.min(100, p[0]);\n  lines.push(['h', He(name, p) + ` (mặc","  if (item.d !== 10 && p[0] > 0) p[0] *= .25;\n  p[0] = Math.min(100, Math.round(p[0] * 100) / 100);\n  lines.push(['h', He(name, p) + ` (mặc",'speedline488b');
+// v493: Tống Kim goes to a random Tống Kim map, each wave is as many soldiers as that map holds (its spawn points), 2 runs a day;
+// Tỷ Võ is fought on a Lôi đài map; Boss tuần appears on a random Công thành map at its widest open area, with the map's normal
+// monsters around, ×10 damage and 5 minutes.
+patch("function Tx(){let e=Z();return(!e.tk||e.tk.week!==lx())&&(e.tk={week:lx(),used:0,best:0}),e.tk}","function Tx(){let e=Z();return(!e.tk||e.tk.day!==Av())&&(e.tk={day:Av(),week:lx(),used:0,best:0}),e.tk}",'tk493day');
+patch("if(e.used>=1){K(`Tuần này đã đánh Tống Kim rồi, thứ Hai quay lại`);return}","if(e.used>=2){K(`Hôm nay đã đánh Tống Kim 2 lần rồi, ngày mai quay lại`);return}",'tk493limit');
+patch("e.used=1,L(),j.field=null","e.used=(e.used||0)+1,L(),j.field=null",'tk493used');
+patch("j.tk={wave:1,score:0,kills:0},","j.tk={wave:1,score:0,kills:0},(()=>{const Z=(a.free459||[]).filter(z=>/^Tống Kim/.test(z.n)&&window.JMO_V278&&window.JMO_V278[z.id]),z=Z[Math.floor(Math.random()*Z.length)];z&&(j.tk.prevFree=j.free459||null,j.tk.map=z,j.free459=z,Ik(z),[N.x,N.y]=__spawn379(D.w/2,D.h/2))})(),",'tk493map');
+patch("function Ox(){let e=j.tk.wave,t=Math.max(10,I.lvl),n=e===wx;typeof P==`function`&&P(),j.enemies=[],j.stall=0;let r=ac(t),i=n?1:3+e;for(let a=0;a<i;a++){let[i,a]=kt(N.x+s(-260,260),N.y+s(-220,220)),o=xc(n?r.boss:l(r.m),n?t+2:t,n?`boss`:`elite`,i,a);o.hp=o.max*=n?1.5:1+.12*e,o.dmg*=1+.08*e,o.tk=!0,n&&(o.goldBoss=!0,o.n=`Tướng Kim · `+o.n),j.enemies.push(o)}}",
+ "function Ox(){let e=j.tk.wave,t=Math.max(10,I.lvl),n=e===wx;typeof P==`function`&&P(),j.enemies=[],j.stall=0;let r=j.tk.map&&j.tk.map.m&&j.tk.map.m.length?j.tk.map:ac(t),q=j.tk.map?Us():null,i=q&&q.length?q.length:n?1:3+e;for(let a=0;a<i;a++){let b=n&&a===0,[x,y]=q&&q.length?q[a]:kt(N.x+s(-260,260),N.y+s(-220,220)),o=xc(b?r.boss:l(r.m),b?t+2:t,b?`boss`:`elite`,x,y);o.hp=o.max*=b?1.5:1+.12*e,o.dmg*=1+.08*e,o.tk=!0,b&&(o.goldBoss=!0,o.n=`Tướng Kim · `+o.n),j.enemies.push(o)}j.tk.left=i}",'tk493waves');
+patch("j.tk=null,j.field=null,","j.tk=null,j.field=null,n.map&&(j.free459=n.prevFree||null,Ik(ic(Math.min(I.stage,ct)))),",'tk493back');
+patch("tuần này: ${e.used?`đã đánh`:`chưa đánh`} · kỷ lục tuần","hôm nay: ${e.used||0}/2 lượt · kỷ lục hôm nay",'tk493ui1');
+patch("e.used?`<button class=\"btn\" disabled>Đã đánh tuần này</button>`","e.used>=2?`<button class=\"btn\" disabled>Hết lượt hôm nay</button>`",'tk493ui2');
+patch("document.body.classList.add(`tyvo-active`),","document.body.classList.add(`tyvo-active`),(()=>{const Z=(a.free459||[]).filter(z=>/^Lôi đài/.test(z.n)&&window.JMO_V278&&window.JMO_V278[z.id]),z=Z[Math.floor(Math.random()*Z.length)];z&&(Ik(z),[N.x,N.y]=__spawn379(D.w/2,D.h/2))})(),",'tyvo493');
+patch("vC=3,yC=75,bC=60","vC=3,yC=300,bC=60",'wb493time');
+patch("t.hp=t.max*=bC,t.dmg*=1.1,","t.hp=t.max*=bC,t.dmg*=11,",'wb493dmg');
+patch("...VC(200,240));t.hp","...(e.bossAt?kt(e.bossAt[0],e.bossAt[1]):VC(200,240)));t.hp",'wb493at');
+patch("return t.wbTries=_s(t.wbTries)+1,IC(),j.dg={kind:`wb`,t:0,limit:yC,L:jC(3),tid:FC(),dmg:0,week:e.week},","return t.wbTries=_s(t.wbTries)+1,IC(),j.dg={kind:`wb`,t:0,limit:yC,L:jC(3),tid:FC(),dmg:0,week:e.week},(()=>{const Z=(a.free459||[]).filter(z=>/^Công thành/.test(z.n)&&window.JMO_V278&&window.JMO_V278[z.id]),z=Z[Math.floor(Math.random()*Z.length)];if(!z)return;const d0=j.dg;d0.prevFree=j.free459||null,d0.field459=1,j.free459=z,Ik(z),[N.x,N.y]=__spawn379(D.w/2,D.h/2),I.wave=1;const g=Ht.g;if(g&&g.ok){const c=__clear379(g);let b=0;for(let k=1;k<c.length;k++)c[k]>c[b]&&(b=k);d0.bossAt=[(b%g.gw+.5)*g.cw,(Math.floor(b/g.gw)+.5)*g.ch]}HC(),Ks()})(),",'wb493map');
+patch("function BC(){let e=j.dgBefore,t=j.ground;","function BC(){j.dg&&j.dg.field459&&(j.free459=j.dg.prevFree||null);let e=j.dgBefore,t=j.ground;",'wb493back');
+patch("j.field&&!j.tower&&!j.tk&&!j.dg&&!e.dummy&&Js(e)","j.field&&!j.tower&&!j.tk&&(!j.dg||j.dg.field459)&&!e.dummy&&Js(e)",'wb493js');
+patch("if(j.field&&!j.tower&&!j.tk&&!j.dg){j.enemies=j.enemies.filter(e=>!e.dead),Ys()","if(j.dg&&j.dg.field459&&j.field){j.enemies=j.enemies.filter(e=>!e.dead);return}if(j.field&&!j.tower&&!j.tk&&!j.dg){j.enemies=j.enemies.filter(e=>!e.dead),Ys()",'wb493gl');
+patch("!j.tower&&!j.tk&&!j.dg&&j.field&&qs(e)","!j.tower&&!j.tk&&(!j.dg||j.dg.field459)&&j.field&&qs(e)",'wb493qs');
+patch("function WC(e){let t=j.dg;return t?(t.t+=e,j.stall=0,UC(),","function WC(e){let t=j.dg;return t?(t.t+=e,j.stall=0,UC(),t.field459&&t.boss&&(t.boss.dead||t.boss.hp<=0)?(ZC(!0),!0):",'wb493end');
+patch("Chiến trường Tống Kim: mỗi tuần 1 trận, ${Cx} đợt tinh anh rồi Tướng Kim (có Tuyệt chiêu).","Chiến trường Tống Kim: mỗi ngày 2 trận, vào ngẫu nhiên một bản đồ Tống Kim; mỗi đợt có số quân bằng số quái của bản đồ đó, ${wx} đợt, đợt cuối có Tướng Kim (có Tuyệt chiêu).",'tk493desc');
 if(RUN){fs.writeFileSync(file,code);
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('v459 maps',{chain:CHAIN.length,free:FREE.length});}
