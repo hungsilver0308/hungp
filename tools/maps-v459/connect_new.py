@@ -39,7 +39,7 @@ def run(k):
   water=(G_-R_>=14)&(B_-R_>=6)&(G_-B_>=3)&(G_-B_<=28)&(G_>70)
   full=np.asarray(Image.open('out/%s/bg.jpg'%k).convert('L')).astype(float).reshape(448,8,448,8);sd=full.std((1,3))
   water|=(G_-R_>=4)&(G_-R_<14)&(R_-B_>=8)&(R_-B_<=22)&(G_>100)&(sd<13)
-  water=nd.binary_opening(water,np.ones((3,3)));water=nd.binary_closing(water,np.ones((3,3)))
+  water=nd.binary_opening(water,np.ones((2,2)));water=nd.binary_closing(water,np.ones((3,3)))
   lab_w,nw=nd.label(water);sw=np.bincount(lab_w.ravel());sw[0]=0;water=np.isin(lab_w,np.flatnonzero(sw>=40))
   G&=~water;void=void|water
   CARVE={'213':[((1536,1736),(1946,2069)),((2253,1403),(2714,1762))]}
@@ -50,8 +50,8 @@ def run(k):
   l,n=nd.label(G);s=np.bincount(l.ravel());s[0]=0
   cv=nd.mean(cov,l,np.arange(n+1));roofs=0;dropped=0;joined=[]
   for c in range(1,n+1):
-    if s[c]<200: G[l==c]=False;dropped+=1
-    elif cv[c]>.4: G[l==c]=False;roofs+=1
+    if s[c]<1500: G[l==c]=False;dropped+=1
+    elif cv[c]>.4 and s[c]<6000: G[l==c]=False;roofs+=1
   # join remaining components to the main one, cheapest wall crossing, 100 px wide, never across void
   for it in range(200):
     l,n=nd.label(G);s=np.bincount(l.ravel());s[0]=0

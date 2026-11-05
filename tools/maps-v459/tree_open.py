@@ -34,7 +34,15 @@ def run(k):
   t=T.reshape(448,8,448,8).mean((1,3))>.25;c=C.reshape(448,8,448,8).mean((1,3))>.25
   bg=np.asarray(Image.open('out/%s/bg.jpg'%k).convert('L').resize((448,448),Image.BOX)).astype(float)
   under=nd.binary_dilation(t,iterations=2)&~nd.binary_dilation(c,iterations=1)&(bg>=10)
-  opened=~G&under
+  # per blocked blob: open only where the blob is mostly trees; mixed blobs (house + trees) keep a 3-cell margin to the non-tree part
+  lb,nb=nd.label(~G);opened=np.zeros_like(G)
+  if nb:
+    tot=np.bincount(lb.ravel(),minlength=nb+1);und=np.bincount(lb[under],minlength=nb+1)
+    frac=und/np.maximum(tot,1)
+    keep=nd.binary_dilation(~G&~under,iterations=3)
+    for b in range(1,nb+1):
+      if frac[b]>=.6: opened|=(lb==b)&under
+      elif frac[b]>=.15: opened|=(lb==b)&under&~keep
   G2=G|opened
   yy,xx=np.mgrid[0:448,0:448]*8+4
   R=np.zeros_like(G2)
