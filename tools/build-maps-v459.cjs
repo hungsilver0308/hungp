@@ -103,6 +103,9 @@ patch("I.main=i.starter),y_(),j.dirty=!0,F(),j.life=j.P.life,j.mana=j.P.mana,Jv(
 // player's round foot shadow until its paper doll (with its own shadow) is ready.
 patch("if(!i&&!rp.has(n.tid)&&!__shadow412(t,n,o*qd)){","if(!i&&(r||!rp.has(n.tid))&&(r||!__shadow412(t,n,o*qd))){",'tvshadow496');
 patch("function lS(e,t){return{fac:e.factionKey,factionKey:e.factionKey,sex:e.sex||0,__noShadow:!0,eq:t}}","function lS(e,t){return{fac:e.factionKey,factionKey:e.factionKey,sex:e.sex||0,__noShadow:!1,eq:t}}",'tvshadow496doll');
+// v497: Tỷ Võ time-out: the fighter with the larger share of life left wins (player share vs opponent share); a tie still counts as time-out.
+patch("n.roundLeft<=0)return CS(!1,`timeout`),!0","n.roundLeft<=0){const o=j.enemies.filter(e=>e.tvFighter&&!e.dead&&e.hp>0),me=j.life/Math.max(1,j.P.life),op=o.length?Math.max(...o.map(e=>e.hp/Math.max(1,e.max))):0;if(o.length&&me>op){G(`Hết giờ: bạn còn ${Math.round(me*100)}% sinh lực, đối thủ còn ${Math.round(op*100)}% · <b class=\"up\">thắng trận</b>`),n.roundActive=!1;for(const e of o)e.hp=0;return!1}return CS(!1,`timeout`),!0}",'tyvo497');
+patch("t===`timeout`?`Hết 5 phút. Bạn bị đưa khỏi đài tỷ võ.`","t===`timeout`?`Hết 5 phút, sinh lực không nhiều hơn đối thủ. Bạn bị đưa khỏi đài tỷ võ.`",'tyvo497msg');
 if(RUN){fs.writeFileSync(file,code);
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('v459 maps',{chain:CHAIN.length,free:FREE.length});}
