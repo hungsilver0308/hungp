@@ -25,6 +25,10 @@ hw = ndimage.binary_dilation(connect_new.coverage(k) | (B.reshape(448, 8, 448, 8
 cand = (n == 0) & (~ndimage.binary_dilation(cov > 0.08, iterations=1) | ((cov <= 0.25) & ~hw))
 lab, m = ndimage.label(cand); sz = ndimage.sum(cand, lab, range(1, m + 1))
 new = (n == 1) | np.isin(lab, 1 + np.where(sz >= 150)[0])
+# areas the player asked to clear completely (fences, log piles, small stones), map px centre and radius
+FORCE = {'59': [((1100, 760), 330), ((280, 2980), 280)]}
+yy, xx = np.mgrid[0:448, 0:448] * 8 + 4
+for (cx, cy), r in FORCE.get(k, []): new |= (xx - cx) ** 2 + (yy - cy) ** 2 <= r * r
 ok = new.astype(np.uint8)
 nav['ok'] = build_nav.rle(ok.reshape(-1)); json.dump(nav, open('out/%s/nav_orig.json' % k, 'w'))
 print(json.dumps({'map': k, 'opened': int(ok.sum() - (n & ok).sum()), 'walk': round(float(ok.mean()), 3)}))
