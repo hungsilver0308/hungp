@@ -1,5 +1,5 @@
 const fs = require('fs'), vm = require('vm'), assert = require('node:assert/strict');
-const source = fs.readFileSync('js/item-speed-cap-v331.extension.js', 'utf8').replace(/\r\n/g, '\n').replace('  value = value === -1 ? 0 : value;\n', '  value = value === -1 ? 0 : value;\n  if (item.d !== 10 && value > 0) value *= .5;\n'); // v487: non-horse speed counts half
+const source = fs.readFileSync('js/item-speed-cap-v331.extension.js', 'utf8').replace(/\r\n/g, '\n').replace('  value = value === -1 ? 0 : value;\n', '  value = value === -1 ? 0 : value;\n  if (item.d !== 10 && value > 0) value *= .5;\n').split('  p[0] = Math.min(100, p[0]);\n').join('  if (item.d !== 10 && p[0] > 0) p[0] *= .5;\n  p[0] = Math.min(100, Math.round(p[0] * 100) / 100);\n'); // v487/v488: non-horse speed counts half
 assert(fs.readFileSync('assets/game.hungp-v294.js', 'utf8').includes(source.trimEnd()));
 const ctx = {window: {}, I: {eq: {}}, At: id => id, wn: (item, id, v) => v * (1 + (item.hlv || 0) * .03), Dt: (item, v) => v > 0 ? v * (1 + (item.enh || 0) * .08 + (item.plv || 0) * .05) : v, Hn: item => item.hidden || 0, io: item => item.activeExt || 0, He: (key, p) => key + ':' + p[0], ca: () => ' chưa mở'};
 vm.createContext(ctx); vm.runInContext(source, ctx);
@@ -27,4 +27,5 @@ item = gear(0, [['attackspeed_v', 60, 60]], [row('lifemax_v', 200), row('attacks
 assert.equal(plan(item).attackspeed_v.value, 90, 'Locked magic and set lines must not count');
 item.hidden = 3; assert.equal(plan(item).attackspeed_v.value, 100);
 assert.equal(ctx.window.VLI_ITEM_SPEED_CAP.scope, 'item');
+{const lines = vm.runInContext('itemSpeedLines331', ctx)(gear(3, [], [row('lifemax_v', 1), row('attackspeed_v', 30)], {hidden: 0}));assert(lines.some(l => l[0] === 'h' && l[1].startsWith('attackspeed_v:15')), 'v488: locked line shows the halved value');}
 console.log('v331: per-item speed cap, aliases, taming/enhancement/upgrade, activation, penalties and immutable source values passed');

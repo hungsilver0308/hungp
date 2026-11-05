@@ -1,4 +1,4 @@
 {
-  "version": "20261105-v487",
-  "message": "Tốc độ đánh ngoại/nội công và tốc độ di chuyển từ trang bị (thường và hoàng kim, trừ ngựa) chỉ còn 50% chỉ số gốc; cường hóa, nâng cấp vẫn nhân thêm, tối đa 100%/món."
+  "version": "20261105-v488",
+  "message": "Bảng thông tin trang bị: các dòng tốc độ ẩn chưa mở và dòng bộ chưa kích hoạt cũng hiện số đã giảm 50% (trừ ngựa)."
 }

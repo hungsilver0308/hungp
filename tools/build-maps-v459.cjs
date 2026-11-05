@@ -66,6 +66,9 @@ patch('files:data.files.length})};\n})();\n','files:data.files.length})};\n})();
 // v487: equipment attack speed (ngoại/nội công) and movement speed count half of the item's own value (normal and gold items, horses excluded); enhancement still multiplies it and each item stays capped at 100%.
 patch("  value = value === -1 ? 0 : value;\n","  value = value === -1 ? 0 : value;\n  if (item.d !== 10 && value > 0) value *= .5;\n",'speedhalf487a');
 patch("let key=itemSpeedKey331(speedItem331,r),limit=key&&speedPlan331[key];if(limit&&i[0]>0)i[0]*=limit.scale;","let key=itemSpeedKey331(speedItem331,r),limit=key&&speedPlan331[key];if(key&&i[0]>0&&speedItem331.d!==10)i[0]*=.5;if(limit&&i[0]>0)i[0]*=limit.scale;",'speedhalf487b');
+// v488: locked hidden/set speed lines in the item tooltip show the halved value too (horses unchanged).
+patch("  p[0] = Math.min(100, p[0]);\n  lines.push(['h', He(name, p) + ' (ẩn'","  if (item.d !== 10 && p[0] > 0) p[0] *= .5;\n  p[0] = Math.min(100, Math.round(p[0] * 100) / 100);\n  lines.push(['h', He(name, p) + ' (ẩn'",'speedline488a');
+patch("  p[0] = Math.min(100, p[0]);\n  lines.push(['h', He(name, p) + ` (mặc","  if (item.d !== 10 && p[0] > 0) p[0] *= .5;\n  p[0] = Math.min(100, Math.round(p[0] * 100) / 100);\n  lines.push(['h', He(name, p) + ` (mặc",'speedline488b');
 if(RUN){fs.writeFileSync(file,code);
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('v459 maps',{chain:CHAIN.length,free:FREE.length});}
