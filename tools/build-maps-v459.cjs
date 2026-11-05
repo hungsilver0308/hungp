@@ -97,6 +97,8 @@ patch("Chiến trường Tống Kim: mỗi tuần 1 trận, ${Cx} đợt tinh an
 // Tống Kim soldiers keep their posts until the player comes near, and auto-hunt walks to the nearest one on the Tống Kim map.
 patch("let t=Math.max(1,I.lvl),n=ic(Math.min(I.stage,ct));Ht.key!==n.id&&Wt(n.id);","let t=Math.max(1,I.lvl),n=ic(Math.min(I.stage,ct));!(j.tyvo&&j.tyvo.arena)&&Ht.key!==n.id&&Wt(n.id);",'tyvo494grid');
 patch("if(!near)return find&&j.field&&!j.tower&&!j.tk?move||nearest:null;","if(!near)return find&&(j.field&&!j.tower&&!j.tk||j.tk&&j.tk.map)?move||nearest:null;",'tk494hunt');
+// v495: a newly created character first appears on the paved square before the yamen in Ba Lăng huyện (map px 2733,1278).
+patch("I.main=i.starter),y_(),j.dirty=!0,F(),j.life=j.P.life,j.mana=j.P.mana,Jv(),typeof rx==`function`&&rx(),Cb(),J(!0),","I.main=i.starter),y_(),j.dirty=!0,F(),j.life=j.P.life,j.mana=j.P.mana,Jv(),typeof rx==`function`&&rx(),Cb(),I.stage===1&&ic(1).id===53&&(N.x=2733,N.y=1278,Ht.key===53&&([N.x,N.y]=__spawn379(N.x,N.y))),J(!0),",'spawn495');
 if(RUN){fs.writeFileSync(file,code);
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('v459 maps',{chain:CHAIN.length,free:FREE.length});}
