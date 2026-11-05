@@ -1,4 +1,4 @@
 {
-  "version": "20261105-v493",
-  "message": "Tống Kim vào ngẫu nhiên 1 bản đồ Tống Kim, mỗi đợt quái bằng số quái của bản đồ, ngày 2 lượt; Tỷ Võ đánh trên bản đồ Lôi đài; Boss tuần xuất hiện ở vùng rộng nhất của bản đồ Công thành chiến ngẫu nhiên, có quái thường, sát thương x10, 5 phút."
+  "version": "20261105-v494",
+  "message": "Sửa lỗi Tỷ Võ không di chuyển được trên map Lôi đài; Tống Kim: quân giữ vị trí đến khi người chơi lại gần, tự động săn quái đi tới quân gần nhất."
 }

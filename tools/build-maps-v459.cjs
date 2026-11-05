@@ -78,11 +78,11 @@ patch("if(e.used>=1){K(`Tuần này đã đánh Tống Kim rồi, thứ Hai quay
 patch("e.used=1,L(),j.field=null","e.used=(e.used||0)+1,L(),j.field=null",'tk493used');
 patch("j.tk={wave:1,score:0,kills:0},","j.tk={wave:1,score:0,kills:0},(()=>{const Z=(a.free459||[]).filter(z=>/^Tống Kim/.test(z.n)&&window.JMO_V278&&window.JMO_V278[z.id]),z=Z[Math.floor(Math.random()*Z.length)];z&&(j.tk.prevFree=j.free459||null,j.tk.map=z,j.free459=z,Ik(z),[N.x,N.y]=__spawn379(D.w/2,D.h/2))})(),",'tk493map');
 patch("function Ox(){let e=j.tk.wave,t=Math.max(10,I.lvl),n=e===wx;typeof P==`function`&&P(),j.enemies=[],j.stall=0;let r=ac(t),i=n?1:3+e;for(let a=0;a<i;a++){let[i,a]=kt(N.x+s(-260,260),N.y+s(-220,220)),o=xc(n?r.boss:l(r.m),n?t+2:t,n?`boss`:`elite`,i,a);o.hp=o.max*=n?1.5:1+.12*e,o.dmg*=1+.08*e,o.tk=!0,n&&(o.goldBoss=!0,o.n=`Tướng Kim · `+o.n),j.enemies.push(o)}}",
- "function Ox(){let e=j.tk.wave,t=Math.max(10,I.lvl),n=e===wx;typeof P==`function`&&P(),j.enemies=[],j.stall=0;let r=j.tk.map&&j.tk.map.m&&j.tk.map.m.length?j.tk.map:ac(t),q=j.tk.map?Us():null,i=q&&q.length?q.length:n?1:3+e;for(let a=0;a<i;a++){let b=n&&a===0,[x,y]=q&&q.length?q[a]:kt(N.x+s(-260,260),N.y+s(-220,220)),o=xc(b?r.boss:l(r.m),b?t+2:t,b?`boss`:`elite`,x,y);o.hp=o.max*=b?1.5:1+.12*e,o.dmg*=1+.08*e,o.tk=!0,b&&(o.goldBoss=!0,o.n=`Tướng Kim · `+o.n),j.enemies.push(o)}j.tk.left=i}",'tk493waves');
+ "function Ox(){let e=j.tk.wave,t=Math.max(10,I.lvl),n=e===wx;typeof P==`function`&&P(),j.enemies=[],j.stall=0;let r=j.tk.map&&j.tk.map.m&&j.tk.map.m.length?j.tk.map:ac(t),q=j.tk.map?Us():null,i=q&&q.length?q.length:n?1:3+e;for(let a=0;a<i;a++){let b=n&&a===0,[x,y]=q&&q.length?q[a]:kt(N.x+s(-260,260),N.y+s(-220,220)),o=xc(b?r.boss:l(r.m),b?t+2:t,b?`boss`:`elite`,x,y);o.hp=o.max*=b?1.5:1+.12*e,o.dmg*=1+.08*e,o.tk=!0,q&&q.length&&(o.homeX=x,o.homeY=y,o.aggro=!1),b&&(o.goldBoss=!0,o.n=`Tướng Kim · `+o.n),j.enemies.push(o)}j.tk.left=i}",'tk493waves');
 patch("j.tk=null,j.field=null,","j.tk=null,j.field=null,n.map&&(j.free459=n.prevFree||null,Ik(ic(Math.min(I.stage,ct)))),",'tk493back');
 patch("tuần này: ${e.used?`đã đánh`:`chưa đánh`} · kỷ lục tuần","hôm nay: ${e.used||0}/2 lượt · kỷ lục hôm nay",'tk493ui1');
 patch("e.used?`<button class=\"btn\" disabled>Đã đánh tuần này</button>`","e.used>=2?`<button class=\"btn\" disabled>Hết lượt hôm nay</button>`",'tk493ui2');
-patch("document.body.classList.add(`tyvo-active`),","document.body.classList.add(`tyvo-active`),(()=>{const Z=(a.free459||[]).filter(z=>/^Lôi đài/.test(z.n)&&window.JMO_V278&&window.JMO_V278[z.id]),z=Z[Math.floor(Math.random()*Z.length)];z&&(Ik(z),[N.x,N.y]=__spawn379(D.w/2,D.h/2))})(),",'tyvo493');
+patch("document.body.classList.add(`tyvo-active`),","document.body.classList.add(`tyvo-active`),(()=>{const Z=(a.free459||[]).filter(z=>/^Lôi đài/.test(z.n)&&window.JMO_V278&&window.JMO_V278[z.id]),z=Z[Math.floor(Math.random()*Z.length)];z&&(j.tyvo.arena=z,Ik(z),[N.x,N.y]=__spawn379(D.w/2,D.h/2))})(),",'tyvo493');
 patch("vC=3,yC=75,bC=60","vC=3,yC=300,bC=60",'wb493time');
 patch("t.hp=t.max*=bC,t.dmg*=1.1,","t.hp=t.max*=bC,t.dmg*=11,",'wb493dmg');
 patch("...VC(200,240));t.hp","...(e.bossAt?kt(e.bossAt[0],e.bossAt[1]):VC(200,240)));t.hp",'wb493at');
@@ -93,6 +93,10 @@ patch("if(j.field&&!j.tower&&!j.tk&&!j.dg){j.enemies=j.enemies.filter(e=>!e.dead
 patch("!j.tower&&!j.tk&&!j.dg&&j.field&&qs(e)","!j.tower&&!j.tk&&(!j.dg||j.dg.field459)&&j.field&&qs(e)",'wb493qs');
 patch("function WC(e){let t=j.dg;return t?(t.t+=e,j.stall=0,UC(),","function WC(e){let t=j.dg;return t?(t.t+=e,j.stall=0,UC(),t.field459&&t.boss&&(t.boss.dead||t.boss.hp<=0)?(ZC(!0),!0):",'wb493end');
 patch("Chiến trường Tống Kim: mỗi tuần 1 trận, ${Cx} đợt tinh anh rồi Tướng Kim (có Tuyệt chiêu).","Chiến trường Tống Kim: mỗi ngày 2 trận, vào ngẫu nhiên một bản đồ Tống Kim; mỗi đợt có số quân bằng số quái của bản đồ đó, ${wx} đợt, đợt cuối có Tướng Kim (có Tuyệt chiêu).",'tk493desc');
+// v494: the Tỷ Võ opponent keeps the Lôi đài grid (it used to reload the training map's grid, leaving both fighters on blocked cells);
+// Tống Kim soldiers keep their posts until the player comes near, and auto-hunt walks to the nearest one on the Tống Kim map.
+patch("let t=Math.max(1,I.lvl),n=ic(Math.min(I.stage,ct));Ht.key!==n.id&&Wt(n.id);","let t=Math.max(1,I.lvl),n=ic(Math.min(I.stage,ct));!(j.tyvo&&j.tyvo.arena)&&Ht.key!==n.id&&Wt(n.id);",'tyvo494grid');
+patch("if(!near)return find&&j.field&&!j.tower&&!j.tk?move||nearest:null;","if(!near)return find&&(j.field&&!j.tower&&!j.tk||j.tk&&j.tk.map)?move||nearest:null;",'tk494hunt');
 if(RUN){fs.writeFileSync(file,code);
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('v459 maps',{chain:CHAIN.length,free:FREE.length});}
