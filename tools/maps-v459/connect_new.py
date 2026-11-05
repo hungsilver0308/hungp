@@ -42,7 +42,7 @@ def run(k):
   water=nd.binary_opening(water,np.ones((2,2)));water=nd.binary_closing(water,np.ones((3,3)))
   lab_w,nw=nd.label(water);sw=np.bincount(lab_w.ravel());sw[0]=0;water=np.isin(lab_w,np.flatnonzero(sw>=40))
   G&=~water;void=void|water
-  CARVE={'213':[((1536,1736),(1946,2069)),((2253,1403),(2714,1762))]}
+  CARVE={'176':[((1110,1030),(1250,780)),((1250,780),(1340,520))],'213':[((1536,1736),(1946,2069)),((2253,1403),(2714,1762))]}
   for (x0,y0),(x1,y1) in CARVE.get(k,[]):
     L=np.zeros_like(G)
     for t in np.linspace(0,1,200): L[int((y0+(y1-y0)*t)//8),int((x0+(x1-x0)*t)//8)]=True
