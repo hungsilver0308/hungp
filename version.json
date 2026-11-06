@@ -1,4 +1,4 @@
 {
-  "version": "20261105-v504",
-  "message": "Bỏ mọi giới hạn nâng cấp: cộng/trừ điểm tiềm năng không giới hạn số lượng; chiêu thức lên cấp vượt mức tối đa cũ (điểm kỹ năng, luyện chiêu, trang bị); càng nhiều điểm càng mạnh."
+  "version": "20261105-v505",
+  "message": "Cộng điểm kỹ năng vượt cấp tối đa: mỗi cấp cần số điểm bằng 50% cấp hiện tại. Giới hạn sát thương một đòn trên 1 triệu: boss hoàng kim tối đa 10% máu, boss tuần 5%, boss ải 25%."
 }

@@ -147,6 +147,17 @@ patch("s=u(Math.floor(Number(n)||1),1,i+Ye)","s=Math.max(1,Math.floor(Number(n)|
 patch("let c=Math.min(Ye,s-i),l=o(r[i-2]);","let c=s-i,l=o(r[i-2]);",'nocap504_x');
 patch("n.lv>=t.max?n?`\u0110\u00e3 luy\u1ec7n t\u1ed1i \u0111a`","!n?n?`\u0110\u00e3 luy\u1ec7n t\u1ed1i \u0111a`",'nocap504_13');
 patch("I.sk[e]=Math.max(1,Math.min(n.max,t?t.lv:1))","I.sk[e]=Math.max(1,t?t.lv:1)",'nocap504_14');
+// v505: a skill level past its table maximum costs ceil(50% of the current level) skill points (base points only, equipment/support
+// bonuses not counted); resets and builds refund/charge the same. One hit above 1,000,000 deals at most 10% of a gold boss, 5% of the weekly
+// boss and 25% of a stage boss (gold/stage bosses only when their level is at least 90% of the player's).
+patch("function vi(e){return!!e&&(I.skPts>0||rr(e)&&!I.sk[e.id])","function C505(n,r,t){r=Math.max(0,Math.floor(+r)||0),t=Math.max(0,Math.floor(+t)||0);const m=n&&n.max>0?n.max:1/0;let c=0;for(let k=r;k<r+t;k++)c+=k>=m?Math.ceil(k*.5):1;return c}function Cap505(t,c){if(!(c>1e6)||!t||t.isPlayer||t.avatar)return c;const L=Math.max(1,I.lvl||1),B=t.L||L;let p=0;t.wb||j.dg&&j.dg.kind===`wb`&&j.dg.boss===t?p=.05:t.goldBoss?B>=.9*L&&(p=.1):t.cls===`boss`&&B>=.9*L&&(p=.25);return p?Math.min(c,Math.max(1e6,p*(t.max||t.hp||0))):c}window.VLI_CAP505={cost:C505,cap:Cap505};function vi(e){return!!e&&(I.skPts>=C505(e,I.sk[e.id]||0,1)||rr(e)&&!I.sk[e.id])",'r505_0');
+patch("I.skPts<t&&!(i&&r===0)","I.skPts<C505(n,r,t)&&!(i&&r===0)",'r505_1');
+patch("return I.skPts-=t,I.sk[e]=r+t,!0","return I.skPts-=C505(n,r,t),I.sk[e]=r+t,!0",'r505_2');
+patch("Dw=e=>Object.entries(e||{}).reduce((e,[t,n])=>e+(rr(w[t])?0:+n||0),0)","Dw=e=>Object.entries(e||{}).reduce((e,[t,n])=>e+(rr(w[t])?0:C505(w[t],0,+n||0)),0)",'r505_3');
+patch("a=Math.min(a,I.skPts);let s=rr(w[i])?0:a;","for(a=Math.min(a,I.skPts);a>1&&C505(w[i],I.sk[i]||0,a)>I.skPts;)a--;let s=rr(w[i])?0:C505(w[i],I.sk[i]||0,a);",'r505_4');
+patch("let i=Math.max(1,Math.min(r.max,e-r.req+1));t.sk[n]>i&&","let i=Math.max(1,e-r.req+1);t.sk[n]>i&&",'r505_5');
+patch("l+=wc(d,`poison`,e.series,t.series,m,75,e.series5,p);","l+=Cap505(t,wc(d,`poison`,e.series,t.series,m,75,e.series5,p));",'r505_6');
+patch("c>0&&(t.__killOwner452=caster?`ai`:`player`),t.hp-=c","c=Cap505(t,c),c>0&&(t.__killOwner452=caster?`ai`:`player`),t.hp-=c",'r505_7');
 if(RUN){fs.writeFileSync(file,code);
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('v459 maps',{chain:CHAIN.length,free:FREE.length});}
