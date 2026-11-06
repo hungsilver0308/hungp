@@ -166,10 +166,11 @@ patch("I.attrBonusEarned=t,I.attrBookBonus=t,I.stage=1,","I.attrBonusEarned=t,I.
 patch("+${e.stat.reborn*20}% kinh nghiệm, +${e.stat.reborn*10}% sát thương`),I.autoPts","+${e.stat.reborn*20}% kinh nghiệm, +${e.stat.reborn*10}% sát thương, ${I.skPts} điểm kỹ năng`),I.autoPts",'rb507_2');
 // v508: auto/suggested skill points stop at each skill's max level; going past max is left to the player.
 patch("let n=I.sk[t]||0,s=Math.min(20,_i(e)-n);","let n=I.sk[t]||0,s=Math.min(20,Math.min(_i(e),e.max>0?e.max:_i(e))-n);",'ai508');
+// v510: auto HP/MP is always on in activities (Tỷ Võ, weekly boss, boat, Tống Kim, dungeons, towers); with no stock and no gold the level's best potion is used free.
 // v509: Tỷ Võ auto potions for both sides: the best red/blue potion of the player's level, free, same thresholds.
 patch("function Ic(e){j.hot=j.hot||","function TV509pot(k){let t=null;for(const n of i.potions)n.kind===k&&I.lvl>=Nc(n)&&(!t||n.tier>t.tier)&&(t=n);return t}function TV509opp(e,d){if(!e.tvFighter||e.dead||!(e.hp>0))return;const h=e.tvHot||(e.tvHot={life:0,lifeT:0,cd:0});if(h.cd=Math.max(0,h.cd-d),h.lifeT>0){const k=Math.min(d,h.lifeT);h.lifeT-=d,e.hp=Math.min(e.max,e.hp+h.life*k)}if(I.chal===`nopot`)return;if(e.hp<e.max*(I.hpPotionAt||50)/100&&(h.lifeT<=0||e.hp<e.max*.3&&h.cd<=0)){const p=TV509pot(`life`);if(p){const r=h.lifeT>0?h.life*h.lifeT:0;h.lifeT=p.dur,h.life=(r+p.total)/p.dur,h.cd=1}}}function Ic(e){j.hot=j.hot||",'tv509_0');
-patch("let r=I.autoHpPotion!==!1&&j.life<n.life*(I.hpPotionAt||50)/100,i=I.autoMpPotion!==!1&&n.main.cost>0","let r=(j.tyvo||I.autoHpPotion!==!1)&&j.life<n.life*(I.hpPotionAt||50)/100,i=(j.tyvo||I.autoMpPotion!==!1)&&n.main.cost>0",'tv509_1');
-patch("let i=Cv(e),o=i||Pc(e);o&&(Lc(e,o,!!i),","let i=j.tyvo?null:Cv(e),o=j.tyvo?TV509pot(e):i||Pc(e);o&&(Lc(e,o,!!i||!!j.tyvo),",'tv509_2');
+patch("let r=I.autoHpPotion!==!1&&j.life<n.life*(I.hpPotionAt||50)/100,i=I.autoMpPotion!==!1&&n.main.cost>0","let r=(j.tyvo||j.dg||j.tower||j.tk||I.autoHpPotion!==!1)&&j.life<n.life*(I.hpPotionAt||50)/100,i=(j.tyvo||j.dg||j.tower||j.tk||I.autoMpPotion!==!1)&&n.main.cost>0",'tv509_1');
+patch("let i=Cv(e),o=i||Pc(e);o&&(Lc(e,o,!!i),","let i=j.tyvo?null:Cv(e),b=j.tyvo?null:i||Pc(e),o=b||(j.tyvo||j.dg||j.tower||j.tk?TV509pot(e):null);o&&(Lc(e,o,!!i||!b),",'tv509_2');
 patch("if(j.tyvo&&e.tvFighter&&e.tvSkills&&e.tvSkills.length){if(sl(e,t))return;","if(j.tyvo&&e.tvFighter&&TV509opp(e,t),j.tyvo&&e.tvFighter&&e.tvSkills&&e.tvSkills.length){if(sl(e,t))return;",'tv509_3');
 if(RUN){fs.writeFileSync(file,code);
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
