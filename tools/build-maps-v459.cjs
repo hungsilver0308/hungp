@@ -170,6 +170,8 @@ patch("let n=I.sk[t]||0,s=Math.min(20,_i(e)-n);","let n=I.sk[t]||0,s=Math.min(20
 // v509: Tỷ Võ auto potions for both sides: the best red/blue potion of the player's level, free, same thresholds.
 patch("function Ic(e){j.hot=j.hot||","function TV509pot(k){let t=null;for(const n of i.potions)n.kind===k&&I.lvl>=Nc(n)&&(!t||n.tier>t.tier)&&(t=n);return t}function TV509opp(e,d){if(!e.tvFighter||e.dead||!(e.hp>0))return;const h=e.tvHot||(e.tvHot={life:0,lifeT:0,cd:0});if(h.cd=Math.max(0,h.cd-d),h.lifeT>0){const k=Math.min(d,h.lifeT);h.lifeT-=d,e.hp=Math.min(e.max,e.hp+h.life*k)}if(I.chal===`nopot`||I.autoHpPotion===!1)return;if(e.hp<e.max*(I.hpPotionAt||50)/100&&(h.lifeT<=0||e.hp<e.max*.3&&h.cd<=0)){const p=TV509pot(`life`);if(p){const r=h.lifeT>0?h.life*h.lifeT:0;h.lifeT=p.dur,h.life=(r+p.total)/p.dur,h.cd=1}}}function Ic(e){j.hot=j.hot||",'tv509_0');
 patch("if(j.tyvo&&e.tvFighter&&e.tvSkills&&e.tvSkills.length){if(sl(e,t))return;","if(j.tyvo&&e.tvFighter&&TV509opp(e,t),j.tyvo&&e.tvFighter&&e.tvSkills&&e.tvSkills.length){if(sl(e,t))return;",'tv509_3');
+// v512: every potion restores twice its HP/MP.
+patch("e.potions.push(...r);","e.potions.push(...r);for(const p of e.potions)p.x2v512||(p.x2v512=1,p.total*=2,p.mtotal&&(p.mtotal*=2));",'pot512');
 if(RUN){fs.writeFileSync(file,code);
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('v459 maps',{chain:CHAIN.length,free:FREE.length});}
