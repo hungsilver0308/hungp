@@ -206,6 +206,8 @@ patch("let y=(m?.68:.5)*c,","let y=(m?.68:.5)*o,",'tvdiff524_1');
 patch("*c*Math.min(t,2.5),j.P.life*.6)","*o*Math.min(t,2.5),j.P.life*.6)",'tvdiff524_2');
 patch("function zS(e){","function TV524(a){const k=[1,1.5,2][j.tyvo&&j.tyvo.difficulty]||1;a.tvDiff524=k;if(k===1)return;a.def*=k;a.tvNaturalDef=a.def;a.tvTaken524=1/k;a.tvDamageScale=(a.tvDamageScale||1)*k;a.dmg=Math.min(a.dmg*k,j.P.life*.95)}function zS(e){if(e&&e.tvTaken524)return{dmg:e.tvTaken524,taken:1,heal:0};",'tvdiff524_3');
 patch("a.tvSkillCd=s(.25,.45),a}function vS","a.tvSkillCd=s(.25,.45),TV524(a),a}function vS",'tvdiff524_4');
+// v525: Đường Môn 120 skill (710) creates its 6 s illusion every 30 s at every level (was 30 s at level 1 down to 15 s at level 20).
+patch("function advancedDamage310(){","(()=>{const e=ADV310&&ADV310.mechanics120&&ADV310.mechanics120[710];if(e&&!e.cd525){e.cd525=1;e.parameters.cooldownSeconds=[30,30];for(const l of e.levels){l.values.cooldownSeconds=30;l.labels=l.labels.map(x=>x.replace(/Mỗi [0-9.,]+ giây tạo ảo ảnh/,`Mỗi 30 giây tạo ảo ảnh`))}}})();function advancedDamage310(){",'cd525');
 if(RUN){fs.writeFileSync(file,code);
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('v459 maps',{chain:CHAIN.length,free:FREE.length});}
