@@ -1,4 +1,4 @@
 {
-  "version": "20261105-v517",
-  "message": "Chuẩn cân bằng chung: sát thương 1 lần xuất chiêu lên 1 mục tiêu trung tính bằng nhau giữa các phái và giữa nội/ngoại công cùng cấp, tính theo chỉ số cơ bản của nhân vật; trang bị (sát thương vũ khí...) cộng thêm như nhau cho cả nội và ngoại công. Áp dụng mọi nơi, giữ giới hạn sát thương lên boss."
+  "version": "20261105-v518",
+  "message": "Một lần xuất chiêu lên 1 mục tiêu trung tính (không kháng, không né, không chí mạng) gây đúng cùng một tổng sát thương cho mọi phái, nội và ngoại công cùng cấp, không còn dao động ngẫu nhiên; chiêu phụ đã tính gộp vào lần xuất chiêu."
 }
