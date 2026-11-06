@@ -170,7 +170,7 @@ patch("let n=I.sk[t]||0,s=Math.min(20,_i(e)-n);","let n=I.sk[t]||0,s=Math.min(20
 // v521: Tỷ Võ opponent potion heals the same share of its HP as the potion heals of the player life, at most 25% of its HP per potion, with a green +HP number.
 // v511: player potions follow the normal Auto settings everywhere (stock, then gold; nothing free). Tỷ Võ opponent drinks only while the player's auto HP is on.
 // v509: Tỷ Võ auto potions for both sides: the best red/blue potion of the player's level, free, same thresholds.
-patch("function Ic(e){j.hot=j.hot||","function TV509pot(k){let t=null;for(const n of i.potions)n.kind===k&&I.lvl>=Nc(n)&&(!t||n.tier>t.tier)&&(t=n);return t}function TV509opp(e,d){if(!e.tvFighter||e.dead||!(e.hp>0))return;const h=e.tvHot||(e.tvHot={life:0,lifeT:0,cd:0});if(h.cd=Math.max(0,h.cd-d),h.lifeT>0){const k=Math.min(d,h.lifeT);h.lifeT-=d,e.hp=Math.min(e.max,e.hp+h.life*k)}if(I.chal===`nopot`)return;if(e.hp<e.max*.6&&(h.lifeT<=0||e.hp<e.max*.3&&h.cd<=0)){const p=TV509pot(`life`);if(p){const r=h.lifeT>0?h.life*h.lifeT:0,am=e.max*Math.min(.25,p.total/Math.max(1,j.P&&j.P.life||1));h.lifeT=p.dur,h.life=(r+am)/p.dur,h.cd=1,e.tvPots=(e.tvPots||0)+1,typeof rf==`function`&&rf(e.x,e.y-(e.r||20)-26,`+`+(am>=1e6?(am/1e6).toFixed(2)+`M`:am>=1e3?Math.round(am/1e3)+`k`:Math.round(am)),`#5f5`,12)}}}function Ic(e){j.hot=j.hot||",'tv509_0');
+patch("function Ic(e){j.hot=j.hot||","function TV509pot(k){let t=null;for(const n of i.potions)n.kind===k&&I.lvl>=Nc(n)&&(!t||n.tier>t.tier)&&(t=n);return t}function TV509opp(e,d){if(!e.tvFighter||e.dead||!(e.hp>0))return;const h=e.tvHot||(e.tvHot={life:0,lifeT:0,cd:0});if(h.cd=Math.max(0,h.cd-d),h.lifeT>0){const k=Math.min(d,h.lifeT);h.lifeT-=d,e.hp=Math.min(e.max,e.hp+h.life*k)}if(I.chal===`nopot`)return;if(e.hp<e.max*.6&&(h.lifeT<=0||e.hp<e.max*.4&&h.cd<=0)){const p=TV509pot(`life`);if(p){const r=h.lifeT>0?h.life*h.lifeT:0,am=e.max*Math.min(.25,p.total/Math.max(1,j.P&&j.P.life||1));h.lifeT=p.dur,h.life=(r+am)/p.dur,h.cd=1,e.tvPots=(e.tvPots||0)+1,typeof rf==`function`&&rf(e.x,e.y-(e.r||20)-26,`+`+(am>=1e6?(am/1e6).toFixed(2)+`M`:am>=1e3?Math.round(am/1e3)+`k`:Math.round(am)),`#5f5`,12)}}}function Ic(e){j.hot=j.hot||",'tv509_0');
 patch("if(j.tyvo&&e.tvFighter&&e.tvSkills&&e.tvSkills.length){if(sl(e,t))return;","if(j.tyvo&&e.tvFighter&&TV509opp(e,t),j.tyvo&&e.tvFighter&&e.tvSkills&&e.tvSkills.length){if(sl(e,t))return;",'tv509_3');
 // v512: every potion restores twice its HP/MP.
 patch("e.potions.push(...r);","e.potions.push(...r);for(const p of e.potions)p.x2v512||(p.x2v512=1,p.total*=2,p.mtotal&&(p.mtotal*=2));",'pot512');
@@ -200,6 +200,12 @@ patch("let d=e.parts[i]*s(.85,1.15)*","let d=e.parts[i]*(e.__full517?1:s(.85,1.1
 patch("d=wc(d,i,e.series,t.series,m,75,e.series5,p)","d=wc(d,i,e.series,t.series,m,75,10+(+e.series5||0),p)",'ser520_1');
 patch("r.series5||0,r.resIgnore","10+(+r.series5||0),r.resIgnore",'ser520_2');
 patch("r,75,j.P.series5||0)","r,75,10+(+j.P.series5||0))",'ser520_3');
+// v524: Tỷ Võ difficulty k (Ngang sức 1, Cao thủ 1.5, Tông sư 2): opponent HP base x k, defense x k, damage it takes / k (resistance, past the 75% cap), its damage x k (basic hit cap 95% of player life).
+patch("([1,1.1,1.2][j.tyvo.difficulty]||1)","([1,1.5,2][j.tyvo.difficulty]||1)",'tvdiff524');
+patch("let y=(m?.68:.5)*c,","let y=(m?.68:.5)*o,",'tvdiff524_1');
+patch("*c*Math.min(t,2.5),j.P.life*.6)","*o*Math.min(t,2.5),j.P.life*.6)",'tvdiff524_2');
+patch("function zS(e){","function TV524(a){const k=[1,1.5,2][j.tyvo&&j.tyvo.difficulty]||1;a.tvDiff524=k;if(k===1)return;a.def*=k;a.tvNaturalDef=a.def;a.tvTaken524=1/k;a.tvDamageScale=(a.tvDamageScale||1)*k;a.dmg=Math.min(a.dmg*k,j.P.life*.95)}function zS(e){if(e&&e.tvTaken524)return{dmg:e.tvTaken524,taken:1,heal:0};",'tvdiff524_3');
+patch("a.tvSkillCd=s(.25,.45),a}function vS","a.tvSkillCd=s(.25,.45),TV524(a),a}function vS",'tvdiff524_4');
 if(RUN){fs.writeFileSync(file,code);
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('v459 maps',{chain:CHAIN.length,free:FREE.length});}
