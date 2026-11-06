@@ -1,4 +1,4 @@
 {
-  "version": "20261105-v522",
-  "message": "Tỷ Võ: đối thủ luôn uống bình khi máu xuống dưới 50%, không phụ thuộc cài đặt Auto của người chơi."
+  "version": "20261105-v523",
+  "message": "Tỷ Võ: đối thủ uống bình hồi máu khi máu xuống dưới 60% (cố định, không theo cài đặt Auto của người chơi)."
 }
