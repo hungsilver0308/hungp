@@ -1,4 +1,4 @@
 {
-  "version": "20261105-v503",
-  "message": "Sửa sát thương nội/ngoại công: điểm Nội công tăng sát thương chiêu nội công, điểm Sức mạnh tăng sát thương chiêu ngoại công (cùng một mức tăng); bỏ hệ số môn phái cũ; chiêu lên cấp 26-30 nhờ trang bị vẫn tăng sát thương."
+  "version": "20261105-v504",
+  "message": "Bỏ mọi giới hạn nâng cấp: cộng/trừ điểm tiềm năng không giới hạn số lượng; chiêu thức lên cấp vượt mức tối đa cũ (điểm kỹ năng, luyện chiêu, trang bị); càng nhiều điểm càng mạnh."
 }
