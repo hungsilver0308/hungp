@@ -1,4 +1,4 @@
 {
-  "version": "20261105-v502",
-  "message": "Cân bằng lại sát thương mọi chiêu tấn công theo 1 lần xuất chiêu lên 1 quái: chiêu cùng cấp (1x, 3x, 4x, 5x, 6x, 9x, 150) gây sát thương bằng nhau dù nhiều hay ít tia đạn, đánh thường hay độc; mỗi cấp chiêu mạnh hơn cấp dưới 20%."
+  "version": "20261105-v503",
+  "message": "Sửa sát thương nội/ngoại công: điểm Nội công tăng sát thương chiêu nội công, điểm Sức mạnh tăng sát thương chiêu ngoại công (cùng một mức tăng); bỏ hệ số môn phái cũ; chiêu lên cấp 26-30 nhờ trang bị vẫn tăng sát thương."
 }
