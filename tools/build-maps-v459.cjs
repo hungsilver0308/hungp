@@ -158,6 +158,8 @@ patch("a=Math.min(a,I.skPts);let s=rr(w[i])?0:a;","for(a=Math.min(a,I.skPts);a>1
 patch("let i=Math.max(1,Math.min(r.max,e-r.req+1));t.sk[n]>i&&","let i=Math.max(1,e-r.req+1);t.sk[n]>i&&",'r505_5');
 patch("l+=wc(d,`poison`,e.series,t.series,m,75,e.series5,p);","l+=Cap505(t,wc(d,`poison`,e.series,t.series,m,75,e.series5,p));",'r505_6');
 patch("c>0&&(t.__killOwner452=caster?`ai`:`player`),t.hp-=c","c=Cap505(t,c),c>0&&(t.__killOwner452=caster?`ai`:`player`),t.hp-=c",'r505_7');
+patch("t.sk[e]=Math.min(w[e].max,n)","t.sk[e]=n",'sk506_0');
+patch("t.sk9m=1}t.skPts=Math.max(0,Math.floor(+t.skPts)||0),","t.sk9m=1}t.skPts=Math.max(0,Math.floor(+t.skPts)||0);{let s506=0;for(let e in t.sk)w[e]&&!rr(w[e])&&(s506+=C505(w[e],0,t.sk[e]));const x506=1+we*Math.max(0,(t.lvl||1)-1+We*(t.rw&&t.rw.stat&&t.rw.stat.reborn||0));s506+t.skPts<x506&&(t.skPts=x506-s506)}",'sk506_1');
 if(RUN){fs.writeFileSync(file,code);
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('v459 maps',{chain:CHAIN.length,free:FREE.length});}

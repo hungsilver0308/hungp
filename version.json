@@ -1,4 +1,4 @@
 {
-  "version": "20261105-v505",
-  "message": "Cộng điểm kỹ năng vượt cấp tối đa: mỗi cấp cần số điểm bằng 50% cấp hiện tại. Giới hạn sát thương một đòn trên 1 triệu: boss hoàng kim tối đa 10% máu, boss tuần 5%, boss ải 25%."
+  "version": "20261105-v506",
+  "message": "Sửa lỗi mất điểm kỹ năng: chiêu vượt cấp tối đa bị cắt về cấp tối đa khi tải lại mà không hoàn điểm. Nay giữ nguyên cấp chiêu và tự bù lại số điểm đã mất."
 }
