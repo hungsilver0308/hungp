@@ -14,7 +14,7 @@ def spr(m, a):
 MS = dict(st=143, run=71, at=62, hurt=83, die=100)
 SRC = dict(st='st01', run='wlk', at='at', hurt='bat', die='die')
 MODELS = {'ani068': 'Thỏ trắng', 'ani069': 'Tuần Lộc'}
-SIZE = {'ani069': .55}  # v490: Tuần Lộc drawn the size of Hươu đốm (ani061)
+SIZE = {'ani069': .62}  # v490/v529: Tuần Lộc drawn the size of Hươu đốm (ani061), side-view body matched
 out = dict(anim={}, shadow={}, files=[])
 for m in MODELS:
     st = spr(m, 'st01'); Y = 0
