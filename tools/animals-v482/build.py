@@ -4,7 +4,7 @@ Body atlases follow img/a layout (rows = 8 source directions, columns = frames, 
 carries its own shadow; walking uses the model's own *_wlkb.spr, packed like js/animal-shadows-v431.
 Usage: python3 build.py RESDIR (RESDIR/index.json maps resLoad paths to files)."""
 import sys, os, json, numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 sys.path.insert(0, '/home/claude/work/audit/pack'); import sprsafe
 RES = sys.argv[1]; ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '../..'))
 idx = json.load(open(os.path.join(RES, 'index.json')))
@@ -30,12 +30,20 @@ for m in MODELS:
         x0 = min(f['x'] for r in fr for f in r if f['img'] is not None); y0 = min(f['y'] for r in fr for f in r if f['img'] is not None)
         x1 = max(f['x'] + f['w'] for r in fr for f in r if f['img'] is not None); y1 = max(f['y'] + f['h'] for r in fr for f in r if f['img'] is not None)
         w, h, n = x1 - x0, y1 - y0, len(sel)
-        A = Image.new('RGBA', (w * n, h * 8), (0, 0, 0, 0))
+        # v528: every frame is scaled on its own into an integer cell (cw x ch) at the exact place the renderer reads
+        # (x = k*round(w*s), y = d*round(h*s)); resizing the whole atlas left fractional cell edges that drifted
+        # between frames (jerky walk) and blended neighbouring frames (blur).
+        sc = round(w * D) / w; cw, ch = round(w * sc), round(h * sc)
+        A = Image.new('RGBA', (cw * n, ch * 8), (0, 0, 0, 0))
         for d in range(8):
             for k, f in enumerate(fr[d]):
-                if f['img'] is not None: A.alpha_composite(Image.fromarray(f['img']), (k * w + f['x'] - x0, d * h + f['y'] - y0))
-        sc = round(w * D) / w
-        A.resize((round(A.width * D), round(A.height * D)), Image.LANCZOS).save(os.path.join(ROOT, 'img/a/%s_%s.webp' % (m, act)), quality=90, method=6)
+                if f['img'] is None: continue
+                cell = Image.new('RGBA', (w, h), (0, 0, 0, 0)); cell.alpha_composite(Image.fromarray(f['img']), (f['x'] - x0, f['y'] - y0))
+                c2 = cell.resize((cw, ch), Image.LANCZOS)
+                if sc < .5:  # strong reductions (Tuần Lộc) get a light unsharp mask on colour, alpha kept as is
+                    r_, g_, b_, a_ = c2.split(); rgb = Image.merge('RGB', (r_, g_, b_)).filter(ImageFilter.UnsharpMask(radius=.8, percent=70, threshold=2)); c2 = Image.merge('RGBA', (*rgb.split(), a_))
+                A.alpha_composite(c2, (k * cw, d * ch))
+        A.save(os.path.join(ROOT, 'img/a/%s_%s.webp' % (m, act)), quality=95, method=6)
         out['files'].append('img/a/%s_%s.webp' % (m, act))
         states[act] = dict(f='%s_%s.webp' % (m, act), n=n, d=8, w=w, h=h, ax=X - x0, ay=Y - y0, ms=MS[act], s=sc, fixed=1)
         if act == 'st':  # icon: first standing frame of direction 0 at display density
