@@ -156,7 +156,7 @@ patch("return I.skPts-=t,I.sk[e]=r+t,!0","return I.skPts-=C505(n,r,t),I.sk[e]=r+
 patch("Dw=e=>Object.entries(e||{}).reduce((e,[t,n])=>e+(rr(w[t])?0:+n||0),0)","Dw=e=>Object.entries(e||{}).reduce((e,[t,n])=>e+(rr(w[t])?0:C505(w[t],0,+n||0)),0)",'r505_3');
 patch("a=Math.min(a,I.skPts);let s=rr(w[i])?0:a;","for(a=Math.min(a,I.skPts);a>1&&C505(w[i],I.sk[i]||0,a)>I.skPts;)a--;let s=rr(w[i])?0:C505(w[i],I.sk[i]||0,a);",'r505_4');
 patch("let i=Math.max(1,Math.min(r.max,e-r.req+1));t.sk[n]>i&&","let i=Math.max(1,e-r.req+1);t.sk[n]>i&&",'r505_5');
-patch("l+=wc(d,`poison`,e.series,t.series,m,75,e.series5,p);","l+=Cap505(t,wc(d,`poison`,e.series,t.series,m,75,e.series5,p));",'r505_6');
+patch("l+=wc(d,`poison`,e.series,t.series,m,75,e.series5,p);","l+=Cap505(t,wc(d,`poison`,e.series,t.series,m,75,10+(+e.series5||0),p));",'r505_6');
 patch("c>0&&(t.__killOwner452=caster?`ai`:`player`),t.hp-=c","c=Cap505(t,c),c>0&&(t.__killOwner452=caster?`ai`:`player`),t.hp-=c",'r505_7');
 patch("t.sk[e]=Math.min(w[e].max,n)","t.sk[e]=n",'sk506_0');
 patch("t.sk9m=1}t.skPts=Math.max(0,Math.floor(+t.skPts)||0),","t.sk9m=1}t.skPts=Math.max(0,Math.floor(+t.skPts)||0);{let s506=0;for(let e in t.sk)w[e]&&!rr(w[e])&&(s506+=C505(w[e],0,t.sk[e]));const x506=1+we*Math.max(0,(t.lvl||1)-1)+10*(t.rw&&t.rw.stat&&t.rw.stat.reborn||0);s506+t.skPts<x506&&(t.skPts=x506-s506)}",'sk506_1');
@@ -194,6 +194,10 @@ patch("function Kc(e){return{...e,parts:{...e.parts}","function Kc(e){return{...
 patch("function Tc(e,t,n=j.P,caster=n.caster||j.aiCastSource||null){","function Tc(e,t,n=j.P,caster=n.caster||j.aiCastSource||null){if(e&&e.__ev517&&e.castBudget437>0)return 0;if(e&&e.__c517&&e.castBudget437>0&&t){if(t.__c517===e.__c517)return 0;t.__c517=e.__c517;let z=0;for(const k in e.parts)z+=+e.parts[k]||0;const m=z>0?e.castBudget437/z:1;e={...e,__full517:1,parts:Object.fromEntries(Object.entries(e.parts).map(([k,v])=>[k,v*m]))}}",'tc517');
 patch("s={...Kc(e),parts:o,","s={...Kc(e),__ev517:1,parts:o,",'ev517');
 patch("let d=e.parts[i]*s(.85,1.15)*","let d=e.parts[i]*(e.__full517?1:s(.85,1.15))*",'roll517');
+// v520: five-element counter (khắc hệ) has the same base 10 for skill attacks as monster attacks already had: players, Tỷ Võ opponents and AI skills use 10 + Ngũ hành cường hóa.
+patch("d=wc(d,i,e.series,t.series,m,75,e.series5,p)","d=wc(d,i,e.series,t.series,m,75,10+(+e.series5||0),p)",'ser520_1');
+patch("r.series5||0,r.resIgnore","10+(+r.series5||0),r.resIgnore",'ser520_2');
+patch("r,75,j.P.series5||0)","r,75,10+(+j.P.series5||0))",'ser520_3');
 if(RUN){fs.writeFileSync(file,code);
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('v459 maps',{chain:CHAIN.length,free:FREE.length});}
