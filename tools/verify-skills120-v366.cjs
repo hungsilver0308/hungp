@@ -15,7 +15,7 @@ for(const [id,skill] of Object.entries(reference.skills))for(let rank=1;rank<=20
  const expected=reference.mechanics120[id].levels[rank-1].labels.map(line=>id==713?line.replace('quái đánh trượt','miễn mọi sát thương nhận vào'):id==714?line.replace('quái giảm','mục tiêu giảm'):id==710?line.replace(/Mỗi [0-9.,]+ giây tạo ảo ảnh/,'Mỗi 30 giây tạo ảo ảnh'):line);
  eq(ui.Tg({...skill,x120:1,attr:{}},rank),expected);assert.equal(ui.Vl({...skill,x120:1}),skill.prop);
 }
-assert.equal(ui.advancedLabels366(708,0)[0],ui.advancedLabels366(708,1)[0]);eq(ui.advancedLabels366(708,99),ui.advancedLabels366(708,20));
+assert.equal(ui.advancedLabels366(708,0)[0],ui.advancedLabels366(708,1)[0]);assert.notDeepEqual(ui.advancedLabels366(708,30),ui.advancedLabels366(708,20));
 assert(code.includes('m=e=>Tg(t,e).map'),'detail panel renders effect helper');assert(code.includes('${m(c)}')&&code.includes('${m(l)}'),'current/next rank cards');
 // Render the actual skill-detail HTML without invoking its event handlers.
 Object.assign(ui,{w:data.skills,I:{lvl:200,sk:{}},j:{P:{}},br:id=>ui.I.sk[id]||0,ir:()=>0,Qe:()=>false,Hl:()=>'',Ul:()=>'',hr:()=>'',rr:()=>false,vi:()=>true,Aw:()=>0,d:String,_i:()=>20,y:String,v:String,r:x=>x,Qn:()=>false,Al:()=> 'passive',Ag:()=>'',Og:()=>'',kg:()=>'',q:html=>{ui.html=html}});
