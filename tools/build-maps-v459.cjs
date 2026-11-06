@@ -172,6 +172,8 @@ patch("function Ic(e){j.hot=j.hot||","function TV509pot(k){let t=null;for(const 
 patch("if(j.tyvo&&e.tvFighter&&e.tvSkills&&e.tvSkills.length){if(sl(e,t))return;","if(j.tyvo&&e.tvFighter&&TV509opp(e,t),j.tyvo&&e.tvFighter&&e.tvSkills&&e.tvSkills.length){if(sl(e,t))return;",'tv509_3');
 // v512: every potion restores twice its HP/MP.
 patch("e.potions.push(...r);","e.potions.push(...r);for(const p of e.potions)p.x2v512||(p.x2v512=1,p.total*=2,p.mtotal&&(p.mtotal*=2));",'pot512');
+// v513: Đường Môn (ranged) dex scales skill damage exactly like strength does for melee (was dex*0.5).
+patch("f.physStat=1+(v?f.dex*xe:f.str)/be/100","f.physStat=1+(v?f.dex:f.str)/be/100",'dex513');
 if(RUN){fs.writeFileSync(file,code);
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('v459 maps',{chain:CHAIN.length,free:FREE.length});}
