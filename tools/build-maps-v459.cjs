@@ -164,6 +164,8 @@ patch("t.sk9m=1}t.skPts=Math.max(0,Math.floor(+t.skPts)||0),","t.sk9m=1}t.skPts=
 patch("!confirm(`Chuyển sinh: về cấp 1, giữ trang bị, võ công và điểm từ Tẩy Tủy Kinh. Tiếp tục?`)","!confirm(`Chuyển sinh: về cấp 1, mọi võ công về cấp 1 (trừ chiêu 90), giữ trang bị và điểm từ Tẩy Tủy Kinh, Võ Lâm Mật Tịch. Nhận thêm 50 điểm tiềm năng, 10 điểm kỹ năng. Tiếp tục?`)",'rb507_0');
 patch("I.attrBonusEarned=t,I.attrBookBonus=t,I.stage=1,","I.attrBonusEarned=t,I.attrBookBonus=t,(()=>{for(let k in I.sk){const s=w[k];s&&!rr(s)&&I.sk[k]>1&&(I.sk[k]=1)}I.skPts=10*e.stat.reborn+Math.min(15,_s(I.useN&&I.useN.vlmt))})(),I.stage=1,",'rb507_1');
 patch("+${e.stat.reborn*20}% kinh nghiệm, +${e.stat.reborn*10}% sát thương`),I.autoPts","+${e.stat.reborn*20}% kinh nghiệm, +${e.stat.reborn*10}% sát thương, ${I.skPts} điểm kỹ năng`),I.autoPts",'rb507_2');
+// v508: auto/suggested skill points stop at each skill's max level; going past max is left to the player.
+patch("let n=I.sk[t]||0,s=Math.min(20,_i(e)-n);","let n=I.sk[t]||0,s=Math.min(20,Math.min(_i(e),e.max>0?e.max:_i(e))-n);",'ai508');
 if(RUN){fs.writeFileSync(file,code);
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('v459 maps',{chain:CHAIN.length,free:FREE.length});}

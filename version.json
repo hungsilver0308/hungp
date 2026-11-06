@@ -1,4 +1,4 @@
 {
-  "version": "20261105-v507",
-  "message": "Chuyển sinh từ cấp 200, mỗi lần sau +50 cấp (tối đa yêu cầu cấp 1000). Khi chuyển sinh mọi võ công về cấp 1 (trừ chiêu 90), giữ trang bị, nhận thêm 50 điểm tiềm năng, 10 điểm kỹ năng, +20% kinh nghiệm, +10% sát thương. Máu Boss tuần x100."
+  "version": "20261105-v508",
+  "message": "Gợi ý/tự cộng điểm kỹ năng chỉ cộng đến cấp tối đa của chiêu; cộng vượt cấp do người chơi tự cộng."
 }
