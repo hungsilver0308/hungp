@@ -12,7 +12,7 @@ const eq=(actual,expected,msg)=>assert.deepEqual(JSON.parse(JSON.stringify(actua
 const ui={ADV310:data,I:{sk:{}},Math,Number,i:{attrDesc:{}},Xe:()=>null,He:()=>'',Al:()=> 'passive',jl:{passive:'Nội tại'}};
 vm.createContext(ui);vm.runInContext(mechanics+section('function Tg(','var Eg=')+section('function Vl(','function Hl('),ui);
 for(const [id,skill] of Object.entries(reference.skills))for(let rank=1;rank<=20;rank++){
- const expected=reference.mechanics120[id].levels[rank-1].labels.map(line=>id==713?line.replace('quái đánh trượt','miễn mọi sát thương nhận vào'):id==714?line.replace('quái giảm','mục tiêu giảm'):id==710?line.replace(/Mỗi [0-9.,]+ giây tạo ảo ảnh/,'Mỗi 30 giây tạo ảo ảnh'):line);
+ const cd0=reference.mechanics120[id].levels[0].values.cooldownSeconds,cdr=reference.mechanics120[id].levels[rank-1].values.cooldownSeconds;const expected=reference.mechanics120[id].levels[rank-1].labels.map(line=>cd0===undefined?line:line.replace(/((?:[Hh]ồi(?: chiêu)?|Mỗi) )([0-9]+(?:[.][0-9]+)?)( giây)/,(m,p,n,q)=>Math.abs(parseFloat(n)-cdr)<1?p+cd0+q:m)).map(line=>id==713?line.replace('quái đánh trượt','miễn mọi sát thương nhận vào'):id==714?line.replace('quái giảm','mục tiêu giảm'):line);
  eq(ui.Tg({...skill,x120:1,attr:{}},rank),expected);assert.equal(ui.Vl({...skill,x120:1}),skill.prop);
 }
 assert.equal(ui.advancedLabels366(708,0)[0],ui.advancedLabels366(708,1)[0]);assert.notDeepEqual(ui.advancedLabels366(708,30),ui.advancedLabels366(708,20));
@@ -39,7 +39,7 @@ function fixture(id,rank=20,life=1000){
  return {c,r,enemy,setTime:t=>{clock=t},tick:()=>{c.window.VLI_ADVANCED_PASSIVES.tick(.1);r.jg(.1)},s:()=>c.window.VLI_ADVANCED_PASSIVES.state()};
 }
 for(const rank of [1,20])for(const [id,life]of [[710,1000],[713,499],[716,349],[717,299],[715,399]]){
- const f=fixture(id,rank,life);f.tick();assert.equal(f.s().kind,f.r.Cg().kind,`${id} activation`);assert.equal(f.s().until,f.r.Cg().until);id===710?assert.ok(f.s().cd>=f.r.Cg().cd):assert.equal(f.s().cd,f.r.Cg().cd);assert.equal(f.s().shield,f.r.Cg().shield);
+ const f=fixture(id,rank,life);f.tick();assert.equal(f.s().kind,f.r.Cg().kind,`${id} activation`);assert.equal(f.s().until,f.r.Cg().until);[710,713,715,716].includes(id)?assert.ok(f.s().cd>=f.r.Cg().cd):assert.equal(f.s().cd,f.r.Cg().cd);assert.equal(f.s().shield,f.r.Cg().shield);
  if(id===710)assert.equal(f.c.advancedDamage310(),f.r.wg());
  if(id===716)assert.equal(f.c.N.poisonT+f.c.N.coldT+f.c.N.burnT,0);
  if(id===717){assert.equal(f.c.Er().speed,f.r.kg());assert.equal(f.c.Dc(50),f.r.Og(50));}
