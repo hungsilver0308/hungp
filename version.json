@@ -1,4 +1,4 @@
 {
-  "version": "20261105-v506",
-  "message": "Sửa lỗi mất điểm kỹ năng: chiêu vượt cấp tối đa bị cắt về cấp tối đa khi tải lại mà không hoàn điểm. Nay giữ nguyên cấp chiêu và tự bù lại số điểm đã mất."
+  "version": "20261105-v507",
+  "message": "Chuyển sinh từ cấp 200, mỗi lần sau +50 cấp (tối đa yêu cầu cấp 1000). Khi chuyển sinh mọi võ công về cấp 1 (trừ chiêu 90), giữ trang bị, nhận thêm 50 điểm tiềm năng, 10 điểm kỹ năng, +20% kinh nghiệm, +10% sát thương. Máu Boss tuần x100."
 }

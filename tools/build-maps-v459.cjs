@@ -42,15 +42,15 @@ patch('const stage=index*ot+1;if(rc(I.stage)>=index)return false;','const stage=
 patch('let t=ic(Math.min(I.stage,ct)),n=j.town;j.free459=fz||null;','let t=ic(Math.min(I.stage,ct)),n=j.town;j.free459=fz||null;{let x=0;for(let k=0;k<nt.length;k++)if(I.lvl>=nt[k].lo&&nt[k].lo>=nt[x].lo)x=k;I.lvTravel459=Math.max(I.lvTravel459??-1,x)}','manual460');
 // v462: level cap 1000; unlimited rebirths, every 50 levels from 100 up to 1000, then each needs level 1000; rebirth opens from Giang hồ.
 patch('we=1,Te=500,Ee=9999','we=1,Te=1000,Ee=9999','cap');
-patch('Pv=25,Fv=10,Iv=5,Lv=e=>Nv+Pv*u(Math.floor(+e||0),0,Fv)','Pv=50,Fv=1e6,Iv=5,Lv=e=>Math.min(1e3,Nv+Pv*Math.max(0,Math.floor(+e||0)))','reborn');
-patch('Mốc chuyển sinh: ${Array.from({length:Fv},(e,t)=>Lv(t)).join(` · `)}.','Mốc chuyển sinh: ${Array.from({length:19},(e,t)=>Lv(t)).join(` · `)}, từ lần thứ 19 trở đi mỗi lần cần cấp 1000.','rebornText');
-patch('+10% sát thương vĩnh viễn (tối đa ${Fv} lần).','+10% sát thương vĩnh viễn (không giới hạn số lần).','rebornMax');
+patch('Nv=100,Pv=25,Fv=10,Iv=5,Lv=e=>Nv+Pv*u(Math.floor(+e||0),0,Fv)','Nv=200,Pv=50,Fv=1e6,Iv=5,Lv=e=>Math.min(1e3,Nv+Pv*Math.max(0,Math.floor(+e||0)))','reborn');
+patch('Mốc chuyển sinh: ${Array.from({length:Fv},(e,t)=>Lv(t)).join(` · `)}.','Mốc chuyển sinh: ${Array.from({length:17},(e,t)=>Lv(t)).join(` · `)}, từ lần thứ 17 trở đi mỗi lần cần cấp 1000.','rebornText');
+patch('Mỗi lần về cấp 1, giữ trang bị và võ công, nhận thêm 50 điểm tiềm năng, +20% kinh nghiệm và +10% sát thương vĩnh viễn (tối đa ${Fv} lần).','Mỗi lần về cấp 1, giữ nguyên trang bị, mọi võ công về cấp 1 (trừ chiêu 90), nhận thêm 50 điểm tiềm năng, 10 điểm kỹ năng, +20% kinh nghiệm và +10% sát thương vĩnh viễn (không giới hạn số lần).','rebornMax');
 patch('[`tx`,`Tài Xỉu`],[`reborn`,`Chuyển sinh`]].concat(DS,[[`clan`,`Gia tộc`]]).filter(([e])=>!Eb.has(e));q(`<h3>Phần thưởng <small>Phúc Duyên ${t.fd}</small></h3><div class="dtabs" id="giftTabs">${n.map(([e,t])=>`<button data-g="${e}" class="${e===wb?`on`:``}">${t}</button>`).join(``)}</div>',
  '[`tx`,`Tài Xỉu`]].concat(DS,[[`clan`,`Gia tộc`]]).filter(([e])=>!Eb.has(e));q(`${wb===`reborn`?`<h3>Chuyển sinh <small>Phúc Duyên ${t.fd}</small></h3><div id="giftTabs" hidden></div>`:`<h3>Phần thưởng <small>Phúc Duyên ${t.fd}</small></h3><div class="dtabs" id="giftTabs">${n.map(([e,t])=>`<button data-g="${e}" class="${e===wb?`on`:``}">${t}</button>`).join(``)}</div>`}','rebornTab');
 patch('o(`#giftBtn`).onclick=()=>{I.fac&&(Pm(`click`),Gb())}','o(`#giftBtn`).onclick=()=>{I.fac&&(Pm(`click`),wb===`reborn`&&(wb=`login`),Gb())}','giftBtn');
 patch('Sb()&&e.push({k:`gift`,t:`Có quà chờ nhận`,go:()=>Gb()})','Sb()&&e.push({k:`gift`,t:`Có quà chờ nhận`,go:()=>(wb===`reborn`&&(wb=`login`),Gb())})','giftHint');
 patch('[`graphics/hq-v251/img/ep/knb.png`,`Kỳ Trân Các`,()=>zs(),``]]','[`graphics/hq-v251/img/ep/knb.png`,`Kỳ Trân Các`,()=>zs(),``],[`ui/quick/reborn.png`,`Chuyển sinh`,()=>Xw(`reborn`),I.lvl>=Lv(Z().stat.reborn)?`!`:``]]','quick');
-patch('rồi vào Phần thưởng → Chuyển sinh','rồi vào Giang hồ → Chuyển sinh','achText');
+patch('Đạt cấp 100, rồi vào Phần thưởng → Chuyển sinh','Đạt cấp 200, rồi vào Giang hồ → Chuyển sinh','achText');
 // v467: backgrounds of the new and repaired maps carry the release version, so a changed image is fetched again.
 {const ids=[...new Set([...CHAIN,...FREE].map(m=>m[0]).concat([9037,9176,100,101,121,13,154,162,183,19,3,320,329,332,333,350,377,7,78,960,99]))],r=(code.match(/occlusion-v278\/'\+id\+'\.json\?v=(20\d{6}-v\d{3})/)||[,'x'])[1];patch("Qd=new Map([['img/z/226.jpg','20261029-v368'],","Qd=new Map([..."+JSON.stringify(ids)+".map(e=>[`img/z/`+e+`.jpg`,`"+r+"`]),[`img/z/`+`town.jpg`,`"+r+"`],['img/z/226.jpg','20261029-v368'],",'bgver')}
 // v468: map background JPEGs were requested without any version (only .webp got ?v=), so browsers and the Pages cache kept old
@@ -84,7 +84,7 @@ patch("tuần này: ${e.used?`đã đánh`:`chưa đánh`} · kỷ lục tuần"
 patch("e.used?`<button class=\"btn\" disabled>Đã đánh tuần này</button>`","e.used>=2?`<button class=\"btn\" disabled>Hết lượt hôm nay</button>`",'tk493ui2');
 patch("document.body.classList.add(`tyvo-active`),","document.body.classList.add(`tyvo-active`),(()=>{const Z=(a.free459||[]).filter(z=>/^Lôi đài/.test(z.n)&&window.JMO_V278&&window.JMO_V278[z.id]),z=Z[Math.floor(Math.random()*Z.length)];z&&(j.tyvo.arena=z,Ik(z),[N.x,N.y]=__spawn379(D.w/2,D.h/2))})(),",'tyvo493');
 patch("vC=3,yC=75,bC=60","vC=3,yC=300,bC=60",'wb493time');
-patch("t.hp=t.max*=bC,t.dmg*=1.1,","t.hp=t.max*=bC,t.dmg*=11,",'wb493dmg');
+patch("t.hp=t.max*=bC,t.dmg*=1.1,","t.hp=t.max*=bC*100,t.dmg*=11,",'wb493dmg');
 patch("...VC(200,240));t.hp","...(e.bossAt?kt(e.bossAt[0],e.bossAt[1]):VC(200,240)));t.hp",'wb493at');
 patch("return t.wbTries=_s(t.wbTries)+1,IC(),j.dg={kind:`wb`,t:0,limit:yC,L:jC(3),tid:FC(),dmg:0,week:e.week},","return t.wbTries=_s(t.wbTries)+1,IC(),j.dg={kind:`wb`,t:0,limit:yC,L:jC(3),tid:FC(),dmg:0,week:e.week},(()=>{const Z=(a.free459||[]).filter(z=>/^Công thành/.test(z.n)&&window.JMO_V278&&window.JMO_V278[z.id]),z=Z[Math.floor(Math.random()*Z.length)];if(!z)return;const d0=j.dg;d0.prevFree=j.free459||null,d0.field459=1,j.free459=z,Ik(z),[N.x,N.y]=__spawn379(D.w/2,D.h/2),I.wave=1;const g=Ht.g;if(g&&g.ok){const c=__clear379(g);let b=0;for(let k=1;k<c.length;k++)c[k]>c[b]&&(b=k);d0.bossAt=[(b%g.gw+.5)*g.cw,(Math.floor(b/g.gw)+.5)*g.ch]}HC(),Ks()})(),",'wb493map');
 patch("function BC(){let e=j.dgBefore,t=j.ground;","function BC(){j.dg&&j.dg.field459&&(j.free459=j.dg.prevFree||null);let e=j.dgBefore,t=j.ground;",'wb493back');
@@ -159,7 +159,11 @@ patch("let i=Math.max(1,Math.min(r.max,e-r.req+1));t.sk[n]>i&&","let i=Math.max(
 patch("l+=wc(d,`poison`,e.series,t.series,m,75,e.series5,p);","l+=Cap505(t,wc(d,`poison`,e.series,t.series,m,75,e.series5,p));",'r505_6');
 patch("c>0&&(t.__killOwner452=caster?`ai`:`player`),t.hp-=c","c=Cap505(t,c),c>0&&(t.__killOwner452=caster?`ai`:`player`),t.hp-=c",'r505_7');
 patch("t.sk[e]=Math.min(w[e].max,n)","t.sk[e]=n",'sk506_0');
-patch("t.sk9m=1}t.skPts=Math.max(0,Math.floor(+t.skPts)||0),","t.sk9m=1}t.skPts=Math.max(0,Math.floor(+t.skPts)||0);{let s506=0;for(let e in t.sk)w[e]&&!rr(w[e])&&(s506+=C505(w[e],0,t.sk[e]));const x506=1+we*Math.max(0,(t.lvl||1)-1+We*(t.rw&&t.rw.stat&&t.rw.stat.reborn||0));s506+t.skPts<x506&&(t.skPts=x506-s506)}",'sk506_1');
+patch("t.sk9m=1}t.skPts=Math.max(0,Math.floor(+t.skPts)||0),","t.sk9m=1}t.skPts=Math.max(0,Math.floor(+t.skPts)||0);{let s506=0;for(let e in t.sk)w[e]&&!rr(w[e])&&(s506+=C505(w[e],0,t.sk[e]));const x506=1+we*Math.max(0,(t.lvl||1)-1)+10*(t.rw&&t.rw.stat&&t.rw.stat.reborn||0);s506+t.skPts<x506&&(t.skPts=x506-s506)}",'sk506_1');
+// v507: rebirth resets every non-90 skill to level 1; skill points become 10 per rebirth plus Võ Lâm Mật Tịch points.
+patch("!confirm(`Chuyển sinh: về cấp 1, giữ trang bị, võ công và điểm từ Tẩy Tủy Kinh. Tiếp tục?`)","!confirm(`Chuyển sinh: về cấp 1, mọi võ công về cấp 1 (trừ chiêu 90), giữ trang bị và điểm từ Tẩy Tủy Kinh, Võ Lâm Mật Tịch. Nhận thêm 50 điểm tiềm năng, 10 điểm kỹ năng. Tiếp tục?`)",'rb507_0');
+patch("I.attrBonusEarned=t,I.attrBookBonus=t,I.stage=1,","I.attrBonusEarned=t,I.attrBookBonus=t,(()=>{for(let k in I.sk){const s=w[k];s&&!rr(s)&&I.sk[k]>1&&(I.sk[k]=1)}I.skPts=10*e.stat.reborn+Math.min(15,_s(I.useN&&I.useN.vlmt))})(),I.stage=1,",'rb507_1');
+patch("+${e.stat.reborn*20}% kinh nghiệm, +${e.stat.reborn*10}% sát thương`),I.autoPts","+${e.stat.reborn*20}% kinh nghiệm, +${e.stat.reborn*10}% sát thương, ${I.skPts} điểm kỹ năng`),I.autoPts",'rb507_2');
 if(RUN){fs.writeFileSync(file,code);
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('v459 maps',{chain:CHAIN.length,free:FREE.length});}
