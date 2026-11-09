@@ -620,6 +620,21 @@ function broadcastChatMessage(msgObj) {
   }
 }
 
+// Online thật: chỉ đếm người đang mở game (không cộng bot); bỏ client im lặng quá 2 phút.
+function realOnlineCount(extraClientId) {
+  const now = Date.now();
+  for (const [id, p] of chatPresence) if (now - (p.lastSeen || 0) > 120000) chatPresence.delete(id);
+  return chatPresence.size + (extraClientId && !chatPresence.has(extraClientId) ? 1 : 0);
+}
+function broadcastChatPresence() {
+  const sseData = `event: presence\ndata: ${JSON.stringify({ online: realOnlineCount() })}\n\n`;
+  for (const client of chatClients) {
+    try { client.write(sseData); } catch (e) {}
+  }
+}
+let botChatBag = [];
+let lastBotChat = -1;
+
 // BOT chat tự động định kỳ
 setInterval(() => {
   if (chatClients.size === 0) return;
@@ -629,7 +644,15 @@ setInterval(() => {
     { name: 'Kiều Phong', faction: 'gaibang', level: 92, message: 'Tống Kim trận này đông vui quá chừng.' },
     { name: 'Vô Danh Tăng', faction: 'shaolin', level: 99, message: 'Vạn vật giai không, an nhiên luyện công.' }
   ];
-  const b = botMsgs[Math.floor(Math.random() * botMsgs.length)];
+  // Không lặp câu: lấy lần lượt theo một túi xáo trộn, hết túi mới xáo lại và không trùng câu vừa gửi.
+  if (!botChatBag.length) {
+    botChatBag = botMsgs.map((_, i) => i);
+    for (let i = botChatBag.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [botChatBag[i], botChatBag[k]] = [botChatBag[k], botChatBag[i]]; }
+    if (botChatBag.length > 1 && botChatBag[botChatBag.length - 1] === lastBotChat) botChatBag.unshift(botChatBag.pop());
+  }
+  const idx = botChatBag.pop();
+  lastBotChat = idx;
+  const b = botMsgs[idx];
   const now = new Date();
   const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
   broadcastChatMessage({
@@ -675,7 +698,7 @@ const server = http.createServer((req, res) => {
       if (res.flushHeaders) res.flushHeaders();
 
       chatClients.add(res);
-      const onlineCount = Math.max(1, chatPresence.size + (Array.isArray(BOTS) ? BOTS.length : 0));
+      const onlineCount = Math.max(1, realOnlineCount(clientId));
       res.write(`event: ready\ndata: ${JSON.stringify({ messages: chatHistory.slice(-40), online: onlineCount })}\n\n`);
 
       const keepAliveTimer = setInterval(() => {
@@ -685,7 +708,7 @@ const server = http.createServer((req, res) => {
       req.on('close', () => {
         clearInterval(keepAliveTimer);
         chatClients.delete(res);
-        chatPresence.delete(clientId);
+        if (chatPresence.delete(clientId)) broadcastChatPresence();
       });
       return;
     }
@@ -694,6 +717,7 @@ const server = http.createServer((req, res) => {
       parseJsonBody(req, (err, data) => {
         if (data && data.client_id) {
           const profile = data.profile || {};
+          const isNew = !chatPresence.has(data.client_id);
           chatPresence.set(data.client_id, {
             name: profile.name || 'Hiệp Khách',
             faction: profile.faction || 'shaolin',
@@ -701,8 +725,9 @@ const server = http.createServer((req, res) => {
             profile: profile,
             lastSeen: Date.now()
           });
+          if (isNew) broadcastChatPresence();
         }
-        return sendJson(res, 200, { ok: true });
+        return sendJson(res, 200, { ok: true, online: realOnlineCount() });
       });
       return;
     }
@@ -1150,7 +1175,7 @@ function broadcastToZone(zoneId, msg, senderWs = null) {
 }
 
 function broadcastOnlineCount() {
-  const count = players.size + BOTS.length;
+  const count = players.size; // chỉ người chơi thật, không cộng bot
   broadcast({
     type: 'online_count',
     count: count
