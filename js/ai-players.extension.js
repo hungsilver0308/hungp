@@ -237,6 +237,7 @@
     const element=series===1?"poison":series===2?"cold":series===3?"fire":series===4?"light":"phys";
     let damage=Math.max(1,(Number(enemy.dmg)||1)*aiRand(.8,1.2));
     damage=wc(damage,element,series,ai.P.series,ai.P.res,75,10,0);
+    if(element==="fire"&&damage>0){const now=performance.now()/1000;if((ai.burnUntil531||0)>now)damage*=1.2;if(Math.random()<.5)ai.burnUntil531=Math.max(ai.burnUntil531||0,now+2.5);}
     damage*=1-(ai.P.sorbDamage||0)/100;
     if(ai.P.res5&&!re(series,ai.P.series))damage=Math.max(1,damage-ai.P.res5);
     damage=Dc(Math.max(1,damage));

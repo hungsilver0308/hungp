@@ -217,7 +217,7 @@ patch(" const rank=Math.min(entry.levels.length,Math.max(1,Math.floor(Number(lev
 //  poison already a DoT; fire has no extra effect in the original, so the cosmetic burn mark is no longer applied.
 patch(",series5:_,ignore:v,stun:y",",series5:_,ignore:v,stun:y,stunTime529:+((Xe(t,`stun_p`,n)||[0,0])[1])||0,coldTime529:+((Xe(t,`colddamage_v`,n)||[0,0])[1])||0,hurt529:+t.hurt||0",'fx530_0');
 patch("function ll(e,t){if(window.VLI_VIEWPORT_BUDGET?.skipIdleEnemy(e,t))return;","function CT529(e,P){let f=Math.max(0,+e.coldTime529||0);if(e.useAR){const v=+(P&&P.add&&P.add.cold)||0;v>0&&(f=Math.max(f,Math.min(54,4*Math.floor(v/10)+10)))}return f/18}function ST529(e,t){const f=+e.stunTime529||0;return f>0?f/18:t.cls===`boss`?.5:.8}function HU529(e,t){const h=+e.hurt529||0;h>0&&t.hp>0&&t.cls!==`boss`&&!t.goldBoss&&!t.wb&&!(t.hurt529>0)&&Math.random()*100<h&&(t.hurt529=.4,t.act=`hurt`,t.actT=0)}function ll(e,t){if(window.VLI_VIEWPORT_BUDGET?.skipIdleEnemy(e,t))return;",'fx530_1');
-patch("d>0&&i===`fire`&&(t.burnT=Math.max(t.burnT||0,2.5)),d>0&&i===`cold`&&(t.coldT=Math.max(t.coldT||0,2.5)),","d>0&&i===`cold`&&(t.coldT=Math.max(t.coldT||0,CT529(e,n))),",'fx530_2');
+patch("d>0&&i===`fire`&&(t.burnT=Math.max(t.burnT||0,2.5)),d>0&&i===`cold`&&(t.coldT=Math.max(t.coldT||0,2.5)),","d>0&&i===`cold`&&(t.coldT=Math.max(t.coldT||0,CT529(e,n))),i===`fire`&&d>0&&(t.burnT>0&&(d*=1.2),Math.random()<.5&&(t.burnT=Math.max(t.burnT||0,2.5))),",'fx530_2');
 patch("e.stun&&!(t.stunImm>0)&&Math.random()*100<e.stun&&(t.stun=t.cls===`boss`?.5:.8,","e.stun&&!(t.stunImm>0)&&Math.random()*100<e.stun&&(t.stun=ST529(e,t),",'fx530_3');
 patch("t.stunImm=t.cls===`boss`?al:t.cls===`elite`?il:0);","t.stunImm=t.cls===`boss`?al:t.cls===`elite`?il:0);HU529(e,t);",'fx530_4');
 patch("e.coldT>0&&(e.coldT=Math.max(0,e.coldT-t)),","e.coldT>0&&(e.coldT=Math.max(0,e.coldT-t)),e.hurt529>0&&(e.hurt529=Math.max(0,e.hurt529-t)),e.coldT>0&&(t*=.5),",'fx530_5');
@@ -227,6 +227,11 @@ patch("for(let t of[`poisonT`,`burnT`,`coldT`])N[t]>0&&(N[t]=Math.max(0,N[t]-e))
 patch("j.atkT-=e,j.atkT<=0&&(j.atkT=el())","j.atkT-=e*(N.coldT>0?.5:1),j.atkT<=0&&(j.atkT=el())",'fx530_9');
 patch("m>0&&f===`fire`&&(N.burnT=Math.max(N.burnT||0,m)),","",'fx530_10');
 patch("i>0&&n===`fire`&&(N.burnT=Math.max(N.burnT||0,i)),","",'fx530_11');
+// v531: poison bar stacks x1, x2, x3 per second of the poison (then stays x3) on enemies, extra to the skill total; fire hits put "thiêu đốt" on the target 50% of the time (2.5 s), and fire damage taken while burning is +20% (fire part only, after resistance/counter) — enemies, player and AI.
+patch("e.poison=Math.max(0,e.poison-t),e.hp-=e.poisonDmg*n;","e.poison=Math.max(0,e.poison-t),e.pStk531=(e.pStk531||0)+n,e.hp-=e.poisonDmg*n*Math.min(3,1+Math.floor(e.pStk531)),e.poison<=0&&(e.pStk531=0);",'ps531');
+patch(",n===`phys`&&l&&(a*=he),p+=a,",",n===`phys`&&l&&(a*=he),n===`fire`&&a>0&&(N.burnT>0&&(a*=1.2),Math.random()<.5&&(N.burnT=Math.max(N.burnT||0,2.5*(1-(j.P.statusRes&&j.P.statusRes.fire||0)/100)))),p+=a,",'fb531_0');
+patch("p=wc(p,f,e.series,j.P.series,j.P.res,fe,10);","p=wc(p,f,e.series,j.P.series,j.P.res,fe,10);f===`fire`&&p>0&&(N.burnT>0&&(p*=1.2),Math.random()<.5&&(N.burnT=Math.max(N.burnT||0,2.5*(1-(j.P.statusRes&&j.P.statusRes.fire||0)/100))));",'fb531_1');
+patch("r=wc(r,n,e.series,t.series,t.res,fe,10),","r=wc(r,n,e.series,t.series,t.res,fe,10),n===`fire`&&r>0&&(N.burnT>0&&(r*=1.2),Math.random()<.5&&(N.burnT=Math.max(N.burnT||0,2.5))),",'fb531_2');
 if(RUN){fs.writeFileSync(file,code);
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('v459 maps',{chain:CHAIN.length,free:FREE.length});}
