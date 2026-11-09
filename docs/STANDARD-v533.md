@@ -63,6 +63,7 @@ Các hiệu ứng lấy số liệu từ dữ liệu htz gốc. Hiệu ứng nà
 | Thời gian, chiêu ngoại công | min(54, 4×floor(add/10)+10) / 18 giây |
 | Quái bị làm chậm | chạy với dt × 0,5 |
 | Người chơi bị làm chậm (khi `coldT>0`) | tốc độ và `atkT` giảm một nửa |
+| Thiếu Lâm có buff Như Lai Thiên Diệp (v534) | mọi chiêu 1x–150 làm chậm mức tối thiểu 10/18 ≈ 0,56 giây; băng sát từ buff không tính vào thời gian làm chậm vũ khí |
 
 ### Làm choáng (ST529)
 
