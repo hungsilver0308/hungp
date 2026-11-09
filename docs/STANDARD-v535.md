@@ -1,8 +1,8 @@
-# CHUẨN CÂN BẰNG CHIÊU THỨC & HIỆU ỨNG SÁT THƯƠNG — v533
+# CHUẨN CÂN BẰNG CHIÊU THỨC & HIỆU ỨNG SÁT THƯƠNG — v535
 
-> **Bắt buộc:** Từ nay, mọi cân bằng chiêu thức và mọi hiệu ứng sát thương (làm chậm, làm choáng, thiêu đốt, trúng độc, thọ thương) lấy **bản v533** làm chuẩn. Mọi chỉnh sửa về sau phải tuân thủ các nguyên tắc và công thức dưới đây. Không đổi các nguyên tắc này nếu chủ dự án chưa yêu cầu rõ ràng.
+> **Bắt buộc:** Từ nay, mọi cân bằng chiêu thức và mọi hiệu ứng sát thương (làm chậm, làm choáng, thiêu đốt, trúng độc, thọ thương) lấy **bản v535** làm chuẩn. Mọi chỉnh sửa về sau phải tuân thủ các nguyên tắc và công thức dưới đây. Không đổi các nguyên tắc này nếu chủ dự án chưa yêu cầu rõ ràng.
 >
-> Mã nguồn chuẩn: các patch v517–v533 trong `tools/build-maps-v459.cjs`, `js/ai-players.extension.js`, `js/advanced-renderer-v330.extension.js`. Ghi chú từng bản: `docs/v517.md` … `docs/v533.md`.
+> Mã nguồn chuẩn: các patch v517–v535 trong `tools/build-maps-v459.cjs`, `js/ai-players.extension.js`, `js/advanced-renderer-v330.extension.js`. Ghi chú từng bản: `docs/v517.md` … `docs/v535.md`.
 
 ## 1. Cân bằng sát thương một lần xuất chiêu (v517–v519, v532)
 
