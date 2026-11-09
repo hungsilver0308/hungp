@@ -237,10 +237,11 @@
     const element=series===1?"poison":series===2?"cold":series===3?"fire":series===4?"light":"phys";
     let damage=Math.max(1,(Number(enemy.dmg)||1)*aiRand(.8,1.2));
     damage=wc(damage,element,series,ai.P.series,ai.P.res,75,10,0);
-    if(element==="fire"&&damage>0){const now=performance.now()/1000;if((ai.burnUntil531||0)>now)damage*=1.2;if(Math.random()<.5)ai.burnUntil531=Math.max(ai.burnUntil531||0,now+2.5);}
+    if(element==="fire"&&damage>0){if(ai.burnT>0)damage*=1.2;if(Math.random()<.5){if(!(ai.burnT>0))rf(ai.x,ai.y-48,"Thiêu đốt","#ff7a2a",10);ai.burnT=Math.max(ai.burnT||0,2.5);}}
     damage*=1-(ai.P.sorbDamage||0)/100;
     if(ai.P.res5&&!re(series,ai.P.series))damage=Math.max(1,damage-ai.P.res5);
-    damage=Dc(Math.max(1,damage));
+    damage=Math.max(1,damage);
+    if(element==="poison"){const rest=ai.poisonT>0&&ai.poisonDmg>0?ai.poisonDmg*ai.poisonT:0;ai.poisonDmg=(rest+damage)/3;ai.poisonT=3;return;}
     ai.hp=Math.max(0,ai.hp-damage);
     if(!ai.move&&ai.act!=="at"){ai.act="hurt";ai.actT=0;}
     rf(ai.x,ai.y-28,`-${Math.round(damage)}`,"#ff8c78",10);
@@ -315,6 +316,8 @@
       ai.__viewSleep=false;
       if(typeof window!=="undefined"&&window.VLI_VIEWPORT_BUDGET&&ai.avatar&&!ai.jx&&typeof nm!=="undefined"&&nm)ai.jx=aiJx(ai.avatar,ai.mounted);
       ai.hp=Math.min(ai.max,ai.hp+(ai.P.regen||0)*dt);
+      if(ai.burnT>0)ai.burnT=Math.max(0,ai.burnT-dt);
+      if(ai.poisonT>0&&ai.poisonDmg>0){const n=Math.min(dt,ai.poisonT);ai.poisonT-=dt;ai.pStk=(ai.pStk||0)+n;const v=ai.poisonDmg*n*(1+Math.floor(ai.pStk)%3);ai.hp=Math.max(0,ai.hp-v);ai.pAcc=(ai.pAcc||0)+v;ai.pTx=(ai.pTx||0)+n;if(ai.pTx>=1||ai.poisonT<=0){if(ai.pAcc>=1)rf(ai.x,ai.y-28,`-${Math.round(ai.pAcc)}`,"#7bd36b",10);ai.pAcc=0;ai.pTx=0}if(ai.poisonT<=0){ai.poisonT=0;ai.poisonDmg=0;ai.pStk=0}if(ai.hp<=0){ai.dead=true;ai.deadT=6;op(ai,"die");continue;}}
       ai.mana=Math.min(ai.maxMana,ai.mana+(ai.P.manaRegen||0)*dt);
       ai.atkT=Math.max(0,ai.atkT-dt);
       ai.wanderT-=dt;
