@@ -63,7 +63,7 @@ Các hiệu ứng lấy số liệu từ dữ liệu htz gốc. Hiệu ứng nà
 | Thời gian, chiêu ngoại công | min(54, 4×floor(add/10)+10) / 18 giây |
 | Quái bị làm chậm | chạy với dt × 0,5 |
 | Người chơi bị làm chậm (khi `coldT>0`) | tốc độ và `atkT` giảm một nửa |
-| Thiếu Lâm có buff Như Lai Thiên Diệp (v534) | mọi chiêu 1x–150 làm chậm mức tối thiểu 10/18 ≈ 0,56 giây; băng sát từ buff không tính vào thời gian làm chậm vũ khí |
+| Băng sát cộng thêm thực tế của đòn ngoại công (v535) | trang bị/vũ khí, Như Lai Thiên Diệp, Tâm Nhãn…: min(54, 4×floor(băng sát/10)+10) khung / 18 giây; Thiếu Lâm có Như Lai Thiên Diệp thì mọi chiêu 1x–150 làm chậm theo công thức này; người chơi bị AI đánh cũng vậy (giảm theo kháng băng) |
 
 ### Làm choáng (ST529)
 
@@ -81,6 +81,8 @@ Các hiệu ứng lấy số liệu từ dữ liệu htz gốc. Hiệu ứng nà
 | Ngoại lệ | không áp lên boss |
 
 ### Trúng độc (v531/v532)
+
+Độc sát ngoại công từ trang bị/vũ khí trên chiêu ngoại công gây trúng độc theo cơ chế này. Chiêu nội công không nhận băng sát/độc sát ngoại công (theo gốc).
 
 | Thông số | Giá trị |
 |---|---|
