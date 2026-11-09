@@ -1,0 +1,123 @@
+# CHUẨN CÂN BẰNG CHIÊU THỨC & HIỆU ỨNG SÁT THƯƠNG — v533
+
+> **Bắt buộc:** Từ nay, mọi cân bằng chiêu thức và mọi hiệu ứng sát thương (làm chậm, làm choáng, thiêu đốt, trúng độc, thọ thương) lấy **bản v533** làm chuẩn. Mọi chỉnh sửa về sau phải tuân thủ các nguyên tắc và công thức dưới đây. Không đổi các nguyên tắc này nếu chủ dự án chưa yêu cầu rõ ràng.
+>
+> Mã nguồn chuẩn: các patch v517–v533 trong `tools/build-maps-v459.cjs`, `js/ai-players.extension.js`, `js/advanced-renderer-v330.extension.js`. Ghi chú từng bản: `docs/v517.md` … `docs/v533.md`.
+
+## 1. Cân bằng sát thương một lần xuất chiêu (v517–v519, v532)
+
+- **Đơn vị đo:** sát thương của **1 lần xuất chiêu** lên **1 đối tượng trung tính**: không kháng, không né, không chí mạng, không khắc hệ. Không đo theo thời gian hay DPS.
+- **Phái và nội/ngoại công cân bằng nhau:** các chiêu cùng bậc gây sát thương một lần xuất chiêu **bằng nhau** ở mọi phái, dù là nội công hay ngoại công.
+- **Chỉ dùng chỉ số cơ bản:** điểm tiềm năng vào chỉ số chính + 20, cấp nhân vật, cấp kỹ năng.
+  - Đường Môn dùng **thân pháp (dex)**, quy đổi giống sức mạnh (v513).
+  - Không tính trang bị, thú cưỡi hay vật phẩm hỗ trợ vào mức cân bằng.
+- **Trang bị là tỉ lệ cộng thêm** trên mức cân bằng:
+  - tỉ lệ sát thương vũ khí, tăng cho cả nội công lẫn ngoại công;
+  - tỉ lệ thô riêng của chiêu, đến từ bị động, buff hay % trang bị.
+- **Chiêu hỗ trợ, bị động, bùa lợi/hại** giữ nguyên hiệu quả gốc. Không chuẩn hoá synergy (v519 đã gỡ syn514).
+- **Không dao động:** không có biên ±15% trên sát thương chiêu (`roll517`).
+- **Mốc chuẩn** ở cấp 1000, 5005 điểm tiềm năng, đối tượng trung tính:
+
+| Bậc | 1x/2x | 3x/4x | 5x | 6x | 7x | 9x | 150 |
+|---|---|---|---|---|---|---|---|
+| Sát thương/1 lần xuất chiêu | 131,299 | 157,559 | 189,071 | 226,885 | 272,262 | 326,715 | 392,058 |
+
+- **Phạm vi áp dụng:** đánh quái, boss, người chơi, AI và đối thủ Tỷ Võ đều theo chuẩn này. Các giới hạn sát thương trên boss vẫn giữ (Cap505).
+
+## 2. Quỹ sát thương theo lần xuất chiêu (v533)
+
+- **Mở quỹ:** mỗi lần xuất chiêu mở **một quỹ cho mỗi mục tiêu**. Quỹ bằng tổng sát thương một lần xuất chiêu (`castBudget437`).
+- **Chia quỹ cho các va chạm:** tia, đòn, chiêu con/sự kiện, đạn va chạm hình ảnh. Mỗi va chạm lấy phần tự nhiên của nó.
+  - Khi quỹ đã hết, va chạm thừa gây 0 sát thương và không hiện số.
+  - Phần còn dư được chốt thành một số cuối sau khi lần xuất chiêu kết thúc: 1,5 giây không có va chạm, tối đa 5 giây (`ST533`/`SW533`).
+  - Quỹ đã chốt (`t.__done533`) không gây thêm sát thương lên mục tiêu đó.
+- **Khoá của lần xuất chiêu:**
+
+| Đối tượng | Khoá |
+|---|---|
+| Người chơi | `s`+castSerial322 |
+| AI | `a`+bộ đếm riêng của từng AI |
+| Dự phòng | `c`+`__c517` |
+
+- **Xác suất tính một lần cho mỗi lần xuất chiêu:**
+  - đánh trúng: trượt ở va chạm đầu tiên thì mất cả quỹ;
+  - choáng, thọ thương, thiêu đốt: chỉ tính ở va chạm đầu (`__later533`).
+- **Boss:** giới hạn sát thương áp lên tổng quỹ (`CP533`).
+- **Kiểm chứng:** khi tắt cộng dồn độc và thưởng thiêu đốt, tổng sát thương mọi chiêu 1x–150 phải đúng bằng các mốc ở mục 1.
+
+## 3. Khắc hệ (v520)
+
+- **Hệ số cơ bản là 10** cho đòn chiêu thức: `10+(+series5||0)`. Áp vào Tc, Ec và nhịp độc.
+- **Phạm vi:** người chơi và AI cũng nhận thêm sát thương khi bị đánh khắc hệ.
+- **Kháng giữ nguyên:** quái, boss, AI và đối thủ Tỷ Võ vẫn giữ đầy đủ kháng tính và khắc hệ như cũ.
+
+## 4. Hiệu ứng sát thương
+
+Các hiệu ứng lấy số liệu từ dữ liệu htz gốc. Hiệu ứng nào game hoặc tài nguyên gốc không có thì **không tự ý bổ sung**.
+
+### Làm chậm — băng sát (CT529)
+
+| Thông số | Giá trị |
+|---|---|
+| Thời gian, chiêu có `colddamage_v` | param2 khung hình / 18 giây |
+| Thời gian, chiêu ngoại công | min(54, 4×floor(add/10)+10) / 18 giây |
+| Quái bị làm chậm | chạy với dt × 0,5 |
+| Người chơi bị làm chậm (khi `coldT>0`) | tốc độ và `atkT` giảm một nửa |
+
+### Làm choáng (ST529)
+
+| Thông số | Giá trị |
+|---|---|
+| Thời gian | `stun_p` param2 / 18 giây |
+| Xác suất | tính một lần mỗi lần xuất chiêu |
+
+### Thọ thương (HU529)
+
+| Thông số | Giá trị |
+|---|---|
+| Xác suất | theo chỉ số `hurt` của chiêu, tính một lần mỗi lần xuất chiêu |
+| Thời gian | 0,4 giây |
+| Ngoại lệ | không áp lên boss |
+
+### Trúng độc (v531/v532)
+
+| Thông số | Giá trị |
+|---|---|
+| Cộng dồn trên thanh độc | ×1 → ×2 → ×3 rồi quay lại ×1: `1+Math.floor(stk)%3` (`pStk531`) |
+| Đối tượng | quái/boss, người chơi (PP532/PT532) và AI đều chịu sát thương độc theo thời gian |
+
+### Thiêu đốt — hỏa sát (v530–v532)
+
+| Thông số | Giá trị |
+|---|---|
+| Xác suất | 50%, tính một lần mỗi lần xuất chiêu |
+| Thời gian | 2,5 giây |
+| Khi đang thiêu đốt | phần hỏa sát nhận thêm +20% |
+| Đối tượng | quái/boss (`fx530_2`), người chơi (`fb531_*`) và AI |
+| Chữ nổi | "Thiêu đốt" (BN532) |
+
+## 5. Các quy định liên quan khác (giữ nguyên)
+
+- **Chiêu 120:**
+  - thời gian hồi cố định bằng mức cấp 1 (`cd525`): 710 = 30 s, 713 = 60 s, 715 = 45 s, 716 = 35 s;
+  - khi tăng vượt cấp, hiệu quả ngoại suy theo bước trung bình mỗi cấp (AV526), có trần: xác suất/né/đỡ ≤ 75, ngưỡng % máu ≤ 90, thời gian hồi giảm còn ≥ 25%.
+- **Máu đối thủ Tỷ Võ** tính theo sát thương thực tế (TV515). Hệ số độ khó k: Ngang sức 1, Cao thủ 1,5, Tông sư 2. Hệ số k nhân vào:
+  - máu và phòng thủ/kháng;
+  - sát thương đối thủ gây ra (đòn thường có trần 95% máu người chơi).
+- **Đối thủ Tỷ Võ uống bình:**
+  - uống khi xuống 60% máu, uống thêm ngay khi dưới 40%;
+  - mỗi bình hồi min(25%, bình/máu người chơi) máu tối đa;
+  - không phụ thuộc cài đặt Auto của người chơi.
+- **Bình HP/MP** hồi ×2 (pot512). Auto bơm theo cài đặt bình thường: hết bình hoặc tắt auto thì không bơm, không có bơm miễn phí.
+
+## 6. Quy trình khi sửa đổi sau này
+
+1. **Giữ chuẩn khi sửa:** mọi thay đổi chiêu thức hoặc hiệu ứng phải giữ đúng các nguyên tắc ở mục 1–4. Không thêm hệ số riêng theo phái hay theo chiêu làm lệch mức sát thương của một lần xuất chiêu.
+2. **Kiểm thử chiêu tấn công:** sau khi sửa, test một lần xuất chiêu ở cấp max:
+   - chỉ học chiêu cần test, không trang bị;
+   - mục tiêu trung tính;
+   - tắt cộng dồn độc và thưởng thiêu đốt.
+
+   Tổng sát thương phải khớp bảng mốc ở mục 1.
+3. **Kiểm thử hiệu ứng mới:** hiệu ứng mới phải có nguồn trong dữ liệu gốc. Thời gian và xác suất tính theo công thức ở mục 4, mỗi lần xuất chiêu chỉ tính một lần.
+4. **Ghi lại thay đổi:** ghi `docs/vNNN.md`. Nếu thay đổi được chủ dự án duyệt làm chuẩn mới thì cập nhật file này.
