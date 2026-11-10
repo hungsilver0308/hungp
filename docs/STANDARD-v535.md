@@ -107,6 +107,8 @@ Từ v538, người chơi bị AI / đối thủ Tỷ Võ đánh trúng cũng ch
 
 ## 5. Các quy định liên quan khác (giữ nguyên)
 
+- **Chiêu 150 (v546):** chiêu 150 ngoại công thọ thương 100%; chiêu 150 nội công +10% tỷ lệ các hiệu ứng bất lợi sẵn có của chiêu (choáng, thọ thương, thiêu đốt 60%) và ×1,5 thời gian (choáng, làm chậm, thiêu đốt, trúng độc, thọ thương). Không thêm hiệu ứng mà chiêu gốc không có.
+
 - **Hút sinh lực (v539):** mỗi đòn hồi tối đa = % hút × min(sát thương, máu tối đa của người hút).
 - **Hút nội lực (v540):** mỗi đòn hồi tối đa = % hút × min(sát thương, nội lực tối đa). Áp dụng cho cả vũ khí và chiêu thức (Thiên Nhẫn, Nhân Kiếm Hợp Nhất…).
 - **Kháng hiệu ứng bất lợi (v541):** giảm thời gian choáng/làm chậm/thiêu đốt/trúng độc tối đa 50% (kháng max vẫn chịu 50% thời gian). Không có yếu tố nào giảm xác suất bị hiệu ứng.
