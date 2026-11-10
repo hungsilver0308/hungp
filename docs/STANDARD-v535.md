@@ -13,6 +13,7 @@
   - Không tính trang bị, thú cưỡi hay vật phẩm hỗ trợ vào mức cân bằng.
 - **Trang bị là tỉ lệ cộng thêm** trên mức cân bằng:
   - (v543) nội công và ngoại công tách biệt: các dòng có chữ "- ngoại công" (vd. Sát thương vật lý - ngoại công %, Băng/Hỏa/Lôi/Độc sát - ngoại công) chỉ tăng chiêu ngoại công; chiêu nội công chỉ nhận dòng chung "Tăng sát thương" % và % tăng sát thương hệ tương ứng;
+  - (v545) mỗi dòng ngoại công trên trang bị có dòng nội công tương ứng: Tăng hiệu quả sát thương %, Tốc độ công kích, Vật lý/Độc/Băng/Hỏa/Lôi sát, Hút sinh lực, Hút nội lực; dòng nào chỉ tăng cho loại chiêu đó. Chiêu nội công được chí mạng/trọng kích trên mọi phần sát thương (trừ độc).
   - tỉ lệ sát thương vũ khí, tăng cho cả nội công lẫn ngoại công;
   - tỉ lệ thô riêng của chiêu, đến từ bị động, buff hay % trang bị.
 - **Chiêu hỗ trợ, bị động, bùa lợi/hại** giữ nguyên hiệu quả gốc. Không chuẩn hoá synergy (v519 đã gỡ syn514).
