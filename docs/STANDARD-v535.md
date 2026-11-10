@@ -12,7 +12,7 @@
   - Đường Môn dùng **thân pháp (dex)**, quy đổi giống sức mạnh (v513).
   - Không tính trang bị, thú cưỡi hay vật phẩm hỗ trợ vào mức cân bằng.
 - **Trang bị là tỉ lệ cộng thêm** trên mức cân bằng:
-  - (v542) chiêu nội công cũng được cộng % sát thương vật lý của trang bị: hệ số trang bị = tỉ lệ từ % tăng sát thương hệ + %vật lý/100; chiêu ngoại công ≈ 1 + %vật lý/100;
+  - (v543) nội công và ngoại công tách biệt: các dòng có chữ "- ngoại công" (vd. Sát thương vật lý - ngoại công %, Băng/Hỏa/Lôi/Độc sát - ngoại công) chỉ tăng chiêu ngoại công; chiêu nội công chỉ nhận dòng chung "Tăng sát thương" % và % tăng sát thương hệ tương ứng;
   - tỉ lệ sát thương vũ khí, tăng cho cả nội công lẫn ngoại công;
   - tỉ lệ thô riêng của chiêu, đến từ bị động, buff hay % trang bị.
 - **Chiêu hỗ trợ, bị động, bùa lợi/hại** giữ nguyên hiệu quả gốc. Không chuẩn hoá synergy (v519 đã gỡ syn514).
