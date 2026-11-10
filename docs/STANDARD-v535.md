@@ -77,7 +77,7 @@ Các hiệu ứng lấy số liệu từ dữ liệu htz gốc. Hiệu ứng nà
 | Thông số | Giá trị |
 |---|---|
 | Xác suất | theo chỉ số `hurt` của chiêu, tính một lần mỗi lần xuất chiêu |
-| Thời gian | 0,4 giây |
+| Thời gian (v537) | theo khung thọ thương gốc: quái 10/18 ≈ 0,56 giây, đối thủ Tỷ Võ 12/18 ≈ 0,67 giây; mục tiêu đứng khựng, giữ hoạt ảnh thọ thương và bị giật lùi 12 px khỏi người đánh |
 | Ngoại lệ | không áp lên boss |
 
 ### Trúng độc (v531/v532)
