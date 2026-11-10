@@ -67,6 +67,8 @@ Các hiệu ứng lấy số liệu từ dữ liệu htz gốc. Hiệu ứng nà
 
 ### Làm choáng (ST529)
 
+Khi bị choáng, trên đầu quái/boss/đối thủ/người chơi hiện hiệu ứng choáng gốc (mag_spe_眩晕.spr, v539).
+
 | Thông số | Giá trị |
 |---|---|
 | Thời gian | `stun_p` param2 / 18 giây |
@@ -102,6 +104,8 @@ Từ v538, người chơi bị AI / đối thủ Tỷ Võ đánh trúng cũng ch
 | Chữ nổi | "Thiêu đốt" (BN532) |
 
 ## 5. Các quy định liên quan khác (giữ nguyên)
+
+- **Hút sinh lực (v539):** mỗi đòn hồi tối đa = % hút × min(sát thương, máu tối đa của người hút).
 
 - **Chiêu 120:**
   - thời gian hồi cố định bằng mức cấp 1 (`cd525`): 710 = 30 s, 713 = 60 s, 715 = 45 s, 716 = 35 s;
