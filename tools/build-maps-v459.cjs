@@ -245,6 +245,10 @@ patch("if(e.useAR&&!__rangedMonsterAutoHit346(e,t)&&Math.random()*100>=Gr(n.ar,i
 patch("function Yc(e,t){t<=0?Jc(e):","function CP533(e,t,c){const q=e&&e.__q533;if(!q)return Cap505(t,c);const lim=Cap505(t,q.dealt+c),v=Math.max(0,Math.min(c,lim-q.dealt));return q.dealt+=v,v}function ST533(t){const q=t&&t.__p533;if(!q)return;t.__p533=null,t.__done533=q.k;if(q.missed||!(q.left>1)||!(t.hp>0)||t.dead)return;const a=q.att;let z=0;for(const x in a.parts)z+=+a.parts[x]||0;if(!(z>0))return;const m=q.left/z;q.left=0;Tc({...a,__settle533:1,__full517:1,__later533:1,__q533:q,parts:Object.fromEntries(Object.entries(a.parts).map(([x,v])=>[x,v*m]))},t,q.P)}function SW533(t){const q=t.__p533,now=performance.now()/1e3;q&&(now-q.last>1.5||now-q.born>5)&&ST533(t)}function Yc(e,t){t<=0?Jc(e):",'cast533_2');
 patch("m>0&&f===`cold`&&(N.coldT=Math.max(N.coldT||0,m)),","m>0&&f===`cold`&&(N.coldT=Math.max(N.coldT||0,m)),r&&(r.sl534||r.useAR&&r.parts&&r.parts.cold>0)&&(N.coldT=Math.max(N.coldT||0,CT529(r,null)*(1-(j.P.statusRes&&j.P.statusRes.cold||0)/100))),",'sl534_0');
 patch("rate:e.aspd,dps:n*e.aspd*(e.ranged?1:bi),useAR:1}}","rate:e.aspd,dps:n*e.aspd*(e.ranged?1:bi),useAR:1,coldAdd534:+(e.add&&e.add.cold)||0}}",'cold535_0');
+// v536: custom item tool — hide affixes already used in another row; 4+ line custom items become purple (ordinary yellow gear is hidden since v229) and old invisible locked yellow items are recovered as purple.
+patch("+l.map(e=>`<option value=\"${e.a}\"${a.has(String(e.a))?` disabled`:``}>","+l.filter(e=>!a.has(String(e.a))).map(e=>`<option value=\"${e.a}\">",'ci536_0');
+patch("l.r=Ui(l.mag.length,I.chal),","l.r=Ui(l.mag.length,I.chal),l.r===2&&!l.set&&(l.r=3),",'ci536_1');
+patch("t.inv=t.inv.filter(n=>(e.has(n.uid)&&(n.uid=t.uid++),e.add(n.uid),!0))}","t.inv=t.inv.filter(n=>(e.has(n.uid)&&(n.uid=t.uid++),e.add(n.uid),!0))}for(const n of t.inv)n&&n.r===2&&!n.set&&n.locked&&(n.r=3);",'ci536_2');
 if(RUN){fs.writeFileSync(file,code);
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('v459 maps',{chain:CHAIN.length,free:FREE.length});}
