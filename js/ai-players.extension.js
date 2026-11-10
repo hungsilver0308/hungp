@@ -238,6 +238,7 @@
     let damage=Math.max(1,(Number(enemy.dmg)||1)*aiRand(.8,1.2));
     damage=wc(damage,element,series,ai.P.series,ai.P.res,75,10,0);
     if(element==="fire"&&damage>0){if(ai.burnT>0)damage*=1.2;if(Math.random()<.5){if(!(ai.burnT>0))rf(ai.x,ai.y-48,"Thiêu đốt","#ff7a2a",10);ai.burnT=Math.max(ai.burnT||0,2.5);}}
+    if(element==="cold"&&damage>0)ai.coldT=Math.max(ai.coldT||0,2.5*(1-((ai.P.statusRes&&ai.P.statusRes.cold)||0)/100));
     damage*=1-(ai.P.sorbDamage||0)/100;
     if(ai.P.res5&&!re(series,ai.P.series))damage=Math.max(1,damage-ai.P.res5);
     damage=Math.max(1,damage);
@@ -317,9 +318,11 @@
       if(typeof window!=="undefined"&&window.VLI_VIEWPORT_BUDGET&&ai.avatar&&!ai.jx&&typeof nm!=="undefined"&&nm)ai.jx=aiJx(ai.avatar,ai.mounted);
       ai.hp=Math.min(ai.max,ai.hp+(ai.P.regen||0)*dt);
       if(ai.burnT>0)ai.burnT=Math.max(0,ai.burnT-dt);
+      if(ai.coldT>0)ai.coldT=Math.max(0,ai.coldT-dt);
+      const mdt=ai.coldT>0?dt*.5:dt;
       if(ai.poisonT>0&&ai.poisonDmg>0){const n=Math.min(dt,ai.poisonT);ai.poisonT-=dt;ai.pStk=(ai.pStk||0)+n;const v=ai.poisonDmg*n*(1+Math.floor(ai.pStk)%3);ai.hp=Math.max(0,ai.hp-v);ai.pAcc=(ai.pAcc||0)+v;ai.pTx=(ai.pTx||0)+n;if(ai.pTx>=1||ai.poisonT<=0){if(ai.pAcc>=1)rf(ai.x,ai.y-28,`-${Math.round(ai.pAcc)}`,"#7bd36b",10);ai.pAcc=0;ai.pTx=0}if(ai.poisonT<=0){ai.poisonT=0;ai.poisonDmg=0;ai.pStk=0}if(ai.hp<=0){ai.dead=true;ai.deadT=6;op(ai,"die");continue;}}
       ai.mana=Math.min(ai.maxMana,ai.mana+(ai.P.manaRegen||0)*dt);
-      ai.atkT=Math.max(0,ai.atkT-dt);
+      ai.atkT=Math.max(0,ai.atkT-mdt);
       ai.wanderT-=dt;
       let lockedTarget=null,nearest=null,nearestDistance=Infinity;
       for(const enemy of j.enemies||[]){
@@ -339,12 +342,12 @@
       let moving=false;
       const actionLocked=attackLocked||ai.act==="hurt";
       if(ai.move&&!actionLocked){
-        moving=aiMove(ai,0,0,0,dt);
+        moving=aiMove(ai,0,0,0,mdt);
       }else if(target&&!actionLocked){
         const dx=target.x-ai.x,dy=target.y-ai.y,dist=Math.hypot(dx,dy)||1;
         const ranged=!ai.attack.melee,desired=ranged?Math.max(80,Math.min(220,(ai.attack.rad||150)*.72)):Math.max(24,(target.r||12)+28);
-        if(dist>(ai.chasingTarget===target?desired-12:desired+12)){ai.chasingTarget=target;ai.retreatingTarget=null;moving=aiMove(ai,target.x,target.y,150*(ai.mounted?ai.horseSpeed:ai.walkSpeed),dt,ranged?55:Math.max(12,target.r||12));}
-        else if(ranged&&dist<(ai.retreatingTarget===target?65:45)){ai.chasingTarget=null;ai.retreatingTarget=target;moving=aiMove(ai,ai.x-dx/dist*90,ai.y-dy/dist*90,110*(ai.mounted?ai.horseSpeed:ai.walkSpeed),dt);}
+        if(dist>(ai.chasingTarget===target?desired-12:desired+12)){ai.chasingTarget=target;ai.retreatingTarget=null;moving=aiMove(ai,target.x,target.y,150*(ai.mounted?ai.horseSpeed:ai.walkSpeed),mdt,ranged?55:Math.max(12,target.r||12));}
+        else if(ranged&&dist<(ai.retreatingTarget===target?65:45)){ai.chasingTarget=null;ai.retreatingTarget=target;moving=aiMove(ai,ai.x-dx/dist*90,ai.y-dy/dist*90,110*(ai.mounted?ai.horseSpeed:ai.walkSpeed),mdt);}
         else if(ai.atkT<=0&&!(typeof window!=="undefined"&&window.VLI_VIEWPORT_BUDGET&&!window.VLI_VIEWPORT_BUDGET.attackReady(ai.attack))){ai.chasingTarget=null;ai.retreatingTarget=null;
           const action="at";
           ai.dir=qf(dx,dy);ai.attackDir=ai.dir;ai.attackLockT=attackDuration;op(ai,action);ai.actT=0;
@@ -356,7 +359,7 @@
         if(point)[ai.wanderX,ai.wanderY]=point;else{ai.wanderX=ai.x;ai.wanderY=ai.y}
         ai.wanderT=aiRand(3,8);
       }
-      if(!target&&!moving&&!actionLocked&&Math.hypot(ai.wanderX-ai.x,ai.wanderY-ai.y)>16){moving=aiMove(ai,ai.wanderX,ai.wanderY,90*(ai.mounted?ai.horseSpeed:ai.walkSpeed),dt);}
+      if(!target&&!moving&&!actionLocked&&Math.hypot(ai.wanderX-ai.x,ai.wanderY-ai.y)>16){moving=aiMove(ai,ai.wanderX,ai.wanderY,90*(ai.mounted?ai.horseSpeed:ai.walkSpeed),mdt);}
       sp(ai,dt,moving?"run":"st");
       if(ai.act==="at"&&ai.actT>=attackDuration){ai.attackDir=null;op(ai,moving?"run":"st");}
       if(ai.act!=="at"&&ai.act!=="hurt"&&ai.act!=="die")op(ai,moving?"run":"st");

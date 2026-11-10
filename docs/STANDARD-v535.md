@@ -74,6 +74,8 @@ Các hiệu ứng lấy số liệu từ dữ liệu htz gốc. Hiệu ứng nà
 
 ### Thọ thương (HU529)
 
+Từ v538, người chơi bị AI / đối thủ Tỷ Võ đánh trúng cũng chịu choáng (ST529) và thọ thương (12/18 giây, giật lùi 12 px), mỗi lần xuất chiêu tính một lần; khi bị choáng/thọ thương thì không di chuyển, không đánh, không xuất chiêu. Băng sát trên người chơi theo CT529 như quái; thiêu đốt 50% (không còn 100% cho đòn chiêu thức hệ hỏa). AI người chơi bị quái hệ băng đánh thì chậm 2,5 giây như người chơi.
+
 | Thông số | Giá trị |
 |---|---|
 | Xác suất | theo chỉ số `hurt` của chiêu, tính một lần mỗi lần xuất chiêu |
