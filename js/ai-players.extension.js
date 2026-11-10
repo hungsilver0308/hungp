@@ -237,12 +237,12 @@
     const element=series===1?"poison":series===2?"cold":series===3?"fire":series===4?"light":"phys";
     let damage=Math.max(1,(Number(enemy.dmg)||1)*aiRand(.8,1.2));
     damage=wc(damage,element,series,ai.P.series,ai.P.res,75,10,0);
-    if(element==="fire"&&damage>0){if(ai.burnT>0)damage*=1.2;if(Math.random()<.5){if(!(ai.burnT>0))rf(ai.x,ai.y-48,"Thiêu đốt","#ff7a2a",10);ai.burnT=Math.max(ai.burnT||0,2.5*(1-Math.min(75,(ai.P.statusDur539&&ai.P.statusDur539.fire)||0)/100));}}
-    if(element==="cold"&&damage>0)ai.coldT=Math.max(ai.coldT||0,2.5*(1-Math.min(75,(ai.P.statusDur539&&ai.P.statusDur539.cold)||0)/100));
+    if(element==="fire"&&damage>0){if(ai.burnT>0)damage*=1.2;if(Math.random()<.5){if(!(ai.burnT>0))rf(ai.x,ai.y-48,"Thiêu đốt","#ff7a2a",10);ai.burnT=Math.max(ai.burnT||0,2.5*(1-Math.min(50,(ai.P.statusDur539&&ai.P.statusDur539.fire)||0)/100));}}
+    if(element==="cold"&&damage>0)ai.coldT=Math.max(ai.coldT||0,2.5*(1-Math.min(50,(ai.P.statusDur539&&ai.P.statusDur539.cold)||0)/100));
     damage*=1-(ai.P.sorbDamage||0)/100;
     if(ai.P.res5&&!re(series,ai.P.series))damage=Math.max(1,damage-ai.P.res5);
     damage=Math.max(1,damage);
-    if(element==="poison"){const rest=ai.poisonT>0&&ai.poisonDmg>0?ai.poisonDmg*ai.poisonT:0;const pd=Math.max(.5,3*(1-Math.min(75,(ai.P.statusDur539&&ai.P.statusDur539.poison)||0)/100));ai.poisonDmg=(rest+damage)/pd;ai.poisonT=pd;return;}
+    if(element==="poison"){const rest=ai.poisonT>0&&ai.poisonDmg>0?ai.poisonDmg*ai.poisonT:0;const pd=Math.max(.5,3*(1-Math.min(50,(ai.P.statusDur539&&ai.P.statusDur539.poison)||0)/100));ai.poisonDmg=(rest+damage)/pd;ai.poisonT=pd;return;}
     ai.hp=Math.max(0,ai.hp-damage);
     if(!ai.move&&ai.act!=="at"){ai.act="hurt";ai.actT=0;}
     rf(ai.x,ai.y-28,`-${Math.round(damage)}`,"#ff8c78",10);

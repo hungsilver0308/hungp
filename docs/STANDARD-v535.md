@@ -107,7 +107,7 @@ Từ v538, người chơi bị AI / đối thủ Tỷ Võ đánh trúng cũng ch
 
 - **Hút sinh lực (v539):** mỗi đòn hồi tối đa = % hút × min(sát thương, máu tối đa của người hút).
 - **Hút nội lực (v540):** mỗi đòn hồi tối đa = % hút × min(sát thương, nội lực tối đa). Áp dụng cho cả vũ khí và chiêu thức (Thiên Nhẫn, Nhân Kiếm Hợp Nhất…).
-- **Kháng hiệu ứng bất lợi (v540):** giảm thời gian choáng/làm chậm/thiêu đốt/trúng độc tối đa 75% (kháng max vẫn chịu 25% thời gian). Nếu sau này có yếu tố giảm xác suất bị hiệu ứng thì cũng chỉ giảm tối đa 75% xác suất của chiêu.
+- **Kháng hiệu ứng bất lợi (v541):** giảm thời gian choáng/làm chậm/thiêu đốt/trúng độc tối đa 50% (kháng max vẫn chịu 50% thời gian). Không có yếu tố nào giảm xác suất bị hiệu ứng.
 
 - **Chiêu 120:**
   - thời gian hồi cố định bằng mức cấp 1 (`cd525`): 710 = 30 s, 713 = 60 s, 715 = 45 s, 716 = 35 s;
