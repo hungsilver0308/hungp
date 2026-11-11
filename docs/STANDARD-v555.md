@@ -65,13 +65,25 @@ Tỷ lệ gây hiệu ứng tăng đều theo cấp kỹ năng: cấp 1 giữ t�
 
 | Hiệu ứng | Gốc ở cấp 1 | Tối đa ở cấp 20 |
 |---|---|---|
-| Làm choáng (`STN556`) | `stun_p` cấp 1 của chiêu (chiêu 150 nội công không thọ thương +20%; Thổ 150 không có choáng: 30%) | **50%**, tính cả xác suất choáng từ trang bị; mọi chiêu kể cả chiêu 150 không vượt 50% |
+| Làm choáng (`STN556`) | `stun_p` cấp 1 của chiêu (chiêu 150 nội công không thọ thương +20%; Thổ 150 không có choáng: 30%) | **50%** là trần phần của chiêu (kể cả chiêu 150); xác suất choáng từ trang bị cộng thêm và được vượt trần (v557) |
 | Thọ thương (`HU556`) | chỉ số `hurt` của chiêu (chiêu 150 theo luật v547: 100%) | **100%** |
-| Thiêu đốt (`BU556`) | 50% (chiêu 150 nội công không thọ thương: 70%) | **75%** |
+| Thiêu đốt (`BU556`) | 50% cho mọi chiêu (v557: Tật Hỏa Liệu Nguyên cũng về 50%, thời gian vẫn ×1,5) | **75%** |
 | Làm chậm | 100% (luôn gây) | **100%** |
 | Trúng độc | 100% (luôn gây) | **100%** |
 
-Thời gian hiệu ứng không đổi. Đòn thường của quái giữ thiêu đốt 50%. Bảng Võ công (FX552) hiện đúng tỷ lệ theo cấp đang xem.
+Thời gian hiệu ứng không đổi. Bảng Võ công (FX552) hiện đúng tỷ lệ theo cấp đang xem. Áp dụng như nhau cho chiêu của người chơi, AI và đối thủ Tỷ Võ (cùng bộ dựng đòn `Wr`).
+
+**Đòn thường của quái/boss (v557)** gây đúng hệ ngũ hành của quái và hiệu ứng theo mức gốc (cấp 1) của chiêu người chơi, lên cả người chơi (`ME556`) và AI:
+
+| Hệ quái | Hiệu ứng | Tỷ lệ | Thời gian |
+|---|---|---|---|
+| Kim | thọ thương | 40% | 12/18 giây, giật lùi 12 px |
+| Mộc | trúng độc (toàn bộ đòn thành độc) | 100% | theo trúng độc |
+| Thủy | làm chậm | 100% | 2,5 giây |
+| Hỏa | thiêu đốt | 50% | 2,5 giây |
+| Thổ | làm choáng | 30% | 12/18 giây |
+
+Sau mỗi lần choáng/thọ thương do quái, người chơi miễn thêm 1 giây. Thời gian giảm theo kháng hiệu ứng (tối đa 50%).
 
 ### Làm chậm — băng sát (CT529)
 
@@ -134,6 +146,7 @@ Từ v538, người chơi bị AI / đối thủ Tỷ Võ đánh trúng cũng ch
 - **Chiêu 120:**
   - thời gian hồi cố định bằng mức cấp 1 (`cd525`): 710 = 30 s, 713 = 60 s, 715 = 45 s, 716 = 35 s;
   - khi tăng vượt cấp, hiệu quả ngoại suy theo bước trung bình mỗi cấp (AV526), có trần: xác suất/né/đỡ ≤ 75, ngưỡng % máu ≤ 90, thời gian hồi giảm còn ≥ 25%.
+- **Giới hạn mất nội lực trong Tỷ Võ (v557, `aM556`):** khi sát thương bị chuyển vào nội lực (hộ thể bằng nội lực), mỗi đòn mất tối đa 15% nội lực tối đa, mỗi 3 giây tối đa 30%; phần vượt quá chuyển sang máu (rồi bị giới hạn máu v550).
 - **Giới hạn sát thương lên người chơi trong Tỷ Võ (v550):** mỗi đòn tối đa 15% máu tối đa, mỗi 3 giây tối đa 30% (gồm cả trúng độc).
 - **Máu đối thủ Tỷ Võ** tính theo sát thương thực tế (TV515). Hệ số độ khó k: Ngang sức 1, Cao thủ 1,5, Tông sư 2. Hệ số k nhân vào:
   - máu và phòng thủ/kháng;
@@ -158,4 +171,4 @@ Từ v538, người chơi bị AI / đối thủ Tỷ Võ đánh trúng cũng ch
 
    Tổng sát thương phải khớp bảng mốc ở mục 1.
 3. **Kiểm thử hiệu ứng mới:** hiệu ứng mới phải có nguồn trong dữ liệu gốc. Thời gian và xác suất tính theo công thức ở mục 4, mỗi lần xuất chiêu chỉ tính một lần.
-4. **Ghi lại thay đổi:** ghi `docs/vNNN.md`. Nếu thay đổi được chủ dự án duyệt làm chuẩn mới thì cập nhật file này (bản chuẩn hiện tại: v555, cộng các thay đổi chủ dự án yêu cầu sau đó: v556 tỷ lệ hiệu ứng theo cấp kỹ năng).
+4. **Ghi lại thay đổi:** ghi `docs/vNNN.md`. Nếu thay đổi được chủ dự án duyệt làm chuẩn mới thì cập nhật file này (bản chuẩn hiện tại: v555, cộng các thay đổi chủ dự án yêu cầu sau đó: v556–v557 tỷ lệ hiệu ứng theo cấp kỹ năng, hiệu ứng đòn thường của quái, giới hạn mất nội lực Tỷ Võ).
