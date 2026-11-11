@@ -66,6 +66,7 @@ Các hiệu ứng lấy số liệu từ dữ liệu htz gốc. Hiệu ứng nà
 | Quái bị làm chậm | chạy với dt × 0,5 |
 | Người chơi bị làm chậm (khi `coldT>0`) | tốc độ và `atkT` giảm một nửa |
 | Băng sát cộng thêm thực tế của đòn ngoại công (v535) | trang bị/vũ khí, Như Lai Thiên Diệp, Tâm Nhãn…: min(54, 4×floor(băng sát/10)+10) khung / 18 giây; Thiếu Lâm có Như Lai Thiên Diệp thì mọi chiêu 1x–150 làm chậm theo công thức này; người chơi bị AI đánh cũng vậy (giảm theo kháng băng) |
+| Băng sát nội công thực tế của đòn nội công (v550) | cùng công thức với băng sát ngoại công, dùng tổng "Băng sát - nội công" từ chiêu hỗ trợ, buff, trang bị |
 
 ### Làm choáng (ST529)
 
@@ -116,6 +117,7 @@ Từ v538, người chơi bị AI / đối thủ Tỷ Võ đánh trúng cũng ch
 - **Chiêu 120:**
   - thời gian hồi cố định bằng mức cấp 1 (`cd525`): 710 = 30 s, 713 = 60 s, 715 = 45 s, 716 = 35 s;
   - khi tăng vượt cấp, hiệu quả ngoại suy theo bước trung bình mỗi cấp (AV526), có trần: xác suất/né/đỡ ≤ 75, ngưỡng % máu ≤ 90, thời gian hồi giảm còn ≥ 25%.
+- **Giới hạn sát thương lên người chơi trong Tỷ Võ (v550):** mỗi đòn tối đa 15% máu tối đa, mỗi 3 giây tối đa 30% (gồm cả trúng độc).
 - **Máu đối thủ Tỷ Võ** tính theo sát thương thực tế (TV515). Hệ số độ khó k: Ngang sức 1, Cao thủ 1,5, Tông sư 2. Hệ số k nhân vào:
   - máu và phòng thủ/kháng;
   - sát thương đối thủ gây ra (đòn thường có trần 95% máu người chơi).
