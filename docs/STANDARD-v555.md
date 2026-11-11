@@ -80,7 +80,7 @@ Thời gian hiệu ứng không đổi. Bảng Võ công (FX552) hiện đúng t
 | Kim | thọ thương | 40% | 12/18 giây, giật lùi 12 px |
 | Mộc | trúng độc (toàn bộ đòn thành độc) | 100% | theo trúng độc |
 | Thủy | làm chậm | 100% | 2,5 giây |
-| Hỏa | thiêu đốt | 50% | 2,5 giây |
+| Hỏa | thiêu đốt | 50% | 5 giây (v565) |
 | Thổ | làm choáng | 30% | 24/18 ≈ 1,33 giây (v563) |
 
 Sau mỗi hiệu ứng (choáng, thọ thương, làm chậm, thiêu đốt) có 1 giây miễn hiệu ứng cùng loại (v564). Thời gian giảm theo kháng hiệu ứng (tối đa 50%).
@@ -92,7 +92,7 @@ Sau mỗi hiệu ứng (choáng, thọ thương, làm chậm, thiêu đốt) có
 - Đang chịu một hiệu ứng thì đòn mới cùng loại không làm mới, không kéo dài.
 - Hết hiệu ứng, có 1 giây miễn hiệu ứng đó, sau đó mới bị dính lại.
 - Miễn choáng riêng của boss/tinh anh (`stunImm`) vẫn giữ.
-- **Trúng độc giữ cách tính cũ** (độc mới cộng dồn vào lượng độc còn lại và đặt lại thời gian). Sát thương độc theo thời gian tăng dần ×1/×2/×3 theo giây trúng độc, nên chặn hay không làm mới thời gian độc sẽ đổi tổng sát thương độc (đo Âm Phong Thực Cốt: 579,386 → 659,186), trái nguyên tắc sát thương không đổi.
+- **Trúng độc giữ cách tính cũ, không áp miễn 1 giây** (chủ dự án xác nhận v565) (độc mới cộng dồn vào lượng độc còn lại và đặt lại thời gian). Sát thương độc theo thời gian tăng dần ×1/×2/×3 theo giây trúng độc, nên chặn hay không làm mới thời gian độc sẽ đổi tổng sát thương độc (đo Âm Phong Thực Cốt: 579,386 → 659,186), trái nguyên tắc sát thương không đổi.
 - Thiêu đốt có thêm 1 giây nghỉ, nên đòn hỏa trúng mục tiêu đang cháy (+20%) ít hơn. Ví dụ Tật Hỏa Liệu Nguyên trong 14 giây: 431,263 → 392,601. Mức chuẩn của chiêu không tính thưởng thiêu đốt.
 
 ### Làm chậm — băng sát (CT529)
@@ -139,7 +139,7 @@ Từ v538, người chơi bị AI / đối thủ Tỷ Võ đánh trúng cũng ch
 | Thông số | Giá trị |
 |---|---|
 | Xác suất | theo cấp kỹ năng (v556): 50% ở cấp 1 → 75% ở cấp 20; tính một lần mỗi lần xuất chiêu |
-| Thời gian | 2,5 giây |
+| Thời gian (v565) | **5 giây** (gốc 2,5 × 2); chiêu 150 nội công không thọ thương ×1,5 trên thời gian mới (7,5 giây); giảm theo kháng hiệu ứng |
 | Khi đang thiêu đốt | phần hỏa sát nhận thêm +20% |
 | Đối tượng | quái/boss (`fx530_2`), người chơi (`fb531_*`) và AI |
 | Chữ nổi | "Thiêu đốt" (BN532) |
