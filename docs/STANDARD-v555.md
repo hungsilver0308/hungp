@@ -59,6 +59,20 @@
 
 Các hiệu ứng lấy số liệu từ dữ liệu htz gốc. Hiệu ứng nào game hoặc tài nguyên gốc không có thì **không tự ý bổ sung**.
 
+### Tỷ lệ hiệu ứng theo cấp kỹ năng (v556)
+
+Tỷ lệ gây hiệu ứng tăng đều theo cấp kỹ năng: cấp 1 giữ tỷ lệ gốc, cấp 20 đạt mức tối đa; cấp trên 20 (nhờ trang bị) giữ mức tối đa. Công thức `LV556(L, gốc, max) = gốc + (max − gốc) × (min(L,20) − 1) / 19` (gốc ≥ max thì lấy max). Chỉ áp cho chiêu vốn có hiệu ứng đó.
+
+| Hiệu ứng | Gốc ở cấp 1 | Tối đa ở cấp 20 |
+|---|---|---|
+| Làm choáng (`STN556`) | `stun_p` cấp 1 của chiêu (chiêu 150 nội công không thọ thương +20%; Thổ 150 không có choáng: 30%) | **50%**, tính cả xác suất choáng từ trang bị; mọi chiêu kể cả chiêu 150 không vượt 50% |
+| Thọ thương (`HU556`) | chỉ số `hurt` của chiêu (chiêu 150 theo luật v547: 100%) | **100%** |
+| Thiêu đốt (`BU556`) | 50% (chiêu 150 nội công không thọ thương: 70%) | **75%** |
+| Làm chậm | 100% (luôn gây) | **100%** |
+| Trúng độc | 100% (luôn gây) | **100%** |
+
+Thời gian hiệu ứng không đổi. Đòn thường của quái giữ thiêu đốt 50%. Bảng Võ công (FX552) hiện đúng tỷ lệ theo cấp đang xem.
+
 ### Làm chậm — băng sát (CT529)
 
 | Thông số | Giá trị |
@@ -77,7 +91,7 @@ Khi bị choáng, trên đầu quái/boss/đối thủ/người chơi hiện hi�
 | Thông số | Giá trị |
 |---|---|
 | Thời gian | `stun_p` param2 / 18 giây |
-| Xác suất | tính một lần mỗi lần xuất chiêu |
+| Xác suất | theo cấp kỹ năng (v556): `stun_p` cấp 1 → 50% ở cấp 20 (tối đa 50% kể cả trang bị); tính một lần mỗi lần xuất chiêu |
 
 ### Thọ thương (HU529)
 
@@ -85,7 +99,7 @@ Từ v538, người chơi bị AI / đối thủ Tỷ Võ đánh trúng cũng ch
 
 | Thông số | Giá trị |
 |---|---|
-| Xác suất | theo chỉ số `hurt` của chiêu, tính một lần mỗi lần xuất chiêu |
+| Xác suất | theo cấp kỹ năng (v556): chỉ số `hurt` ở cấp 1 → 100% ở cấp 20; tính một lần mỗi lần xuất chiêu |
 | Thời gian (v537) | theo khung thọ thương gốc: quái 10/18 ≈ 0,56 giây, đối thủ Tỷ Võ 12/18 ≈ 0,67 giây; mục tiêu đứng khựng, giữ hoạt ảnh thọ thương và bị giật lùi 12 px khỏi người đánh |
 | Ngoại lệ | không áp lên boss |
 
@@ -102,7 +116,7 @@ Từ v538, người chơi bị AI / đối thủ Tỷ Võ đánh trúng cũng ch
 
 | Thông số | Giá trị |
 |---|---|
-| Xác suất | 50%, tính một lần mỗi lần xuất chiêu |
+| Xác suất | theo cấp kỹ năng (v556): 50% ở cấp 1 → 75% ở cấp 20; tính một lần mỗi lần xuất chiêu |
 | Thời gian | 2,5 giây |
 | Khi đang thiêu đốt | phần hỏa sát nhận thêm +20% |
 | Đối tượng | quái/boss (`fx530_2`), người chơi (`fb531_*`) và AI |
@@ -144,4 +158,4 @@ Từ v538, người chơi bị AI / đối thủ Tỷ Võ đánh trúng cũng ch
 
    Tổng sát thương phải khớp bảng mốc ở mục 1.
 3. **Kiểm thử hiệu ứng mới:** hiệu ứng mới phải có nguồn trong dữ liệu gốc. Thời gian và xác suất tính theo công thức ở mục 4, mỗi lần xuất chiêu chỉ tính một lần.
-4. **Ghi lại thay đổi:** ghi `docs/vNNN.md`. Nếu thay đổi được chủ dự án duyệt làm chuẩn mới thì cập nhật file này (bản chuẩn hiện tại: v555).
+4. **Ghi lại thay đổi:** ghi `docs/vNNN.md`. Nếu thay đổi được chủ dự án duyệt làm chuẩn mới thì cập nhật file này (bản chuẩn hiện tại: v555, cộng các thay đổi chủ dự án yêu cầu sau đó: v556 tỷ lệ hiệu ứng theo cấp kỹ năng).
