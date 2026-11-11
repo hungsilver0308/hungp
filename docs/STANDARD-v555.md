@@ -1,8 +1,10 @@
-# CHUẨN CÂN BẰNG CHIÊU THỨC & HIỆU ỨNG SÁT THƯƠNG — v535
+# CHUẨN CÂN BẰNG CHIÊU THỨC & HIỆU ỨNG SÁT THƯƠNG — v555
 
-> **Bắt buộc:** Từ nay, mọi cân bằng chiêu thức và mọi hiệu ứng sát thương (làm chậm, làm choáng, thiêu đốt, trúng độc, thọ thương) lấy **bản v535** làm chuẩn. Mọi chỉnh sửa về sau phải tuân thủ các nguyên tắc và công thức dưới đây. Không đổi các nguyên tắc này nếu chủ dự án chưa yêu cầu rõ ràng.
+> **Bắt buộc:** Từ bản v555, toàn bộ cân bằng sát thương và hiệu ứng chiêu thức (làm chậm, làm choáng, thiêu đốt, trúng độc, thọ thương, hút sinh lực/nội lực, kháng hiệu ứng, chí mạng, giới hạn Tỷ Võ, hiệu ứng chiêu 150, hoạt ảnh/tia phụ có sát thương) lấy **bản v555** làm chuẩn. Mọi bản sau đều căn cứ theo sát thương và hiệu ứng chiêu thức của bản này. Không đổi các nguyên tắc/công thức dưới đây nếu chủ dự án chưa yêu cầu rõ ràng.
 >
-> Mã nguồn chuẩn: các patch v517–v535 trong `tools/build-maps-v459.cjs`, `js/ai-players.extension.js`, `js/advanced-renderer-v330.extension.js`. Ghi chú từng bản: `docs/v517.md` … `docs/v535.md`.
+> - Sát thương 1 lần xuất chiêu của v555 là mốc: mọi thay đổi hoạt ảnh, hiển thị hay hiệu ứng phải giữ nguyên các con số ở mục 1 (kiểm tra bằng đo 1 lần xuất chiêu trước và sau khi sửa).
+> - Mã nguồn chuẩn: các patch v517–v555 trong `tools/build-maps-v459.cjs`, `js/ai-players.extension.js`, `js/advanced-renderer-v330.extension.js` (bản v555, commit 481c05dd trên `main`). Ghi chú từng bản: `docs/v517.md` … `docs/v555.md`.
+> - Lịch sử: v533 → v535 (làm chậm theo băng sát thực tế) → **v555** (thêm v536–v555: hút máu/nội lực theo % tối đa, kháng hiệu ứng tối đa 50%, dòng nội công riêng trên trang bị, chí mạng nội công, luật chiêu 150, Tỷ Võ 15%/đòn 30%/3 s, bảng Võ công hiển thị hiệu ứng 150, hoạt ảnh Thúy Yên/Nga My theo dữ liệu gốc, tia phụ Hào Hùng Trảm).
 
 ## 1. Cân bằng sát thương một lần xuất chiêu (v517–v519, v532)
 
@@ -127,6 +129,10 @@ Từ v538, người chơi bị AI / đối thủ Tỷ Võ đánh trúng cũng ch
   - mỗi bình hồi min(25%, bình/máu người chơi) máu tối đa;
   - không phụ thuộc cài đặt Auto của người chơi.
 - **Bình HP/MP** hồi ×2 (pot512). Auto bơm theo cài đặt bình thường: hết bình hoặc tắt auto thì không bơm, không có bơm miễn phí.
+- **Hoạt ảnh theo dữ liệu gốc (v551–v554), chỉ là hình, không đổi sát thương:**
+  - Thúy Yên: Băng Tung Vô Ảnh 5 tia mở góc + Băng Tâm Tuyết Liên; Vũ Đả Lê Hoa cánh hoa rơi từ 450 px; Mục Dã Lưu Tinh rơi từ 320 px (va chạm chỉ tính khi đã chạm đất); Phong Quyển Tàn Tuyết một luồng dừng ở mục tiêu.
+  - Nga My: Phật Quang Phổ Chiếu chỉ hiện vòng sáng mới nhất; Tam Nga Tề Tuyết 3 tia song song cách 33 px; Phong Sương Toái Ảnh số tia theo dữ liệu gốc (1 / 2 / 3 tia ở cấp 1–14 / 15–19 / 20+), bay ra rồi vòng vào mục tiêu.
+- **Bảng Võ công (v552, FX552)** hiển thị đúng các mức hiệu ứng chiêu 150; đổi luật hiệu ứng thì sửa cả phần hiển thị.
 
 ## 6. Quy trình khi sửa đổi sau này
 
@@ -138,4 +144,4 @@ Từ v538, người chơi bị AI / đối thủ Tỷ Võ đánh trúng cũng ch
 
    Tổng sát thương phải khớp bảng mốc ở mục 1.
 3. **Kiểm thử hiệu ứng mới:** hiệu ứng mới phải có nguồn trong dữ liệu gốc. Thời gian và xác suất tính theo công thức ở mục 4, mỗi lần xuất chiêu chỉ tính một lần.
-4. **Ghi lại thay đổi:** ghi `docs/vNNN.md`. Nếu thay đổi được chủ dự án duyệt làm chuẩn mới thì cập nhật file này.
+4. **Ghi lại thay đổi:** ghi `docs/vNNN.md`. Nếu thay đổi được chủ dự án duyệt làm chuẩn mới thì cập nhật file này (bản chuẩn hiện tại: v555).
