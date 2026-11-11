@@ -9,7 +9,7 @@ const bundle=fs.readFileSync('assets/game.hungp-v294.js','utf8');
 const shipped=JSON.parse('{'+bundle.match(/const N150=\{("roots":\[[^\]]*\],"legacy":\[[^\]]*\],"custom":\[[^\]]*\])/)[1]+'}');
 const reverted=[1074,357,359,1069,1071,341,302,58,339,45,47,50,54,303,343,345,347,349,351,249,135,136,145,137,140,364,143,142,148,361,362,391,169,179,392,174,393,175,181,90,176,182,372,375,394,1081,1078,1079,365];for(const id of [172,125,138])assert(shipped.legacy.includes(id),'v350 graph '+id);assert(shipped.custom.includes(342),'v351 Cửu Cung Phi Tinh');assert(shipped.roots.includes(1070),'v350 graph 1070');for(const id of [141,1075,1076])assert(shipped.legacy.includes(id)||shipped.roots.includes(id),'kept Thiên Nhẫn '+id);
 for(const id of reverted)assert(!shipped.roots.includes(id)&&!shipped.legacy.includes(id)&&!shipped.custom.includes(id),'reverted skill still routed '+id);
-const kept=[128,336,165,111];for(const id of kept)assert(shipped.custom.includes(id),'custom skill not drawn natively '+id);
+const kept=[128,165,111];assert(shipped.legacy.includes(336),"v551 Băng Tung Vô Ảnh native 5-ray fan");for(const id of kept)assert(shipped.custom.includes(id),'custom skill not drawn natively '+id);
 for(const id of [1073,1080])assert(shipped.roots.includes(id),'tier-150 root '+id);
 assert(bundle.includes('!t.__native351Hidden&&!(t.__fanImpact&&t.__fanSkill===336)&&wf(t)'),'custom handler artwork hidden (v355: Kháng Long and Cửu Cung Phi Tinh impacts shown)');assert(bundle.includes('n351WrapCustom'),'custom wrapper');
 assert(shipped.legacy.length>=55,'legacy coverage '+shipped.legacy.length);
