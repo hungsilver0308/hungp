@@ -292,6 +292,7 @@ patch("if(event&&ray){ray.visual=event;event.__piercingFlight343=ray}","if(event
 patch("\"custom\":[128,342,336,165,111]","\"custom\":[128,342,165,111]",'ty551_2');
 patch("\"legacy\":[10,14,20,11,19,271,","\"legacy\":[336,10,14,20,11,19,271,",'ty551_3');
 patch("r.age+=wait+(dt-wait)*r.rate;if(r.age<0)return;","r.age+=wait+(dt-wait)*r.rate;if(r.age<0)return;{const z=r.visual&&r.visual.__z551;if(z){const f=r.age*18;if(z[0]+z[1]*f-z[2]*f*(f+1)/2>0)return}}",'ty551_4');
+patch("n.push(o)}return n}var Eg=","n.push(o)}return FX552(e,n)}function FX552(e,n){if(!(e&&e.req===150&&e.enemy))return n;const hurt=!!(e.phys||+e.hurt>0||e.series===0),b=!e.phys&&!hurt,st=n.findIndex(l=>/^Làm choáng:/.test(l)),add=[];if(st>=0&&b){const v=parseFloat(String(n[st]).split(':')[1])||0;n[st]=`Làm choáng: ${Math.min(100,v+20)}% (gốc ${v}% +20%)`}if(e.series===4&&st<0)add.push(`Làm choáng: 30% · 0,67 giây`);if(hurt)add.push(`Thọ thương: 100%`);if(e.series===2)add.push(`Làm chậm: tối thiểu ${b?`0,83`:`0,56`} giây`);if(e.series===3)add.push(`Thiêu đốt: ${b?70:50}%`);if(e.series===1)add.push(`Gây trúng độc`);if(b){const k=[st>=0&&`choáng`,e.series===2&&`làm chậm`,e.series===3&&`thiêu đốt`,e.series===1&&`trúng độc`].filter(Boolean);k.length&&add.push(`Thời gian ${k.join(`, `)}: ×1,5`)};return n.concat(add)}var Eg=",'fx552_0');
 if(RUN){fs.writeFileSync(file,code);
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('v459 maps',{chain:CHAIN.length,free:FREE.length});}

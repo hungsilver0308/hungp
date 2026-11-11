@@ -108,7 +108,7 @@ Từ v538, người chơi bị AI / đối thủ Tỷ Võ đánh trúng cũng ch
 
 ## 5. Các quy định liên quan khác (giữ nguyên)
 
-- **Chiêu 150 (v547):** thọ thương 100% (thời gian thường) cho mọi chiêu 150 ngoại công, chiêu 150 nội công có sẵn thọ thương và chiêu 150 hệ Kim. Chiêu 150 nội công không có thọ thương: +20% tỷ lệ hiệu ứng bất lợi (choáng, thiêu đốt 70%) và ×1,5 thời gian choáng/làm chậm/thiêu đốt/trúng độc. Mọi chiêu 150 theo hệ: Thủy làm chậm (tối thiểu 10/18 giây), Hỏa thiêu đốt, Kim thọ thương, Thổ choáng (30%/12 khung nếu chiêu không có), Mộc trúng độc.
+- **Chiêu 150 (v547):** thọ thương 100% (thời gian thường) cho mọi chiêu 150 ngoại công, chiêu 150 nội công có sẵn thọ thương và chiêu 150 hệ Kim. Chiêu 150 nội công không có thọ thương: +20% tỷ lệ hiệu ứng bất lợi (choáng, thiêu đốt 70%) và ×1,5 thời gian choáng/làm chậm/thiêu đốt/trúng độc. Mọi chiêu 150 theo hệ: Thủy làm chậm (tối thiểu 10/18 giây), Hỏa thiêu đốt, Kim thọ thương, Thổ choáng (30%/12 khung nếu chiêu không có), Mộc trúng độc. Bảng Võ công (v552, FX552) phải hiển thị đúng các mức này; khi đổi luật hiệu ứng 150 thì sửa cả FX552.
 
 - **Hút sinh lực (v539):** mỗi đòn hồi tối đa = % hút × min(sát thương, máu tối đa của người hút).
 - **Hút nội lực (v540):** mỗi đòn hồi tối đa = % hút × min(sát thương, nội lực tối đa). Áp dụng cho cả vũ khí và chiêu thức (Thiên Nhẫn, Nhân Kiếm Hợp Nhất…).
