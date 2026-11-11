@@ -619,7 +619,7 @@
   const previous=cast433;cast433=ctx;try{
    n150Cast(childId,level,{from:config.from||{x:N.x,y:N.y-20},to:{x:enemy.x,y:enemy.y-14},scale:config.scale||sf,rate:config.rate||1,
     flightScale:ctx.attack.rangeScale296||1,root:ctx.id,damage433:ctx,impactBeat435:config.beat||0,contact:null,collisionOnly433:true,role435:'collide',primary:false,
-    collisionTarget436:enemy,auxiliary437:childId,contactReceipt436:tier150Aux437(ctx)||ctx.id===368&&childId===162?null:(config.receipt||null),target:enemy,parent:{x:enemy.x,y:enemy.y-14,dir:config.dir||0}},0,0,config.depth||0);
+    collisionTarget436:ctx.id===1058&&childId===1086?null:enemy,auxiliary437:childId,contactReceipt436:tier150Aux437(ctx)||ctx.id===368&&childId===162?null:(config.receipt||null),target:enemy,parent:{x:enemy.x,y:enemy.y-14,dir:config.dir||0}},0,0,config.depth||0);
   }finally{cast433=previous;}
  }
  function registerBoom435(ctx,event){

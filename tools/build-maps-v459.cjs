@@ -303,6 +303,8 @@ patch("  flightPoint333(event,event.t,event);","  flightPoint333(event,event.t,e
 patch("const life=(ctx.root===342&&!still?1.25:1)*","const life=(ctx.root===342&&!still?1.25:ctx.root===380&&node.id===331&&!still?1.6:1)*",'em553_6');
 // v554: Phong Quyển Tàn Tuyết (102 → 398) stream ends at its target instead of flying on past it (visual only; combat route unchanged).
 patch("y:pos.y+c0.y*k0}}","y:pos.y+c0.y*k0}}if(event&&ctx.root===102&&node.id===398&&!still){const tg=ctx.target&&!ctx.target.dead?ctx.target:hit?.enemy;if(tg){const L=Math.hypot(tg.x-pos.x,tg.y-14-pos.y)+12,full=Math.hypot(end.x-pos.x,end.y-pos.y);if(full>L+1){const f=L/full;event.x2=pos.x+(end.x-pos.x)*f;event.y2=pos.y+(end.y-pos.y)*f;event.life*=f}}}",'pq554_0');
+// v555: Hào Hùng Trảm — the three rays released on collision (1086) may hit any monster they cross, not only the monster that triggered them (one auxiliary roll per monster per cast).
+patch("collisionTarget436:enemy,auxiliary437:childId,","collisionTarget436:ctx.id===1058&&childId===1086?null:enemy,auxiliary437:childId,",'hh555_1');
 if(RUN){fs.writeFileSync(file,code);
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('v459 maps',{chain:CHAIN.length,free:FREE.length});}
