@@ -1,6 +1,6 @@
 /* PC/mobile bootstrap: prepare the hero and matching map before speculative assets. */
 const __loadMedia325=window.matchMedia?.('(pointer: coarse)'),__loadUA325=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||'');
-const __previews325=new Map(),__heroWait325=new Map(),__deferredImages325=new Map(),__previewIds325=new Set([2,3,7,19,21,41,42,43,56,68,70,74,75,90,92,93,122,123,140,145,167,179,193,195,201,205,224,225,226,227,319,320,321,322,336,340,341,342]);
+const __previews325=new Map(),__heroWait325=new Map(),__deferredImages325=new Map(),__previewIds325=new Set([1,2,3,4,7,8,11,13,19,20,21,25,41,42,43,45,50,53,54,56,59,68,70,74,75,78,80,81,90,92,93,99,100,101,103,115,121,122,123,131,140,145,153,154,162,167,174,175,176,179,183,193,195,201,205,206,212,213,221,224,225,226,227,319,320,321,322,326,329,332,333,336,337,340,341,342,344,347,350,353,377,378,384,386,580,876,926,960,9037,9176]);
 let __heroPriority325=0,__coreKey325='',__coreOwner325=null,__coreNext325=0,__coreReady325=false,__audioPending325=null;
 const __loadStats325={skippedLegacy:0,aiDeferrals:0,previewRequests:0};
 function __mobileLoad325(){return !!(__loadMedia325?.matches||__loadUA325);}
@@ -11,7 +11,7 @@ function __preview325(image){
  const path=image.__mapBackgroundOriginal||image.__volamImageSrc||'',id=+(path.match(/^img\/z\/(\d+)\.(?:jpg|webp)$/i)?.[1]||0);
  if(!__previewIds325.has(id))return null;
  let entry=__previews325.get(id);
- if(!entry){const im=new Image();entry={im,ready:false,started:performance.now()};__previews325.set(id,entry);im.decoding='async';im.fetchPriority='high';im.onload=()=>{entry.ready=!!im.naturalWidth;};im.onerror=()=>{entry.failed=true;};im.src='./img/map-preview-v325/'+id+'.webp?v=20261105-v547';__loadStats325.previewRequests++;
+ if(!entry){const im=new Image();entry={im,ready:false,started:performance.now()};__previews325.set(id,entry);im.decoding='async';im.fetchPriority='high';im.onload=()=>{entry.ready=!!im.naturalWidth;};im.onerror=()=>{entry.failed=true;};im.src='./img/map-preview-v325/'+id+'.webp?v=20261105-v548';__loadStats325.previewRequests++;
   while(__previews325.size>2){const old=__previews325.keys().next().value;__previews325.delete(old);}
  }
  return entry.ready?entry.im:null;
