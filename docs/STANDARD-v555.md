@@ -65,7 +65,7 @@ Tỷ lệ gây hiệu ứng tăng đều theo cấp kỹ năng: cấp 1 giữ t�
 
 | Hiệu ứng | Gốc ở cấp 1 | Tối đa ở cấp 20 |
 |---|---|---|
-| Làm choáng (`STN556`) | `stun_p` cấp 1 của chiêu (chiêu 150 nội công không thọ thương +20%; Thổ 150 không có choáng: 30%, thời gian 24 khung ≈ 1,33 giây) | **50%** là trần phần của chiêu (kể cả chiêu 150); xác suất choáng từ trang bị cộng thêm và được vượt trần (v557); riêng Khí Tâm phù tối đa **35%** (v559); Bác Cấp Nhi Phục về lại 50% (v563), bùa choáng cũng tính theo `STN556` |
+| Làm choáng (`STN556`) | `stun_p` cấp 1 của chiêu (chiêu 150 nội công không thọ thương +20%; Thổ 150 không có choáng: 30%, thời gian 24 khung ≈ 1,33 giây) | **50%** là trần phần của chiêu (kể cả chiêu 150); xác suất choáng từ trang bị cộng thêm và được vượt trần (v557); mọi chiêu kể cả Khí Tâm phù và Bác Cấp Nhi Phục tối đa 50% (v564), bùa choáng cũng tính theo `STN556` |
 | Thọ thương (`HU556`) | chỉ số `hurt` của chiêu (chiêu 150 theo luật v547: 100%) | **100%** |
 | Thiêu đốt (`BU556`) | 50% cho mọi chiêu (v557: Tật Hỏa Liệu Nguyên cũng về 50%, thời gian vẫn ×1,5) | **75%** |
 | Làm chậm | 100% (luôn gây) | **100%** |
@@ -83,7 +83,17 @@ Thời gian hiệu ứng không đổi. Bảng Võ công (FX552) hiện đúng t
 | Hỏa | thiêu đốt | 50% | 2,5 giây |
 | Thổ | làm choáng | 30% | 24/18 ≈ 1,33 giây (v563) |
 
-Sau mỗi lần choáng/thọ thương do quái, người chơi miễn thêm 1 giây. Thời gian giảm theo kháng hiệu ứng (tối đa 50%).
+Sau mỗi hiệu ứng (choáng, thọ thương, làm chậm, thiêu đốt) có 1 giây miễn hiệu ứng cùng loại (v564). Thời gian giảm theo kháng hiệu ứng (tối đa 50%).
+
+### Miễn hiệu ứng 1 giây (v564)
+
+Áp dụng cho người chơi, AI, đối thủ Tỷ Võ, quái và boss (`G563`), riêng cho từng loại: làm choáng, thọ thương, làm chậm, thiêu đốt.
+- Thời gian hiệu ứng khi trúng chiêu giữ như cũ.
+- Đang chịu một hiệu ứng thì đòn mới cùng loại không làm mới, không kéo dài.
+- Hết hiệu ứng, có 1 giây miễn hiệu ứng đó, sau đó mới bị dính lại.
+- Miễn choáng riêng của boss/tinh anh (`stunImm`) vẫn giữ.
+- **Trúng độc giữ cách tính cũ** (độc mới cộng dồn vào lượng độc còn lại và đặt lại thời gian). Sát thương độc theo thời gian tăng dần ×1/×2/×3 theo giây trúng độc, nên chặn hay không làm mới thời gian độc sẽ đổi tổng sát thương độc (đo Âm Phong Thực Cốt: 579,386 → 659,186), trái nguyên tắc sát thương không đổi.
+- Thiêu đốt có thêm 1 giây nghỉ, nên đòn hỏa trúng mục tiêu đang cháy (+20%) ít hơn. Ví dụ Tật Hỏa Liệu Nguyên trong 14 giây: 431,263 → 392,601. Mức chuẩn của chiêu không tính thưởng thiêu đốt.
 
 ### Làm chậm — băng sát (CT529)
 
