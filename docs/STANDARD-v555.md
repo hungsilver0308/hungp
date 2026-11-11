@@ -158,6 +158,7 @@ Từ v538, người chơi bị AI / đối thủ Tỷ Võ đánh trúng cũng ch
 - **Chiêu 120:**
   - thời gian hồi cố định bằng mức cấp 1 (`cd525`): 710 = 30 s, 713 = 60 s, 715 = 45 s, 716 = 35 s;
   - khi tăng vượt cấp, hiệu quả ngoại suy theo bước trung bình mỗi cấp (AV526), có trần: xác suất/né/đỡ ≤ 75, ngưỡng % máu ≤ 90, thời gian hồi giảm còn ≥ 25%.
+- **Giới hạn hút sinh lực / nội lực của người chơi trong Tỷ Võ (v567, `LW567`):** hồi từ hút tối đa 10% máu tối đa và 10% nội lực tối đa mỗi 3 giây (ngoài giới hạn mỗi đòn v539). Đối thủ không đổi.
 - **Giới hạn mất nội lực trong Tỷ Võ (v557, `aM556`):** khi sát thương bị chuyển vào nội lực (hộ thể bằng nội lực), mỗi đòn mất tối đa 15% nội lực tối đa, mỗi 3 giây tối đa 30%; phần vượt quá chuyển sang máu (rồi bị giới hạn máu v550).
 - **Giới hạn sát thương lên người chơi trong Tỷ Võ (v550):** mỗi đòn tối đa 15% máu tối đa, mỗi 3 giây tối đa 30% (gồm cả trúng độc).
 - **Máu đối thủ Tỷ Võ** tính theo sát thương thực tế (TV515). Hệ số độ khó k: Ngang sức 1, Cao thủ 1,5, Tông sư 2. Hệ số k nhân vào:
