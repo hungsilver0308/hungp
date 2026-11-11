@@ -169,7 +169,7 @@
   if(node.style!==0)return;
   const origin=ctx.parent?{x:ctx.parent.x,y:ctx.parent.y}:{x:ctx.from.x,y:ctx.from.y};
   const aim=ctx.parent?ctx.parent.dir:n150Dir(ctx.to.x-ctx.from.x,ctx.to.y-ctx.from.y)+(ctx.aimOffset||0);
-  const num=ctx.root===380&&node.id===331?4:Math.max(1,node.num|0),p1=(node.p1|0)*(ctx.root===328&&node.id===328?3:1),p2=node.p2|0,spawns=[];
+  const num=Math.max(1,node.num|0),p1=(node.p1|0)*(ctx.root===328&&node.id===328?3:1),p2=node.p2|0,spawns=[];
   const add=(x,y,d,k)=>spawns.push({x,y,d:((d%64)+64)%64,k});
   if(node.form===0){ // Wall: across the aim, centred on the caster (Param2 high word) or the target point
    const d=ctx.parent?aim+16:aim+16,c=ctx.parent||(p2>>>16)?origin:{x:ctx.to.x,y:ctx.to.y},u=n150Unit(d);let m=Math.trunc(p1*num/-2);
@@ -237,7 +237,7 @@
      group.endings.set(node.id,{spec:{},meta,id:node.id,depth,dir:dir16,scale:ctx.scale,rate:ctx.rate,flightScale:ctx.flightScale,
       n150End:node.ev.collide?(point,target,ending)=>n150Cast(node.ev.collide,node.evLevel||level,{...ctx,primary:false,target,parent:{x:point.x,y:point.y,dir}},0,0,depth+1):null});}
    const event=push({k:'adv310-flight',spec:{},meta:flightMeta,id:node.id,x1:pos.x,y1:pos.y,x2:end.x,y2:end.y,x:pos.x,y:pos.y,t:-visualStart,life,still,target:hit?.enemy||null,depth,dir:dir16,scale:ctx.scale*(fireball357?1.5:1),rate:ctx.rate,flightScale:ctx.flightScale,trail:0,trailCount:0,__native150:true});
-   visual433=event;if(event&&(node.id===91||node.id===329)&&still)event.__pq552=window.__pq552=(window.__pq552||0)+1;if(event&&ctx.root===380&&node.id===331&&!still){const c0=n150Unit(dir),k0=180*(ctx.scale||1);event.__curve552={x:pos.x+c0.x*k0,y:pos.y+c0.y*k0}}
+   visual433=event;if(event&&(node.id===91||node.id===329)&&still)event.__pq552=window.__pq552=(window.__pq552||0)+1;if(event&&ctx.root===380&&node.id===331&&!still){const c0=n150Unit(dir),k0=180*(ctx.scale||1);event.__curve552={x:pos.x+c0.x*k0,y:pos.y+c0.y*k0}}if(event&&ctx.root===102&&node.id===398&&!still){const tg=ctx.target&&!ctx.target.dead?ctx.target:hit?.enemy;if(tg){const L=Math.hypot(tg.x-pos.x,tg.y-14-pos.y)+12,full=Math.hypot(end.x-pos.x,end.y-pos.y);if(full>L+1){const f=L/full;event.x2=pos.x+(end.x-pos.x)*f;event.y2=pos.y+(end.y-pos.y)*f;event.life*=f}}}
    if(event&&ray){ray.visual=event;event.__piercingFlight343=ray}if(event&&({8:1,9:1})[node.child]&&ctx.root>=99&&ctx.root<=108)event.__z551=({8:[450,0,1],9:[320,-40,40]})[node.child];
    if(event&&dynamic)dynRec=event.__dyn354={node,level,ctx:fireball357?{...ctx,scale:ctx.scale*1.5,damage:n357FireballDamage(ctx.group)}:ctx,depth,dir,dir16,meta,mid:node.child,colVan:!!mis.colVan,hits:new Set,flies:[],prev:off357?off357.launch:null,off:off357};
    if(event&&ctx.returnTo)event.__return354={caster:ctx.returnTo,speed:length/Math.max(.01,life)};
