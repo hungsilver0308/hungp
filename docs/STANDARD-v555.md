@@ -110,6 +110,8 @@ Sau mỗi hiệu ứng (choáng, thọ thương, làm chậm, thiêu đốt) có
 
 Khi bị choáng, trên đầu quái/boss/đối thủ/người chơi hiện hiệu ứng choáng gốc (mag_spe_眩晕.spr, v539).
 
+Người chơi bị choáng hoặc thọ thương không thể di chuyển (phím, cần điều khiển, bấm chuột), không thể khinh công và không thể xuất chiêu (tự động hay thủ công) (v566).
+
 | Thông số | Giá trị |
 |---|---|
 | Thời gian (v563) | **2 × `stun_p` param2 / 18 giây** (không có param2: 2 × 0,8 giây, boss 2 × 0,5 giây); các chiêu được ×1,5 (chiêu 150 nội công không thọ thương) nhân trên thời gian mới; bùa choáng (Khí Tâm phù) cũng ×2 |
