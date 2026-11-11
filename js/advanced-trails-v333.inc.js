@@ -3,7 +3,7 @@
  const TRAIL_LIMIT333=48;
  function flightPoint333(event,time,out){
   const r=Math.max(0,Math.min(1,time/event.life)),dx=event.x2-event.x1,dy=event.y2-event.y1;
-  out.x=event.x1+dx*r;out.y=event.y1+dy*r;
+  out.x=event.x1+dx*r;out.y=event.y1+dy*r;if(event.__curve552&&!event.still){const c=event.__curve552,q=1-r;out.x=q*q*event.x1+2*q*r*c.x+r*r*event.x2;out.y=q*q*event.y1+2*q*r*c.y+r*r*event.y2}
   if(event.meta.mk===7&&!event.still)out.y-=Math.sin(Math.PI*r)*Math.min(90,.35*Math.hypot(dx,dy));
   if(event.meta.mk===4&&!event.still){const len=Math.hypot(dx,dy)||1,wave=14*Math.sin(r*Math.PI*4);out.x-=dy/len*wave;out.y+=dx/len*wave;}
   return out;

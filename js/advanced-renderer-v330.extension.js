@@ -56,7 +56,7 @@
  const TRAIL_LIMIT333=48;
  function flightPoint333(event,time,out){
   const r=Math.max(0,Math.min(1,time/event.life)),dx=event.x2-event.x1,dy=event.y2-event.y1;
-  out.x=event.x1+dx*r;out.y=event.y1+dy*r;
+  out.x=event.x1+dx*r;out.y=event.y1+dy*r;if(event.__curve552&&!event.still){const c=event.__curve552,q=1-r;out.x=q*q*event.x1+2*q*r*c.x+r*r*event.x2;out.y=q*q*event.y1+2*q*r*c.y+r*r*event.y2}
   if(event.meta.mk===7&&!event.still)out.y-=Math.sin(Math.PI*r)*Math.min(90,.35*Math.hypot(dx,dy));
   if(event.meta.mk===4&&!event.still){const len=Math.hypot(dx,dy)||1,wave=14*Math.sin(r*Math.PI*4);out.x-=dy/len*wave;out.y+=dx/len*wave;}
   return out;
@@ -169,7 +169,7 @@
   if(node.style!==0)return;
   const origin=ctx.parent?{x:ctx.parent.x,y:ctx.parent.y}:{x:ctx.from.x,y:ctx.from.y};
   const aim=ctx.parent?ctx.parent.dir:n150Dir(ctx.to.x-ctx.from.x,ctx.to.y-ctx.from.y)+(ctx.aimOffset||0);
-  const num=Math.max(1,node.num|0),p1=node.p1|0,p2=node.p2|0,spawns=[];
+  const num=ctx.root===380&&node.id===331?4:Math.max(1,node.num|0),p1=(node.p1|0)*(ctx.root===328&&node.id===328?3:1),p2=node.p2|0,spawns=[];
   const add=(x,y,d,k)=>spawns.push({x,y,d:((d%64)+64)%64,k});
   if(node.form===0){ // Wall: across the aim, centred on the caster (Param2 high word) or the target point
    const d=ctx.parent?aim+16:aim+16,c=ctx.parent||(p2>>>16)?origin:{x:ctx.to.x,y:ctx.to.y},u=n150Unit(d);let m=Math.trunc(p1*num/-2);
@@ -214,7 +214,7 @@
   else if(mis.mk===0){contacts=n150Contacts(pos.x,pos.y,pos.x,pos.y,30);if(mis.colVan&&contacts.length){contacts.length=1;hit=contacts[0]}else if(contacts.length)hit=contacts[0]}
   const length=Math.hypot(end.x-pos.x,end.y-pos.y),still=length<.01,visualStart=start/N150F/(ctx.rate||1),dir16=Math.round(dir/4)%16;
   const trapped=mis.mk===0&&mis.colVan&&hit;
-  const life=(ctx.root===342&&!still?1.25:1)*(ctx.passSpeed&&ctx.passThrough&&!still?Math.max(.12,length/ctx.passSpeed):still?Math.max(.05,node.id===1077&&meta?.fly?Math.min(lifeF/N150F,meta.fly.n*meta.fly.ms/1000):(trapped?Math.min(lifeF,6):lifeF)/N150F):Math.max(.12,length/Math.max(60,(node.id===1084?speed*N150F:0)||meta?.spd||speed*N150F||300))),frames=life*N150F; // v386: Hào Hùng Trảm's wave moves at its node speed (36 px/frame) like the original, so the cracks fall under it
+  const life=(ctx.root===342&&!still?1.25:ctx.root===380&&node.id===331&&!still?1.6:1)*(ctx.passSpeed&&ctx.passThrough&&!still?Math.max(.12,length/ctx.passSpeed):still?Math.max(.05,node.id===1077&&meta?.fly?Math.min(lifeF/N150F,meta.fly.n*meta.fly.ms/1000):(trapped?Math.min(lifeF,6):lifeF)/N150F):Math.max(.12,length/Math.max(60,(node.id===1084?speed*N150F:0)||meta?.spd||speed*N150F||300))),frames=life*N150F; // v386: Hào Hùng Trảm's wave moves at its node speed (36 px/frame) like the original, so the cracks fall under it
   // v386: probe run (no drawing): when does this missile first reach the probe target?
   if(ctx.probe){const pr=ctx.probe,e=pr.target;if(e){let t=null;
     if(mis.mk===5)t=visualStart+(still?0:life);
@@ -237,7 +237,7 @@
      group.endings.set(node.id,{spec:{},meta,id:node.id,depth,dir:dir16,scale:ctx.scale,rate:ctx.rate,flightScale:ctx.flightScale,
       n150End:node.ev.collide?(point,target,ending)=>n150Cast(node.ev.collide,node.evLevel||level,{...ctx,primary:false,target,parent:{x:point.x,y:point.y,dir}},0,0,depth+1):null});}
    const event=push({k:'adv310-flight',spec:{},meta:flightMeta,id:node.id,x1:pos.x,y1:pos.y,x2:end.x,y2:end.y,x:pos.x,y:pos.y,t:-visualStart,life,still,target:hit?.enemy||null,depth,dir:dir16,scale:ctx.scale*(fireball357?1.5:1),rate:ctx.rate,flightScale:ctx.flightScale,trail:0,trailCount:0,__native150:true});
-   visual433=event;
+   visual433=event;if(event&&(node.id===91||node.id===329)&&still)event.__pq552=window.__pq552=(window.__pq552||0)+1;if(event&&ctx.root===380&&node.id===331&&!still){const c0=n150Unit(dir),k0=180*(ctx.scale||1);event.__curve552={x:pos.x+c0.x*k0,y:pos.y+c0.y*k0}}
    if(event&&ray){ray.visual=event;event.__piercingFlight343=ray}if(event&&({8:1,9:1})[node.child]&&ctx.root>=99&&ctx.root<=108)event.__z551=({8:[450,0,1],9:[320,-40,40]})[node.child];
    if(event&&dynamic)dynRec=event.__dyn354={node,level,ctx:fireball357?{...ctx,scale:ctx.scale*1.5,damage:n357FireballDamage(ctx.group)}:ctx,depth,dir,dir16,meta,mid:node.child,colVan:!!mis.colVan,hits:new Set,flies:[],prev:off357?off357.launch:null,off:off357};
    if(event&&ctx.returnTo)event.__return354={caster:ctx.returnTo,speed:length/Math.max(.01,life)};
@@ -472,7 +472,7 @@
   if(meta.mk===5&&event.target&&!event.target.dead){event.x2=event.target.x;event.y2=event.target.y-14}
   // v354: a flight aimed at a monster (earlier renderer) keeps its end on that monster while the monster moves.
   else if(event.target&&!event.still&&!event.__piercingFlight343&&!event.__dyn354&&!event.__native150){/* v357: effects cast at the monster's place stay put */const v=event.target;if(!v.dead){const h=event.__home354||(event.__home354={x:v.x,y:v.y}),dx=v.x-h.x,dy=v.y-h.y;if(dx||dy){event.x2+=dx;event.y2+=dy;h.x=v.x;h.y=v.y}}}
-  flightPoint333(event,event.t,event);
+  flightPoint333(event,event.t,event);if(event.__curve552&&!event.still){const c=event.__curve552,r=Math.max(0,Math.min(1,event.t/event.life)),tx=2*(1-r)*(c.x-event.x1)+2*r*(event.x2-c.x),ty=2*(1-r)*(c.y-event.y1)+2*r*(event.y2-c.y);if(tx||ty)event.dir=Math.round(n150Dir(tx,ty)/4)%16}
   if(event.__dyn354)n354Dyn(event);
   if(event.__pierce356)n356Pierce(event,false);
   emitTrails333(event);
@@ -482,10 +482,10 @@
   // v356: a moving flight that ends without meeting a monster shows no collision / vanish effect at its end.
   const onMonster=event.__dyn354?event.__dyn354.hits.size>0&&event.__dyn354.colVan:event.target&&!event.target.dead&&(event.meta.mk===5||event.__home354);
   if(!event.still&&!onMonster&&![1071,1074].includes(event.__piercingFlight343?.rootSkill345))return record.alive=false; // v357/v358: Bổng Huýnh Lược Địa and Càn Khôn Nhất Trịch keep their ending art
-  if(!event.__piercingFlight343||event.__piercingFlight343.keepEndpoint345)finishFlight343(event,event.__home354&&event.target&&!event.target.dead?event.target:null);
+  if(event.__hide552)return record.alive=false;if(!event.__piercingFlight343||event.__piercingFlight343.keepEndpoint345)finishFlight343(event,event.__home354&&event.target&&!event.target.dead?event.target:null);
   return record.alive=false;
  }
- function draw(event){if(event.t<0||event.__contact435Await)return false;
+ function draw(event){if(event.t<0||event.__contact435Await)return false;if(event.__hide552)return true;if(event.__pq552){for(const o of active)if(o!==event&&o.__pq552&&o.__pq552<event.__pq552&&!o.__hide552&&Math.hypot(o.x-event.x,o.y-event.y)<60)o.__hide552=1}
   if(event.k==='adv310-contact435'){const f=1-event.t/event.life;R.save();R.globalAlpha*=Math.max(0,f);R.strokeStyle='#eac577';R.lineWidth=1.5;R.beginPath();R.arc(event.x,event.y,4+9*(1-f),0,Math.PI*2);R.stroke();R.restore();return true;}
   if(event.k==='adv310-static'){let drawn=false;for(const s of event.sprites)if(event.t<duration(s))drawn=(ADV_ASSETS310[s.f]?sprite(s,event.dir,event.t,event.x,event.y,false,event.scale):(oldDraw({k:'boom',s,x:event.x,y:event.y,t:event.t,life:event.life,dir:event.dir,scale:event.scale}),true))||drawn;return drawn}
   const back=event.meta.flyb,front=event.meta.fly;let drawn=false;const zy551=event.__z551?event.y-Math.max(0,(f=>event.__z551[0]+event.__z551[1]*f-event.__z551[2]*f*(f+1)/2)(Math.max(0,event.t)*18)):event.y;if(back)drawn=sprite(back,event.dir,event.t,event.x,zy551,true,event.scale);if(front)drawn=sprite(front,event.dir,event.t,event.x,zy551,true,event.scale)||drawn;return drawn||!!event.__z551;
