@@ -322,6 +322,9 @@ patch("i&&i[0]>0&&Math.random()*100<i[0]&&(n.stun=","i&&i[0]>0&&Math.random()*10
 patch("(n.stun=Math.max(n.stun||0,(i[1]||0)/wl))","(n.stun=Math.max(n.stun||0,2*(i[1]||0)/wl))",'st563_0');
 // v564: 1 s immunity after every bad effect (stun, hurt, slow, burn) on player, AI, opponents, monsters and bosses: an active effect is not refreshed by a new hit; the same effect can land again only 1 s after it ended (G563); poison keeps its old timing because the poison DoT ramps x1/x2/x3 with time and total damage must not change. Khí Tâm phù stun max back to 50 percent.
 patch("i>0&&n===`cold`&&(N.coldT=Math.max(N.coldT||0,i))","i>0&&n===`cold`&&(N.coldT=typeof G563==`function`?G563(N,`cold`,N.coldT,i):Math.max(N.coldT||0,i))",'im564_3');
+// v566: a stunned or hurt player cannot move (keys, joystick, click target), leap or cast.
+patch("function z_(e){if(__jxLeapFlying())return true;","function z_(e){if(__jxLeapFlying())return true;if(N.stun537>0||N.hurt537>0){N.moving=!1;return true}",'cc566_0');
+patch("function __manual296Queue(id){\n if(j.deadT>0||!(j.life>0)||j.town||!id||j.P?.main?.id!==id)return false;","function __manual296Queue(id){\n if(j.deadT>0||!(j.life>0)||j.town||!id||j.P?.main?.id!==id)return false;\n if(N.stun537>0||N.hurt537>0){typeof K==='function'&&K(N.stun537>0?'\u0110ang b\u1ecb cho\u00e1ng, kh\u00f4ng th\u1ec3 xu\u1ea5t chi\u00eau':'\u0110ang b\u1ecb th\u1ecd th\u01b0\u01a1ng, kh\u00f4ng th\u1ec3 xu\u1ea5t chi\u00eau');return false;}",'cc566_1');
 if(RUN){fs.writeFileSync(file,code);
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('v459 maps',{chain:CHAIN.length,free:FREE.length});}
