@@ -281,6 +281,9 @@ patch("a&&i===`phys`&&(d*=he)","a&&(i===`phys`||!e.useAR&&i!==`poison`)&&(d*=he)
 patch("let i=uc(t,r);t.poisonDmg","let i=uc(t,r)*(e.b545?1.5:1);t.poisonDmg",'b546_0');
 // v548: every field/arena map (incl. Tỷ Võ lôi đài 960 and Hoa Sơn phái 333) shows its 768px preview while the 3-6 MB background loads; Tỷ Võ poison DoT on the player now goes through the Tỷ Võ per-hit/3 s damage cap.
 patch("__previewIds325=new Set([2,3,7,19,21,41,42,43,56,68,70,74,75,90,92,93,122,123,140,145,167,179,193,195,201,205,224,225,226,227,319,320,321,322,336,340,341,342])","__previewIds325=new Set([1,2,3,4,7,8,11,13,19,20,21,25,41,42,43,45,50,53,54,56,59,68,70,74,75,78,80,81,90,92,93,99,100,101,103,115,121,122,123,131,140,145,153,154,162,167,174,175,176,179,183,193,195,201,205,206,212,213,221,224,225,226,227,319,320,321,322,326,329,332,333,336,337,340,341,342,344,347,350,353,377,378,384,386,580,876,926,960,9037,9176])",'pv548_0');
+// v549: background music is not downloaded until the first tap/click/key press (browsers cannot play it before that anyway); the last requested track starts then.
+patch("function Fm(e){if(__deferMusic325(e))return;","function Fm(e){if(__deferMusic325(e))return;if(!window.__ug549){window.__mus549=e;return}",'mu549_0');
+patch("function Im(e){if(U.ctx){","(()=>{const g=()=>{if(window.__ug549)return;window.__ug549=!0;for(const v of[`pointerdown`,`keydown`,`touchstart`])removeEventListener(v,g,!0);window.__mus549!=null&&setTimeout(()=>Fm(window.__mus549),0)};for(const v of[`pointerdown`,`keydown`,`touchstart`])addEventListener(v,g,!0)})();function Im(e){if(U.ctx){",'mu549_1');
 if(RUN){fs.writeFileSync(file,code);
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('v459 maps',{chain:CHAIN.length,free:FREE.length});}
