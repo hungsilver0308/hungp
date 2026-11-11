@@ -65,7 +65,7 @@ Tỷ lệ gây hiệu ứng tăng đều theo cấp kỹ năng: cấp 1 giữ t�
 
 | Hiệu ứng | Gốc ở cấp 1 | Tối đa ở cấp 20 |
 |---|---|---|
-| Làm choáng (`STN556`) | `stun_p` cấp 1 của chiêu (chiêu 150 nội công không thọ thương +20%; Thổ 150 không có choáng: 30%) | **50%** là trần phần của chiêu (kể cả chiêu 150); xác suất choáng từ trang bị cộng thêm và được vượt trần (v557); riêng Khí Tâm phù tối đa **35%** (v559), Bác Cấp Nhi Phục tối đa **75%** (v560), bùa choáng cũng tính theo `STN556` |
+| Làm choáng (`STN556`) | `stun_p` cấp 1 của chiêu (chiêu 150 nội công không thọ thương +20%; Thổ 150 không có choáng: 30%, thời gian 24 khung ≈ 1,33 giây) | **50%** là trần phần của chiêu (kể cả chiêu 150); xác suất choáng từ trang bị cộng thêm và được vượt trần (v557); riêng Khí Tâm phù tối đa **35%** (v559); Bác Cấp Nhi Phục về lại 50% (v563), bùa choáng cũng tính theo `STN556` |
 | Thọ thương (`HU556`) | chỉ số `hurt` của chiêu (chiêu 150 theo luật v547: 100%) | **100%** |
 | Thiêu đốt (`BU556`) | 50% cho mọi chiêu (v557: Tật Hỏa Liệu Nguyên cũng về 50%, thời gian vẫn ×1,5) | **75%** |
 | Làm chậm | 100% (luôn gây) | **100%** |
@@ -81,7 +81,7 @@ Thời gian hiệu ứng không đổi. Bảng Võ công (FX552) hiện đúng t
 | Mộc | trúng độc (toàn bộ đòn thành độc) | 100% | theo trúng độc |
 | Thủy | làm chậm | 100% | 2,5 giây |
 | Hỏa | thiêu đốt | 50% | 2,5 giây |
-| Thổ | làm choáng | 30% | 12/18 giây |
+| Thổ | làm choáng | 30% | 24/18 ≈ 1,33 giây (v563) |
 
 Sau mỗi lần choáng/thọ thương do quái, người chơi miễn thêm 1 giây. Thời gian giảm theo kháng hiệu ứng (tối đa 50%).
 
@@ -102,8 +102,8 @@ Khi bị choáng, trên đầu quái/boss/đối thủ/người chơi hiện hi�
 
 | Thông số | Giá trị |
 |---|---|
-| Thời gian | `stun_p` param2 / 18 giây |
-| Xác suất | theo cấp kỹ năng (v556): `stun_p` cấp 1 → 50% ở cấp 20 (tối đa 50% kể cả trang bị); tính một lần mỗi lần xuất chiêu |
+| Thời gian (v563) | **2 × `stun_p` param2 / 18 giây** (không có param2: 2 × 0,8 giây, boss 2 × 0,5 giây); các chiêu được ×1,5 (chiêu 150 nội công không thọ thương) nhân trên thời gian mới; bùa choáng (Khí Tâm phù) cũng ×2 |
+| Xác suất | theo cấp kỹ năng (v556): `stun_p` cấp 1 → 50% ở cấp 20 (trang bị cộng thêm, được vượt trần); tính một lần mỗi lần xuất chiêu |
 
 ### Thọ thương (HU529)
 
