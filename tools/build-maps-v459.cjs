@@ -335,8 +335,6 @@ patch("useAR:t.phys};if(!m)","useAR:t.phys,arP581:+((Xe(t,`attackrating_p`,n)||[
 patch("function qr(e){if(I.chal===`nopot`)","function AR581(n,e){const k=+(e&&e.arP581)||0,a=+(n&&n.ar)||0;if(!k)return a;const b=n.arB581!=null?+n.arB581||0:a;return Math.max(1,a+b*k/100)}function qr(e){if(I.chal===`nopot`)",'ar581_3');
 patch("e.face=N.x>=e.x?1:-1,e.dir=qf(N.x-e.x,N.y-e.y),e.moving=i>o;","e.face=N.x>=e.x?1:-1,e.dir=qf(N.x-e.x,N.y-e.y),e.moving=i>o&&!(e.hurt529>0);",'hc582_0');
 patch("if(e.tvSupportCd<=0&&e.hp<e.max*.68){let t=Math.min(e.max-e.hp,e.max*(n.healRatio||.12));return e.hp+=t,","if(e.tvSupportCd<=0&&e.hp<e.max*.68&&(typeof TH583!=`function`||TH583(e))){let t=Math.min(e.max-e.hp,e.max*(n.healRatio||.12));return e.tvHeal583=(e.tvHeal583||0)+1,e.hp+=t,",'th583_0');
-patch("let r=Math.max(0,(e.regen||0)+(n?n.regen:0)/100);if(r&&e.hp>0&&","let r=Math.max(0,(e.regen||0)+(n?n.regen:0)/100);if(r&&e.hp>0&&!(e.tvFighter&&typeof TH583==`function`&&!TH583(e))&&",'th583_1');
-patch("i&&(e.hp=Math.min(e.max,e.hp+e.max*i*t))}e.lastDamageHp=e.hp}","i&&!(e.tvFighter&&typeof TH583==`function`&&!TH583(e))&&(e.hp=Math.min(e.max,e.hp+e.max*i*t))}e.lastDamageHp=e.hp}",'th583_2');
 if(RUN){fs.writeFileSync(file,code);
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('v459 maps',{chain:CHAIN.length,free:FREE.length});}
