@@ -686,7 +686,7 @@
   if(ctx&&!hit.__collision433Event&&!hit.event&&!hit.target?.isPlayer&&!hit.target?.avatar&&hit.target!==N){if(!ctx.sealed){ctx.pending.push(hit);return}if(ctx.physical){collisionStats433.oldHitsSkipped++;return;}}
   return resolve433.apply(this,arguments);
  };
- function damage433(ctx,enemy){if(!enemy||enemy.dead||!(enemy.hp>0)||enemy.isPlayer||ctx.map!==Ht.key)return false;
+ function damage433(ctx,enemy){if(!enemy||enemy.dead||!(enemy.hp>0)||enemy.isPlayer||ctx.map!==Ht.key)return false;if(ctx.wave589)return true;
   const hp=enemy.hp,poison=Math.max(0,enemy.poison||0)*Math.max(0,enemy.poisonDmg||0),attack={...ctx.attack};
   delete attack.__contactCast426;delete attack.__collision433;attack.__collision433Event=true;attack.__damageComponent444=ctx.damageComponent444;
   collisionStats433.attempts++;
@@ -823,7 +823,7 @@
   if(align393){const delay=window.VLI_ATTACK_RELEASE?.releaseDelay?.(skill)||0;for(const event of j.fx)if(!before393.has(event)&&typeof event.t==='number')event.t-=delay;}
  };
  function thunderBeats344(){const root=family(1081),child=family(1109),rate=2,rootLife=Math.max(root.life||.6,duration(root.fly),duration(root.flyb));return [{node:1081,frame:1,at:(root.fly||root.flyb).ms/1000/rate},{node:1109,frame:16,at:(rootLife+16*(child.fly||child.flyb).ms/1000)/rate},{node:1109,frame:46,at:(rootLife+46*(child.fly||child.flyb).ms/1000)/rate}];}
- Zc=function(skill,targets,primary=targets?.[0]){if(advancedSkill310(skill?.id)?.tier!==150){
+ Zc=function(skill,targets,primary=targets?.[0]){if((Number(skill.id)===1078||Number(skill.id)===1079)&&!j.aiCastSource&&!j.quiet){const c433=window.VLI_COLLISION433?.current?.();c433&&(c433.wave589=1);const attack=Kc(skill),offense=qc(),rd=0,fr=Number(skill.id)===1078?[12,30]:[6,26],ser=(j.castSerial322||0)+`_`+Math.random().toString(36).slice(2,7);let sum=0;for(const x in attack.parts||{})sum+=+attack.parts[x]||0;const B=+attack.castBudget437>0?+attack.castBudget437:sum,k=sum>0?B/2/sum:.5;attack.strikes=1;for(const target of new Set(targets||[])){for(let i=0;i<2;i++){const wv={...attack,parts:Object.fromEntries(Object.entries(attack.parts||{}).map(([x,v])=>[x,v*k])),castBudget437:B/2,__cast533:`w589`+ser+`_`+(target.id||0)+`_`+i,__wave589:i+1};Yc({attack:wv,target,P:offense,__collision433Event:true},rd+fr[i]/18)}}primary&&vf(N,primary,skill);return;}if(advancedSkill310(skill?.id)?.tier!==150){
    if(N150legacy.has(Number(skill?.id))&&Number(skill.id)!==125&&!skill.radial&&!j.quiet&&typeof Tc==='function'){
     const ctx=contactContext426(skill),previous=contactCast426;contactCast426=ctx;
     try{return oldStrike.call(this,{...skill,__contactCast426:ctx},targets,primary)}finally{contactCast426=previous;}
