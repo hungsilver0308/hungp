@@ -50,6 +50,7 @@
 
 - **Xác suất:**
   - đánh trúng: tính một lần cho mỗi lần xuất chiêu; trượt ở va chạm đầu tiên thì mất cả quỹ;
+  - độ chính xác (v581): `attackrating_p` của chính chiêu tấn công cộng vào % độ chính xác khi chiêu đó đánh (`AR581`: AR + AR gốc × %chiêu); bị động/bùa/vòng sáng cộng vào AR nhân vật như trước. Chỉ chiêu ngoại công và đánh thường tính trúng/trượt;
   - choáng, thọ thương, thiêu đốt (và làm chậm, trúng độc vốn đã như vậy): **tung xác suất ở mọi đòn trúng** của mọi chiêu (v579); chỉ lần quyết toán phần quỹ còn lại (`__settle533`) không tung. Người chơi bị AI/đối thủ đánh trúng cũng tung ở mọi đòn (bỏ cổng mỗi lần xuất chiêu của `PE537`). Miễn 1 giây sau hiệu ứng (v564) và miễn choáng gốc của tinh anh/boss vẫn giữ.
 - **Boss:** giới hạn sát thương áp lên tổng quỹ (`CP533`).
 - **Kiểm chứng:** khi tắt cộng dồn độc và thưởng thiêu đốt, tổng sát thương mọi chiêu 1x–150 phải đúng bằng các mốc ở mục 1.
