@@ -335,6 +335,7 @@ patch("useAR:t.phys};if(!m)","useAR:t.phys,arP581:+((Xe(t,`attackrating_p`,n)||[
 patch("function qr(e){if(I.chal===`nopot`)","function AR581(n,e){const k=+(e&&e.arP581)||0,a=+(n&&n.ar)||0;if(!k)return a;const b=n.arB581!=null?+n.arB581||0:a;return Math.max(1,a+b*k/100)}function qr(e){if(I.chal===`nopot`)",'ar581_3');
 patch("e.face=N.x>=e.x?1:-1,e.dir=qf(N.x-e.x,N.y-e.y),e.moving=i>o;","e.face=N.x>=e.x?1:-1,e.dir=qf(N.x-e.x,N.y-e.y),e.moving=i>o&&!(e.hurt529>0);",'hc582_0');
 patch("if(e.tvSupportCd<=0&&e.hp<e.max*.68){let t=Math.min(e.max-e.hp,e.max*(n.healRatio||.12));return e.hp+=t,","if(e.tvSupportCd<=0&&e.hp<e.max*.68&&(typeof TH583!=`function`||TH583(e))){let t=Math.min(e.max-e.hp,e.max*(n.healRatio||.12));return e.tvHeal583=(e.tvHeal583||0)+1,e.hp+=t,",'th583_0');
+patch("if(t.groups.length){let n=new Set(t.groups.flatMap(e=>(ha[e]||[0,[]])[1]));","if(t.groups.length){const SK587=[`metalskill_v`,`woodskill_v`,`waterskill_v`,`fireskill_v`,`earthskill_v`],gi587=ha.findIndex(g=>g[0]===`Ngũ hành`);let n=new Set(t.groups.flatMap(e=>e===gi587?(t.series.length?t.series:[Wn()]).map(s=>SK587[s]).filter(Boolean):(ha[e]||[0,[]])[1]));",'lf587_0');
 if(RUN){fs.writeFileSync(file,code);
 require('child_process').execFileSync(process.execPath,['--input-type=module','--check'],{input:code});
 console.log('v459 maps',{chain:CHAIN.length,free:FREE.length});}
