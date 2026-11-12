@@ -48,9 +48,9 @@
 | AI | `a`+bộ đếm riêng của từng AI |
 | Dự phòng | `c`+`__c517` |
 
-- **Xác suất tính một lần cho mỗi lần xuất chiêu:**
-  - đánh trúng: trượt ở va chạm đầu tiên thì mất cả quỹ;
-  - choáng, thọ thương, thiêu đốt: chỉ tính ở va chạm đầu (`__later533`).
+- **Xác suất:**
+  - đánh trúng: tính một lần cho mỗi lần xuất chiêu; trượt ở va chạm đầu tiên thì mất cả quỹ;
+  - choáng, thọ thương, thiêu đốt (và làm chậm, trúng độc vốn đã như vậy): **tung xác suất ở mọi đòn trúng** của mọi chiêu (v579); chỉ lần quyết toán phần quỹ còn lại (`__settle533`) không tung. Người chơi bị AI/đối thủ đánh trúng cũng tung ở mọi đòn (bỏ cổng mỗi lần xuất chiêu của `PE537`). Miễn 1 giây sau hiệu ứng (v564) và miễn choáng gốc của tinh anh/boss vẫn giữ.
 - **Boss:** giới hạn sát thương áp lên tổng quỹ (`CP533`).
 - **Kiểm chứng:** khi tắt cộng dồn độc và thưởng thiêu đốt, tổng sát thương mọi chiêu 1x–150 phải đúng bằng các mốc ở mục 1.
 
@@ -120,15 +120,15 @@ Người chơi bị choáng hoặc thọ thương không thể di chuyển (phí
 | Thông số | Giá trị |
 |---|---|
 | Thời gian | `stun_p` param2 / 18 giây (không có param2: 0,8 giây, boss 0,5 giây); chiêu 150 nội công không thọ thương ×1,5, riêng Thiên Lôi Chấn Nhạc (Côn Lôn) ×1 (v572) và Tạo Hóa Thái Thanh (Võ Đang) gốc 0,5 giây ×2 = 1 giây (v573); Bác Cấp Nhi Phục (Võ Đang) ×1,35, cấp 20: 20/18 × 1,35 = 1,5 giây (v578). (v563 từng ×2 cho mọi chiêu, v569 bỏ theo yêu cầu chủ dự án) |
-| Xác suất | theo cấp kỹ năng (v556): `stun_p` cấp 1 → 50% ở cấp 20 (trang bị cộng thêm, được vượt trần); tính một lần mỗi lần xuất chiêu |
+| Xác suất | theo cấp kỹ năng (v556): `stun_p` cấp 1 → 50% ở cấp 20 (trang bị cộng thêm, được vượt trần); tung ở mọi đòn trúng (v579) |
 
 ### Thọ thương (HU529)
 
-Từ v538, người chơi bị AI / đối thủ Tỷ Võ đánh trúng cũng chịu choáng (ST529) và thọ thương (12/18 giây, giật lùi 12 px), mỗi lần xuất chiêu tính một lần; khi bị choáng/thọ thương thì không di chuyển, không đánh, không xuất chiêu. Băng sát trên người chơi theo CT529 như quái; thiêu đốt 50% (không còn 100% cho đòn chiêu thức hệ hỏa). AI người chơi bị quái hệ băng đánh thì chậm 2,5 giây như người chơi.
+Từ v538, người chơi bị AI / đối thủ Tỷ Võ đánh trúng cũng chịu choáng (ST529) và thọ thương (12/18 giây, giật lùi 12 px), tung ở mọi đòn trúng (v579); khi bị choáng/thọ thương thì không di chuyển, không đánh, không xuất chiêu. Băng sát trên người chơi theo CT529 như quái; thiêu đốt 50% (không còn 100% cho đòn chiêu thức hệ hỏa). AI người chơi bị quái hệ băng đánh thì chậm 2,5 giây như người chơi.
 
 | Thông số | Giá trị |
 |---|---|
-| Xác suất | theo cấp kỹ năng (v556): chỉ số `hurt` ở cấp 1 → 100% ở cấp 20; tính một lần mỗi lần xuất chiêu |
+| Xác suất | theo cấp kỹ năng (v556): chỉ số `hurt` ở cấp 1 → 100% ở cấp 20; tung ở mọi đòn trúng (v579) |
 | Thời gian (v537, v576) | theo khung thọ thương gốc: quái 10/18 ≈ 0,56 giây, đối thủ Tỷ Võ và người chơi 12/18 ≈ 0,67 giây; **chiêu 150 ×2** (quái 1,11 giây, Tỷ Võ / người chơi 1,33 giây, `HM576`); mục tiêu đứng khựng, giữ hoạt ảnh thọ thương và bị giật lùi 12 px khỏi người đánh |
 | Ngoại lệ | không áp lên boss |
 
@@ -145,7 +145,7 @@ Từ v538, người chơi bị AI / đối thủ Tỷ Võ đánh trúng cũng ch
 
 | Thông số | Giá trị |
 |---|---|
-| Xác suất | theo cấp kỹ năng (v556): 50% ở cấp 1 → 75% ở cấp 20; tính một lần mỗi lần xuất chiêu |
+| Xác suất | theo cấp kỹ năng (v556): 50% ở cấp 1 → 75% ở cấp 20; tung ở mọi đòn trúng (v579) |
 | Thời gian (v565) | **5 giây** (gốc 2,5 × 2); chiêu 150 nội công không thọ thương ×1,5 trên thời gian mới (7,5 giây); giảm theo kháng hiệu ứng |
 | Khi đang thiêu đốt | phần hỏa sát nhận thêm +20% |
 | Đối tượng | quái/boss (`fx530_2`), người chơi (`fb531_*`) và AI |
@@ -190,5 +190,5 @@ Từ v538, người chơi bị AI / đối thủ Tỷ Võ đánh trúng cũng ch
    - tắt cộng dồn độc và thưởng thiêu đốt.
 
    Tổng sát thương phải khớp bảng mốc ở mục 1.
-3. **Kiểm thử hiệu ứng mới:** hiệu ứng mới phải có nguồn trong dữ liệu gốc. Thời gian và xác suất tính theo công thức ở mục 4, mỗi lần xuất chiêu chỉ tính một lần.
+3. **Kiểm thử hiệu ứng mới:** hiệu ứng mới phải có nguồn trong dữ liệu gốc. Thời gian và xác suất tính theo công thức ở mục 4, tung ở mọi đòn trúng (v579).
 4. **Ghi lại thay đổi:** ghi `docs/vNNN.md`. Nếu thay đổi được chủ dự án duyệt làm chuẩn mới thì cập nhật file này (bản chuẩn hiện tại: v555, cộng các thay đổi chủ dự án yêu cầu sau đó: v556–v557 tỷ lệ hiệu ứng theo cấp kỹ năng, hiệu ứng đòn thường của quái, giới hạn mất nội lực Tỷ Võ).
