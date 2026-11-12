@@ -70,7 +70,7 @@ Tỷ lệ gây hiệu ứng tăng đều theo cấp kỹ năng: cấp 1 giữ t�
 
 | Hiệu ứng | Gốc ở cấp 1 | Tối đa ở cấp 20 |
 |---|---|---|
-| Làm choáng (`STN556`) | `stun_p` cấp 1 của chiêu (chiêu 150 nội công không thọ thương +20%; Thổ 150 không có choáng: 30%, thời gian 12 khung ≈ 0,67 giây) | **50%** là trần phần của chiêu (kể cả chiêu 150); xác suất choáng từ trang bị cộng thêm và được vượt trần (v557); mọi chiêu tối đa 50% (kể cả Bác Cấp Nhi Phục), riêng Khí Tâm phù tối đa **35%** (v574), bùa choáng cũng tính theo `STN556` |
+| Làm choáng (`STN556`) | `stun_p` cấp 1 của chiêu (chiêu 150 nội công không thọ thương +20%; Thổ 150 không có choáng: 30%, thời gian 12 khung ≈ 0,67 giây) | **50%** là trần phần của chiêu (kể cả chiêu 150); xác suất choáng từ trang bị cộng thêm và được vượt trần (v557); mọi chiêu tối đa 50%, riêng Khí Tâm phù (v574) và Bác Cấp Nhi Phục (v575) tối đa **35%**, bùa choáng cũng tính theo `STN556` |
 | Thọ thương (`HU556`) | chỉ số `hurt` của chiêu (chiêu 150 theo luật v547: 100%) | **100%** |
 | Thiêu đốt (`BU556`) | 50% cho mọi chiêu (v557: Tật Hỏa Liệu Nguyên cũng về 50%, thời gian vẫn ×1,5) | **75%** |
 | Làm chậm | 100% (luôn gây) | **100%** |
