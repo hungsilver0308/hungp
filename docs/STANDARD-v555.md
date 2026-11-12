@@ -119,7 +119,7 @@ Người chơi bị choáng hoặc thọ thương không thể di chuyển (phí
 
 | Thông số | Giá trị |
 |---|---|
-| Thời gian | `stun_p` param2 / 18 giây (không có param2: 0,8 giây, boss 0,5 giây); chiêu 150 nội công không thọ thương ×1,5, riêng Thiên Lôi Chấn Nhạc (Côn Lôn) ×1 và Tạo Hóa Thái Thanh (Võ Đang) ×2 (v572). (v563 từng ×2 cho mọi chiêu, v569 bỏ theo yêu cầu chủ dự án) |
+| Thời gian | `stun_p` param2 / 18 giây (không có param2: 0,8 giây, boss 0,5 giây); chiêu 150 nội công không thọ thương ×1,5, riêng Thiên Lôi Chấn Nhạc (Côn Lôn) ×1 (v572) và Tạo Hóa Thái Thanh (Võ Đang) gốc 0,5 giây ×2 = 1 giây (v573). (v563 từng ×2 cho mọi chiêu, v569 bỏ theo yêu cầu chủ dự án) |
 | Xác suất | theo cấp kỹ năng (v556): `stun_p` cấp 1 → 50% ở cấp 20 (trang bị cộng thêm, được vượt trần); tính một lần mỗi lần xuất chiêu |
 
 ### Thọ thương (HU529)
