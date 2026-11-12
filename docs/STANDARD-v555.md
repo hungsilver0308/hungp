@@ -129,7 +129,7 @@ Từ v538, người chơi bị AI / đối thủ Tỷ Võ đánh trúng cũng ch
 | Thông số | Giá trị |
 |---|---|
 | Xác suất | theo cấp kỹ năng (v556): chỉ số `hurt` ở cấp 1 → 100% ở cấp 20; tính một lần mỗi lần xuất chiêu |
-| Thời gian (v537) | theo khung thọ thương gốc: quái 10/18 ≈ 0,56 giây, đối thủ Tỷ Võ 12/18 ≈ 0,67 giây; mục tiêu đứng khựng, giữ hoạt ảnh thọ thương và bị giật lùi 12 px khỏi người đánh |
+| Thời gian (v537, v576) | theo khung thọ thương gốc: quái 10/18 ≈ 0,56 giây, đối thủ Tỷ Võ và người chơi 12/18 ≈ 0,67 giây; **chiêu 150 ×2** (quái 1,11 giây, Tỷ Võ / người chơi 1,33 giây, `HM576`); mục tiêu đứng khựng, giữ hoạt ảnh thọ thương và bị giật lùi 12 px khỏi người đánh |
 | Ngoại lệ | không áp lên boss |
 
 ### Trúng độc (v531/v532)
