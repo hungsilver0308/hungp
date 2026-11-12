@@ -116,7 +116,7 @@ Sau mỗi hiệu ứng (choáng, thọ thương, làm chậm, thiêu đốt) có
 
 Khi bị choáng, trên đầu quái/boss/đối thủ/người chơi hiện hiệu ứng choáng gốc (mag_spe_眩晕.spr, v539).
 
-Người chơi bị choáng hoặc thọ thương không thể di chuyển (phím, cần điều khiển, bấm chuột), không thể khinh công và không thể xuất chiêu (tự động hay thủ công) (v566).
+Người chơi bị choáng không thể di chuyển (phím, cần điều khiển, bấm chuột), không thể khinh công và không thể xuất chiêu (tự động hay thủ công) (v566). Bị thọ thương thì không di chuyển và không khinh công, nhưng **vẫn xuất chiêu/đánh được** (v582); quái, boss và đối thủ Tỷ Võ bị thọ thương cũng vẫn đánh/xuất chiêu, chỉ không di chuyển.
 
 | Thông số | Giá trị |
 |---|---|
@@ -125,7 +125,7 @@ Người chơi bị choáng hoặc thọ thương không thể di chuyển (phí
 
 ### Thọ thương (HU529)
 
-Từ v538, người chơi bị AI / đối thủ Tỷ Võ đánh trúng cũng chịu choáng (ST529) và thọ thương (12/18 giây, giật lùi 12 px), tung ở mọi đòn trúng (v579); khi bị choáng/thọ thương thì không di chuyển, không đánh, không xuất chiêu. Băng sát trên người chơi theo CT529 như quái; thiêu đốt 50% (không còn 100% cho đòn chiêu thức hệ hỏa). AI người chơi bị quái hệ băng đánh thì chậm 2,5 giây như người chơi.
+Từ v538, người chơi bị AI / đối thủ Tỷ Võ đánh trúng cũng chịu choáng (ST529) và thọ thương (12/18 giây, giật lùi 12 px), tung ở mọi đòn trúng (v579); khi bị choáng thì không di chuyển, không đánh, không xuất chiêu; khi thọ thương thì chỉ không di chuyển, vẫn đánh và xuất chiêu (v582). Băng sát trên người chơi theo CT529 như quái; thiêu đốt 50% (không còn 100% cho đòn chiêu thức hệ hỏa). AI người chơi bị quái hệ băng đánh thì chậm 2,5 giây như người chơi.
 
 | Thông số | Giá trị |
 |---|---|
