@@ -18,6 +18,11 @@
   - (v545) mỗi dòng ngoại công trên trang bị có dòng nội công tương ứng: Tăng hiệu quả sát thương %, Tốc độ công kích, Vật lý/Độc/Băng/Hỏa/Lôi sát, Hút sinh lực, Hút nội lực; dòng nào chỉ tăng cho loại chiêu đó. Chiêu nội công được chí mạng/trọng kích trên mọi phần sát thương (trừ độc).
   - tỉ lệ sát thương vũ khí, tăng cho cả nội công lẫn ngoại công;
   - tỉ lệ thô riêng của chiêu, đến từ bị động, buff hay % trang bị.
+  - **(v570) % từ kỹ năng bị động / hỗ trợ / vòng sáng** (% sát thương vật lý của ngoại công, % tăng hệ của nội công) không còn nhân trực tiếp vào sát thương chiêu. Mọi phái nhận cùng một hệ số `1 + q`, tối đa **×2** ở cấp max:
+    - q = trung bình tỷ lệ cấp (cấp hiện tại / cấp tối đa) của các kỹ năng bị động/hỗ trợ tăng sát thương của phái;
+    - các kỹ năng theo loại vũ khí (Quyền/Côn/Đao/Kiếm… pháp) tính chung một nhóm, lấy mức cao nhất;
+    - bùa lợi và vòng sáng chỉ tính khi đang bật.
+  - Dòng % trên trang bị (ngoại công: Tăng hiệu quả sát thương - ngoại công, tỉ lệ sát thương vũ khí; nội công: dòng nội công tương ứng) vẫn cộng như cũ và cân nhau giữa nội/ngoại.
 - **Chiêu hỗ trợ, bị động, bùa lợi/hại** giữ nguyên hiệu quả gốc. Không chuẩn hoá synergy (v519 đã gỡ syn514).
 - **Không dao động:** không có biên ±15% trên sát thương chiêu (`roll517`).
 - **Mốc chuẩn** ở cấp 1000, 5005 điểm tiềm năng, đối tượng trung tính:
