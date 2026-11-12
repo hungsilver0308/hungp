@@ -55,7 +55,7 @@
 - **Boss:** giới hạn sát thương áp lên tổng quỹ (`CP533`).
 - **Kiểm chứng:** khi tắt cộng dồn độc và thưởng thiêu đốt, tổng sát thương mọi chiêu 1x–150 phải đúng bằng các mốc ở mục 1.
 
-- **Võ Đang 150 hai đợt (v590):** Tạo Hóa Thái Thanh (1078) và Kiếm Thùy Tinh Hà (1079) do người chơi xuất chiêu gây sát thương làm 2 đợt, mỗi đợt một nửa quỹ (mỗi đợt có quỹ riêng `w589…`, tung đánh trúng và hiệu ứng riêng), khớp hoạt ảnh: 1078 ở khung 12 (bát quái giáng xuống) và khung 30 (nổ); 1079 ở khung 6 (kiếm cắm xuống) và khung 26 (kiếm tinh hà bùng sáng), tính từ lúc hoạt ảnh bắt đầu (18 khung/giây). Va chạm hoạt ảnh không gây thêm sát thương (`ctx.wave589`). Tổng sát thương không đổi. AI/đối thủ dùng chiêu này vẫn như cũ.
+- **Võ Đang 150 hai đợt (v590–v591):** Tạo Hóa Thái Thanh (1078) và Kiếm Thùy Tinh Hà (1079) gây sát thương làm 2 đợt, mỗi đợt một nửa quỹ (quỹ riêng `w589…`); mỗi đợt tung riêng đánh trúng, chí mạng và **xác suất hiệu ứng bất lợi** (choáng của 1078, thọ thương của 1079). Khớp hoạt ảnh (18 khung/giây tính từ lúc hoạt ảnh bắt đầu): 1078 khung 3 (vòng kiếm xuất hiện) và khung 13 (bát quái hạ xuống đất); 1079 khung 6 (kiếm cắm xuống) và khung 26 (kiếm tinh hà bùng sáng). Áp dụng cho người chơi, AI đồng hành (`Zc`, vẽ từ người xuất chiêu) và đối thủ Tỷ Võ (`WV590`, hoạt ảnh đối thủ bắt đầu ngay khi xuất). Va chạm hoạt ảnh không gây thêm sát thương (`ctx.wave589`). Tổng sát thương không đổi.
 
 ## 3. Khắc hệ (v520)
 
