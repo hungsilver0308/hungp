@@ -65,7 +65,7 @@ Tỷ lệ gây hiệu ứng tăng đều theo cấp kỹ năng: cấp 1 giữ t�
 
 | Hiệu ứng | Gốc ở cấp 1 | Tối đa ở cấp 20 |
 |---|---|---|
-| Làm choáng (`STN556`) | `stun_p` cấp 1 của chiêu (chiêu 150 nội công không thọ thương +20%; Thổ 150 không có choáng: 30%, thời gian 24 khung ≈ 1,33 giây) | **50%** là trần phần của chiêu (kể cả chiêu 150); xác suất choáng từ trang bị cộng thêm và được vượt trần (v557); mọi chiêu kể cả Khí Tâm phù và Bác Cấp Nhi Phục tối đa 50% (v564), bùa choáng cũng tính theo `STN556` |
+| Làm choáng (`STN556`) | `stun_p` cấp 1 của chiêu (chiêu 150 nội công không thọ thương +20%; Thổ 150 không có choáng: 30%, thời gian 12 khung ≈ 0,67 giây) | **50%** là trần phần của chiêu (kể cả chiêu 150); xác suất choáng từ trang bị cộng thêm và được vượt trần (v557); mọi chiêu kể cả Khí Tâm phù và Bác Cấp Nhi Phục tối đa 50% (v564), bùa choáng cũng tính theo `STN556` |
 | Thọ thương (`HU556`) | chỉ số `hurt` của chiêu (chiêu 150 theo luật v547: 100%) | **100%** |
 | Thiêu đốt (`BU556`) | 50% cho mọi chiêu (v557: Tật Hỏa Liệu Nguyên cũng về 50%, thời gian vẫn ×1,5) | **75%** |
 | Làm chậm | 100% (luôn gây) | **100%** |
@@ -81,7 +81,7 @@ Thời gian hiệu ứng không đổi. Bảng Võ công (FX552) hiện đúng t
 | Mộc | trúng độc (toàn bộ đòn thành độc) | 100% | theo trúng độc |
 | Thủy | làm chậm | 100% | 2,5 giây |
 | Hỏa | thiêu đốt | 50% | 5 giây (v565) |
-| Thổ | làm choáng | 30% | 24/18 ≈ 1,33 giây (v563) |
+| Thổ | làm choáng | 30% | 12/18 ≈ 0,67 giây |
 
 Sau mỗi hiệu ứng (choáng, thọ thương, làm chậm, thiêu đốt) có 1 giây miễn hiệu ứng cùng loại (v564). Thời gian giảm theo kháng hiệu ứng (tối đa 50%).
 
@@ -114,7 +114,7 @@ Người chơi bị choáng hoặc thọ thương không thể di chuyển (phí
 
 | Thông số | Giá trị |
 |---|---|
-| Thời gian (v563) | **2 × `stun_p` param2 / 18 giây** (không có param2: 2 × 0,8 giây, boss 2 × 0,5 giây); các chiêu được ×1,5 (chiêu 150 nội công không thọ thương) nhân trên thời gian mới; bùa choáng (Khí Tâm phù) cũng ×2 |
+| Thời gian | `stun_p` param2 / 18 giây (không có param2: 0,8 giây, boss 0,5 giây); chiêu 150 nội công không thọ thương ×1,5. (v563 từng ×2, v569 bỏ theo yêu cầu chủ dự án) |
 | Xác suất | theo cấp kỹ năng (v556): `stun_p` cấp 1 → 50% ở cấp 20 (trang bị cộng thêm, được vượt trần); tính một lần mỗi lần xuất chiêu |
 
 ### Thọ thương (HU529)
@@ -160,6 +160,7 @@ Từ v538, người chơi bị AI / đối thủ Tỷ Võ đánh trúng cũng ch
   - khi tăng vượt cấp, hiệu quả ngoại suy theo bước trung bình mỗi cấp (AV526), có trần: xác suất/né/đỡ ≤ 75, ngưỡng % máu ≤ 90, thời gian hồi giảm còn ≥ 25%.
 - **Giới hạn hút sinh lực / nội lực của người chơi trong Tỷ Võ (v567, `LW567`):** hồi từ hút tối đa 10% máu tối đa và 10% nội lực tối đa mỗi 3 giây (ngoài giới hạn mỗi đòn v539). Đối thủ không đổi.
 - **Giới hạn mất nội lực trong Tỷ Võ (v557, `aM556`):** khi sát thương bị chuyển vào nội lực (hộ thể bằng nội lực), mỗi đòn mất tối đa 15% nội lực tối đa, mỗi 3 giây tối đa 30%; phần vượt quá chuyển sang máu (rồi bị giới hạn máu v550).
+- **Hết giờ Tỷ Võ (v569):** khi hết 5 phút, bên còn % sinh lực cao hơn thắng; đối thủ thua bị hạ ngay, không chịu giới hạn TC568; bằng hoặc thấp hơn thì người chơi thua.
 - **Giới hạn sát thương lên đối thủ Tỷ Võ (v568, `TC568`):** đối thủ (mọi mức Ngang sức / Cao thủ / Tông sư) mỗi đòn mất tối đa 15% máu tối đa, mỗi 3 giây tối đa 30%, giống người chơi; máu đối thủ vẫn = 8 / 12 / 16 lần quỹ một lần xuất chiêu của người chơi (TV515).
 - **Giới hạn sát thương lên người chơi trong Tỷ Võ (v550):** mỗi đòn tối đa 15% máu tối đa, mỗi 3 giây tối đa 30% (gồm cả trúng độc).
 - **Máu đối thủ Tỷ Võ** tính theo sát thương thực tế (TV515). Hệ số độ khó k: Ngang sức 1, Cao thủ 1,5, Tông sư 2. Hệ số k nhân vào:
