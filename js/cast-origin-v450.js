@@ -6,19 +6,23 @@
  const clock=()=>window.VLI_SKILL_TIMING?.status().simulationTime||0;
  const scene=()=>window.VLI_NAV?.status().map;
  function group(skill,primary){const actor=window.H;return {skill:Number(skill.id),actor,x:actor.x,y:actor.y,map:scene(),at:clock(),release:clock()+(window.VLI_ATTACK_RELEASE?.releaseDelay(skill)||0),target:primary?{x:primary.x,y:primary.y-14}:null,points:[],keys:new WeakMap,events:new WeakSet,records:new WeakSet};}
- function point(g,obj,x,y,weight=1){if((g.captureUntil??g.release)<=g.at+1e-9)return;if(!obj||!Number.isFinite(obj[x])||!Number.isFinite(obj[y])||weight<=1e-9)return;let keys=g.keys.get(obj);if(!keys)g.keys.set(obj,keys=new Set);const key=x+':'+y;if(keys.has(key))return;keys.add(key);g.points.push({obj,x,y,sx:obj[x],sy:obj[y],weight,until:g.captureUntil??g.release,done:false});}
+ function point(g,obj,x,y,weight=1){if((g.captureUntil??g.release)<=g.at+1e-9)return;if(!obj||!Number.isFinite(obj[x])||!Number.isFinite(obj[y])||Math.abs(weight)<=1e-9)return;let keys=g.keys.get(obj);if(!keys)g.keys.set(obj,keys=new Set);const key=x+':'+y;if(keys.has(key))return;keys.add(key);g.points.push({obj,x,y,sx:obj[x],sy:obj[y],weight,until:g.captureUntil??g.release,done:false});}
  function pathPoint(g,obj,x,y,locked,anchor){let weight=1;if(locked&&g.target){const ax=anchor?.x1??g.x,ay=anchor?.y1??g.y-20,dx=g.target.x-ax,dy=g.target.y-ay,length=dx*dx+dy*dy;weight=length>1e-9?1-Math.max(0,Math.min(1,((obj[x]-ax)*dx+(obj[y]-ay)*dy)/length)):1;}point(g,obj,x,y,weight);}
  function near(g,x,y){return Number.isFinite(x)&&Number.isFinite(y)&&Math.hypot(x-g.x,y-(g.y-20))<=160;}
  function atCaster(g,x,y){return Math.abs(x-g.x)<.01&&[0,-6,-14,-20].some(off=>Math.abs(y-g.y-off)<.01);}
  // v612: a missile aimed at the primary target's centre keeps that end on the target while the caster moves during the wind-up.
  function aimed(g,o){return !!(g.target&&o&&Number.isFinite(o.x2)&&Number.isFinite(o.y2)&&Math.hypot(o.x2-g.target.x,o.y2-g.target.y)<4);}
+ // v613: a free ray passing within 60 px of the primary target pivots on its point nearest the target while the caster moves during the wind-up
+ // (start follows the caster, the line keeps crossing the target), instead of sliding sideways past it.
+ function through(g,o){if(!g.target||!o||![o.x1,o.y1,o.x2,o.y2].every(Number.isFinite))return 0;const dx=o.x2-o.x1,dy=o.y2-o.y1,L=Math.hypot(dx,dy);if(L<1)return 0;const tx=g.target.x-o.x1,ty=g.target.y-o.y1,s=(tx*dx+ty*dy)/L;if(s<20||s>L+1)return 0;return Math.abs(tx*dy-ty*dx)/L<=60?s:0;}
+ function pivot(g,o,s){const dx=o.x2-o.x1,dy=o.y2-o.y1,L=Math.hypot(dx,dy);for(const [x,y] of [['x1','y1'],['x2','y2'],['x','y']]){if(!Number.isFinite(o[x])||!Number.isFinite(o[y]))continue;const p=((o[x]-o.x1)*dx+(o[y]-o.y1)*dy)/L;point(g,o,x,y,1-p/s);}}
  function targetStart(g,x,y){return g.target&&Math.hypot(x-g.target.x,y-g.target.y)<.01&&!atCaster(g,x,y);}
  function geometry(g,e,locked,chain=false,anchor=e){if(chain){pathPoint(g,e,'x1','y1',true,anchor);pathPoint(g,e,'x2','y2',true,anchor);}else{point(g,e,'x1','y1');if(!locked)point(g,e,'x2','y2');}point(g,e,'x','y');}
  function linked(g,obj,parent){let root=parent;while(root.__parentFlight451)root=root.__parentFlight451;if(!near(g,root.x1,root.y1)||targetStart(g,root.x1,root.y1))return;g.captureUntil=Math.min(g.release,g.at+Math.max(0,-Number(root.t)||0));const locked=!!root.__phiLongLegs||!!root.__thienHaLegs||!!root.__collision433?.target||aimed(g,root)||aimed(g,obj)||!!root.__follow352?.end||[357,359].includes(g.skill);if(locked){for(const [x,y]of [['x1','y1'],['x2','y2'],['x','y']])pathPoint(g,obj,x,y,true,root);}else geometry(g,obj,false);if(obj.path)for(const leg of obj.path)geometry(g,leg,false);if(obj.lastPoint)point(g,obj.lastPoint,'x','y');}
  function record(g,r){if(!r||g.records.has(r))return;g.records.add(r);if(r.visual?.__parentFlight451){linked(g,r,r.visual.__parentFlight451);return;}const moving=Math.hypot(r.x2-r.x1,r.y2-r.y1)>.01;
   if(!near(g,r.x1,r.y1)||targetStart(g,r.x1,r.y1)||(!moving&&!atCaster(g,r.x1,r.y1)))return;
   g.captureUntil=Math.min(g.release,g.at+Math.max(0,-Number(r.age)||0));
-  const chain=!!r.path,locked=chain||!!r.target||aimed(g,r)||[357,359].includes(g.skill);geometry(g,r,locked,chain);
+  const chain=!!r.path,locked=chain||!!r.target||aimed(g,r)||[357,359].includes(g.skill),pv=!locked&&through(g,r);if(pv)pivot(g,r,pv);else geometry(g,r,locked,chain);
   if(r.path)for(const leg of r.path)geometry(g,leg,true,true,r.visual||r.path[0]);
   if(r.off?.launch)point(g,r.off.launch,'x','y');
   if(r.lastPoint)point(g,r.lastPoint,'x','y');
@@ -32,7 +36,7 @@
    g.captureUntil=Math.min(g.release,g.at+Math.max(0,-Number(e.t)||0));
    const legs=e.__phiLongLegs||e.__thienHaLegs,locked=!!legs||!!e.__collision433?.target||aimed(g,e)||!!e.__follow352?.end||[357,359].includes(g.skill);
    // Free fan rays keep their authored vector; homing and return paths retain their target anchor.
-   geometry(g,e,locked,!!legs);if(legs)for(const leg of legs)geometry(g,leg,true,true,e);
+   const pv=!locked&&!legs&&through(g,e);if(pv)pivot(g,e,pv);else geometry(g,e,locked,!!legs);if(legs)for(const leg of legs)geometry(g,leg,true,true,e);
    if(e.__collision433)record(g,e.__collision433);
   }else if(atCaster(g,e.x??e.x1,e.y??e.y1)&&!e.__follow352&&!e.__follow353){geometry(g,e,false);if(e.__collision433)record(g,e.__collision433);}
  }

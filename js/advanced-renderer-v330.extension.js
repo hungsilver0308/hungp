@@ -183,7 +183,7 @@
   // v358: Cửu Cung Phi Tinh throws nine knives over the same fan (one between each original pair, same release order).
   else if(node.form===2&&ctx.fan9&&!ctx.parent){const n=num*2-1,half=(n-1)/2;for(let k=0;k<n;k++){const d=aim-(half-k)*p1/2,u=n150Unit(d);add(origin.x+u.x*p2,origin.y+u.y*p2,d,k/2)}}
   else if(node.form===2){let o=Math.trunc(num/2);for(let k=0;k<num;k++,o--){const d=aim-o*p1,u=n150Unit(d);add(origin.x+u.x*p2,origin.y+u.y*p2,d,k)}}
-  else if(node.form===3){const c=!ctx.parent&&p1?{x:ctx.to.x,y:ctx.to.y}:origin,step=Math.trunc(64/num);for(let k=0;k<num;k++){const d=aim+k*step,u=n150Unit(d);add(c.x+u.x*p2,c.y+u.y*p2,d,k)}}
+  else if(node.form===3){const c=!ctx.parent&&p1?{x:ctx.to.x,y:ctx.to.y}:origin,step=Math.trunc(64/num),aim0=node.id===243?0:aim;/* v613: Tứ Tượng Đồng Quy flies out on the 4 standard directions */for(let k=0;k<num;k++){const d=aim0+k*step,u=n150Unit(d);add(c.x+u.x*p2,c.y+u.y*p2,d,k)}}
   else if(node.form>=5&&node.form<=7){const c=node.form===6&&!ctx.parent?{x:ctx.to.x,y:ctx.to.y}:origin,h=num>1?Math.trunc(num*32/2):0,mid=Math.trunc(num/2);
    for(let f=0;f<num;f++)for(let r=0;r<num;r++){if(p1===1&&num>1&&(r-mid)**2+(f-mid)**2>Math.trunc(num*num/4))continue;add(c.x-h+r*32,c.y-h+f*32,aim,r+f*num)}}
   for(const s of spawns){const start=at+wait+(ctx.sameStart&&!ctx.parent?node.wait||0:n150Gen(node,s.k,ctx.fixedGen));
