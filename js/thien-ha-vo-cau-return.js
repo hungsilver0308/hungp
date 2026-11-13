@@ -6,6 +6,9 @@
   const ID = 359, SPACING = 30, OVERSHOOT = 96, COUNT = 3, SPEED_FACTOR = .8 * SPEED_BOOST, PARALLEL_RATIO = .5, LUNGE_START = .8;
   let installed = false, casts = 0;
   const CAST_FRAME_MS = 56, CAST_ATLAS = 'fx/pc-hq-v194/3CAE8F47_c5.webp';
+  // v610: tip of the staff sprite (04E27976, anchor 106/89, x0.84) per direction, in world units.
+  // Legs are shifted by -HEAD[dir] so the staff tip, not the sprite anchor, follows the route and meets the target centre.
+  const HEAD = [[-1.1,19.9],[-31.9,17.6],[-60.1,8.2],[-77.5,-5.7],[-82.7,-24.4],[-77.1,-39.9],[-58.8,-54.6],[-32.5,-63.6],[-2.3,-66.4],[30.2,-63.8],[57.5,-55.4],[76,-40.3],[81.3,-25.6],[75.2,-6.3],[57.1,8],[31.9,16.8]];
   function effect() {
     const fx = window.JFX;
     return fx && fx.m[(fx.f[ID] || {}).c || fx.s[ID]];
@@ -83,20 +86,27 @@
       const emitted = runtime.fx.slice(start).filter(event => event.k !== 'mis');
       runtime.fx.splice(start, runtime.fx.length - start, ...emitted);
       for (const route of routes) {
-        const leg = (a, b, life, hit) => ({ k: 'mis', s: fx.fly, hit,
-          x1: a.x, y1: a.y, x2: b.x, y2: b.y, t: 0, life,
-          dir: direction(b.x - a.x, b.y - a.y), __thienHaReturn: true });
+        const leg = (a, b, life, hit) => {
+          const dir = direction(b.x - a.x, b.y - a.y), o = HEAD[dir] || [0, 0];
+          return { k: 'mis', s: fx.fly, hit, x1: a.x - o[0], y1: a.y - o[1], x2: b.x - o[0], y2: b.y - o[1], t: 0, life,
+            dir, __thienHaReturn: true, __head610: true };
+        };
         const legs = [
           ...route.segments.map(segment => leg(segment.from, segment.to, segment.life)),
           leg(route.hit, route.exit, route.outgoing),
-          leg(route.exit, route.hit, route.outgoing, fx.hit)
+          leg(route.exit, route.hit, route.outgoing)
         ];
         const staff = legs.shift();
         staff.__thienHaLegs = legs;
         staff.__follow353 = { target, x: Number(target.x), y: Number(target.y) };
         runtime.fx.push(staff);
-        if (fx.hit) runtime.fx.push({ k: 'boom', s: fx.hit, x: route.hit.x, y: route.hit.y,
-          t: -route.incoming, life: Math.min(3.2, fx.hit.n * fx.hit.ms / 1000), dir: 0 });
+        if (fx.hit) {
+          runtime.fx.push({ k: 'boom', s: fx.hit, x: route.hit.x, y: route.hit.y,
+            t: -route.incoming, life: Math.min(3.2, fx.hit.n * fx.hit.ms / 1000), dir: 0 });
+          // The returning staff's impact stays on the target centre (it used to be drawn at the leg end).
+          runtime.fx.push({ k: 'boom', s: fx.hit, x: route.hit.x, y: route.hit.y,
+            t: -route.finalHit, life: Math.min(3.2, fx.hit.n * fx.hit.ms / 1000), dir: 0 });
+        }
       }
       casts++;
       return result;
@@ -136,7 +146,7 @@
     installed = true;
     return true;
   }
-  window.VLI_THIEN_HA_VO_CAU = { plan, status: () => ({ version: '338', installed, staffs: COUNT,
+  window.VLI_THIEN_HA_VO_CAU = { plan, status: () => ({ version: '610', tipOnRoute: true, installed, staffs: COUNT,
     spacing: SPACING, speedFactor: SPEED_FACTOR, parallelRatio: PARALLEL_RATIO, lungeStart: LUNGE_START,
     convergesOnPrimary: true, overshoot: OVERSHOOT, passes: 2, casts }) };
   if (!install()) {
