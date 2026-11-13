@@ -5,7 +5,7 @@ function object(marker){let start=code.indexOf(marker)+marker.length,end=start,d
 const native=object('window.JX='),advanced=JSON.parse(part('const ADV310=',',ADV_ASSETS310=').slice(13));
 const skills=Object.assign({},native.skills,advanced.skills),factions=new Set();
 const ctx={window:{},Math,ie:['phys','poison','cold','fire','light'],se:{phys:'physicsdamage_v',poison:'poisondamage_v',cold:'colddamage_v',fire:'firedamage_v',light:'lightingdamage_v'},Xe(skill,key,level){const v=skill.attr?.[key]?.[Math.min(level-1,skill.attr[key].length-1)];return v==null?null:Array.isArray(v)?v:[v,0,0]},Vr:()=>1,kr:()=>2,Or:skill=>skill.form,Dr:()=>1,$e:{111:{radial:4,radius:384,width:36,missileScale:.45}},ar:()=>0,u:(x,a,b)=>Math.max(a,Math.min(b,x)),Ar:{},Ir:()=>0,xi:()=>1,Ur:()=>0,bi:1,Ei:.75,ye:10,ve:10};
-vm.createContext(ctx);const constructor=part('function Wr(','// v285:');vm.runInContext(constructor+constructor.replace('function Wr(','function OriginalWr332(').replace('ne.rangeScale296=.65;ne.rad=l*.65;if(ne.rayWidth)ne.rayWidth*=.65;', '')+part('function Kr(','function qr('),ctx);
+vm.createContext(ctx);const constructor=part('function Wr(','// v285:');vm.runInContext(constructor+constructor.replace('function Wr(','function OriginalWr332(').replace('ne.rangeScale296=.75;ne.rad=l*.75;if(ne.rayWidth)ne.rayWidth*=.75;', '')+part('function Kr(','function qr('),ctx);
 const stats={wmin:10,wmax:20,physPct:0,physStat:1,add:{},enh:{},eng:10,spellW:1,crit:0,aspd:1,aspdPhys:1,aspdSpell:1,ignoreDef:0,resIgnore:{},series:0};let ranged=0,melee=0;
 for(const skill of Object.values(skills)){
  const faction=skill.f||native.factions.find(f=>(f.skills||[]).includes(skill.id))?.id;
@@ -13,15 +13,15 @@ for(const skill of Object.values(skills)){
  for(const level of [1,10,20,25]){
   const result=ctx.Wr(stats,skill,level),original=ctx.OriginalWr332(stats,skill,level);
   assert.deepEqual(result.parts,original.parts);assert.equal(result.tot,original.tot);assert.equal(result.dps,original.dps);
-  if(result.melee){melee++;assert.equal(result.rad,original.rad)}else{ranged++;assert.equal(result.rad,original.rad*.65);assert.equal(result.rangeScale296,.65);assert.equal(result.rayWidth,original.rayWidth*.65)}
+  if(result.melee){melee++;assert.equal(result.rad,original.rad)}else{ranged++;assert.equal(result.rad,original.rad*.75);assert.equal(result.rangeScale296,.75);assert.equal(result.rayWidth,original.rayWidth*.75)}
  }
  factions.add(String(skill.f||native.factions.find(f=>(f.skills||[]).includes(skill.id))?.n));
 }
-assert(ranged>100&&melee>10);assert.equal(ctx.Kr({...stats,ranged:true}).rad,169);assert.equal(ctx.Kr({...stats,ranged:false}).rad,60);
+assert(ranged>100&&melee>10);assert.equal(ctx.Kr({...stats,ranged:true}).rad,195);assert.equal(ctx.Kr({...stats,ranged:false}).rad,60);
 const wrapper=part('(()=>{\n let installed298=false;','// Release projectiles');
-function flight(skill,extra={}){const c={__supportRange339:r=>r*.65,window:{VLI_ATTACK_RELEASE:{status:()=>({installed:true})}},j:{fx:[]},B:{f:{}},vf(from,to,attack){assert.equal(attack.rad,400);c.j.fx.push({k:'mis',x1:10,y1:20,x2:410,y2:220,life:2,t:-.3,scale:1.2,...extra})},bf(){}};vm.createContext(c);vm.runInContext(wrapper,c);const attack={rad:260,rangeScale296:.65,...skill};c.vf({}, {x:410,y:234},attack);assert.equal(attack.rad,260);return {event:c.j.fx[0],status:c.window.VLI_RANGED_RANGE.status()}}
+function flight(skill,extra={}){const c={__supportRange339:r=>r*.75,window:{VLI_ATTACK_RELEASE:{status:()=>({installed:true})}},j:{fx:[]},B:{f:{}},vf(from,to,attack){assert.equal(attack.rad,400);c.j.fx.push({k:'mis',x1:10,y1:20,x2:410,y2:220,life:2,t:-.3,scale:1.2,...extra})},bf(){}};vm.createContext(c);vm.runInContext(wrapper,c);const attack={rad:300,rangeScale296:.75,...skill};c.vf({}, {x:410,y:234},attack);assert.equal(attack.rad,300);return {event:c.j.fx[0],status:c.window.VLI_RANGED_RANGE.status()}}
 for(const skill of [{id:341,form:2},{id:125,form:3},{id:339,form:1},{id:111,radial:4}]){
- const {event,status}=flight(skill,skill.radial?{radial:true}:{});assert.equal(event.x2,270);assert.equal(event.y2,150);assert.equal(event.life,1.3);assert.equal(event.t,-.3);assert.equal(event.scale,1.2);assert(Math.abs(Math.hypot(event.x2-event.x1,event.y2-event.y1)/event.life-Math.hypot(400,200)/2)<1e-9);assert.equal(status.scale,.65);
+ const {event,status}=flight(skill,skill.radial?{radial:true}:{});assert.equal(event.x2,310);assert.equal(event.y2,170);assert.equal(event.life,1.5);assert.equal(event.t,-.3);assert.equal(event.scale,1.2);assert(Math.abs(Math.hypot(event.x2-event.x1,event.y2-event.y1)/event.life-Math.hypot(400,200)/2)<1e-9);assert.equal(status.scale,.75);
 }
 for(const skill of [{id:357,form:0},{id:359,form:0},{id:375,form:6},{id:88,form:1}]){const {event}=flight(skill);assert.equal(event.x2,410);assert.equal(event.life,2)}
 assert.equal(flight({id:105,form:6},{k:'drop'}).event.life,2);
@@ -43,4 +43,4 @@ for(const id of [1061,1063,1065,1067,1069,1071,1074,1075,1080]){
  for(const event of c.j.fx.filter(e=>e.k==='adv310-flight'&&!e.still)){const distance=Math.hypot(event.x2-event.x1,event.y2-event.y1);assert(Math.abs(event.life-Math.max(.12,distance/Math.max(60,event.meta.spd||300)))<1e-9,id+' lifetime');assert.equal(event.rate,1);assert.equal(event.flightScale,.65)}
 }
 c.j.fx=[];c.vf(c.N,{x:200,y:14,hp:100},{id:1073,rad:384,rangeScale296:.65});const dragons=c.j.fx.filter(e=>e.id===1073);assert.equal(dragons.length,3,'v353: three rays');{const deg=dragons.map(e=>Math.atan2(e.y2-e.y1,e.x2-e.x1)*180/Math.PI).sort((a,b)=>a-b);assert(Math.abs(deg[1]-deg[0]-30)<.01&&Math.abs(deg[2]-deg[1]-30)<.01,'v353: 60 degree fan '+deg)}
-console.log(`PASS v332: ${ranged} ranged / ${melee} melee rank cases; 65% range and unchanged damage; free-flight geometry/lifetime/speed; 18 Kháng Long rays; 3 Thời Thặng rays over 60°; root/secondary advanced timing and target locks intact`);
+console.log(`PASS v332: ${ranged} ranged / ${melee} melee rank cases; 75% range and unchanged damage; free-flight geometry/lifetime/speed; 18 Kháng Long rays; 3 Thời Thặng rays over 60°; root/secondary advanced timing and target locks intact`);
