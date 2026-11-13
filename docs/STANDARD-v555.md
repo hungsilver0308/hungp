@@ -59,6 +59,8 @@
 
 - **Chiêu 150 hai đợt theo va chạm (v592–v595, `SP592`):** Tung Hoành Bát Hoang (1059), Ngọc Tuyền Tâm Kinh (1114), Thủy Anh Man Tú (1065), Bổng Huýnh Lược Địa (1074), Cửu Thiên Cương Phong (1080), Băng Tước Hoạt Kỳ (1063, +4 khung — hoa băng nở), Càn Khôn Nhất Trịch (1071, +5 khung — nổ lần hai), Hào Hùng Trảm (1058, +6 khung — 3 lưỡi đao phụ bung ra và nổ), Thiết Liên Tứ Sát (1070, **3 đợt**, mỗi đợt 1/3 quỹ: ô ám khí mở trên đầu mục tiêu, rồi +10 và +28 khung theo 2 nhịp bắn 8 ám khí ra xung quanh): đợt 1 khi chiêu chạm mục tiêu (nửa quỹ), đợt 2 sau đó theo hoạt ảnh nổ/va chạm — 1059 +3 khung (vòng chấn động), 1065 +3 khung (băng vỡ), 1074 +5 khung (bổng nổ), 1080 +5 khung (cầu gió bùng), 1114 +10 khung (mưa kiếm khí đợt sau). Mỗi đợt có quỹ riêng, tung riêng đánh trúng, chí mạng và hiệu ứng bất lợi. Áp dụng cho người chơi, AI và đối thủ Tỷ Võ (`WV590`). Tổng sát thương trực tiếp không đổi (kiểm bằng cách cố định ngẫu nhiên); phần độc cộng dồn theo thời gian có thể lệch nhẹ vì thời điểm trúng thay đổi, đúng như quy ước kiểm chứng ở mục 2 (tắt cộng dồn độc).
 
+- **AI và đối thủ dùng chung cấu hình chiêu của người chơi (v598):** AI trong map xuất chiêu qua cùng đường `Zc` của người chơi (cùng hoạt ảnh, va chạm, chia đợt, quỹ). Đối thủ Tỷ Võ đánh người chơi theo bảng nhịp `P598` đo từ chính chiêu của người chơi (cấp 20, cách 90 px): mỗi chiêu nhiều đòn được chia đúng số đòn, đúng khoảng cách thời gian và đúng tỉ lệ sát thương từng đòn như khi người chơi dùng (kể cả phần quỹ dư cộng sau ~1,5 giây). Tạo Hóa Thái Thanh / Kiếm Thùy Tinh Hà vẫn theo khung hoạt ảnh của đối thủ. Chiêu 1 đòn vẫn 1 đòn.
+
 ## 3. Khắc hệ (v520)
 
 - **Hệ số cơ bản là 10** cho đòn chiêu thức: `10+(+series5||0)`. Áp vào Tc, Ec và nhịp độc.
@@ -151,7 +153,7 @@ Từ v538, người chơi bị AI / đối thủ Tỷ Võ đánh trúng cũng ch
 | Thông số | Giá trị |
 |---|---|
 | Xác suất | theo cấp kỹ năng (v556): 50% ở cấp 1 → 75% ở cấp 20; tung ở mọi đòn trúng (v579) |
-| Thời gian (v565) | **5 giây** (gốc 2,5 × 2); chiêu 150 nội công không thọ thương ×1,5 trên thời gian mới (7,5 giây); giảm theo kháng hiệu ứng |
+| Thời gian (v565) | **5 giây** (gốc 2,5 × 2); chiêu 150 nội công không thọ thương (Tật Hỏa Liệu Nguyên) và Thời Thặng Lục Long (v598, `BX598`) ×1,5 trên thời gian mới (7,5 giây); giảm theo kháng hiệu ứng |
 | Khi đang thiêu đốt | phần hỏa sát nhận thêm +20% |
 | Đối tượng | quái/boss (`fx530_2`), người chơi (`fb531_*`) và AI |
 | Chữ nổi | "Thiêu đốt" (BN532) |
