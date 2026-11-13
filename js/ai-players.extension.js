@@ -159,7 +159,7 @@
     if(playerDps>0&&attack.dps>0){
       const targetDps=playerDps*factor,scale=targetDps/attack.dps;
       attack.parts=Object.fromEntries(Object.entries(attack.parts||{}).map(([type,value])=>[type,value*scale]));
-      attack.tot*=scale;attack.dps=targetDps;
+      attack.tot*=scale;attack.dps=targetDps;attack.castBudget437>0&&(attack.castBudget437*=scale);
     }
     return attack;
   }
