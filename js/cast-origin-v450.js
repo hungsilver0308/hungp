@@ -30,7 +30,7 @@
    g.captureUntil=Math.min(g.release,g.at+Math.max(0,-Number(e.t)||0));
    const legs=e.__phiLongLegs||e.__thienHaLegs,locked=!!legs||!!e.__collision433?.target||!!e.__follow352?.end||[357,359].includes(g.skill);
    // Free fan rays keep their authored vector; homing and return paths retain their target anchor.
-   geometry(g,e,locked,!!legs);if(legs)for(const leg of legs)geometry(g,leg,true,true);
+   geometry(g,e,locked,!!legs);if(legs)for(const leg of legs)geometry(g,leg,true,true,e);
    if(e.__collision433)record(g,e.__collision433);
   }else if(atCaster(g,e.x??e.x1,e.y??e.y1)&&!e.__follow352&&!e.__follow353){geometry(g,e,false);if(e.__collision433)record(g,e.__collision433);}
  }

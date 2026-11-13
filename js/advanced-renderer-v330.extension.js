@@ -556,7 +556,7 @@
  // v437: an authored auxiliary skill of tier 150 is one independent contact group.
  function tier150Aux437(ctx){return Number(ADV310.skills[ctx.id]?.tier)===150;}
  function endpoint437(ctx,event,point){
-  if(ctx.id===1074){const layers=[event.meta?.van,event.meta?.vanb].filter(Boolean);if(layers.length){const visual=burst(layers,point.x,point.y,0,event.scale||sf,event.dir||0,event.rate||1);if(visual)visual.__bongEndpoint450=true;}return;}
+  if(ctx.id===1074){/* v610: a staff clamped onto its target ends (and shows its impact) on the target, then lands the third hit */point=Number.isFinite(event.x2)&&Number.isFinite(event.y2)?{x:event.x2,y:event.y2}:point;const layers=[event.meta?.van,event.meta?.vanb].filter(Boolean);if(layers.length){const visual=burst(layers,point.x,point.y,0,event.scale||sf,event.dir||0,event.rate||1);if(visual)visual.__bongEndpoint450=true;}for(const m of j.enemies||[]){const b=m&&m.__bong610;if(b&&!b.tok.done&&!m.dead&&Math.hypot(m.x-point.x,m.y-14-point.y)<48){m.__bong610=null;if(typeof Yc==='function')Yc(b.hit,.12);break;}}return;}
   if(ctx.id!==1071)return;const layers=[event.meta?.van,event.meta?.vanb].filter(Boolean);if(!layers.length)return;
   const plan=plan435(layers,{existing:true}),life=plan.window,visual=burst(layers,point.x,point.y,0,event.scale||sf,event.dir||0,event.rate||1);
   if(visual)visual.__endpoint437=true;
