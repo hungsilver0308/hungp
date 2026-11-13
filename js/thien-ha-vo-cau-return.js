@@ -7,7 +7,7 @@
   let installed = false, casts = 0;
   const CAST_FRAME_MS = 56, CAST_ATLAS = 'fx/pc-hq-v194/3CAE8F47_c5.webp';
   // v610: tip of the staff sprite (04E27976, anchor 106/89, x0.84) per direction, in world units.
-  // Legs are shifted by -HEAD[dir] so the staff tip, not the sprite anchor, follows the route and meets the target centre.
+  // The staff is drawn shifted by -HEAD[dir] so its tip, not the sprite anchor, follows the route and meets the target centre.
   const HEAD = [[-1.1,19.9],[-31.9,17.6],[-60.1,8.2],[-77.5,-5.7],[-82.7,-24.4],[-77.1,-39.9],[-58.8,-54.6],[-32.5,-63.6],[-2.3,-66.4],[30.2,-63.8],[57.5,-55.4],[76,-40.3],[81.3,-25.6],[75.2,-6.3],[57.1,8],[31.9,16.8]];
   function effect() {
     const fx = window.JFX;
@@ -24,7 +24,8 @@
     const ux = distance > .001 ? dx / distance : 1, uy = distance > .001 ? dy / distance : 0;
     const speed = Math.max(1, Number(effect()?.spd) || 432) * SPEED_FACTOR;
     return Array.from({ length: COUNT }, (_, index) => {
-      const lane = (index - 1) * SPACING;
+      // v612: lanes narrow when the target is close, so three staffs never cross sharply in front of the caster.
+      const lane = (index - 1) * SPACING * Math.max(.25, Math.min(1, distance / 150));
       const start = { x: x - uy * lane, y: y + ux * lane };
       const hit = { x: tx, y: ty };
       const incoming = Math.max(.08 / SPEED_BOOST, distance / speed);
@@ -48,9 +49,10 @@
         x: start.x + ux * distance * .5,
         y: start.y + uy * distance * .5
       };
-      const approachDistance = Math.hypot(hit.x - launch.x, hit.y - launch.y);
-      const vx = approachDistance > .001 ? (hit.x - launch.x) / approachDistance : ux;
-      const vy = approachDistance > .001 ? (hit.y - launch.y) / approachDistance : uy;
+      // v612: pass through on the cast direction fanned by a fixed 15 degrees per side (independent of distance),
+      // so a monster next to the caster no longer sends the staffs out in steep, scattered directions.
+      const fan = Math.sign(index - 1) * Math.PI / 12, cf = Math.cos(fan), sn = Math.sin(fan);
+      const vx = ux * cf + uy * sn, vy = uy * cf - ux * sn;
       const exit = { x: hit.x + vx * OVERSHOOT, y: hit.y + vy * OVERSHOOT };
       const outgoing = OVERSHOOT / speed;
       return { start, launch, hit, exit, segments, incoming, outgoing,
@@ -88,8 +90,9 @@
       for (const route of routes) {
         const leg = (a, b, life, hit) => {
           const dir = direction(b.x - a.x, b.y - a.y), o = HEAD[dir] || [0, 0];
-          return { k: 'mis', s: fx.fly, hit, x1: a.x - o[0], y1: a.y - o[1], x2: b.x - o[0], y2: b.y - o[1], t: 0, life,
-            dir, __thienHaReturn: true, __head610: true };
+          // v612: logical route (collision) stays on the target; only the drawing is shifted by the tip offset (__ox/__oy).
+          return { k: 'mis', s: fx.fly, hit, x1: a.x, y1: a.y, x2: b.x, y2: b.y, t: 0, life,
+            dir, __ox: o[0], __oy: o[1], __thienHaReturn: true, __head610: true };
         };
         const legs = [
           ...route.segments.map(segment => leg(segment.from, segment.to, segment.life)),
@@ -146,7 +149,7 @@
     installed = true;
     return true;
   }
-  window.VLI_THIEN_HA_VO_CAU = { plan, status: () => ({ version: '610', tipOnRoute: true, installed, staffs: COUNT,
+  window.VLI_THIEN_HA_VO_CAU = { plan, status: () => ({ version: '612', tipOnRoute: true, installed, staffs: COUNT,
     spacing: SPACING, speedFactor: SPEED_FACTOR, parallelRatio: PARALLEL_RATIO, lungeStart: LUNGE_START,
     convergesOnPrimary: true, overshoot: OVERSHOOT, passes: 2, casts }) };
   if (!install()) {
