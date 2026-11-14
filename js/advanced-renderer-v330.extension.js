@@ -571,7 +571,7 @@
   const fx=B.m?.[B.f?.[ctx.id]?.c||B.s?.[ctx.id]],sprite=ctx.id===375?B.m?.[160]?.hit:fx?.hit;
   if(!sprite)return false;
   /* v618: every lightning bolt of the shower strikes the monsters standing under it at the moment it lands; the per-monster total stays the cast budget (each bolt carries 1/k, k = bolts that land on that monster) */
-  {const caster=ctx.source||N,bolts=j.fx.slice(ctx.startFx||0).filter(e=>e&&e.k==='boom'&&Number.isFinite(e.x)&&Number.isFinite(e.y)&&Math.hypot(e.x-caster.x,e.y-caster.y)>24),R=(Number(enemy.r)||18)+48,mine=bolts.filter(e=>Math.hypot(e.x-enemy.x,e.y-(enemy.y-14))<=R)/* v620: every bolt of the shower around the target strikes it */;
+  {const caster=ctx.source||N,bolts=(ctx.bolts622||j.fx.slice(ctx.startFx||0)).filter(e=>e&&e.k==='boom'&&Number.isFinite(e.x)&&Number.isFinite(e.y)&&Math.hypot(e.x-caster.x,e.y-caster.y)>24),R=(Number(enemy.r)||18)+48,mine=bolts.filter(e=>Math.hypot(e.x-enemy.x,e.y-(enemy.y-14))<=R)/* v620: every bolt of the shower around the target strikes it */;
    if(mine.length){const k=(ctx.boltK618||(ctx.boltK618=new WeakMap));k.set(enemy,mine.length);let i=0;for(const e of mine)register433(ctx,{visual:null,x1:enemy.x,y1:enemy.y-14,x2:enemy.x,y2:enemy.y-14,life:Math.max(.1,e.life||.2),delay:Math.max(0,-e.t)+.04,meta:{},still:true,radius:30,onlyTarget436:enemy,contactSlot438:++i,effect435:{layers:[],signature:'bolt618-'+i,window:Math.max(.1,e.life||.2),existing:true}});return true;}}
   if(ctx.id===375){const pos=hit.__stormOrigin436||{x:enemy.x,y:enemy.y-14};register433(ctx,{visual:null,x1:pos.x,y1:pos.y,x2:pos.x,y2:pos.y,life:duration(sprite),delay:0,meta:{},still:true,radius:30,onlyTarget436:enemy,effect435:{layers:[],signature:'storm-main452',window:duration(sprite),existing:true}});return true;}
   const pos=hit.__stormOrigin436||{x:enemy.x,y:enemy.y-14},life=duration(sprite),scale=ctx.id===375?.98*1.2:sf;
@@ -681,7 +681,7 @@
  // Physics records survive visual culling; animation frames and front/back layers never deal damage.
  const flights433=new Set(),collisionStats433={casts:0,missiles:0,attempts:0,hits:0,misses:0,impacts:0,oldHitsSkipped:0,merged435:0};
  let cast433=null,collisionLast433=now();
- function collisionContext433(skill){const attack=Kc(skill);attack.strikes=1;delete attack.__contactCast426;
+ function collisionContext433(skill){const attack=Kc(skill);attack.strikes=1;delete attack.__contactCast426;/* v622: the cast key is fixed when the cast starts, so hits that land after the next cast still count toward their own cast */if(!j.aiCastSource&&attack.__cast533==null)attack.__cast533=`s`+(j.castSerial322||0);
   return {id:Number(skill.id),attack,offense:qc(),source:j.aiCastSource||null,map:Ht.key,records:[],pending:[],effects435:new WeakMap,physical:false,sealed:false};}
  const queue433=Yc,resolve433=Jc;
  Yc=function(hit,delay){const context=cast433||hit.attack?.__collision433;if(context&&storm436(context.id)&&hit.target&&!hit.event&&!j.quiet)hit={...hit,__stormOrigin436:{x:hit.target.x,y:hit.target.y-14}};if(cast433&&!hit.event&&Number(hit.attack?.id)===cast433.id)hit={...hit,attack:{...hit.attack,__collision433:cast433}};return queue433.call(this,hit,delay)};
@@ -763,7 +763,7 @@
  }
  function begin433(skill){const previous=cast433,ctx=collisionContext433(skill);cast433=ctx;ctx.previous=previous;ctx.startFx=j.fx.length;collisionStats433.casts++;return ctx;}
  function end433(ctx){
-  try{for(const event of j.fx.slice(ctx.startFx)){if(ctx.id===138){event.__noFollow352=true;delete event.__terminalFollow343;delete event.__follow352;delete event.__follow353;}registerLegacy433(ctx,event);}
+  try{/* v622: keep this cast's own bolts — j.fx indices shift once older effects expire, so slicing from startFx later lost bolts of the next casts */if(storm436(ctx.id))ctx.bolts622=j.fx.slice(ctx.startFx).filter(e=>e&&e.k==='boom');for(const event of j.fx.slice(ctx.startFx)){if(ctx.id===138){event.__noFollow352=true;delete event.__terminalFollow343;delete event.__follow352;delete event.__follow353;}registerLegacy433(ctx,event);}
    ctx.sealed=true;for(const r of ctx.records)sealRecord433(r);
    // These old handlers queued a target burst before checking the projectile; only the real contact can emit it now.
    if(ctx.physical&&[357,359].includes(ctx.id)){const fx=B.m?.[B.f?.[ctx.id]?.c||B.s?.[ctx.id]];
