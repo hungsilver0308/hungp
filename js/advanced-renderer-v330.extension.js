@@ -641,6 +641,7 @@
  }
  function registerDrop435(ctx,event){
   if(!event.hit)return;
+  /* v619: Thiên Ngoại Lưu Tinh — the meteor bursts the moment it reaches the ground instead of hovering there until its life ends */if(ctx.id===362&&Number.isFinite(event.z0)){const za=event.za===void 0?2:event.za;let t=0;while(t<60&&event.z0+(event.vz0||0)*t-za*t*(t-1)/2>0)t++;event.life=Math.min(event.life,Math.max(1,t)/18);}
   register433(ctx,{visual:event,x1:event.x,y1:event.y,x2:event.x,y2:event.y,life:duration(event.hit),delay:Math.max(0,-event.t)+event.life,
    meta:{},still:true,radius:30,effect435:plan435([event.hit],{existing:true}),noVisualClock435:true,deferAwait435:true,scale435:event.scale||sf,dir435:event.dir||0});
  }
