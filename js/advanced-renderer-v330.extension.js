@@ -723,7 +723,7 @@
   // The leading fireball shares the dragon lane and pierces every monster in it.
   const fireball443=ctx.id===1073&&node.id===1101;
   const radius=nctx.root===342?28:fireball443?72:forward?(nctx.root===1073?72:Math.min(72,Math.max(16,(meta?.fly?.w||meta?.flyb?.w||48)*.35))):moving?12:
-   nctx.primary&&node.id===ctx.id?Math.max(30,Number(ctx.attack.rad)||0):30;
+   nctx.primary&&node.id===ctx.id?(/* v617: a primary still effect placed away from the caster (e.g. Thôi Sơn Điền Hải fire) reaches only its own footprint */(c=>c&&Math.hypot(pos.x-c.x,pos.y-(c.y-20))>48)(ctx.source||N)?Math.min(72,Math.max(30,(meta?.fly?.w||meta?.fly?.rects?.[2]||meta?.flyb?.w||96)*.35)):Math.max(30,Number(ctx.attack.rad)||0)):30;
   const release=visual?0:(window.VLI_ATTACK_RELEASE?.releaseDelay?.(ctx.attack)||0);
   const r=register433(ctx,{visual,x1:pos.x,y1:pos.y,x2:end.x,y2:end.y,life,delay:delay+release,rate:nctx.rate||1,
    sourceDelay438:delay,meta,still:!moving,radius,colVan:!!mis.colVan&&!nctx.passThrough&&!forward&&!fireball443,target:mis.mk===5?nctx.target:null,
@@ -782,7 +782,7 @@
   }
  }
  /* v616: Vũ Đả Lê Hoa — each drop that lands shows its impact on the ground and strikes every monster within 48 px of it */function land615(r){const v=r.visual,meta=v&&v.meta,p={x:r.x1,y:r.y1};r.done=true;if(v)v.__cancel354=true;const L=layers435(meta);if(L.length){const b=burst(L,p.x,p.y,0,(v&&v.scale)||sf,(v&&v.dir)||0,(v&&v.rate)||1);if(b)b.__r615=1}for(const e of (j.enemies||[]).slice())if(e&&!e.dead&&e.hp>0&&!e.isPlayer&&Math.hypot(e.x-p.x,e.y-14-p.y)<=(Number(e.r)||18)+48)damage433(r.ctx,e);}
- function move433(r,dt){if(!r.ready||r.done)return;
+ function move433(r,dt){if(!r.ready||r.done)return;/* v617: Thôi Sơn Điền Hải — a fire patch keeps burning a monster standing in it (re-strikes every 0.28 s; the cast budget still caps the total) */if(r.ctx&&r.ctx.id===138&&r.still&&r.seen&&r.seen.size&&r.age>=0){r.__burn617=(r.__burn617||0)+dt;if(r.__burn617>=.28){r.__burn617=0;r.seen.clear();r.contactSlot438=(r.contactSlot438||0)+1}}
   const before=r.age,wait=Math.min(dt,Math.max(0,-before));r.age+=wait+(dt-wait)*r.rate;if(r.age<0)return;{const z=r.visual&&r.visual.__z551;if(z){const f=r.age*18;if(z[0]+z[1]*f-z[2]*f*(f+1)/2>0)return;if(r.ctx&&r.ctx.id===105&&!r.__land615&&typeof land615==='function'){r.__land615=1;land615(r);return}}}
   if(r.deferAwait435&&before<0&&r.visual)r.visual.__contact435Await=true;
   if(r.follow){const f=r.follow,target=f.target,dx=target.x-f.x,dy=target.y-f.y;

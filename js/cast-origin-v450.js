@@ -15,7 +15,8 @@
  // v613: a free ray passing within 60 px of the primary target pivots on its point nearest the target while the caster moves during the wind-up
  // (start follows the caster, the line keeps crossing the target), instead of sliding sideways past it.
  function through(g,o){if(!g.target||!o||![o.x1,o.y1,o.x2,o.y2].every(Number.isFinite))return 0;const dx=o.x2-o.x1,dy=o.y2-o.y1,L=Math.hypot(dx,dy);if(L<1)return 0;const tx=g.target.x-o.x1,ty=g.target.y-o.y1,s=(tx*dx+ty*dy)/L;if(s<20||s>L+1)return 0;return Math.abs(tx*dy-ty*dx)/L<=60?s:0;}
- function pivot(g,o,s){const dx=o.x2-o.x1,dy=o.y2-o.y1,L=Math.hypot(dx,dy);for(const [x,y] of [['x1','y1'],['x2','y2'],['x','y']]){if(!Number.isFinite(o[x])||!Number.isFinite(o[y]))continue;const p=((o[x]-o.x1)*dx+(o[y]-o.y1)*dy)/L;point(g,o,x,y,1-p/s);}}
+ function pivot(g,o,s){if((g.captureUntil??g.release)<=g.at+1e-9)return;const dx=o.x2-o.x1,dy=o.y2-o.y1,L=Math.hypot(dx,dy);if(!(L>1))return;(g.pivots||(g.pivots=[])).push({o,sx:o.x1,sy:o.y1,px:o.x1+dx/L*s,py:o.y1+dy/L*s,L,until:g.captureUntil??g.release,done:false});}
+ // v617: the pivot keeps the ray's length (and so its speed): the start follows the caster, the ray turns through its point nearest the target.
  function targetStart(g,x,y){return g.target&&Math.hypot(x-g.target.x,y-g.target.y)<.01&&!atCaster(g,x,y);}
  function geometry(g,e,locked,chain=false,anchor=e){if(chain){pathPoint(g,e,'x1','y1',true,anchor);pathPoint(g,e,'x2','y2',true,anchor);}else{point(g,e,'x1','y1');if(!locked)point(g,e,'x2','y2');}point(g,e,'x','y');}
  function linked(g,obj,parent){let root=parent;while(root.__parentFlight451)root=root.__parentFlight451;if(!near(g,root.x1,root.y1)||targetStart(g,root.x1,root.y1))return;g.captureUntil=Math.min(g.release,g.at+Math.max(0,-Number(root.t)||0));const locked=!!root.__phiLongLegs||!!root.__thienHaLegs||!!root.__collision433?.target||aimed(g,root)||aimed(g,obj)||!!root.__follow352?.end||[357,359].includes(g.skill);if(locked){for(const [x,y]of [['x1','y1'],['x2','y2'],['x','y']])pathPoint(g,obj,x,y,true,root);}else geometry(g,obj,false);if(obj.path)for(const leg of obj.path)geometry(g,leg,false);if(obj.lastPoint)point(g,obj.lastPoint,'x','y');}
@@ -41,14 +42,14 @@
   }else if(atCaster(g,e.x??e.x1,e.y??e.y1)&&!e.__follow352&&!e.__follow353){geometry(g,e,false);if(e.__collision433)record(g,e.__collision433);}
  }
  function sync(){if(!pending.size)return;const now=clock(),runtime=window.R;for(const g of pending){if(scene()!==g.map||runtime.deadT>0||runtime.town){pending.delete(g);if(last===g)last=null;stats.cancelled++;continue;}
-  const dx=g.actor.x-g.x,dy=g.actor.y-g.y,turned=new Set;for(const p of g.points){if(p.done)continue;if(dx||dy){p.obj[p.x]=p.sx+dx*p.weight;p.obj[p.y]=p.sy+dy*p.weight;if(p.x==='x1'||p.x==='x2')turned.add(p.obj);}if(now+1e-9>=p.until)p.done=true;}if(dx||dy)stats.reanchored++;
+  const dx=g.actor.x-g.x,dy=g.actor.y-g.y,turned=new Set;for(const v of g.pivots||[]){if(v.done)continue;if(dx||dy){const nx=v.sx+dx,ny=v.sy+dy,ex=v.px-nx,ey=v.py-ny,d=Math.hypot(ex,ey);if(d>1){const o=v.o;o.x1=nx;o.y1=ny;o.x2=nx+ex/d*v.L;o.y2=ny+ey/d*v.L;turned.add(o);}}if(now+1e-9>=v.until)v.done=true;}for(const p of g.points){if(p.done)continue;if(dx||dy){p.obj[p.x]=p.sx+dx*p.weight;p.obj[p.y]=p.sy+dy*p.weight;if(p.x==='x1'||p.x==='x2')turned.add(p.obj);}if(now+1e-9>=p.until)p.done=true;}if(dx||dy)stats.reanchored++;
   // v615: a projectile whose path was re-anchored turns its head along the new path (toward the target), never sideways.
   for(const o of turned){if((o.k!=='adv310-flight'&&o.k!=='mis')||o.__ox!==undefined||!Number.isFinite(o.dir))continue;const ex=o.x2-o.x1,ey=o.y2-o.y1;if(ex*ex+ey*ey<1)continue;o.dir=Math.round(((Math.atan2(-ex,ey)/(Math.PI/8))%16+16)%16)%16;}
   if(now+1e-9>=g.release){pending.delete(g);if(last===g)last=null;}
  }}
  function wrap(previous,stage=false){const fn=function(skill){const runtime=window.R,primary=stage?arguments[1]:arguments[2]||arguments[1]?.[0];if(!skill||runtime?.quiet||runtime?.aiCastSource||primary?.isPlayer||primary?.avatar)return previous.apply(this,arguments);
    const old=active,g=stage&&last?.skill===Number(skill.id)&&Math.abs(last.at-clock())<1e-7?last:group(skill,primary),start=runtime.fx.length;active=g;let result;
-   try{result=previous.apply(this,arguments);}finally{active=old;for(let i=start;i<runtime.fx.length;i++)event(g,runtime.fx[i]);if(g.points.length&&g.release>clock()){pending.add(g);if(pending.size>64)pending.delete(pending.values().next().value);}if(!stage){last=g;stats.casts++;}}
+   try{result=previous.apply(this,arguments);}finally{active=old;for(let i=start;i<runtime.fx.length;i++)event(g,runtime.fx[i]);if((g.points.length||g.pivots?.length)&&g.release>clock()){pending.add(g);if(pending.size>64)pending.delete(pending.values().next().value);}if(!stage){last=g;stats.casts++;}}
    return result;
   };if(previous.__collision433Wrapper)fn.__collision433Wrapper=true;return fn;
  }
