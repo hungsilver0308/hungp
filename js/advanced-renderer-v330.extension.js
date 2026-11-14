@@ -238,7 +238,7 @@
       n150End:node.ev.collide?(point,target,ending)=>n150Cast(node.ev.collide,node.evLevel||level,{...ctx,primary:false,target,parent:{x:point.x,y:point.y,dir}},0,0,depth+1):null});}
    const event=push({k:'adv310-flight',spec:{},meta:flightMeta,id:node.id,x1:pos.x,y1:pos.y,x2:end.x,y2:end.y,x:pos.x,y:pos.y,t:-visualStart,life,still,target:hit?.enemy||null,depth,dir:dir16,scale:ctx.scale*(fireball357?1.5:1),rate:ctx.rate,flightScale:ctx.flightScale,trail:0,trailCount:0,__native150:true});
    visual433=event;if(event&&(node.id===91||node.id===329)&&still)event.__pq552=window.__pq552=(window.__pq552||0)+1;if(event&&ctx.root===380&&node.id===331&&!still){const c0=n150Unit(dir),k0=180*(ctx.scale||1);event.__curve552={x:pos.x+c0.x*k0,y:pos.y+c0.y*k0}}if(event&&ctx.root===102&&node.id===398&&!still){const tg=ctx.target&&!ctx.target.dead?ctx.target:hit?.enemy;if(tg){const L=Math.hypot(tg.x-pos.x,tg.y-14-pos.y)+12,full=Math.hypot(end.x-pos.x,end.y-pos.y);if(full>L+1){const f=L/full;event.x2=pos.x+(end.x-pos.x)*f;event.y2=pos.y+(end.y-pos.y)*f;event.life*=f}}}
-   if(event&&ray){ray.visual=event;event.__piercingFlight343=ray}if(event&&({8:1,9:1})[node.child]&&ctx.root>=99&&ctx.root<=108)event.__z551=({8:[450,0,1],9:[320,-40,40]})[node.child];
+   if(event&&ray){ray.visual=event;event.__piercingFlight343=ray}if(event&&({8:1,9:1})[node.child]&&ctx.root>=99&&ctx.root<=108){event.__z551=({8:[450,0,1],9:[320,0,10]})[node.child];/* v615: Mục Dã Lưu Tinh meteor falls in ~0.42 s (was ~0.15 s, too fast to see); the flight lasts until it lands */if(node.child===9)event.life=Math.max(event.life,8.5/18);}
    if(event&&dynamic)dynRec=event.__dyn354={node,level,ctx:fireball357?{...ctx,scale:ctx.scale*1.5,damage:n357FireballDamage(ctx.group)}:ctx,depth,dir,dir16,meta,mid:node.child,colVan:!!mis.colVan,hits:new Set,flies:[],prev:off357?off357.launch:null,off:off357};
    if(event&&ctx.returnTo)event.__return354={caster:ctx.returnTo,speed:length/Math.max(.01,life)};
    if(event&&ctx.pierce356)event.__pierce356={...ctx.pierce356,prev:null};}
@@ -462,7 +462,7 @@
  function finishFlight343(event,target=null,skill=0){if(event.__collision433)return;if(event.__contactSuppressed426||event.__dyn354?.ctx.contact||(target&&skill&&!confirmedReceipt426(skill,target)))return;
   const oldTarget=terminalTarget343,oldSkill=terminalSkill343,oldEnd=terminalEnd345;terminalTarget343=target||event.__terminalFollow343?.target||null;terminalSkill343=skill||event.__advancedImpact339||0;terminalEnd345=terminalTarget343?0:event.__piercingFlight343?.rootSkill345||event.__advancedEndpoint345||0;
   const point=target?{x:target.x,y:target.y}:event,meta=event.meta,rule=event.spec;
-  try{burst([meta.hit,meta.hitb,meta.van,meta.vanb],point.x,point.y,0,event.scale,event.dir,event.rate||1);for(const key of ['ec','ev'])if(rule[key])emitNode(rule[key],point,point,0,event.depth+1,target||event.target,event.scale,event.rate||1,null,event.flightScale||1);if(event.n150End&&target)event.n150End(point,target,event);}finally{terminalTarget343=oldTarget;terminalSkill343=oldSkill;terminalEnd345=oldEnd;}
+  try{const bv615=burst([meta.hit,meta.hitb,meta.van,meta.vanb],point.x,point.y,0,event.scale,event.dir,event.rate||1);if(bv615&&event.id===105)bv615.__r615=1;for(const key of ['ec','ev'])if(rule[key])emitNode(rule[key],point,point,0,event.depth+1,target||event.target,event.scale,event.rate||1,null,event.flightScale||1);if(event.n150End&&target)event.n150End(point,target,event);}finally{terminalTarget343=oldTarget;terminalSkill343=oldSkill;terminalEnd345=oldEnd;}
  }
  function step(event){const clock=now(),record=event.__advanced310;if(record.last===clock)return record.alive??true;if(event.__cancel354)return record.alive=false;const dt=Math.max(0,clock-record.last);record.last=clock;const follow=event.__terminalFollow343;if(follow){const dx=follow.target.x-follow.x,dy=follow.target.y-follow.y;for(const key of ['x','x1','x2'])if(Number.isFinite(event[key]))event[key]+=dx;for(const key of ['y','y1','y2'])if(Number.isFinite(event[key]))event[key]+=dy;follow.x=follow.target.x;follow.y=follow.target.y;}const pending=Math.max(0,-event.t),wait=Math.min(dt,pending),elapsedClock=wait+(dt-wait)*(event.rate||1);event.t+=elapsedClock;if(event.t<0)return record.alive=true;
   if(event.__contact426){const pending=event.__contact426;delete event.__contact426;if(!contactOutcome426(pending.ctx,pending.enemy,true))return record.alive=false;}
@@ -485,7 +485,7 @@
   if(event.__hide552)return record.alive=false;if(!event.__piercingFlight343||event.__piercingFlight343.keepEndpoint345)finishFlight343(event,event.__home354&&event.target&&!event.target.dead?event.target:null);
   return record.alive=false;
  }
- function draw(event){if(event.t<0||event.__contact435Await)return false;if(event.__hide552)return true;if(event.id===105&&event.still&&!event.__vd614){event.__vd614=1;/* v614: Vũ Đả Lê Hoa — a new drop replaces an older drop still showing on the same spot (repeated casts no longer stack) */for(const o of active)if(o!==event&&o.id===105&&o.still&&o.__vd614&&!o.__hide552&&Math.hypot(o.x-event.x,o.y-event.y)<24)o.__hide552=1}if(event.__pq552){for(const o of active)if(o!==event&&o.__pq552&&o.__pq552<event.__pq552&&!o.__hide552&&Math.hypot(o.x-event.x,o.y-event.y)<60)o.__hide552=1}
+ function draw(event){if(event.t<0||event.__contact435Await)return false;if(event.__hide552)return true;if(event.__r615&&!event.__vd615){event.__vd615=1;/* v615: Vũ Đả Lê Hoa — a new landing burst replaces an older burst still playing on the same spot (falling drops are never hidden) */for(const o of active)if(o!==event&&o.__r615&&o.__vd615&&!o.__hide552&&Math.hypot(o.x-event.x,o.y-event.y)<24)o.__hide552=1}if(event.__pq552){for(const o of active)if(o!==event&&o.__pq552&&o.__pq552<event.__pq552&&!o.__hide552&&Math.hypot(o.x-event.x,o.y-event.y)<60)o.__hide552=1}
   if(event.k==='adv310-contact435'){const f=1-event.t/event.life;R.save();R.globalAlpha*=Math.max(0,f);R.strokeStyle='#eac577';R.lineWidth=1.5;R.beginPath();R.arc(event.x,event.y,4+9*(1-f),0,Math.PI*2);R.stroke();R.restore();return true;}
   if(event.k==='adv310-static'){let drawn=false;for(const s of event.sprites)if(event.t<duration(s))drawn=(ADV_ASSETS310[s.f]?sprite(s,event.dir,event.t,event.x,event.y,false,event.scale):(oldDraw({k:'boom',s,x:event.x,y:event.y,t:event.t,life:event.life,dir:event.dir,scale:event.scale}),true))||drawn;return drawn}
   const back=event.meta.flyb,front=event.meta.fly;let drawn=false;const cyc609=event.id===398?duration(front||back):0,tt609=cyc609>0&&event.life>cyc609?event.t*cyc609/event.life:event.t;const zy551=event.__z551?event.y-Math.max(0,(f=>event.__z551[0]+event.__z551[1]*f-event.__z551[2]*f*(f+1)/2)(Math.max(0,event.t)*18)):event.y;if(back)drawn=sprite(back,event.dir,tt609,event.x,zy551,true,event.scale);if(front)drawn=sprite(front,event.dir,tt609,event.x,zy551,true,event.scale)||drawn;return drawn||!!event.__z551;
@@ -687,7 +687,7 @@
   return resolve433.apply(this,arguments);
  };
  function damage433(ctx,enemy){if(!enemy||enemy.dead||!(enemy.hp>0)||enemy.isPlayer||ctx.map!==Ht.key)return false;if(ctx.wave589)return true;
-  const hp=enemy.hp,poison=Math.max(0,enemy.poison||0)*Math.max(0,enemy.poisonDmg||0),attack={...ctx.attack};
+  const hp=enemy.hp,poison=Math.max(0,enemy.poison||0)*Math.max(0,enemy.poisonDmg||0),attack={...ctx.attack};if(ctx.id===105&&attack.parts){/* v615: 16 drops on a 4x4 grid (-64..32 px); only drops landing on the target strike it, so each carries 16/k of a drop's share (total per cast unchanged) */const R=(Number(enemy.r)||18)+30;let k=0;for(const gx of [-64,-32,0,32])for(const gy of [-64,-32,0,32])Math.hypot(gx,gy)<=R&&k++;const f=16/Math.max(1,k);attack.parts=Object.fromEntries(Object.entries(attack.parts).map(([a,v])=>[a,(+v||0)*f]));}
   delete attack.__contactCast426;delete attack.__collision433;attack.__collision433Event=true;attack.__damageComponent444=ctx.damageComponent444;
   collisionStats433.attempts++;
   Jc({attack,target:enemy,P:ctx.offense,source:ctx.source,__collision433Event:true});
@@ -771,12 +771,13 @@
  function contacts433(r,a,b,phase){const dx=b.x-a.x,dy=b.y-a.y,len2=dx*dx+dy*dy,seen=phase?r.backSeen:r.seen,out=[];
   for(const enemy of pierceCandidates339(a.x,a.y,b.x,b.y)){if(r.onlyTarget436&&enemy!==r.onlyTarget436)continue;if(seen.has(enemy)||enemy.dead||!(enemy.hp>0)||enemy.isPlayer)continue;
    const x=enemy.x,y=enemy.y-14,q=len2?Math.max(0,Math.min(1,((x-a.x)*dx+(y-a.y)*dy)/len2)):0;
-   const d2=(x-a.x-dx*q)**2+(y-a.y-dy*q)**2;if(d2>((Number(enemy.r)||18)+r.radius)**2)continue;out.push({enemy,q,d2});}
+   const d2=(x-a.x-dx*q)**2+(y-a.y-dy*q)**2;/* v615: a falling drop/meteor only strikes what is under its landing spot */if(d2>((Number(enemy.r)||18)+(r.visual&&r.visual.__z551?Math.min(30,r.radius):r.radius))**2)continue;out.push({enemy,q,d2});}
   /* v614: at the same point along the path (e.g. a drop landing), the aimed target is struck first, then the enemy nearest the impact — not one standing just above it */{const P=r.ctx&&r.ctx.primary614;out.sort((a,b)=>a.q-b.q||(b.enemy===P)-(a.enemy===P)||a.d2-b.d2);}
   for(const c of out){if(seen.has(c.enemy))continue;seen.add(c.enemy);
    const point={x:a.x+dx*c.q,y:a.y+dy*c.q};
    const applied=applyImpact435(r,c.enemy,phase,point);
    if(applied!==false&&r.collide435)r.collide435(c.enemy,point,phase);
+   /* v615: Bạo Vũ Lê Hoa tier 2 (Truy Tinh Trục Điện) — the 4 darts strike any other monster they pass, once per monster per cast */if(r.ctx.id===302&&r.visual&&r.visual.k==='mis'&&c.enemy!==r.ctx.primary614){const D=r.ctx.dart615||(r.ctx.dart615=new Set);if(!D.has(c.enemy)&&!c.enemy.dead&&c.enemy.hp>0){D.add(c.enemy);const ctx=r.ctx,atk={...ctx.attack,__collision433Event:true,__wave592:1};delete atk.__contactCast426;delete atk.__collision433;Jc({attack:atk,target:c.enemy,P:ctx.offense,source:ctx.source,__collision433Event:true});}}
    if(r.colVan){r.done=true;if(r.visual){r.visual.__cancel354=true;r.visual.hit=undefined;}r.lastPoint=point;break;}
   }
  }

@@ -41,7 +41,9 @@
   }else if(atCaster(g,e.x??e.x1,e.y??e.y1)&&!e.__follow352&&!e.__follow353){geometry(g,e,false);if(e.__collision433)record(g,e.__collision433);}
  }
  function sync(){if(!pending.size)return;const now=clock(),runtime=window.R;for(const g of pending){if(scene()!==g.map||runtime.deadT>0||runtime.town){pending.delete(g);if(last===g)last=null;stats.cancelled++;continue;}
-  const dx=g.actor.x-g.x,dy=g.actor.y-g.y;for(const p of g.points){if(p.done)continue;if(dx||dy){p.obj[p.x]=p.sx+dx*p.weight;p.obj[p.y]=p.sy+dy*p.weight;}if(now+1e-9>=p.until)p.done=true;}if(dx||dy)stats.reanchored++;
+  const dx=g.actor.x-g.x,dy=g.actor.y-g.y,turned=new Set;for(const p of g.points){if(p.done)continue;if(dx||dy){p.obj[p.x]=p.sx+dx*p.weight;p.obj[p.y]=p.sy+dy*p.weight;if(p.x==='x1'||p.x==='x2')turned.add(p.obj);}if(now+1e-9>=p.until)p.done=true;}if(dx||dy)stats.reanchored++;
+  // v615: a projectile whose path was re-anchored turns its head along the new path (toward the target), never sideways.
+  for(const o of turned){if((o.k!=='adv310-flight'&&o.k!=='mis')||o.__ox!==undefined||!Number.isFinite(o.dir))continue;const ex=o.x2-o.x1,ey=o.y2-o.y1;if(ex*ex+ey*ey<1)continue;o.dir=Math.round(((Math.atan2(-ex,ey)/(Math.PI/8))%16+16)%16)%16;}
   if(now+1e-9>=g.release){pending.delete(g);if(last===g)last=null;}
  }}
  function wrap(previous,stage=false){const fn=function(skill){const runtime=window.R,primary=stage?arguments[1]:arguments[2]||arguments[1]?.[0];if(!skill||runtime?.quiet||runtime?.aiCastSource||primary?.isPlayer||primary?.avatar)return previous.apply(this,arguments);
