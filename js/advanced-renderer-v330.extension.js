@@ -687,7 +687,7 @@
   return resolve433.apply(this,arguments);
  };
  function damage433(ctx,enemy){if(!enemy||enemy.dead||!(enemy.hp>0)||enemy.isPlayer||ctx.map!==Ht.key)return false;if(ctx.wave589)return true;
-  const hp=enemy.hp,poison=Math.max(0,enemy.poison||0)*Math.max(0,enemy.poisonDmg||0),attack={...ctx.attack};if(ctx.id===105&&attack.parts){/* v615: 16 drops on a 4x4 grid (-64..32 px); only drops landing on the target strike it, so each carries 16/k of a drop's share (total per cast unchanged) */const R=(Number(enemy.r)||18)+30;let k=0;for(const gx of [-64,-32,0,32])for(const gy of [-64,-32,0,32])Math.hypot(gx,gy)<=R&&k++;const f=16/Math.max(1,k);attack.parts=Object.fromEntries(Object.entries(attack.parts).map(([a,v])=>[a,(+v||0)*f]));}
+  const hp=enemy.hp,poison=Math.max(0,enemy.poison||0)*Math.max(0,enemy.poisonDmg||0),attack={...ctx.attack};if(ctx.id===105&&attack.parts){/* v616: 16 drops on a 4x4 grid (-64..32 px); drops landing within 48 px of a monster strike it, so each carries 16/k of a drop's share (total per monster per cast unchanged) */const R=(Number(enemy.r)||18)+48;let k=0;for(const gx of [-64,-32,0,32])for(const gy of [-64,-32,0,32])Math.hypot(gx,gy)<=R&&k++;const f=16/Math.max(1,k);attack.__idle616=3.5;attack.__life616=12;attack.parts=Object.fromEntries(Object.entries(attack.parts).map(([a,v])=>[a,(+v||0)*f]));}
   delete attack.__contactCast426;delete attack.__collision433;attack.__collision433Event=true;attack.__damageComponent444=ctx.damageComponent444;
   collisionStats433.attempts++;
   Jc({attack,target:enemy,P:ctx.offense,source:ctx.source,__collision433Event:true});
@@ -781,8 +781,9 @@
    if(r.colVan){r.done=true;if(r.visual){r.visual.__cancel354=true;r.visual.hit=undefined;}r.lastPoint=point;break;}
   }
  }
+ /* v616: Vũ Đả Lê Hoa — each drop that lands shows its impact on the ground and strikes every monster within 48 px of it */function land615(r){const v=r.visual,meta=v&&v.meta,p={x:r.x1,y:r.y1};r.done=true;if(v)v.__cancel354=true;const L=layers435(meta);if(L.length){const b=burst(L,p.x,p.y,0,(v&&v.scale)||sf,(v&&v.dir)||0,(v&&v.rate)||1);if(b)b.__r615=1}for(const e of (j.enemies||[]).slice())if(e&&!e.dead&&e.hp>0&&!e.isPlayer&&Math.hypot(e.x-p.x,e.y-14-p.y)<=(Number(e.r)||18)+48)damage433(r.ctx,e);}
  function move433(r,dt){if(!r.ready||r.done)return;
-  const before=r.age,wait=Math.min(dt,Math.max(0,-before));r.age+=wait+(dt-wait)*r.rate;if(r.age<0)return;{const z=r.visual&&r.visual.__z551;if(z){const f=r.age*18;if(z[0]+z[1]*f-z[2]*f*(f+1)/2>0)return}}
+  const before=r.age,wait=Math.min(dt,Math.max(0,-before));r.age+=wait+(dt-wait)*r.rate;if(r.age<0)return;{const z=r.visual&&r.visual.__z551;if(z){const f=r.age*18;if(z[0]+z[1]*f-z[2]*f*(f+1)/2>0)return;if(r.ctx&&r.ctx.id===105&&!r.__land615&&typeof land615==='function'){r.__land615=1;land615(r);return}}}
   if(r.deferAwait435&&before<0&&r.visual)r.visual.__contact435Await=true;
   if(r.follow){const f=r.follow,target=f.target,dx=target.x-f.x,dy=target.y-f.y;
    if(dx||dy){for(const leg of r.path||[]){leg.x1+=dx;leg.y1+=dy;leg.x2+=dx;leg.y2+=dy}r.x1+=dx;r.y1+=dy;r.x2+=dx;r.y2+=dy;if(r.lastPoint){r.lastPoint.x+=dx;r.lastPoint.y+=dy}f.x=target.x;f.y=target.y;}}
