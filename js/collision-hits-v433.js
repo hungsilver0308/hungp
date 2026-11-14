@@ -7,7 +7,7 @@
   window.strikeTargets=function(skill){
    const primary=arguments[2]||arguments[1]?.[0];
    if(!skill||primary===window.H||primary?.isPlayer||primary?.avatar||window.R?.quiet||window.VLI_COLLISION433.current())return previous.apply(this,arguments);
-   const engine=window.VLI_COLLISION433,ctx=engine.begin(skill),args=Array.from(arguments);
+   const engine=window.VLI_COLLISION433,ctx=engine.begin(skill),args=Array.from(arguments);ctx.primary614=primary||null;
    args[0]={...skill,__collision433:ctx};
    try{return previous.apply(this,args)}finally{engine.end(ctx)}
   };

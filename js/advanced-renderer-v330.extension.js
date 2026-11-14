@@ -485,7 +485,7 @@
   if(event.__hide552)return record.alive=false;if(!event.__piercingFlight343||event.__piercingFlight343.keepEndpoint345)finishFlight343(event,event.__home354&&event.target&&!event.target.dead?event.target:null);
   return record.alive=false;
  }
- function draw(event){if(event.t<0||event.__contact435Await)return false;if(event.__hide552)return true;if(event.__pq552){for(const o of active)if(o!==event&&o.__pq552&&o.__pq552<event.__pq552&&!o.__hide552&&Math.hypot(o.x-event.x,o.y-event.y)<60)o.__hide552=1}
+ function draw(event){if(event.t<0||event.__contact435Await)return false;if(event.__hide552)return true;if(event.id===105&&event.still&&!event.__vd614){event.__vd614=1;/* v614: Vũ Đả Lê Hoa — a new drop replaces an older drop still showing on the same spot (repeated casts no longer stack) */for(const o of active)if(o!==event&&o.id===105&&o.still&&o.__vd614&&!o.__hide552&&Math.hypot(o.x-event.x,o.y-event.y)<24)o.__hide552=1}if(event.__pq552){for(const o of active)if(o!==event&&o.__pq552&&o.__pq552<event.__pq552&&!o.__hide552&&Math.hypot(o.x-event.x,o.y-event.y)<60)o.__hide552=1}
   if(event.k==='adv310-contact435'){const f=1-event.t/event.life;R.save();R.globalAlpha*=Math.max(0,f);R.strokeStyle='#eac577';R.lineWidth=1.5;R.beginPath();R.arc(event.x,event.y,4+9*(1-f),0,Math.PI*2);R.stroke();R.restore();return true;}
   if(event.k==='adv310-static'){let drawn=false;for(const s of event.sprites)if(event.t<duration(s))drawn=(ADV_ASSETS310[s.f]?sprite(s,event.dir,event.t,event.x,event.y,false,event.scale):(oldDraw({k:'boom',s,x:event.x,y:event.y,t:event.t,life:event.life,dir:event.dir,scale:event.scale}),true))||drawn;return drawn}
   const back=event.meta.flyb,front=event.meta.fly;let drawn=false;const cyc609=event.id===398?duration(front||back):0,tt609=cyc609>0&&event.life>cyc609?event.t*cyc609/event.life:event.t;const zy551=event.__z551?event.y-Math.max(0,(f=>event.__z551[0]+event.__z551[1]*f-event.__z551[2]*f*(f+1)/2)(Math.max(0,event.t)*18)):event.y;if(back)drawn=sprite(back,event.dir,tt609,event.x,zy551,true,event.scale);if(front)drawn=sprite(front,event.dir,tt609,event.x,zy551,true,event.scale)||drawn;return drawn||!!event.__z551;
@@ -771,8 +771,8 @@
  function contacts433(r,a,b,phase){const dx=b.x-a.x,dy=b.y-a.y,len2=dx*dx+dy*dy,seen=phase?r.backSeen:r.seen,out=[];
   for(const enemy of pierceCandidates339(a.x,a.y,b.x,b.y)){if(r.onlyTarget436&&enemy!==r.onlyTarget436)continue;if(seen.has(enemy)||enemy.dead||!(enemy.hp>0)||enemy.isPlayer)continue;
    const x=enemy.x,y=enemy.y-14,q=len2?Math.max(0,Math.min(1,((x-a.x)*dx+(y-a.y)*dy)/len2)):0;
-   if((x-a.x-dx*q)**2+(y-a.y-dy*q)**2>((Number(enemy.r)||18)+r.radius)**2)continue;out.push({enemy,q});}
-  out.sort((a,b)=>a.q-b.q);
+   const d2=(x-a.x-dx*q)**2+(y-a.y-dy*q)**2;if(d2>((Number(enemy.r)||18)+r.radius)**2)continue;out.push({enemy,q,d2});}
+  /* v614: at the same point along the path (e.g. a drop landing), the aimed target is struck first, then the enemy nearest the impact — not one standing just above it */{const P=r.ctx&&r.ctx.primary614;out.sort((a,b)=>a.q-b.q||(b.enemy===P)-(a.enemy===P)||a.d2-b.d2);}
   for(const c of out){if(seen.has(c.enemy))continue;seen.add(c.enemy);
    const point={x:a.x+dx*c.q,y:a.y+dy*c.q};
    const applied=applyImpact435(r,c.enemy,phase,point);
