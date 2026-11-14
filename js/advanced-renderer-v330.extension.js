@@ -570,6 +570,9 @@
   const targets=ctx.stormTargets436||(ctx.stormTargets436=new WeakSet);if(targets.has(enemy))return true;targets.add(enemy);
   const fx=B.m?.[B.f?.[ctx.id]?.c||B.s?.[ctx.id]],sprite=ctx.id===375?B.m?.[160]?.hit:fx?.hit;
   if(!sprite)return false;
+  /* v618: every lightning bolt of the shower strikes the monsters standing under it at the moment it lands; the per-monster total stays the cast budget (each bolt carries 1/k, k = bolts that land on that monster) */
+  {const caster=ctx.source||N,bolts=j.fx.slice(ctx.startFx||0).filter(e=>e&&e.k==='boom'&&Number.isFinite(e.x)&&Number.isFinite(e.y)&&Math.hypot(e.x-caster.x,e.y-caster.y)>24),R=(Number(enemy.r)||18)+22,mine=bolts.filter(e=>Math.hypot(e.x-enemy.x,e.y-(enemy.y-14))<=R);
+   if(mine.length){const k=(ctx.boltK618||(ctx.boltK618=new WeakMap));k.set(enemy,mine.length);let i=0;for(const e of mine)register433(ctx,{visual:null,x1:enemy.x,y1:enemy.y-14,x2:enemy.x,y2:enemy.y-14,life:Math.max(.1,e.life||.2),delay:Math.max(0,-e.t)+.04,meta:{},still:true,radius:30,onlyTarget436:enemy,contactSlot438:++i,effect435:{layers:[],signature:'bolt618-'+i,window:Math.max(.1,e.life||.2),existing:true}});return true;}}
   if(ctx.id===375){const pos=hit.__stormOrigin436||{x:enemy.x,y:enemy.y-14};register433(ctx,{visual:null,x1:pos.x,y1:pos.y,x2:pos.x,y2:pos.y,life:duration(sprite),delay:0,meta:{},still:true,radius:30,onlyTarget436:enemy,effect435:{layers:[],signature:'storm-main452',window:duration(sprite),existing:true}});return true;}
   const pos=hit.__stormOrigin436||{x:enemy.x,y:enemy.y-14},life=duration(sprite),scale=ctx.id===375?.98*1.2:sf;
   const visual=push({k:'adv310-static',sprites:[sprite],x:pos.x,y:pos.y,t:0,life,dir:0,scale,rate:1,__noFollow352:true,__contact435Await:true});
@@ -687,7 +690,7 @@
   return resolve433.apply(this,arguments);
  };
  function damage433(ctx,enemy){if(!enemy||enemy.dead||!(enemy.hp>0)||enemy.isPlayer||ctx.map!==Ht.key)return false;if(ctx.wave589)return true;
-  const hp=enemy.hp,poison=Math.max(0,enemy.poison||0)*Math.max(0,enemy.poisonDmg||0),attack={...ctx.attack};if(ctx.id===105&&attack.parts){/* v616: 16 drops on a 4x4 grid (-64..32 px); drops landing within 48 px of a monster strike it, so each carries 16/k of a drop's share (total per monster per cast unchanged) */const R=(Number(enemy.r)||18)+48;let k=0;for(const gx of [-64,-32,0,32])for(const gy of [-64,-32,0,32])Math.hypot(gx,gy)<=R&&k++;const f=16/Math.max(1,k);attack.__idle616=3.5;attack.__life616=12;attack.parts=Object.fromEntries(Object.entries(attack.parts).map(([a,v])=>[a,(+v||0)*f]));}
+  const hp=enemy.hp,poison=Math.max(0,enemy.poison||0)*Math.max(0,enemy.poisonDmg||0),attack={...ctx.attack};{const k=ctx.boltK618&&ctx.boltK618.get(enemy);if(k&&attack.parts){let z=0;for(const x in attack.parts)z+=+attack.parts[x]||0;const f=z>0?(+attack.castBudget437||z)/(z*k):1;attack.parts=Object.fromEntries(Object.entries(attack.parts).map(([a,v])=>[a,(+v||0)*f]));attack.__idle616=2.5;attack.__life616=9;}}if(ctx.id===105&&attack.parts){/* v616: 16 drops on a 4x4 grid (-64..32 px); drops landing within 48 px of a monster strike it, so each carries 16/k of a drop's share (total per monster per cast unchanged) */const R=(Number(enemy.r)||18)+48;let k=0;for(const gx of [-64,-32,0,32])for(const gy of [-64,-32,0,32])Math.hypot(gx,gy)<=R&&k++;const f=16/Math.max(1,k);attack.__idle616=3.5;attack.__life616=12;attack.parts=Object.fromEntries(Object.entries(attack.parts).map(([a,v])=>[a,(+v||0)*f]));}
   delete attack.__contactCast426;delete attack.__collision433;attack.__collision433Event=true;attack.__damageComponent444=ctx.damageComponent444;
   collisionStats433.attempts++;
   Jc({attack,target:enemy,P:ctx.offense,source:ctx.source,__collision433Event:true});
