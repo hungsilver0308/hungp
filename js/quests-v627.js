@@ -313,7 +313,7 @@ function tracker(){
     let v=null;try{v=localStorage.getItem('q627c')}catch(e){}collapsed=v==null?innerWidth<700:v==='1'
     trk.addEventListener('click',e=>{const g=e.target.closest('[data-q627go]');if(g){go(g.dataset.q627go);return}if(e.target.closest('.q627h')){collapsed=!collapsed;try{localStorage.setItem('q627c',collapsed?'1':'0')}catch(x){}trkHtml='';tracker()}})}
   trk.style.display=show?'':'none';if(!show)return;
-  const h=`<div class="q627h">📜 Nhiệm vụ ${collapsed?'▸':'▾'}</div>`+(collapsed?'':lines().map(([k,t,g])=>`<div class="q627l"${canGo(k)?` data-q627go="${k}" title="Đi tới"`:''}><b>${esc(t)}</b><span>${g}</span></div>`).join(''));
+  const h=`<div class="q627h" title="${collapsed?'Mở bảng nhiệm vụ':'Thu gọn bảng nhiệm vụ'}"><span>📜 Nhiệm vụ</span><button type="button" class="q627t" aria-label="${collapsed?'Mở':'Thu gọn'}">${collapsed?'+':'−'}</button></div>`+(collapsed?'':lines().map(([k,t,g])=>`<div class="q627l"${canGo(k)?` data-q627go="${k}" title="Đi tới"`:''}><b>${esc(t)}</b><span>${g}</span></div>`).join(''));
   if(h!==trkHtml){trkHtml=h;trk.innerHTML=h}
 }
 const MCOL={'!':'#ffd34d','?':'#7cf27c'};
@@ -336,7 +336,8 @@ function mark(ctx,ai,y){
 }
 const css=`#q627trk{position:fixed;left:8px;top:132px;z-index:30;max-width:220px;font-size:11.5px;line-height:1.35;font-family:inherit;color:#e9dcb8;background:rgba(14,10,4,.62);border:1px solid #6b5a33;border-radius:6px;padding:4px 7px;pointer-events:auto;user-select:none}
 body:has(#modal:not(.hidden)) #q627trk{display:none}
-#q627trk .q627h{cursor:pointer;color:#ffd34d;font-weight:600}
+#q627trk .q627h{cursor:pointer;color:#ffd34d;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#q627trk .q627t{flex:none;width:22px;height:20px;padding:0;border:1px solid #8a7440;border-radius:4px;background:#2a2010;color:#ffd34d;font:700 14px/18px sans-serif;cursor:pointer}#q627trk .q627t:hover{background:#3d2f15}
 #q627trk .q627l{margin-top:3px;cursor:pointer}#q627trk .q627l b{display:block;color:#f3e4b5;font-weight:600}#q627trk .q627l span{color:#cfc3a0}
 #q627trk .q627l:hover span{color:#fff}
 .q627opts{display:flex;flex-direction:column;gap:6px;margin-top:10px}.q627opts .btn{text-align:left}
