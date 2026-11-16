@@ -161,6 +161,7 @@ Từ v538, người chơi bị AI / đối thủ Tỷ Võ đánh trúng cũng ch
 |---|---|
 | Cộng dồn trên thanh độc | ×1 → ×2 → ×3 rồi quay lại ×1: `1+Math.floor(stk)%3` (`pStk531`) |
 | Đối tượng | quái/boss, người chơi (PP532/PT532) và AI đều chịu sát thương độc theo thời gian |
+| Người chơi bị trúng độc (v629) | phần độc của đòn quái/AI đi qua đủ giảm sát thương %, kháng hiệu ứng, giảm cố định, hộ vệ, khiên nội lực, khinh công rồi mới thành độc; chết / hồi sinh / về thành xóa độc, thiêu đốt, làm chậm |
 
 ### Thiêu đốt — hỏa sát (v530–v532)
 
