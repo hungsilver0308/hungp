@@ -6,7 +6,7 @@
 > - Mã nguồn chuẩn: các patch v517–v555 trong `tools/build-maps-v459.cjs`, `js/ai-players.extension.js`, `js/advanced-renderer-v330.extension.js` (bản v555, commit 481c05dd trên `main`). Ghi chú từng bản: `docs/v517.md` … `docs/v555.md`.
 > - Lịch sử: v533 → v535 (làm chậm theo băng sát thực tế) → **v555** (thêm v536–v555: hút máu/nội lực theo % tối đa, kháng hiệu ứng tối đa 50%, dòng nội công riêng trên trang bị, chí mạng nội công, luật chiêu 150, Tỷ Võ 15%/đòn 30%/3 s, bảng Võ công hiển thị hiệu ứng 150, hoạt ảnh Thúy Yên/Nga My theo dữ liệu gốc, tia phụ Hào Hùng Trảm).
 
-> **Mốc cấu hình & hiệu ứng chiêu thức: v626** (commit d080b1bd, tag `skills-v626`). Bản v626 là mốc cho mọi thay đổi sau này về cấu hình và hiệu ứng chiêu thức: đợt sát thương, khung hoạt ảnh, va chạm, quỹ sát thương mỗi lần xuất chiêu, tầm đánh, hiệu ứng bất lợi. Nếu thay đổi về sau làm cân bằng chiêu thức không tốt, sửa lại về đúng như v626 (`git show skills-v626:<file>`, đo 1 lần xuất chiêu trước/sau). Con số sát thương 1 lần xuất chiêu vẫn theo chuẩn v555 bên dưới.
+> **Mốc cấu hình & hiệu ứng chiêu thức: v626** (commit d080b1bd trên `main`). Bản v626 là mốc cho mọi thay đổi sau này về cấu hình và hiệu ứng chiêu thức: đợt sát thương, khung hoạt ảnh, va chạm, quỹ sát thương mỗi lần xuất chiêu, tầm đánh, hiệu ứng bất lợi. Nếu thay đổi về sau làm cân bằng chiêu thức không tốt, sửa lại về đúng như v626 (`git show d080b1bd:<file>`, đo 1 lần xuất chiêu trước/sau). Con số sát thương 1 lần xuất chiêu vẫn theo chuẩn v555 bên dưới.
 
 ## 1. Cân bằng sát thương một lần xuất chiêu (v517–v519, v532)
 
