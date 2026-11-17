@@ -8,6 +8,7 @@ function __buff306Sync(state=I){
  __buff306Clocks.set(state,clock);
  for(const key of ['tt','luck']){
   const buff=state.buf?.[key];if(!buff)continue;
+  if(key==='tt'){/* v631: Tiên Thảo Lộ runs on real time, also while idle, hidden or closed; a stored paused remainder is converted once */if(Number.isFinite(buff.remaining)){buff.until=now+Math.max(0,buff.remaining-elapsed);delete buff.remaining}continue}
   if(!Number.isFinite(buff.remaining))buff.remaining=Math.max(0,Number(buff.until)-(Number(state.last)>0?Number(state.last):now));
   buff.remaining=Math.max(0,buff.remaining-elapsed);
   buff.until=now+buff.remaining;
@@ -18,7 +19,7 @@ function __buff306Daily(){
  if(!I?.fac||__buff306Paused)return false;
  const day=__buff306Day();if(I.dailyTienThaoDay===day)return false;
  I.dailyTienThaoDay=day;Cs('tt',1,60);j.dirty=true;
- G('🌿 Quà đầu ngày: Tiên Thảo Lộ x2 kinh nghiệm trong 60 phút chơi.');L();return true;
+ G('🌿 Quà đầu ngày: Tiên Thảo Lộ x2 kinh nghiệm trong 60 phút.');L();return true;
 }
 if(typeof document!=='undefined'){
  document.addEventListener('visibilitychange',()=>{__buff306Sync();__buff306Paused=document.hidden;if(document.hidden){L();window.VLI_SAVE278?.flush()}else __buff306Daily()});
