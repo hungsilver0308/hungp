@@ -176,7 +176,10 @@ function progress(key,q){
   if(key==='mp')s.mp.st=2;if(key==='ct')s.ct.st=2;
   const back=key==='yt'?'Dã Tẩu':key==='mp'?masters()[0][1]:CT[s.ct.ch].to[1];
   B.K(`Đã xong mục tiêu, hãy về gặp ${back}`);B.G(`📜 Đã xong: ${goal(q)} — về gặp <b>${esc(back)}</b>.`);
+  key==='yt'&&autoYt(900);
 }
+/* v636: Dã Tẩu tự chạy — nhận nhiệm vụ xong tự đi tới nơi làm, xong mục tiêu tự quay về Dã Tẩu */
+let autoT=0;function autoYt(ms){clearTimeout(autoT);autoT=setTimeout(()=>{try{const q=st().yt.q;if(!q||q.done||B.busy())return;if(!met(q)&&(q.kind==='equip'||q.kind==='gold'))return;const t=target('yt');if(!t)return;if(t.map&&!B.j.town&&(B.cur()||{}).id===t.map)return;B.G(`📜 Tự động đi làm nhiệm vụ Dã Tẩu: ${goal(q)}`);go('yt')}catch(e){}},ms)}
 function kill(e){
   if(!B||!fac()||!e||e.isPlayer||B.j.town)return;
   const mid=(B.cur()||{}).id;let ch=false;
@@ -200,7 +203,7 @@ function opts(m,name,title){
   // Dã Tẩu
   if(name==='Dã Tẩu'){
     const q=s.yt.q;
-    if(!q)o.push(['Nhận nhiệm vụ Dã Tẩu',()=>{s.yt.q=genYt();bump();talk(m,name,title,`Dã Tẩu: Có việc cho ngươi đây — ${goal(s.yt.q)}.`)}]);
+    if(!q)o.push(['Nhận nhiệm vụ Dã Tẩu',()=>{s.yt.q=genYt();bump();talk(m,name,title,`Dã Tẩu: Có việc cho ngươi đây — ${goal(s.yt.q)}.`);autoYt(1400)}]);
     else{
       if(q.kind==='equip'&&!q.done)o.push(['Nộp trang bị',()=>{const l=B.equips().slice(0,q.n);if(l.length<q.n){B.K('Chưa đủ trang bị phù hợp');return}B.take(l);q.done=true;ytFinish();talk(m,name,title,'Dã Tẩu: Đồ tốt đấy. Đây là phần thưởng của ngươi.')}]);
       if(q.kind==='gold'&&!q.done)o.push([`Nộp ${B.fmt(q.gold)} lượng`,()=>{if(B.I.gold<q.gold){B.K('Không đủ ngân lượng');return}B.I.gold-=q.gold;q.done=true;ytFinish();talk(m,name,title,'Dã Tẩu: Tốt, tốt. Cầm lấy phần thưởng.')}]);
@@ -273,13 +276,19 @@ function nearestYt(){const l=B.npcs().filter(n=>n.n==='Dã Tẩu'&&reach(n.m));c
 function go(key){const t=target(key);if(!t)return;t.npc?goNpc(t.npc[0],t.npc[1]):goMap(t.map)}
 function tick(){
   if(!B||!pending)return;
-  if(performance.now()-pending.t>60000){pending=null;return}
+  if(performance.now()-pending.t>180000){pending=null;return}
   if(B.mapId()!==pending.m)return;
   const a=(B.j.aiPlayers||[]).find(x=>x.npc&&x.name===pending.name);if(!a)return;
   const N=B.N,d=Math.hypot(a.x-N.x,a.y-N.y);
-  if(d<=70){const p=pending;pending=null;B.X.target=null;talk(p.m,a.name,a.title||'');return}
-  if(!pending.walk||performance.now()-pending.walk>1500){pending.walk=performance.now();B.walk(a.x,a.y+20)}
+  if(d<=70||(pending.fail||0)>120&&d<=180){const p=pending;pending=null;B.X.target=null;talk(p.m,a.name,a.title||'');return}
+  if(pending.px!=null&&Math.hypot(N.x-pending.px,N.y-pending.py)>3&&(pending.fail||0)<=240)pending.fail=0;pending.px=N.x;pending.py=N.y;
+  if(pending.fail>240&&(!pending.walk||performance.now()-pending.walk>1500)){pending.walk=performance.now();B.walk(a.x,a.y+20)}
 }
+/* v636: ưu tiên tìm đường — khi đang đi tới NPC nhiệm vụ, nhân vật đi theo đường A* và không dừng lại đánh quái */
+function travel(){if(!B||!pending||B.busy()||pending.fail>240)return null;if(B.mapId()!==pending.m)return null;const a=(B.j.aiPlayers||[]).find(x=>x.npc&&x.name===pending.name);if(!a)return null;const N=B.N;if(Math.hypot(a.x-N.x,a.y-N.y)<=60)return null;return{x:a.x,y:a.y+20}}
+function travelStop(){if(pending){pending=null;B.K('Đã dừng tự động đi tới NPC')}}
+function travelFail(){pending&&(pending.fail=(pending.fail||0)+1)}
+function pref(list){if(!B||B.j.town||!list||!list.length)return null;const mid=(B.cur()||{}).id;const qs=active().map(x=>x[1]).filter(q=>q.map===mid&&q.have<q.n&&(q.kind==='kill'||q.kind==='collect'||q.kind==='boss'));if(!qs.length)return null;return list.filter(e=>qs.some(q=>e.tid===q.tid||q.kind==='boss'&&e.cls==='boss'))}
 
 /* ---------- sổ nhiệm vụ / theo dõi ---------- */
 function lines(){
@@ -346,7 +355,7 @@ body:has(#modal:not(.hidden)) #q627trk{display:none}
 function init(){
   B=window.VLI627b;if(!B){setTimeout(init,300);return}
   const s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
-  window.VLI627={kill,click,mark,journal,badge,go,hold,state:()=>st(),_MP:MP,_CT:CT,_talk:talk,_gen:genYt};
+  window.VLI627={kill,click,mark,journal,badge,go,hold,travel,travelStop,travelFail,pref,state:()=>st(),_MP:MP,_CT:CT,_talk:talk,_gen:genYt};
   setInterval(()=>{try{tick()}catch(e){}},150);
   setInterval(()=>{try{tracker()}catch(e){}},600);
 }
