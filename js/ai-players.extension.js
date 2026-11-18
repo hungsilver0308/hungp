@@ -327,6 +327,7 @@
       let lockedTarget=null,nearest=null,nearestDistance=Infinity;
       for(const enemy of j.enemies||[]){
         if(enemy.dead||!(enemy.hp>0))continue;
+        if(enemy.cls==="boss"&&!enemy.goldBoss)continue;/* v641: AI does not fight trùm cam */
         const distance=(enemy.x-ai.x)**2+(enemy.y-ai.y)**2;
         if(!(distance<380*380))continue;
         if(enemy===ai.targetEnemy)lockedTarget=enemy;
