@@ -176,10 +176,14 @@ function progress(key,q){
   if(key==='mp')s.mp.st=2;if(key==='ct')s.ct.st=2;
   const back=key==='yt'?'Dã Tẩu':key==='mp'?masters()[0][1]:CT[s.ct.ch].to[1];
   B.K(`Đã xong mục tiêu, hãy về gặp ${back}`);B.G(`📜 Đã xong: ${goal(q)} — về gặp <b>${esc(back)}</b>.`);
-  key==='yt'&&autoYt(900);
+  autoRun(key,900);
 }
 /* v636: Dã Tẩu tự chạy — nhận nhiệm vụ xong tự đi tới nơi làm, xong mục tiêu tự quay về Dã Tẩu */
-let autoT=0;function autoYt(ms){clearTimeout(autoT);autoT=setTimeout(()=>{try{const q=st().yt.q;if(!q||q.done||B.busy())return;if(!met(q)&&(q.kind==='equip'||q.kind==='gold'))return;const t=target('yt');if(!t)return;if(t.map&&!B.j.town&&(B.cur()||{}).id===t.map)return;B.G(`📜 Tự động đi làm nhiệm vụ Dã Tẩu: ${goal(q)}`);go('yt')}catch(e){}},ms)}
+/* v638: cũng tự chạy cho nhiệm vụ sư môn và cốt truyện (chính tuyến) */
+const autoT={};const NAME={yt:'Dã Tẩu',mp:'sư môn',ct:'chính tuyến'};
+function autoRun(key,ms){clearTimeout(autoT[key]);autoT[key]=setTimeout(()=>{try{const s=st();let q=null;if(key==='yt'){q=s.yt.q;if(!q||q.done)return;if(!met(q)&&(q.kind==='equip'||q.kind==='gold'))return}else if(key==='mp'){if(s.mp.tier>=MP.length||(s.mp.st!==1&&s.mp.st!==2))return;q=s.mp.q}else if(key==='ct'){if(s.ct.ch>=CT.length||(s.ct.st!==1&&s.ct.st!==2))return;q=s.ct.q}if(B.busy())return;const t=target(key);if(!t)return;if(t.map&&!B.j.town&&(B.cur()||{}).id===t.map)return;if(t.npc&&B.mapId()===t.npc[0]&&pending&&pending.name===t.npc[1])return;B.G(`📜 Tự động đi làm nhiệm vụ ${NAME[key]}: ${q&&!met(q)?goal(q):'về báo cáo'}`);go(key)}catch(e){}},ms)}
+/* v638: đang mở hội thoại nhiệm vụ với NPC thì không auto đánh quái; tắt hội thoại mới đánh lại */
+function pause(){if(!B||B.j.town)return false;const m=document.getElementById('modal');return!!(m&&!m.classList.contains('hidden')&&m.querySelector('#mBody .q627opts'))}
 function kill(e){
   if(!B||!fac()||!e||e.isPlayer||B.j.town)return;
   const mid=(B.cur()||{}).id;let ch=false;
@@ -203,7 +207,7 @@ function opts(m,name,title){
   // Dã Tẩu
   if(name==='Dã Tẩu'){
     const q=s.yt.q;
-    if(!q)o.push(['Nhận nhiệm vụ Dã Tẩu',()=>{s.yt.q=genYt();bump();talk(m,name,title,`Dã Tẩu: Có việc cho ngươi đây — ${goal(s.yt.q)}.`);autoYt(1400)}]);
+    if(!q)o.push(['Nhận nhiệm vụ Dã Tẩu',()=>{s.yt.q=genYt();bump();talk(m,name,title,`Dã Tẩu: Có việc cho ngươi đây — ${goal(s.yt.q)}.`);autoRun('yt',1400)}]);
     else{
       if(q.kind==='equip'&&!q.done)o.push(['Nộp trang bị',()=>{const l=B.equips().slice(0,q.n);if(l.length<q.n){B.K('Chưa đủ trang bị phù hợp');return}B.take(l);q.done=true;ytFinish();talk(m,name,title,'Dã Tẩu: Đồ tốt đấy. Đây là phần thưởng của ngươi.')}]);
       if(q.kind==='gold'&&!q.done)o.push([`Nộp ${B.fmt(q.gold)} lượng`,()=>{if(B.I.gold<q.gold){B.K('Không đủ ngân lượng');return}B.I.gold-=q.gold;q.done=true;ytFinish();talk(m,name,title,'Dã Tẩu: Tốt, tốt. Cầm lấy phần thưởng.')}]);
@@ -214,13 +218,13 @@ function opts(m,name,title){
   // sư môn
   if(isMaster(m,name,title)&&s.mp.tier<MP.length){
     const T=MP[s.mp.tier],ctx={F:esc(FAC[fac()]),E:ELDER[fac()]};
-    if(s.mp.st===0&&lvl()>=T.lv)o.push([`Sư môn: ${T.n} (cấp ${T.lv})`,()=>{s.mp.q=build(T.task);s.mp.st=1;bump();talk(m,name,title,fill(T.a,{...ctx,...words(s.mp.q)}))}]);
+    if(s.mp.st===0&&lvl()>=T.lv)o.push([`Sư môn: ${T.n} (cấp ${T.lv})`,()=>{s.mp.q=build(T.task);s.mp.st=1;bump();talk(m,name,title,fill(T.a,{...ctx,...words(s.mp.q)}));autoRun('mp',1600)}]);
     if(s.mp.st===2)o.push([`Báo cáo sư môn: ${T.n}`,()=>{const k=s.mp.tier;B.zv({xpp:.5,gold:300+k*200,fd:10+k*2},`Sư môn · ${T.n}`);s.mp.tier++;s.mp.st=0;s.mp.q=null;bump();B.K(`Hoàn thành nhiệm vụ sư môn: ${T.n}`);talk(m,name,title,fill(T.b,ctx))}]);
   }
   // cốt truyện
   if(s.ct.ch<CT.length){
     const C=CT[s.ct.ch];
-    if(s.ct.st===0&&C.from[0]===m&&C.from[1]===name&&lvl()>=C.lv)o.push([`Cốt truyện ${s.ct.ch+1}: ${C.t}`,()=>{s.ct.q=build(C.task.kind==='talk'?{kind:'talk',npc:C.to}:C.task);s.ct.st=1;bump();talk(m,name,title,fill(C.a,words(s.ct.q)))}]);
+    if(s.ct.st===0&&C.from[0]===m&&C.from[1]===name&&lvl()>=C.lv)o.push([`Cốt truyện ${s.ct.ch+1}: ${C.t}`,()=>{s.ct.q=build(C.task.kind==='talk'?{kind:'talk',npc:C.to}:C.task);s.ct.st=1;bump();talk(m,name,title,fill(C.a,words(s.ct.q)));autoRun('ct',1600)}]);
     if(s.ct.st===2&&C.to[0]===m&&C.to[1]===name)o.push([`Báo cáo: ${C.t}`,()=>ctFinish(m,name,title)]);
   }
   return o;
@@ -229,8 +233,8 @@ function ctFinish(m,name,title){const s=st(),C=CT[s.ct.ch];B.zv({xpp:.3,gold:400
 function talkDone(key){
   const s=st();
   if(key==='yt'){const n=s.yt.q.npc[1];s.yt.q.done=true;ytFinish();return`${n}: Thư của Dã Tẩu à? Đa tạ thiếu hiệp. (Đã hoàn thành nhiệm vụ Dã Tẩu)`}
-  if(key==='mp'){s.mp.q.done=true;s.mp.st=2;bump();B.K('Đã giao thư, hãy về báo cáo sư môn');return'Thư đã tới tay. Thiếu hiệp hãy về báo cáo sư môn.'}
-  if(key==='ct'){const C=CT[s.ct.ch];s.ct.q.done=true;if(C.task.kind==='talk')return ctFinish(null);s.ct.st=2;bump();return''}
+  if(key==='mp'){s.mp.q.done=true;s.mp.st=2;bump();autoRun('mp',1800);B.K('Đã giao thư, hãy về báo cáo sư môn');return'Thư đã tới tay. Thiếu hiệp hãy về báo cáo sư môn.'}
+  if(key==='ct'){const C=CT[s.ct.ch];s.ct.q.done=true;if(C.task.kind==='talk')return ctFinish(null);s.ct.st=2;bump();autoRun('ct',1800);return''}
   return'';
 }
 function talk(m,name,title,text){
@@ -355,7 +359,7 @@ body:has(#modal:not(.hidden)) #q627trk{display:none}
 function init(){
   B=window.VLI627b;if(!B){setTimeout(init,300);return}
   const s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
-  window.VLI627={kill,click,mark,journal,badge,go,hold,travel,travelStop,travelFail,pref,state:()=>st(),_MP:MP,_CT:CT,_talk:talk,_gen:genYt};
+  window.VLI627={kill,click,mark,journal,badge,go,hold,pause,autoRun,travel,travelStop,travelFail,pref,state:()=>st(),_MP:MP,_CT:CT,_talk:talk,_gen:genYt};
   setInterval(()=>{try{tick()}catch(e){}},150);
   setInterval(()=>{try{tracker()}catch(e){}},600);
 }
