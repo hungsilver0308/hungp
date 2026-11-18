@@ -6,3 +6,7 @@ Không thay đổi các nguyên tắc/công thức trong đó nếu chủ dự �
 
 **Mốc cấu hình & hiệu ứng chiêu thức: v626** (commit d080b1bd trên `main`).
 Bản v626 là mốc cho cấu hình chiêu (đợt sát thương, khung hoạt ảnh, va chạm, quỹ sát thương mỗi lần xuất chiêu, tầm đánh, hiệu ứng). Mọi thay đổi sau này về cấu hình/hiệu ứng chiêu thức căn cứ theo bản này. Nếu một thay đổi về sau làm cân bằng chiêu thức không tốt thì sửa lại về đúng như v626 (so với `git show d080b1bd:<file>`). Sát thương 1 lần xuất chiêu vẫn theo chuẩn v555 (`docs/STANDARD-v555.md`).
+
+**Thuật ngữ trùm (chủ dự án quy định):**
+- **Trùm cam = trùm ải**: quái `cls==='boss'` (không có `goldBoss`), tên màu cam nhạt `#ffb070` (`lp.boss`); chỉ có ở ải cuối của mỗi bản đồ (`cc(stage)`: `oc(stage)===ot`) và ở đợt cuối (`I.wave===st`), dựng trong `Gs()`.
+- **Trùm vàng = Trùm Hoàng Kim**: `goldBoss:true`, tên "Trùm Hoàng Kim · …" màu vàng `#ffd24a` (`lp.gold`); xuất hiện theo thời gian luyện công ngoài thành (`Z().gbT`, mỗi `jv`=1800 giây), dựng trong `dy()`.
