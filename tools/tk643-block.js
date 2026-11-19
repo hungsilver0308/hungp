@@ -3,8 +3,8 @@
  * Người chơi vào ngẫu nhiên 1 phe. Mọi đơn vị (quái, AI, Nguyên Soái) nằm trong j.enemies, có tkSide; đơn vị
  * cùng phe với người chơi có tkAlly (người chơi không chọn / không gây sát thương). Đơn vị đánh đơn vị: __tk643Unit
  * (ở ngoài màn hình chỉ tính toán, không vẽ hiệu ứng). Đơn vị phe địch nhắm người chơi thì dùng code gốc (ll / tvFighter).
- * Điểm: quái 10, AI 20, Nguyên Soái 50 (xuất hiện phút 10, mỗi phe 1), hạ người chơi 100. 20 phút, phe nhiều điểm thắng. */
-const TK643={dur:1200,marshalAt:600,mobs:50,ais:20,pts:{mob:10,ai:20,marshal:50,player:100},name:{song:`Tống`,kim:`Kim`}};
+ * Điểm: quái 10, AI 20, Nguyên Soái 1000 (xuất hiện phút 10, mỗi phe 1), hạ người chơi 100. 20 phút, phe nhiều điểm thắng. */
+const TK643={dur:1200,marshalAt:600,mobs:50,ais:20,pts:{mob:10,ai:20,marshal:1000,player:100},name:{song:`Tống`,kim:`Kim`}};
 /* v644: AI Tống Kim hurt the player under the Tỷ Võ rule (aS): per hit at most 15% max life, at most 30% per 3 s — counted per AI; poison and mana-shield drain share one window */function __tk643Cap(o,k,v,mx){const now=performance.now()/1e3;let w=o[`__w`+k];(!w||now-w.t>=3)&&(w=o[`__w`+k]={t:now,spent:0});const c=Math.max(0,Math.min(mx*.15,mx*.3-w.spent)),a=Math.min(Math.max(0,v),c);return w.spent+=a,a}
 function __tk643Opp(s){return s===`song`?`kim`:`song`}
 function __tk643Zones(){
@@ -55,7 +55,7 @@ function __tk643Spawn(){
  [N.x,N.y]=__tk643Near(tk.side);j.moveTo=null;j.pickTarget=null;X.target=null;
  tk.ready=1;tk.left=TK643.dur;tk.el=0;j.stall=0;
  const me=TK643.name[tk.side],op=TK643.name[__tk643Opp(tk.side)];
- j.banner={t:3,text:`Bạn thuộc phe ${me}`,sub:`Hạ quân ${op}: quái 10 · AI 20 · Nguyên Soái 50 · người chơi 100 điểm`};
+ j.banner={t:3,text:`Bạn thuộc phe ${me}`,sub:`Hạ quân ${op}: quái 10 · AI 20 · Nguyên Soái 1000 · người chơi 100 điểm`};
  G(`Tống Kim: bạn thuộc <b>phe ${me}</b>. Doanh trại phe ${me} ở ${tk.zone[tk.side]===Z.tr?`góc trên bên phải`:`góc dưới bên trái`} bản đồ. Trận đấu 20 phút, phe nhiều điểm hơn thắng.`);
  __tk643Pump();__tk643Hud()}
 function __tk643Pick(e){
