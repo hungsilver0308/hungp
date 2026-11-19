@@ -10,7 +10,10 @@ function __tk643Opp(s){return s===`song`?`kim`:`song`}
 function __tk643Zones(){
  const g=Ht.g;if(!g||!g.ok)return null;
  const W=g.gw,H=g.gh,tr=[],bl=[],v=k=>(k%W+.5)/W-((k/W|0)+.5)/H;
- for(let k=0;k<W*H;k++){if(!g.ok[k])continue;const q=v(k);q>.04?tr.push(k):q<-.04&&bl.push(k)}
+ /* v648: only the largest connected walkable area — cells in closed pockets (fenced corners, islands) trapped AI that spawned or patrolled there */
+ const lab=new Int32Array(W*H),qq=new Int32Array(W*H);let best=0,bestN=0,id=0;
+ for(let k=0;k<W*H;k++){if(!g.ok[k]||lab[k])continue;id++;let h=0,t=0,n=0;qq[t++]=k;lab[k]=id;while(h<t){const c=qq[h++];n++;const cx=c%W,cy=c/W|0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const nx=cx+dx,ny=cy+dy;if(nx<0||ny<0||nx>=W||ny>=H)continue;const f=ny*W+nx;if(lab[f]||!g.ok[f])continue;if(dx&&dy&&!(g.ok[cy*W+nx]&&g.ok[ny*W+cx]))continue;lab[f]=id;qq[t++]=f}}n>bestN&&(bestN=n,best=id)}
+ for(let k=0;k<W*H;k++){if(lab[k]!==best)continue;const q=v(k);q>.04?tr.push(k):q<-.04&&bl.push(k)}
  if(tr.length<30||bl.length<30)return null;
  const side=(L,sg)=>{
   const sc=L.map(k=>sg*v(k)).sort((a,b)=>b-a),cut=sc[Math.floor(sc.length*.2)];let sx=0,sy=0,n=0;
@@ -53,7 +56,7 @@ function __tk643Spawn(){
  const Z=__tk643Zones();if(!Z){tk.fail=1;G(`<span class="bad">Không chia được chiến trường Tống Kim.</span>`);Ax(!1);return}
  const flip=Math.random()<.5;tk.zone={song:flip?Z.tr:Z.bl,kim:flip?Z.bl:Z.tr};tk.Z=Z;tk.side=Math.random()<.5?`song`:`kim`;
  typeof P==`function`&&P();j.enemies=[];j.corpses=[];tk.pend=[];
- for(const side of[`song`,`kim`])for(let n=0;n<TK643.ais;n++)tk.aiQ.push({side,prof:tS(`jianghu`)});
+ for(const side of[`song`,`kim`])for(let n=0;n<TK643.ais-(side===tk.side?1:0)/* v648: the player's side has 19 AI, the other 20 */;n++)tk.aiQ.push({side,prof:tS(`jianghu`)});
  for(let k=tk.aiQ.length-1;k>0;k--){const r=Math.random()*(k+1)|0;[tk.aiQ[k],tk.aiQ[r]]=[tk.aiQ[r],tk.aiQ[k]]}
  tk.total=tk.aiQ.length;[N.x,N.y]=__tk643Near(tk.side);j.moveTo=null;j.pickTarget=null;X.target=null;tk.prep=1;__tk643Pump()}
 function __tk643Go(){
@@ -93,20 +96,20 @@ function __tk643Pick(e){
  if(bd>(ai?520:e.tkKind===`marshal`?420:320)**2)return null;return best}
 function __tk643Hit(a,t){
  const fr=a.tkKind===`marshal`?(t.tvFighter?.12:.4):a.tvFighter?(t.tkKind===`marshal`?.008:t.tvFighter?.05:.3):(t.tkKind===`marshal`?.003:t.tvFighter?.012:.1);
- t.hp-=t.max*fr*(.8+Math.random()*.4);t.hitT=.12;t.tkKind===`mob`&&t.homeX!==void 0&&(t.aggro=!0);
+ a.__tkHitAt=performance.now();t.hp-=t.max*fr*(.8+Math.random()*.4);t.hitT=.12;t.tkKind===`mob`&&t.homeX!==void 0&&(t.aggro=!0);
  t.hp<=0&&(t.hp=0,t.__tkKiller=a.tkSide,t.__killOwner452=`ai`);
  const cam=window.VLI_VIEWPORT_BUDGET?window.VLI_VIEWPORT_BUDGET.inCamera(a.x,a.y):!0;if(!cam||j.quiet)return;
  a.act=`at`;a.actT=0;
- if(a.tvFighter&&a.tvSkills&&a.tvSkills[0]&&typeof vf==`function`){const n=I;try{a.tvFxState&&(I=a.tvFxState),vf(a,t,a.tvSkills[0])}catch(e){}finally{I=n}}}
+ if(a.tvFighter&&a.tvSkills&&a.tvSkills[0]&&typeof vf==`function`&&!((j.fx||[]).length>50&&Math.random()<.7)&&Math.hypot(a.x-N.x,a.y-N.y)<900/* v648: fewer AI-vs-AI skill effects when the screen is already busy */){const n=I;try{a.tvFxState&&(I=a.tvFxState),vf(a,t,a.tvSkills[0])}catch(e){}finally{I=n}}}
 function __tk643Unit(e,dt){
  const tk=j.tk;if(!tk||!tk.ready)return!0;
- e.__tkT=(e.__tkT||0)-dt;let tg=e.__tkTarget;
+ e.__tkT=(e.__tkT||0)-dt;/* v648: watchdog — an AI that has not moved 30 px in 4 s while not fighting in range gets a new goal; 3 times in a row -> moved to an open spot */if(e.tvFighter){const w=e.__tkW||(e.__tkW={x:e.x,y:e.y,t:0,n:0});w.t+=dt;if(w.t>=4){const still=Math.hypot(e.x-w.x,e.y-w.y)<30,fighting=e.__tkTarget===N||performance.now()-(e.__tkHitAt||0)<2500;if(still&&!fighting){w.n++;e.__tkWp=null;e.__tkTarget=null;e.__tkT=1.5;e._pp=null;e._pk=null;if(w.n>=3){const z=tk.zone,[x,y]=__tk643Pt(Math.random()<.5?z.song.cells:z.kim.cells);e.x=x;e.y=y;w.n=0}}else w.n=0;w.x=e.x;w.y=e.y;w.t=0}}let tg=e.__tkTarget;
  if(!tg||e.__tkT<=0||(tg===N?j.deadT>0||j.life<=0:tg.dead||!(tg.hp>0))){e.__tkT=.6+Math.random()*.4;const old=tg&&(tg===N?j.deadT<=0&&j.life>0:!tg.dead&&tg.hp>0)?tg:null,nw=__tk643Pick(e);/* v644: keep the current target unless the new one is clearly closer (no zig-zag) */tg=e.__tkTarget=old&&nw&&nw!==old&&Math.hypot(nw.x-e.x,nw.y-e.y)>Math.hypot(old.x-e.x,old.y-e.y)*.6&&Math.hypot(old.x-e.x,old.y-e.y)<600?old:nw;tg!==old&&(e.__tkMv=!0)}
- const slow=(e.petSlowT>0?e.petSlowFactor||.55:1),mv=(x,y,sp)=>{const px=e.x,py=e.y,far=Math.hypot(x-e.x,y-e.y);/* v644: far goals snap to a 128 px grid so the A* path is not recomputed every step (path budget starvation = stutter); no path yet -> step straight */const gx=far>260?(Math.floor(x/128)+.5)*128:x,gy=far>260?(Math.floor(y/128)+.5)*128:y;if(on(e,gx,gy,sp)===null){e.__tkNp=(e.__tkNp||0)+1;const L=far||1;Xt(e,e.x+(x-e.x)/L*Math.min(sp,L),e.y+(y-e.y)/L*Math.min(sp,L))}else e.__tkNp=0;const dx=e.x-px,dy=e.y-py;Math.hypot(dx,dy)>.6&&(e.dir=qf(dx,dy),e.face=dx>=0?1:-1);e.moving=!0};
+ const slow=(e.petSlowT>0?e.petSlowFactor||.55:1),mv=(x,y,sp)=>{const px=e.x,py=e.y,far=Math.hypot(x-e.x,y-e.y);/* v644: far goals snap to a 128 px grid so the A* path is not recomputed every step (path budget starvation = stutter); no path yet -> step straight */const gx=far>260?(Math.floor(x/192)+.5)*192:x,gy=far>260?(Math.floor(y/192)+.5)*192:y,now=performance.now();/* v648: A* ($t) was 12% of the frame in Tống Kim: a unit that already follows a path re-plans at most every 0.9 s (moving targets) */if(e._pp&&now-(e.__pathT||0)<900&&Ht.g){const[ci,cj]=Gt(gx,gy);e._pk=Ht.g.native?(ci>>2)+`,`+(cj>>2):ci+`,`+cj}const pp0=e._pp,rr=on(e,gx,gy,sp);e._pp&&e._pp!==pp0&&(e.__pathT=now);if(rr===null){e.__tkNp=(e.__tkNp||0)+1;const L=far||1;Xt(e,e.x+(x-e.x)/L*Math.min(sp,L),e.y+(y-e.y)/L*Math.min(sp,L))}else e.__tkNp=0;const dx=e.x-px,dy=e.y-py;Math.hypot(dx,dy)>.6&&(e.dir=qf(dx,dy),e.face=dx>=0?1:-1);e.moving=!0};
  if(tg===N){if(e.tkAlly)return!0;const cam=window.VLI_VIEWPORT_BUDGET?window.VLI_VIEWPORT_BUDGET.inCamera(e.x,e.y):!0,sk0=e.tvFighter&&e.tvSkills&&e.tvSkills[0],rg=sk0?Math.max(e.r+24,Number(sk0.rad)||0):e.ranged?200:e.r+24;/* v644: walk to the player with our own A* path (the shared flow field stalls); the original code only attacks once in range */if(!e.tvFighter&&cam)return!1;if(!cam||Math.hypot(N.x-e.x,N.y-e.y)>rg+30){mv(N.x,N.y,e.spd*slow*dt);return!0}e.moving=!1;return!1}
  if(!tg){
   if(e.homeX!==void 0){const d=Math.hypot(e.x-e.homeX,e.y-e.homeY);if(d>14){mv(e.homeX,e.homeY,e.spd*1.4*dt);return!0}e.aggro=!1}
-  else if(e.tvFighter){/* v644: each AI patrols its own random point 400–1000 px away (anywhere on the map), so they spread out; no path for ~1 s -> pick another point */let w=e.__tkWp;if(!w||(e.__tkWpT=(e.__tkWpT||0)-dt)<=0||Math.hypot(e.x-w[0],e.y-w[1])<50||(e.__tkNp||0)>45||e._stuck>30){const z=tk.zone;let p=null;for(let t=0;t<24;t++){const q=__tk643Pt(Math.random()<.5?z.song.cells:z.kim.cells),d=Math.hypot(q[0]-e.x,q[1]-e.y);if(d>=400&&d<=1000){p=q;break}p=p||q}w=e.__tkWp=p;e.__tkWpT=15+Math.random()*12;e._stuck=0;e.__tkNp=0}mv(w[0],w[1],e.spd*slow*dt);return!0}
+  else if(e.tvFighter){/* v644: each AI patrols its own random point 400–1000 px away (anywhere on the map), so they spread out; no path for ~1 s -> pick another point */let w=e.__tkWp;if(!w||(e.__tkWpT=(e.__tkWpT||0)-dt)<=0||Math.hypot(e.x-w[0],e.y-w[1])<50||(e.__tkNp||0)>20||e._stuck>30){const z=tk.zone;let p=null;for(let t=0;t<24;t++){const q=__tk643Pt(Math.random()<.5?z.song.cells:z.kim.cells),d=Math.hypot(q[0]-e.x,q[1]-e.y);if(d>=400&&d<=1000){p=q;break}p=p||q}w=e.__tkWp=p;e.__tkWpT=15+Math.random()*12;e._stuck=0;e.__tkNp=0}mv(w[0],w[1],e.spd*slow*dt);return!0}
   e.moving=!1;return!0}
  if(e.homeX!==void 0&&!e.tvFighter&&Math.hypot(e.x-e.homeX,e.y-e.homeY)>520){e.__tkTarget=null;e.__tkT=1.5;mv(e.homeX,e.homeY,e.spd*1.4*dt);return!0}
  const sk=e.tvFighter&&e.tvSkills&&e.tvSkills[0],range=sk?Math.max(e.r+24,Math.min(260,+sk.rad||0)):(e.ranged?200:e.r+24)+(tg.r||12)*.5,d=Math.hypot(tg.x-e.x,tg.y-e.y);
@@ -168,4 +171,4 @@ function __tk643End(why){
  if(j.deadT>0||j.life<=0){j.deadT=0;j.life=j.P.life;j.mana=j.P.mana}
  __tk643Hud();L();Y()}
 /* v647: Tống Kim and Đi thuyền have no daily limit; each entry costs the price of 50 of the best life/mana potions the player's level can use (average of the two) */
-function __fee647(){const p=[TV509pot(`life`),TV509pot(`mana`)].filter(Boolean).map(Fc);return p.length?Math.round(50*p.reduce((a,b)=>a+b,0)/p.length):0}
+function __fee647(){/* v648: 50 x the most expensive potion the character's level can use */let m=0;for(const p of i.potions||[])I.lvl>=Nc(p)&&(m=Math.max(m,Fc(p)));return Math.round(50*m)}
