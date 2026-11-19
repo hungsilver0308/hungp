@@ -27,12 +27,12 @@ function __tk643Zones(){
 function __tk643Pt(list){const g=Ht.g,k=list[Math.random()*list.length|0];return[(k%g.gw+.2+Math.random()*.6)*g.cw,((k/g.gw|0)+.2+Math.random()*.6)*g.ch]}
 function __tk643Near(side){const z=j.tk.zone[side];return __tk643Pt(z.near)}
 function __tk643Mob(side,x,y,tid){const tk=j.tk,L=Math.max(10,I.lvl),t=tid!=null?tid:l(tk.map.m),o=xc(t,L,`normal`,x,y);o.tk=!0;o.tkSide=side;o.tkAlly=side===tk.side;o.tkKind=`mob`;o.__tkTid=t;o.homeX=x;o.homeY=y;o.aggro=!1;o.n=`${TK643.name[side]} · ${o.n}`;return o}
-function __tk643Marshal(side){const tk=j.tk,b=tk.zone[side].base,L=Math.max(10,I.lvl)+5,o=xc(tk.map.boss!=null?tk.map.boss:l(tk.map.m),L,`boss`,b.x,b.y);o.hp=o.max*=24/* v647: x2 of v643 */;o.dmg*=1.4;o.tk=!0;o.tkSide=side;o.tkAlly=side===tk.side;o.tkKind=`marshal`;o.homeX=b.x;o.homeY=b.y;o.aggro=!1;o.n=`Nguyên Soái ${TK643.name[side]}`;return o}
+function __tk643Marshal(side){const tk=j.tk,b=tk.zone[side].base,L=Math.max(10,I.lvl)+5,o=xc(tk.map.boss!=null?tk.map.boss:l(tk.map.m),L,`boss`,b.x,b.y);o.hp=o.max*=480/* v649: x20 of v647 */;o.dmg*=1.4;o.tk=!0;o.tkSide=side;o.tkAlly=side===tk.side;o.tkKind=`marshal`;o.homeX=b.x;o.homeY=b.y;o.aggro=!1;o.n=`Nguyên Soái ${TK643.name[side]}`;__tk649Look(o,side);return o}
 function __tk643AI(side,prof,build){
  const tk=j.tk,[x,y]=__tk643Pt(Math.random()<tk.zone.song.cells.length/(tk.zone.song.cells.length+tk.zone.kim.cells.length)?tk.zone.song.cells:tk.zone.kim.cells)/* v644: AI spawn at a random point anywhere on the map */,L=Math.max(1,I.lvl),base=xc(l(tk.map.m),L,`elite`,x,y),old=j.tyvo;let a;
  try{j.tyvo={mode:`jianghu`,difficulty:0,streak:0,powerScale:1};a=_S(prof,1,base,build)}catch(e){console.error(e);return null}finally{j.tyvo=old}
  a.tk=!0;a.tkSide=side;a.tkAlly=side===tk.side;a.tkKind=`ai`;a.__tkProf=prof;a.__tkBuild=build;a.tvTitle=`${TK643.name[side]} · ${prof.factionName||``}`;
- a.tvAvatar&&(a.tvAvatar={...a.tvAvatar});a.x=x;a.y=y;return __tvRide644(a)}
+ a.tvAvatar&&(a.tvAvatar={...a.tvAvatar});a.x=x;a.y=y;__tk649Title(a);return __tvRide644(a)}
 /* v647: AI Tống Kim are built before the battle starts (behind the loading screen) in 40 ms slices, and builds are kept
  * for later matches (per level / faction / sex), so they no longer trickle in over several minutes. */
 const TK647B=new Map;
@@ -95,9 +95,9 @@ function __tk643Pick(e){
  if(opp===tk.side&&j.deadT<=0&&j.life>0&&!(home&&!ai&&Math.hypot(N.x-e.homeX,N.y-e.homeY)>480)){const d=(N.x-e.x)**2+(N.y-e.y)**2;d<=bd&&(bd=d,best=N)}
  if(bd>(ai?520:e.tkKind===`marshal`?420:320)**2)return null;return best}
 function __tk643Hit(a,t){
- const fr=a.tkKind===`marshal`?(t.tvFighter?.12:.4):a.tvFighter?(t.tkKind===`marshal`?.008:t.tvFighter?.05:.3):(t.tkKind===`marshal`?.003:t.tvFighter?.012:.1);
+ const fr=a.tkKind===`marshal`?(t.tvFighter?.12:.4):a.tvFighter?(t.tkKind===`marshal`?.0085/* <=1% with the random spread */:t.tvFighter?.05:.3):(t.tkKind===`marshal`?.003:t.tvFighter?.012:.1);
  a.__tkHitAt=performance.now();t.hp-=t.max*fr*(.8+Math.random()*.4);t.hitT=.12;t.tkKind===`mob`&&t.homeX!==void 0&&(t.aggro=!0);
- t.hp<=0&&(t.hp=0,t.__tkKiller=a.tkSide,t.__killOwner452=`ai`);
+ t.hp<=0&&(t.hp=0,t.__tkKiller=a.tkSide,t.__killOwner452=`ai`,a.__tkProf&&(a.__tkProf.__pts=(a.__tkProf.__pts||0)+(TK643.pts[t.tkKind]||10),__tk649Title(a)));
  const cam=window.VLI_VIEWPORT_BUDGET?window.VLI_VIEWPORT_BUDGET.inCamera(a.x,a.y):!0;if(!cam||j.quiet)return;
  a.act=`at`;a.actT=0;
  if(a.tvFighter&&a.tvSkills&&a.tvSkills[0]&&typeof vf==`function`&&!((j.fx||[]).length>50&&Math.random()<.7)&&Math.hypot(a.x-N.x,a.y-N.y)<900/* v648: fewer AI-vs-AI skill effects when the screen is already busy */){const n=I;try{a.tvFxState&&(I=a.tvFxState),vf(a,t,a.tvSkills[0])}catch(e){}finally{I=n}}}
@@ -172,3 +172,11 @@ function __tk643End(why){
  __tk643Hud();L();Y()}
 /* v647: Tống Kim and Đi thuyền have no daily limit; each entry costs the price of 50 of the best life/mana potions the player's level can use (average of the two) */
 function __fee647(){/* v648: 50 x the most expensive potion the character's level can use */let m=0;for(const p of i.potions||[])I.lvl>=Nc(p)&&(m=Math.max(m,Fc(p)));return Math.round(50*m)}
+/* v649: Tống Kim ranks by points earned in the match (player: own points, AI Tống Kim: points of its kills) */
+const TK649R=[[0,`Binh sĩ`],[100,`Hiệu úy`],[300,`Thống lĩnh`],[600,`Phó tướng`],[1000,`Đại tướng`]];
+function __tk649Rank(p){let r=TK649R[0][1];for(const[v,n]of TK649R)p>=v&&(r=n);return r}
+function __tk649Title(a){const pr=a.__tkProf||{};a.tvTitle=`${TK643.name[a.tkSide]} ${__tk649Rank(pr.__pts||0)} · ${pr.factionName||``}`}
+function __tk649Me(){const tk=j.tk;return`${TK643.name[tk.side]} ${__tk649Rank(tk.mine||0)}`}
+/* v649: Nguyên Soái look = the original Tống Kim marshal NPCs (宋军大将军 enemy004 / 金军大将军 enemy006, settings/npcs.txt), sheets built from their .spr */
+const TK649A={"enemy004":{"st":{"f":"enemy004_st.webp","n":15,"d":8,"w":62,"h":81,"ax":31,"ay":75,"ms":143,"fixed":1},"run":{"f":"enemy004_run.webp","n":14,"d":8,"w":62,"h":82,"ax":31,"ay":74,"ms":71,"fixed":1},"at":{"f":"enemy004_at.webp","n":19,"d":8,"w":94,"h":99,"ax":47,"ay":80,"ms":62,"fixed":1},"hurt":{"f":"enemy004_hurt.webp","n":6,"d":8,"w":72,"h":82,"ax":36,"ay":76,"ms":83,"fixed":1},"die":{"f":"enemy004_die.webp","n":13,"d":8,"w":156,"h":115,"ax":78,"ay":79,"ms":100,"fixed":1}},"enemy006":{"st":{"f":"enemy006_st.webp","n":12,"d":8,"w":128,"h":98,"ax":64,"ay":75,"ms":143,"fixed":1},"run":{"f":"enemy006_run.webp","n":15,"d":8,"w":130,"h":92,"ax":65,"ay":75,"ms":71,"fixed":1},"at":{"f":"enemy006_at.webp","n":14,"d":8,"w":196,"h":176,"ax":98,"ay":148,"ms":62,"fixed":1},"hurt":{"f":"enemy006_hurt.webp","n":8,"d":8,"w":128,"h":105,"ax":64,"ay":82,"ms":83,"fixed":1},"die":{"f":"enemy006_die.webp","n":15,"d":8,"w":172,"h":148,"ax":86,"ay":107,"ms":100,"fixed":1}}};
+function __tk649Look(o,side){try{a.anim&&!a.anim.enemy004&&Object.assign(a.anim,TK649A);const key=side===`song`?`enemy004`:`enemy006`,id=side===`song`?9601:9602;T[id]||(T[id]={...T[o.tid],anim:key,img:null,sz:null,n:`Nguyên Soái`});o.tid=id;o.img=null;o.sz=null}catch(e){}}
