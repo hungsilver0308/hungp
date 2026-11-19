@@ -24,40 +24,68 @@ function __tk643Zones(){
 function __tk643Pt(list){const g=Ht.g,k=list[Math.random()*list.length|0];return[(k%g.gw+.2+Math.random()*.6)*g.cw,((k/g.gw|0)+.2+Math.random()*.6)*g.ch]}
 function __tk643Near(side){const z=j.tk.zone[side];return __tk643Pt(z.near)}
 function __tk643Mob(side,x,y,tid){const tk=j.tk,L=Math.max(10,I.lvl),t=tid!=null?tid:l(tk.map.m),o=xc(t,L,`normal`,x,y);o.tk=!0;o.tkSide=side;o.tkAlly=side===tk.side;o.tkKind=`mob`;o.__tkTid=t;o.homeX=x;o.homeY=y;o.aggro=!1;o.n=`${TK643.name[side]} · ${o.n}`;return o}
-function __tk643Marshal(side){const tk=j.tk,b=tk.zone[side].base,L=Math.max(10,I.lvl)+5,o=xc(tk.map.boss!=null?tk.map.boss:l(tk.map.m),L,`boss`,b.x,b.y);o.hp=o.max*=120/* v646: x10 */;o.dmg*=1.4;o.tk=!0;o.tkSide=side;o.tkAlly=side===tk.side;o.tkKind=`marshal`;o.homeX=b.x;o.homeY=b.y;o.aggro=!1;o.n=`Nguyên Soái ${TK643.name[side]}`;return o}
+function __tk643Marshal(side){const tk=j.tk,b=tk.zone[side].base,L=Math.max(10,I.lvl)+5,o=xc(tk.map.boss!=null?tk.map.boss:l(tk.map.m),L,`boss`,b.x,b.y);o.hp=o.max*=24/* v647: x2 of v643 */;o.dmg*=1.4;o.tk=!0;o.tkSide=side;o.tkAlly=side===tk.side;o.tkKind=`marshal`;o.homeX=b.x;o.homeY=b.y;o.aggro=!1;o.n=`Nguyên Soái ${TK643.name[side]}`;return o}
 function __tk643AI(side,prof,build){
  const tk=j.tk,[x,y]=__tk643Pt(Math.random()<tk.zone.song.cells.length/(tk.zone.song.cells.length+tk.zone.kim.cells.length)?tk.zone.song.cells:tk.zone.kim.cells)/* v644: AI spawn at a random point anywhere on the map */,L=Math.max(1,I.lvl),base=xc(l(tk.map.m),L,`elite`,x,y),old=j.tyvo;let a;
  try{j.tyvo={mode:`jianghu`,difficulty:0,streak:0,powerScale:1};a=_S(prof,1,base,build)}catch(e){console.error(e);return null}finally{j.tyvo=old}
  a.tk=!0;a.tkSide=side;a.tkAlly=side===tk.side;a.tkKind=`ai`;a.__tkProf=prof;a.__tkBuild=build;a.tvTitle=`${TK643.name[side]} · ${prof.factionName||``}`;
  a.tvAvatar&&(a.tvAvatar={...a.tvAvatar});a.x=x;a.y=y;return __tvRide644(a)}
+/* v647: AI Tống Kim are built before the battle starts (behind the loading screen) in 40 ms slices, and builds are kept
+ * for later matches (per level / faction / sex), so they no longer trickle in over several minutes. */
+const TK647B=new Map;
 function __tk643Pump(){
- const tk=j.tk;if(!tk||!tk.v2||!tk.ready||!tk.aiQ.length)return;
- const next=()=>typeof requestIdleCallback==`function`?requestIdleCallback(__tk643Pump,{timeout:120}):setTimeout(__tk643Pump,30);
- const it=tk.aiQ[0],key=it.prof.factionKey+`:`+(it.prof.sex||0);let b=tk.builds.get(key);
- if(!b){
-  if(!tk.job||tk.jobKey!==key){const old=j.tyvo;try{j.tyvo={mode:`jianghu`,difficulty:0,streak:0,botBuildCache:tk.cache};tk.job=pS(it.prof,I.lvl);tk.jobKey=key;tk.jobProf=it.prof}catch(e){console.error(e);tk.aiQ.shift();tk.job=null;return next()}finally{j.tyvo=old}}
-  const t0=performance.now();let r;try{do r=tk.job.next();while(!r.done&&performance.now()-t0<6)}catch(e){console.error(e);r={done:!0,value:null}}
-  if(!r.done)return next();tk.job=null;if(!r.value){tk.aiQ.shift();return next()}
-  b={build:r.value,prof:tk.jobProf};tk.builds.set(key,b)}
- tk.aiQ.shift();
- const prof={...it.prof,weaponCode:b.prof.weaponCode,weaponName:b.prof.weaponName,tvPick605:b.prof.tvPick605},a=__tk643AI(it.side,prof,b.build);
- a&&j.tk===tk&&j.enemies.push(a);next()}
+ const tk=j.tk;if(!tk||!tk.v2||!tk.prep||tk.ready||tk.fail||j.tk!==tk)return;
+ const t0=performance.now();
+ while(tk.aiQ.length&&performance.now()-t0<40){
+  const it=tk.aiQ[0],key=I.lvl+`:`+it.prof.factionKey+`:`+(it.prof.sex||0);let b=TK647B.get(key);
+  if(!b){
+   if(!tk.job||tk.jobKey!==key){const old=j.tyvo;try{j.tyvo={mode:`jianghu`,difficulty:0,streak:0,botBuildCache:tk.cache};tk.job=pS(it.prof,I.lvl);tk.jobKey=key;tk.jobProf=it.prof}catch(e){console.error(e);tk.aiQ.shift();tk.job=null;continue}finally{j.tyvo=old}}
+   let r;try{do r=tk.job.next();while(!r.done&&performance.now()-t0<40)}catch(e){console.error(e);r={done:!0,value:null}}
+   if(!r.done)break;tk.job=null;if(!r.value){tk.aiQ.shift();continue}
+   b={build:r.value,prof:tk.jobProf};TK647B.set(key,b)}
+  tk.aiQ.shift();
+  const prof={...it.prof,weaponCode:b.prof.weaponCode,weaponName:b.prof.weaponName,tvPick605:b.prof.tvPick605},a=__tk643AI(it.side,prof,b.build);a&&tk.pend.push(a)}
+ if(tk.aiQ.length){setTimeout(__tk643Pump,0);return}
+ __tk643Go()}
 function __tk643Spawn(){
- const tk=j.tk;if(tk.ready||tk.fail)return;
+ const tk=j.tk;if(!tk||tk.ready||tk.prep||tk.fail)return;
  if(!Ht.g||String(Ht.key)!==String(tk.map.id))return;
  const Z=__tk643Zones();if(!Z){tk.fail=1;G(`<span class="bad">Không chia được chiến trường Tống Kim.</span>`);Ax(!1);return}
- const flip=Math.random()<.5;tk.zone={song:flip?Z.tr:Z.bl,kim:flip?Z.bl:Z.tr};tk.side=Math.random()<.5?`song`:`kim`;
- typeof P==`function`&&P();j.enemies=[];j.corpses=[];
- for(const side of[`song`,`kim`]){const z=tk.zone[side],homes=[];
-  for(let n=0;n<TK643.mobs;n++){let p=null;for(let t=0;t<14;t++){const q=__tk643Pt(z.deep);if(!homes.some(h=>Math.hypot(h[0]-q[0],h[1]-q[1])<70)){p=q;break}p=q}homes.push(p);j.enemies.push(__tk643Mob(side,p[0],p[1]))}
-  for(let n=0;n<TK643.ais;n++){const prof=tS(`jianghu`);tk.aiQ.push({side,prof})}}
+ const flip=Math.random()<.5;tk.zone={song:flip?Z.tr:Z.bl,kim:flip?Z.bl:Z.tr};tk.Z=Z;tk.side=Math.random()<.5?`song`:`kim`;
+ typeof P==`function`&&P();j.enemies=[];j.corpses=[];tk.pend=[];
+ for(const side of[`song`,`kim`])for(let n=0;n<TK643.ais;n++)tk.aiQ.push({side,prof:tS(`jianghu`)});
  for(let k=tk.aiQ.length-1;k>0;k--){const r=Math.random()*(k+1)|0;[tk.aiQ[k],tk.aiQ[r]]=[tk.aiQ[r],tk.aiQ[k]]}
- [N.x,N.y]=__tk643Near(tk.side);j.moveTo=null;j.pickTarget=null;X.target=null;
+ tk.total=tk.aiQ.length;[N.x,N.y]=__tk643Near(tk.side);j.moveTo=null;j.pickTarget=null;X.target=null;tk.prep=1;__tk643Pump()}
+function __tk643Go(){
+ const tk=j.tk;if(!tk||tk.ready)return;
+ for(const side of[`song`,`kim`]){const z=tk.zone[side],homes=[];
+  for(let n=0;n<TK643.mobs;n++){let p=null;for(let t=0;t<14;t++){const q=__tk643Pt(z.deep);if(!homes.some(h=>Math.hypot(h[0]-q[0],h[1]-q[1])<70)){p=q;break}p=q}homes.push(p);j.enemies.push(__tk643Mob(side,p[0],p[1]))}}
+ j.enemies.push(...tk.pend);tk.pend=[];
+ [N.x,N.y]=__tk643Near(tk.side);j.life=j.P.life;j.mana=j.P.mana;
  tk.ready=1;tk.left=TK643.dur;tk.el=0;j.stall=0;
  const me=TK643.name[tk.side],op=TK643.name[__tk643Opp(tk.side)];
  j.banner={t:3,text:`Bạn thuộc phe ${me}`,sub:`Hạ quân ${op}: quái 10 · AI 20 · Nguyên Soái 1000 · người chơi 100 điểm`};
- G(`Tống Kim: bạn thuộc <b>phe ${me}</b>. Doanh trại phe ${me} ở ${tk.zone[tk.side]===Z.tr?`góc trên bên phải`:`góc dưới bên trái`} bản đồ. Trận đấu 20 phút, phe nhiều điểm hơn thắng.`);
- __tk643Pump();__tk643Hud()}
+ G(`Tống Kim: bạn thuộc <b>phe ${me}</b>. Doanh trại phe ${me} ở ${tk.zone[tk.side]===tk.Z.tr?`góc trên bên phải`:`góc dưới bên trái`} bản đồ. Trận đấu 20 phút, phe nhiều điểm hơn thắng.`);
+ __tk643Hud()}
+/* v647: loading screen when the map or the game mode changes — the simulation waits until the map grid, background and
+ * queued images are loaded (Tống Kim: also until every AI Tống Kim is built; Tỷ Võ: until the opponent is built). */
+function __load647(){
+ const S=__load647,now=performance.now(),key=(j.town?`t`+(a.town&&a.town.id):String(Ht.key))+`|${j.tk?1:0}|${j.dg?j.dg.kind:``}|${j.tyvo?1:0}|${j.tower?1:0}`;
+ if(S.key!==key){S.key=key;S.t0=now;S.on=1;S.qt=0}
+ if(!S.on)return!1;
+ const tk=j.tk&&j.tk.v2?j.tk:null;tk&&!tk.ready&&!tk.prep&&!tk.fail&&__tk643Spawn();
+ if(now-S.qt>200){S.qt=now;try{const q=window.VLI_IMAGE_QUEUE&&window.VLI_IMAGE_QUEUE.status();S.busy=q?(q.active||0)+(q.queued||0):0}catch(e){S.busy=0}}
+ const el=now-S.t0,tkWait=!!(tk&&!tk.ready&&!tk.fail),tvWait=!!(j.tyvo&&j.tyvo.buildJob),
+  ready=el>(tkWait?90000:12000)||!!Ht.g&&(!j.bgImg||j.bgImg.complete)&&(S.busy<4||el>8000)&&!tkWait&&!tvWait&&el>150;
+ let o2=document.getElementById(`load647`);
+ if(ready){S.on=0;o2&&(o2.style.display=`none`);return!1}
+ if(el>120){if(!o2){o2=document.createElement(`div`);o2.id=`load647`;o2.style.cssText=`position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(10,8,6,.88);color:#e8dcc8;font:14px "IBM Plex Mono",monospace;pointer-events:auto`;o2.innerHTML=`<b class="l647t" style="color:#ffd98a;font-size:16px"></b><div style="width:min(320px,70vw);height:6px;background:#2a2218;border:1px solid #6b5a3a;border-radius:4px;overflow:hidden"><i class="l647b" style="display:block;height:100%;width:0;background:#d8a84a;transition:width .2s"></i></div><small class="l647s" style="color:#bfae8c"></small>`;document.body.appendChild(o2)}
+  o2.style.display=`flex`;
+  const done=tk&&tk.total?tk.total-tk.aiQ.length:0,pct=tkWait&&tk.total?done/tk.total:Math.min(.95,el/3000);
+  o2.querySelector(`.l647t`).textContent=tkWait?`Đang chuẩn bị chiến trường Tống Kim…`:tvWait?`Đang chuẩn bị đối thủ Tỷ Võ…`:`Đang tải bản đồ…`;
+  o2.querySelector(`.l647b`).style.width=Math.round(pct*100)+`%`;
+  o2.querySelector(`.l647s`).textContent=tkWait&&tk.total?`AI Tống Kim ${done}/${tk.total}`:S.busy?`Tài nguyên còn ${S.busy}`:``}
+ return!0}
 function __tk643Pick(e){
  const tk=j.tk,opp=__tk643Opp(e.tkSide),ai=!!e.tvFighter,home=e.homeX!==void 0,tc=tk.tc;let best=null,bd=1/0;
  for(const u of j.enemies){if(u.dead||!(u.hp>0)||u.tkSide!==opp)continue;if(home&&!ai&&Math.hypot(u.x-e.homeX,u.y-e.homeY)>480)continue;let d=(u.x-e.x)**2+(u.y-e.y)**2;if(ai){if(d>520*520)continue;const c=tc&&u!==e.__tkTarget?tc.get(u)||0:0;if(c>=2)continue;d*=1+c*1.5}d<bd&&(bd=d,best=u)}
@@ -139,3 +167,5 @@ function __tk643End(why){
  tk.aiQ=[];tk.job=null;j.tk=null;j.field=null;tk.map&&(j.free459=tk.prevFree||null,Ik(ic(Math.min(I.stage,ct))));typeof P==`function`&&P();j.enemies=[];j.corpses=[];I.wave=1;j.spawnT=.5;j.zoneShown=null;
  if(j.deadT>0||j.life<=0){j.deadT=0;j.life=j.P.life;j.mana=j.P.mana}
  __tk643Hud();L();Y()}
+/* v647: Tống Kim and Đi thuyền have no daily limit; each entry costs the price of 50 of the best life/mana potions the player's level can use (average of the two) */
+function __fee647(){const p=[TV509pot(`life`),TV509pot(`mana`)].filter(Boolean).map(Fc);return p.length?Math.round(50*p.reduce((a,b)=>a+b,0)/p.length):0}
