@@ -1,10 +1,10 @@
 /* v643: Tống Kim hai phe (Tống / Kim).
- * Mỗi phe: 50 quái (đứng ở nửa bản đồ của phe mình) + 15 AI Tống Kim (v659/v660; trước: 20 AI) (cấu hình đối thủ Tỷ Võ "ngang sức").
+ * Mỗi phe: 40 quái (v662: Binh sĩ / Hiệu úy / Thống Lĩnh, đứng ở nửa bản đồ của phe mình) + 20 AI Tống Kim (cấu hình đối thủ Tỷ Võ "ngang sức").
  * Người chơi vào ngẫu nhiên 1 phe. Mọi đơn vị (quái, AI, Nguyên Soái) nằm trong j.enemies, có tkSide; đơn vị
  * cùng phe với người chơi có tkAlly (người chơi không chọn / không gây sát thương). Đơn vị đánh đơn vị: __tk643Unit
  * (ở ngoài màn hình chỉ tính toán, không vẽ hiệu ứng). Đơn vị phe địch nhắm người chơi thì dùng code gốc (ll / tvFighter).
  * Điểm: quái 10, AI 20, Nguyên Soái 1000 (xuất hiện phút 10, mỗi phe 1), hạ người chơi 100. 20 phút, phe nhiều điểm thắng. */
-const TK643={dur:1200,marshalAt:600,mobs:50,ais:15/* v659: 15 AI per side (player side 14); v660: mobs back to 50 per side */,pts:{mob:10,ai:20,marshal:1000,player:100,chief:300,lord:1000},name:{song:`Tống`,kim:`Kim`,chinh:`Chính Phái`,ta:`Tà Phái`,thuy:`Thủy Tặc`}};
+const TK643={dur:1200,marshalAt:600,mobs:40,ais:20/* v662: 40 mobs and 20 AI per side (player side 19) */,pts:{mob:10,ai:20,marshal:1000,player:100,chief:300,lord:1000},name:{song:`Tống`,kim:`Kim`,chinh:`Chính Phái`,ta:`Tà Phái`,thuy:`Thủy Tặc`}};
 /* v657: Đua Thuyền (Đi thuyền) runs on the same engine: j.tk.boat, sides Chính Phái / Tà Phái (10 per side incl. the player),
  * neutral Thủy Tặc (tkSide thuy) in 9 waves of 20, every 2 minutes; Đầu Mục (waves 3, 6: HP 5x trùm cam), Thủ Lĩnh (wave 9: HP 10x trùm cam, Hoàng Kim). */
 /* v661: monsters, Nguyên Soái, Đầu Mục, Thủ Lĩnh find targets twice as far (mob 320 -> 640, bosses 420 -> 840); their home leash doubles too (480 -> 960, chase 520 -> 1040) */
@@ -37,7 +37,10 @@ function __tk643Zones(){
 }
 function __tk643Pt(list){const g=Ht.g,k=list[Math.random()*list.length|0];return[(k%g.gw+.2+Math.random()*.6)*g.cw,((k/g.gw|0)+.2+Math.random()*.6)*g.ch]}
 function __tk643Near(side){const z=j.tk.zone[side];return __tk643Pt(z.near)}
-function __tk643Mob(side,x,y,tid){const tk=j.tk,L=Math.max(10,I.lvl),t=tid!=null?tid:l(tk.map.m),o=xc(t,L,`normal`,x,y);o.tk=!0;o.tkSide=side;o.tkAlly=side===tk.side;o.tkKind=`mob`;o.__tkTid=t;o.homeX=x;o.homeY=y;o.aggro=!1;o.n=`${TK643.name[side]} · ${o.n}`;return o}
+/* v662: every Tống Kim monster is named by rank whatever its look: Binh sĩ; Hiệu úy (elite, 10% like the elite slots of a training map); Thống Lĩnh (stage boss = trùm cam, 2%) */
+const TK662={elite:.1,boss:.02,name:{normal:`Binh sĩ`,elite:`Hiệu úy`,boss:`Thống Lĩnh`},pts:{normal:10,elite:20,boss:50}};
+function __tk662Pts(e){return e.tkKind===`mob`&&!(j.tk&&j.tk.boat)?TK662.pts[e.cls]||10:TK643.pts[e.tkKind]||10}
+function __tk643Mob(side,x,y,tid){const tk=j.tk,L=Math.max(10,I.lvl),t=tid!=null?tid:l(tk.map.m),q=Math.random(),cls=q<TK662.boss?`boss`:q<TK662.boss+TK662.elite?`elite`:`normal`,o=xc(t,cls===`boss`?L+2:L,cls,x,y);o.tk=!0;o.tkSide=side;o.tkAlly=side===tk.side;o.tkKind=`mob`;o.__tkTid=t;o.homeX=x;o.homeY=y;o.aggro=!1;o.n=`${TK643.name[side]} ${TK662.name[cls]}`;return o}
 function __tk643Marshal(side){const tk=j.tk,b=tk.zone[side].base,L=Math.max(10,I.lvl)+5,o=xc(tk.map.boss!=null?tk.map.boss:l(tk.map.m),L,`boss`,b.x,b.y);o.hp=o.max*=480/* v649: x20 of v647 */;o.dmg*=1.4;o.tk=!0;o.tkSide=side;o.tkAlly=side===tk.side;o.tkKind=`marshal`;o.homeX=b.x;o.homeY=b.y;o.aggro=!1;o.n=`Nguyên Soái ${TK643.name[side]}`;__tk649Look(o,side);return o}
 function __tk643AI(side,prof,build){
  const tk=j.tk,[x,y]=__tk643Pt(tk.Z.all)/* v644: AI spawn at a random point anywhere on the map */,L=Math.max(1,I.lvl),base=xc(l(tk.map.m),L,`elite`,x,y),old=j.tyvo;let a;
@@ -67,7 +70,7 @@ function __tk643Spawn(){
  const Z=__tk643Zones();if(!Z){tk.fail=1;G(`<span class="bad">Không chia được ${tk.boat?`thuyền`:`chiến trường Tống Kim`}.</span>`);Ax(!1);return}
  const flip=Math.random()<.5,[A,B]=__tkSides();tk.zone={[A]:flip?Z.tr:Z.bl,[B]:flip?Z.bl:Z.tr};tk.Z=Z;tk.side=Math.random()<.5?A:B;
  typeof P==`function`&&P();j.enemies=[];j.corpses=[];tk.pend=[];
- for(const side of[A,B])for(let n=0;n<(tk.boat?TK657.ais:TK643.ais)-(side===tk.side?1:0)/* the player's side has one AI less (Tống Kim v659: 14 / 15, Đua Thuyền v660: 14 / 15) */;n++)tk.aiQ.push({side,prof:tS(`jianghu`)});
+ for(const side of[A,B])for(let n=0;n<(tk.boat?TK657.ais:TK643.ais)-(side===tk.side?1:0)/* the player's side has one AI less (Tống Kim v662: 19 / 20, Đua Thuyền v660: 14 / 15) */;n++)tk.aiQ.push({side,prof:tS(`jianghu`)});
  for(let k=tk.aiQ.length-1;k>0;k--){const r=Math.random()*(k+1)|0;[tk.aiQ[k],tk.aiQ[r]]=[tk.aiQ[r],tk.aiQ[k]]}
  tk.total=tk.aiQ.length;[N.x,N.y]=__tk643Near(tk.side);j.moveTo=null;j.pickTarget=null;X.target=null;tk.prep=1;__tk643Pump()}
 function __tk643Go(){
@@ -82,7 +85,7 @@ function __tk643Go(){
   j.banner={t:3,text:`Bạn thuộc ${me}`,sub:`Hạ ${op} và Thủy Tặc · 9 đợt Thủy Tặc, mỗi đợt cách 2 phút`};
   G(`⛵ Đua Thuyền: bạn thuộc <b>${me}</b> (bạn + ${TK657.ais-1} AI Đua Thuyền) đấu <b>${op}</b> (${TK657.ais} AI). Khu vực ${me} ở phía ${b.x>=o2.x?`bên phải`:`bên trái`} thuyền. Thủy Tặc lên thuyền 9 đợt, đợt 3 và 6 có <b class="boss">Đầu Mục Thủy Tặc</b>, đợt 9 có <b style="color:#ffd24a">Thủ Lĩnh Thủy Tặc</b>. 20 phút, phe nhiều điểm hơn thắng.`);
   __tk643Hud();return}
- j.banner={t:3,text:`Bạn thuộc phe ${me}`,sub:`Hạ quân ${op}: quái 10 · AI 20 · Nguyên Soái 1000 · người chơi 100 điểm`};
+ j.banner={t:3,text:`Bạn thuộc phe ${me}`,sub:`Hạ quân ${op}: Binh sĩ 10 · Hiệu úy 20 · Thống Lĩnh 50 · AI 20 · Nguyên Soái 1000 · người chơi 100 điểm`};
  G(`Tống Kim: bạn thuộc <b>phe ${me}</b>. Doanh trại phe ${me} ở ${tk.zone[tk.side]===tk.Z.tr?`góc trên bên phải`:`góc dưới bên trái`} bản đồ. Trận đấu 20 phút, phe nhiều điểm hơn thắng.`);
  __tk643Hud()}
 /* v647: loading screen when the map or the game mode changes — the simulation waits until the map grid, background and
@@ -110,9 +113,9 @@ function __tk643Pick(e){
  if(me!==tk.side&&j.deadT<=0&&j.life>0&&!(home&&!ai&&Math.hypot(N.x-e.homeX,N.y-e.homeY)>TK661.home)){const d=(N.x-e.x)**2+(N.y-e.y)**2;d<=bd&&(bd=d,best=N)}
  if(bd>(ai?520:e.tkKind===`mob`?TK661.mob:TK661.big)**2)return null;return best}
 function __tk643Hit(a,t){
- const bg=k=>k===`marshal`||k===`lord`||k===`chief`,fr=bg(a.tkKind)?(t.tvFighter?.12:.4):a.tvFighter?(t.tkKind===`marshal`||t.tkKind===`lord`?.0085/* <=1% with the random spread */:t.tkKind===`chief`?.017/* v657: <=2% on Đầu Mục */:t.tvFighter?.05:t.tkSide===`thuy`?.12/* v657: pirates last longer so the player gets kills */:.3):(bg(t.tkKind)?.003:t.tvFighter?.012:.1);
+ const bg=k=>k===`marshal`||k===`lord`||k===`chief`,fr=bg(a.tkKind)?(t.tvFighter?.12:.4):a.tvFighter?(t.tkKind===`marshal`||t.tkKind===`lord`?.0085/* <=1% with the random spread */:t.tkKind===`chief`?.017/* v657: <=2% on Đầu Mục */:t.tvFighter?.05:t.tkSide===`thuy`?.12/* v657: pirates last longer so the player gets kills */:t.cls===`boss`?.045:t.cls===`elite`?.15/* v662: Hiệu úy / Thống Lĩnh last longer */:.3):(bg(t.tkKind)?.003:(t.tvFighter?.012:.1)*(a.cls===`boss`?3:a.cls===`elite`?1.6:1));
  a.__tkHitAt=performance.now();t.hp-=t.max*fr*(.8+Math.random()*.4);t.hitT=.12;t.tkKind===`mob`&&t.homeX!==void 0&&(t.aggro=!0);
- t.hp<=0&&(t.hp=0,t.__tkKiller=a.tkSide,t.__killOwner452=`ai`,a.__tkProf&&(a.__tkProf.__pts=(a.__tkProf.__pts||0)+(TK643.pts[t.tkKind]||10),__tk649Title(a)));
+ t.hp<=0&&(t.hp=0,t.__tkKiller=a.tkSide,t.__killOwner452=`ai`,a.__tkProf&&(a.__tkProf.__pts=(a.__tkProf.__pts||0)+__tk662Pts(t),__tk649Title(a)));
  const cam=window.VLI_VIEWPORT_BUDGET?window.VLI_VIEWPORT_BUDGET.inCamera(a.x,a.y):!0;if(!cam||j.quiet)return;
  a.act=`at`;a.actT=0;
  const nfx=(j.fx||[]).length;if(a.tvFighter&&a.tvSkills&&a.tvSkills[0]&&typeof vf==`function`&&(j.tk.boat?nfx<24&&!(nfx>10&&Math.random()<.6)&&Math.hypot(a.x-N.x,a.y-N.y)<650/* v658: the whole boat is on screen — far fewer AI-vs-unit skill effects */:!(nfx>50&&Math.random()<.7)&&Math.hypot(a.x-N.x,a.y-N.y)<900)/* v648: fewer AI-vs-AI skill effects when the screen is already busy */){const n=I;try{a.tvFxState&&(I=a.tvFxState),vf(a,t,a.tvSkills[0])}catch(e){}finally{I=n}}}
@@ -141,7 +144,7 @@ function __tk643Kill(e){
   if(e.tkSide===`thuy`){(mine||e.tkKind!==`mob`&&e.__me657)&&__boat657Loot(e);
    if(e.tkKind!==`mob`){const who=ks&&tk.score[ks]!=null?`${TK643.name[ks]} +${pts} điểm`:`không phe nào được điểm`;G(`<b class="boss">${y(e.n)}</b> đã bị hạ · ${who}.`);j.banner={t:2.2,text:`${e.n} bị hạ`,sub:who}}}
   else if(e.tkKind===`ai`)tk.respawn.push({kind:`ai`,t:4,side:e.tkSide,prof:e.__tkProf,build:e.__tkBuild});
-  return}const ks=__tk643Opp(e.tkSide),pts=TK643.pts[e.tkKind]||10;tk.score[ks]+=pts;
+  return}const ks=__tk643Opp(e.tkSide),pts=__tk662Pts(e);tk.score[ks]+=pts;
  if(!e.__tkKiller&&ks===tk.side){tk.mine+=pts;tk.kills++;j.kills++;I.totalKills=(I.totalKills||0)+1;typeof qw==`function`&&qw(`kills`,1)}
  if(e.tkKind===`mob`)tk.respawn.push({kind:`mob`,t:12,side:e.tkSide,x:e.homeX,y:e.homeY,tid:e.__tkTid});
  else if(e.tkKind===`ai`)tk.respawn.push({kind:`ai`,t:4,side:e.tkSide,prof:e.__tkProf,build:e.__tkBuild});
