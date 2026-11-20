@@ -9,7 +9,7 @@ const TK643={dur:1200,marshalAt:600,mobs:40,ais:20/* v662: 40 mobs and 20 AI per
  * neutral Thủy Tặc (tkSide thuy) in 9 waves of 20, every 2 minutes; Đầu Mục (waves 3, 6: HP 5x trùm cam), Thủ Lĩnh (wave 9: HP 10x trùm cam, Hoàng Kim). */
 /* v661: monsters, Nguyên Soái, Đầu Mục, Thủ Lĩnh find targets twice as far (mob 320 -> 640, bosses 420 -> 840); their home leash doubles too (480 -> 960, chase 520 -> 1040) */
 const TK661={mob:640,big:840,home:960,back:1040,rally:10,rallyR:300};
-const TK657={dur:1200,ais:20/* v664: 20 / 19 AI Đua Thuyền */,waves:9,gap:120,per:20,cap:60};
+const TK657={dur:1200,ais:20/* v664: 20 / 19 AI Đua Thuyền */,waves:9,gap:120,per:50,cap:100/* v668: 50 pirates per wave, at most 100 ordinary pirates alive */};
 function __tkSides(){return j.tk&&j.tk.boat?[`chinh`,`ta`]:[`song`,`kim`]}
 /* v644: AI Tống Kim hurt the player under the Tỷ Võ rule (aS): per hit at most 15% max life, at most 30% per 3 s — counted per AI; poison and mana-shield drain share one window */function __tk643Cap(o,k,v,mx){const now=performance.now()/1e3;let w=o[`__w`+k];(!w||now-w.t>=3)&&(w=o[`__w`+k]={t:now,spent:0});const c=Math.max(0,Math.min(mx*.15,mx*.3-w.spent)),a=Math.min(Math.max(0,v),c);return w.spent+=a,a}
 function __tk643Opp(s){return s===`song`?`kim`:s===`kim`?`song`:s===`chinh`?`ta`:`chinh`}
@@ -77,7 +77,7 @@ function __tk643Go(){
  const tk=j.tk;if(!tk||tk.ready)return;
  if(!tk.boat)for(const side of[`song`,`kim`]){const z=tk.zone[side],homes=[];
   for(let n=0;n<TK643.mobs;n++){let p=null;for(let t=0;t<14;t++){const q=__tk643Pt(z.deep);if(!homes.some(h=>Math.hypot(h[0]-q[0],h[1]-q[1])<70)){p=q;break}p=q}homes.push(p);j.enemies.push(__tk643Mob(side,p[0],p[1]))}}
- tk.boat&&tk.pend.forEach((a,i)=>__boat664Put(a,i));j.enemies.push(...tk.pend);tk.pend=[];
+ j.enemies.push(...tk.pend);tk.pend=[];
  [N.x,N.y]=__tk643Near(tk.side);j.life=j.P.life;j.mana=j.P.mana;
  tk.ready=1;tk.left=tk.boat?TK657.dur:TK643.dur;tk.el=0;j.stall=0;
  const me=TK643.name[tk.side],op=TK643.name[__tk643Opp(tk.side)];
@@ -166,7 +166,7 @@ function __tk643Tick(e){
  j.enemies.some(u=>u.dead)&&(j.enemies=j.enemies.filter(u=>!u.dead));j.corpses.length>(tk.boat?16:30)&&j.corpses.splice(0,j.corpses.length-(tk.boat?16:30))/* v658: cap the dying bodies drawn at once */;
  if(tk.marshal&&!tk.boat)for(const u of j.enemies)u.tkKind===`marshal`&&(u.hp<(u.__lhp661??u.hp)&&(u.__atk661=tk.el),u.__lhp661=u.hp);
  const tc=tk.tc=new Map;for(const u of j.enemies){const g=u.tvFighter&&u.__tkTarget;g&&g!==N&&tc.set(g,(tc.get(g)||0)+1)}
- for(let k=tk.respawn.length-1;k>=0;k--){const r=tk.respawn[k];if((r.t-=e)>0)continue;tk.respawn.splice(k,1);const u=r.kind===`mob`?__tk643Mob(r.side,r.x,r.y,r.tid):__tk643AI(r.side,r.prof,r.build);if(u&&r.kind===`ai`&&tk.boat)__boat664Put(u,__boat664Free());else if(u&&r.kind===`ai`){const p=__tk661Rally(r.side);p&&(u.x=p[0],u.y=p[1],u.__tkWp=null,u._pp=null)}u&&j.enemies.push(u)}
+ for(let k=tk.respawn.length-1;k>=0;k--){const r=tk.respawn[k];if((r.t-=e)>0)continue;tk.respawn.splice(k,1);const u=r.kind===`mob`?__tk643Mob(r.side,r.x,r.y,r.tid):__tk643AI(r.side,r.prof,r.build);if(u&&r.kind===`ai`){const p=__tk661Rally(r.side);p&&(u.x=p[0],u.y=p[1],u.__tkWp=null,u._pp=null)}u&&j.enemies.push(u)}
  if(j.deadT>0){for(const u of j.enemies)u.hp>0&&ll(u,e);gl()}
  (tk.hudT=(tk.hudT||0)-e)<=0&&(tk.hudT=.25,__tk643Hud());
  if(tk.left<=0){__tk643End(`time`);return!0}return!1}
@@ -256,7 +256,7 @@ function __tk661Rally(side){const tk=j.tk;if(!tk||tk.boat||!tk.marshal)return nu
  if(!m||m.__atk661==null||tk.el-m.__atk661>TK661.rally)return null;const g=Ht.g,R=TK661.rallyR,L=[];
  for(const k of tk.Z.all){const x=(k%g.gw+.5)*g.cw,y=((k/g.gw|0)+.5)*g.ch,d=Math.hypot(x-m.x,y-m.y);d>=60&&d<=R&&L.push(k)}
  return L.length?__tk643Pt(L):null}
-/* v664: Đua Thuyền — AI spread evenly along the boat: the deck is cut into one slice per AI (cells ordered along the boat), each AI starts in its own
+/* v668: no longer used (Đua Thuyền AI spawn and patrol like Tống Kim AI again). v664: Đua Thuyền — AI spread evenly along the boat: the deck is cut into one slice per AI (cells ordered along the boat), each AI starts in its own
  * slice and patrols its slice and the two next to it; a respawned AI takes the slice with the fewest AI. Pirates already come one per 1/20 of the boat. */
 function __boat664N(){return TK657.ais*2-1}
 function __boat664Cells(i,w){const A=j.tk.Z.all,n=__boat664N(),a=Math.max(0,i-w),b=Math.min(n-1,i+w);return A.slice(Math.floor(a*A.length/n),Math.max(Math.floor(a*A.length/n)+1,Math.floor((b+1)*A.length/n)))}
