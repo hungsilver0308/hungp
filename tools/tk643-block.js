@@ -1,10 +1,10 @@
 /* v643: Tống Kim hai phe (Tống / Kim).
- * Mỗi phe: 50 quái (đứng ở nửa bản đồ của phe mình) + 20 AI Tống Kim (cấu hình đối thủ Tỷ Võ "ngang sức").
+ * Mỗi phe: 25 quái (đứng ở nửa bản đồ của phe mình) + 15 AI Tống Kim (v659; trước: 50 + 20) (cấu hình đối thủ Tỷ Võ "ngang sức").
  * Người chơi vào ngẫu nhiên 1 phe. Mọi đơn vị (quái, AI, Nguyên Soái) nằm trong j.enemies, có tkSide; đơn vị
  * cùng phe với người chơi có tkAlly (người chơi không chọn / không gây sát thương). Đơn vị đánh đơn vị: __tk643Unit
  * (ở ngoài màn hình chỉ tính toán, không vẽ hiệu ứng). Đơn vị phe địch nhắm người chơi thì dùng code gốc (ll / tvFighter).
  * Điểm: quái 10, AI 20, Nguyên Soái 1000 (xuất hiện phút 10, mỗi phe 1), hạ người chơi 100. 20 phút, phe nhiều điểm thắng. */
-const TK643={dur:1200,marshalAt:600,mobs:50,ais:20,pts:{mob:10,ai:20,marshal:1000,player:100,chief:300,lord:1000},name:{song:`Tống`,kim:`Kim`,chinh:`Chính Phái`,ta:`Tà Phái`,thuy:`Thủy Tặc`}};
+const TK643={dur:1200,marshalAt:600,mobs:25,ais:15/* v659: 25 mobs and 15 AI per side (player side 14) */,pts:{mob:10,ai:20,marshal:1000,player:100,chief:300,lord:1000},name:{song:`Tống`,kim:`Kim`,chinh:`Chính Phái`,ta:`Tà Phái`,thuy:`Thủy Tặc`}};
 /* v657: Đua Thuyền (Đi thuyền) runs on the same engine: j.tk.boat, sides Chính Phái / Tà Phái (10 per side incl. the player),
  * neutral Thủy Tặc (tkSide thuy) in 9 waves of 20, every 2 minutes; Đầu Mục (waves 3, 6: HP 5x trùm cam), Thủ Lĩnh (wave 9: HP 10x trùm cam, Hoàng Kim). */
 const TK657={dur:1200,ais:10,waves:9,gap:120,per:20,cap:60};
@@ -65,7 +65,7 @@ function __tk643Spawn(){
  const Z=__tk643Zones();if(!Z){tk.fail=1;G(`<span class="bad">Không chia được ${tk.boat?`thuyền`:`chiến trường Tống Kim`}.</span>`);Ax(!1);return}
  const flip=Math.random()<.5,[A,B]=__tkSides();tk.zone={[A]:flip?Z.tr:Z.bl,[B]:flip?Z.bl:Z.tr};tk.Z=Z;tk.side=Math.random()<.5?A:B;
  typeof P==`function`&&P();j.enemies=[];j.corpses=[];tk.pend=[];
- for(const side of[A,B])for(let n=0;n<(tk.boat?TK657.ais:TK643.ais)-(side===tk.side?1:0)/* v648: the player's side has 19 AI, the other 20 (v657 Đua Thuyền: 9 / 10) */;n++)tk.aiQ.push({side,prof:tS(`jianghu`)});
+ for(const side of[A,B])for(let n=0;n<(tk.boat?TK657.ais:TK643.ais)-(side===tk.side?1:0)/* the player's side has one AI less (Tống Kim v659: 14 / 15, Đua Thuyền: 9 / 10) */;n++)tk.aiQ.push({side,prof:tS(`jianghu`)});
  for(let k=tk.aiQ.length-1;k>0;k--){const r=Math.random()*(k+1)|0;[tk.aiQ[k],tk.aiQ[r]]=[tk.aiQ[r],tk.aiQ[k]]}
  tk.total=tk.aiQ.length;[N.x,N.y]=__tk643Near(tk.side);j.moveTo=null;j.pickTarget=null;X.target=null;tk.prep=1;__tk643Pump()}
 function __tk643Go(){
@@ -209,7 +209,7 @@ const TK649A={"enemy004":{"st":{"f":"enemy004_st.webp","n":15,"d":8,"w":62,"h":8
 function __tk649Look(o,side){try{a.anim&&!a.anim.enemy004&&Object.assign(a.anim,TK649A);const key=side===`song`?`enemy004`:`enemy006`,id=side===`song`?9601:9602;T[id]||(T[id]={...T[o.tid],anim:key,img:null,sz:null,n:`Nguyên Soái`});o.tid=id;o.img=null;o.sz=null}catch(e){}}
 /* v657: Đua Thuyền */
 function __boat657Start(){
- j.town&&J_();j.tower&&Ly(!1);const id=window.JMO&&window.JMO[mw.map]?mw.map:mw.fallback;
+ j.town&&J_();j.tower&&Ly(!1);window.JMO_V278&&!window.JMO_V278[337]&&(window.JMO_V278[337]=TK659N)/* v659: the boat drawn x1.41 (walkable area x2) */;const id=window.JMO&&window.JMO[mw.map]?mw.map:mw.fallback;
  j.field=null;j.moveTo=null;j.pickTarget=null;X.target=null;
  j.tk={wave:0,score:{chinh:0,ta:0},kills:0,v2:!0,boat:!0,mine:0,deaths:0,respawn:[],aiQ:[],builds:new Map,cache:new Map,left:TK657.dur,el:0,need:0,prevFree:j.free459||null,map:{id,n:mw.n,m:[T[pw]?pw:674],boss:T[pw]?pw:674}};
  j.free459=null;typeof P==`function`&&P();j.enemies=[];j.corpses=[];j.ground=[];j.hitSeq=[];j.fx=[];j.spawnT=.5;j.stall=0;
@@ -241,3 +241,6 @@ function __boat657End(why){
  tk.aiQ=[];tk.job=null;j.tk=null;j.field=null;j.free459=tk.prevFree||null;Ik(ic(Math.min(I.stage,ct)));typeof P==`function`&&P();j.enemies=[];j.corpses=[];I.wave=1;j.spawnT=.5;j.zoneShown=null;
  if(j.deadT>0||j.life<=0){j.deadT=0;j.life=j.P.life;j.mana=j.P.mana}
  typeof sy==`function`&&sy();__tk643Hud();L();Y()}
+/* v659: Đua Thuyền deck x2 area — no bigger boat exists in the original maps (Bến thuyền 337–339 and every Thuyền Rồng 416–463 share the scene 中原北区\\渡船),
+ * so the boat 337 is scaled by sqrt(2): walk grid 5792 px with 8 px cells (from the old 32x16 grid); the background image stretches to the map size. */
+const TK659N={"w":5792,"h":5792,"gw":724,"gh":724,"cw":8,"ch":8,"native":1,"ok":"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","boat658":1};
