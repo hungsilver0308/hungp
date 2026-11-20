@@ -42,7 +42,7 @@ for(const rank of [1,20])for(const [id,life]of [[710,1000],[713,499],[716,349],[
  const f=fixture(id,rank,life);f.tick();assert.equal(f.s().kind,f.r.Cg().kind,`${id} activation`);assert.equal(f.s().until,f.r.Cg().until);[710,713,715,716].includes(id)?assert.ok(f.s().cd>=f.r.Cg().cd):assert.equal(f.s().cd,f.r.Cg().cd);assert.equal(f.s().shield,f.r.Cg().shield);
  if(id===710)assert.equal(f.c.advancedDamage310(),f.r.wg());
  if(id===716)assert.equal(f.c.N.poisonT+f.c.N.coldT+f.c.N.burnT,0);
- if(id===717){assert.equal(f.c.Er().speed,f.r.kg());assert.equal(f.c.Dc(50),f.r.Og(50));}
+ if(id===717){assert.equal(f.c.Er().speed,f.r.kg());assert.equal(f.c.window.__ln657(50),f.r.Og(50));/* v658: the shield soaks the final damage in __ln657 (after Tỷ Võ / Tống Kim caps), not in the mana-shield step */}
  const until=f.s().until;f.setTime(until);f.tick();assert.equal(f.s().kind,'');
 }
 for(const [id,threshold]of [[713,500],[716,350],[717,300],[715,400]]){const f=fixture(id,20,threshold);f.tick();assert.equal(f.s().kind,'',id+' requires HP strictly below threshold');assert.equal(f.r.Cg().kind,'');}

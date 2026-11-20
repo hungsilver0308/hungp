@@ -7,7 +7,7 @@
 const TK643={dur:1200,marshalAt:600,mobs:50,ais:20,pts:{mob:10,ai:20,marshal:1000,player:100,chief:300,lord:1000},name:{song:`Tống`,kim:`Kim`,chinh:`Chính Phái`,ta:`Tà Phái`,thuy:`Thủy Tặc`}};
 /* v657: Đua Thuyền (Đi thuyền) runs on the same engine: j.tk.boat, sides Chính Phái / Tà Phái (10 per side incl. the player),
  * neutral Thủy Tặc (tkSide thuy) in 9 waves of 20, every 2 minutes; Đầu Mục (waves 3, 6: HP 5x trùm cam), Thủ Lĩnh (wave 9: HP 10x trùm cam, Hoàng Kim). */
-const TK657={dur:1200,ais:10,waves:9,gap:120,per:20};
+const TK657={dur:1200,ais:10,waves:9,gap:120,per:20,cap:60};
 function __tkSides(){return j.tk&&j.tk.boat?[`chinh`,`ta`]:[`song`,`kim`]}
 /* v644: AI Tống Kim hurt the player under the Tỷ Võ rule (aS): per hit at most 15% max life, at most 30% per 3 s — counted per AI; poison and mana-shield drain share one window */function __tk643Cap(o,k,v,mx){const now=performance.now()/1e3;let w=o[`__w`+k];(!w||now-w.t>=3)&&(w=o[`__w`+k]={t:now,spent:0});const c=Math.max(0,Math.min(mx*.15,mx*.3-w.spent)),a=Math.min(Math.max(0,v),c);return w.spent+=a,a}
 function __tk643Opp(s){return s===`song`?`kim`:s===`kim`?`song`:s===`chinh`?`ta`:`chinh`}
@@ -113,7 +113,7 @@ function __tk643Hit(a,t){
  t.hp<=0&&(t.hp=0,t.__tkKiller=a.tkSide,t.__killOwner452=`ai`,a.__tkProf&&(a.__tkProf.__pts=(a.__tkProf.__pts||0)+(TK643.pts[t.tkKind]||10),__tk649Title(a)));
  const cam=window.VLI_VIEWPORT_BUDGET?window.VLI_VIEWPORT_BUDGET.inCamera(a.x,a.y):!0;if(!cam||j.quiet)return;
  a.act=`at`;a.actT=0;
- if(a.tvFighter&&a.tvSkills&&a.tvSkills[0]&&typeof vf==`function`&&!((j.fx||[]).length>50&&Math.random()<.7)&&Math.hypot(a.x-N.x,a.y-N.y)<900/* v648: fewer AI-vs-AI skill effects when the screen is already busy */){const n=I;try{a.tvFxState&&(I=a.tvFxState),vf(a,t,a.tvSkills[0])}catch(e){}finally{I=n}}}
+ const nfx=(j.fx||[]).length;if(a.tvFighter&&a.tvSkills&&a.tvSkills[0]&&typeof vf==`function`&&(j.tk.boat?nfx<24&&!(nfx>10&&Math.random()<.6)&&Math.hypot(a.x-N.x,a.y-N.y)<650/* v658: the whole boat is on screen — far fewer AI-vs-unit skill effects */:!(nfx>50&&Math.random()<.7)&&Math.hypot(a.x-N.x,a.y-N.y)<900)/* v648: fewer AI-vs-AI skill effects when the screen is already busy */){const n=I;try{a.tvFxState&&(I=a.tvFxState),vf(a,t,a.tvSkills[0])}catch(e){}finally{I=n}}}
 function __tk643Unit(e,dt){
  const tk=j.tk;if(!tk||!tk.ready)return!0;
  e.__tkT=(e.__tkT||0)-dt;/* v648: watchdog — an AI that has not moved 30 px in 4 s while not fighting in range gets a new goal; 3 times in a row -> moved to an open spot */if(e.tvFighter){const w=e.__tkW||(e.__tkW={x:e.x,y:e.y,t:0,n:0});w.t+=dt;if(w.t>=4){const still=Math.hypot(e.x-w.x,e.y-w.y)<30,fighting=e.__tkTarget===N||performance.now()-(e.__tkHitAt||0)<2500;if(still&&!fighting){w.n++;e.__tkWp=null;e.__tkTarget=null;e.__tkT=1.5;e._pp=null;e._pk=null;if(w.n>=3){const[x,y]=__tk643Pt(tk.Z.all);e.x=x;e.y=y;w.n=0}}else w.n=0;w.x=e.x;w.y=e.y;w.t=0}}let tg=e.__tkTarget;
@@ -158,7 +158,7 @@ function __tk643Tick(e){
  tk.left-=e;tk.el+=e;
  if(tk.boat){for(;tk.wave<TK657.waves&&tk.el>=tk.wave*TK657.gap;)__boat657Wave();if(tk.wave>=TK657.waves&&!j.enemies.some(u=>u.tkSide===`thuy`&&!u.dead&&u.hp>0)){__tk643End(`clear`);return!0}}
  else if(!tk.marshal&&tk.el>=TK643.marshalAt){tk.marshal=1;for(const s of[`song`,`kim`])j.enemies.push(__tk643Marshal(s));G(`<b class="boss">Nguyên Soái</b> hai phe đã xuất hiện ở doanh trại · hạ Nguyên Soái được ${TK643.pts.marshal} điểm.`);j.banner={t:2.4,text:`Nguyên Soái xuất trận`,sub:`Hạ Nguyên Soái phe địch: +${TK643.pts.marshal} điểm`}}
- j.enemies.some(u=>u.dead)&&(j.enemies=j.enemies.filter(u=>!u.dead));
+ j.enemies.some(u=>u.dead)&&(j.enemies=j.enemies.filter(u=>!u.dead));j.corpses.length>(tk.boat?16:30)&&j.corpses.splice(0,j.corpses.length-(tk.boat?16:30))/* v658: cap the dying bodies drawn at once */;
  const tc=tk.tc=new Map;for(const u of j.enemies){const g=u.tvFighter&&u.__tkTarget;g&&g!==N&&tc.set(g,(tc.get(g)||0)+1)}
  for(let k=tk.respawn.length-1;k>=0;k--){const r=tk.respawn[k];if((r.t-=e)>0)continue;tk.respawn.splice(k,1);const u=r.kind===`mob`?__tk643Mob(r.side,r.x,r.y,r.tid):__tk643AI(r.side,r.prof,r.build);u&&j.enemies.push(u)}
  if(j.deadT>0){for(const u of j.enemies)u.hp>0&&ll(u,e);gl()}
@@ -185,7 +185,7 @@ function __tk643Hud(){
  if(op){const al=j.enemies.reduce((q,u)=>(u.tvFighter&&!u.dead&&u.hp>0&&q[u.tkSide]++,q),{song:0,kim:0});
   set(`.tk-x`,`Phe ${TK643.name[tk.side]} · bạn ${tk.mine} điểm · bị hạ ${tk.deaths||0} · AI Tống ${al.song}/Kim ${al.kim}${tk.aiQ.length?` (+${tk.aiQ.length})`:``} · `+(tk.marshal?`Nguyên Soái: `+[`song`,`kim`].map(s=>TK643.name[s]+(j.enemies.some(u=>u.tkKind===`marshal`&&u.tkSide===s&&u.hp>0)?` còn`:` hạ`)).join(`, `):`Nguyên Soái sau ${Math.max(0,Math.ceil((TK643.marshalAt-tk.el)/60))} phút`))}}
 /* v646: Tỷ Võ opponents and AI Tống Kim ride a horse half of the time, like training AI (drawn with the AI mounted renderer) */
-function __tvRide644(a){if(!a)return a;a.tvRide=Math.random()<.5;if(a.tvRide){/* the mounted look needs a horse item (gm() only switches to riding poses with one) */try{const L=(i.items[10]&&i.items[10].list||[]).filter(h=>h&&h.k!=null),p=L.length?L[Math.random()*L.length|0]:null,hs=p&&Ki(10,p.k,p.lvl,0);hs&&a.tvAvatar?a.tvAvatar={...a.tvAvatar,eq:{...a.tvAvatar.eq,horse:hs}}:a.tvRide=!1}catch(x){a.tvRide=!1}}/* looks only: speed and stats unchanged (STANDARD v555: mounts are not part of the balance) */return a}
+function __tvRide644(a){if(!a)return a;a.tvRide=!(j.tk&&j.tk.boat)/* v658: nobody rides a horse on the boat (also the costliest AI drawing) */&&Math.random()<.5;if(a.tvRide){/* the mounted look needs a horse item (gm() only switches to riding poses with one) */try{const L=(i.items[10]&&i.items[10].list||[]).filter(h=>h&&h.k!=null),p=L.length?L[Math.random()*L.length|0]:null,hs=p&&Ki(10,p.k,p.lvl,0);hs&&a.tvAvatar?a.tvAvatar={...a.tvAvatar,eq:{...a.tvAvatar.eq,horse:hs}}:a.tvRide=!1}catch(x){a.tvRide=!1}}/* looks only: speed and stats unchanged (STANDARD v555: mounts are not part of the balance) */return a}
 function __tvRideDraw644(e,t,n,r){if(!t.tvRide||!t.tvAvatar||typeof xm!=`function`)return 0;if(!t.tvJx){if(t.tvJxTry>3||!window.__prepareAIVisual321)return 0;t.tvJxTry=(t.tvJxTry||0)+1;const q={mounted:!0,avatar:t.tvAvatar,jx:null};t.tvJx=window.__prepareAIVisual321(q)||null;if(!t.tvJx||!t.tvJx.ride||!/骑马/.test(t.tvJx.asc&&t.tvJx.asc.st||``)){t.tvJx=null;t.tvRide=!1;return 0}try{typeof Sm==`function`&&Sm(t.tvJx)}catch(x){}}
  const act=r===`mag`?`at`:r,oj=j.jx,oP=j.P;let a=0;try{j.jx=t.tvJx;t.tvP&&(j.P={...t.tvP,main:t.tvSkills&&t.tvSkills[0]||t.tvP.main});a=xm(act,t.dir||0,t.actT||0,t.x,t.y,Jd,n,null,!0,t.actT||0,t.dir||0,!1,t)}catch(x){a=0}finally{j.jx=oj;j.P=oP}return a||0}
 function __tk643End(why){
@@ -221,10 +221,11 @@ function __boat657Pirate(kind,x,y){const tk=j.tk,L=Math.max(10,I.lvl),tid=tk.map
 function __boat657Wave(){
  const tk=j.tk,n=++tk.wave,A=tk.Z.all,per=TK657.per;
  /* evenly over the deck: one pirate in each 1/20 slice along the boat, random point inside the slice */
- for(let q=0;q<per;q++){const a=Math.floor(q*A.length/per),b=Math.max(a+1,Math.floor((q+1)*A.length/per)),[x,y]=__tk643Pt(A.slice(a,b));j.enemies.push(__boat657Pirate(`mob`,x,y))}
+ const alive=j.enemies.reduce((c,u)=>c+(u.tkSide===`thuy`&&u.tkKind===`mob`&&!u.dead&&u.hp>0),0),cnt=Math.max(0,Math.min(per,TK657.cap-alive))/* v658: at most 60 ordinary pirates alive on the boat */;
+ for(let q=0;q<cnt;q++){const a=Math.floor(q*A.length/cnt),b=Math.max(a+1,Math.floor((q+1)*A.length/cnt)),[x,y]=__tk643Pt(A.slice(a,b));j.enemies.push(__boat657Pirate(`mob`,x,y))}
  const bk=n===TK657.waves?`lord`:n===3||n===6?`chief`:null;if(bk){const[x,y]=__tk643Pt(A.slice(A.length*.3|0,A.length*.7|0));j.enemies.push(__boat657Pirate(bk,x,y))}
- n>1&&(j.banner={t:2,text:`Thủy Tặc đợt ${n}/${TK657.waves}`,sub:bk===`lord`?`Thủ Lĩnh Thủy Tặc xuất hiện!`:bk?`Đầu Mục Thủy Tặc xuất hiện!`:`${per} Thủy Tặc nhảy lên thuyền`});
- G(`⛵ Thủy Tặc đợt ${n}/${TK657.waves}: ${per} tên lên thuyền${bk===`lord`?` cùng <b style="color:#ffd24a">Thủ Lĩnh Thủy Tặc</b>`:bk?` cùng <b class="boss">Đầu Mục Thủy Tặc</b>`:``}.`)}
+ n>1&&(j.banner={t:2,text:`Thủy Tặc đợt ${n}/${TK657.waves}`,sub:bk===`lord`?`Thủ Lĩnh Thủy Tặc xuất hiện!`:bk?`Đầu Mục Thủy Tặc xuất hiện!`:`${cnt} Thủy Tặc nhảy lên thuyền`});
+ G(`⛵ Thủy Tặc đợt ${n}/${TK657.waves}: ${cnt} tên lên thuyền${bk===`lord`?` cùng <b style="color:#ffd24a">Thủ Lĩnh Thủy Tặc</b>`:bk?` cùng <b class="boss">Đầu Mục Thủy Tặc</b>`:``}.`)}
 /* rewards for the player: ordinary pirates when the player lands the kill, Đầu Mục / Thủ Lĩnh when the player hit them at least once.
  * Big EXP (pirates and Đầu Mục 5x, Thủ Lĩnh 10x of a normal kill of the same class); Đầu Mục drops like trùm cam + 50% one gold item,
  * Thủ Lĩnh like Trùm Hoàng Kim (1 gold set item) */
