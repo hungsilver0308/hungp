@@ -114,7 +114,7 @@ function __tk643Pick(e){
  if(bd>(ai?520:e.tkKind===`mob`?TK661.mob:TK661.big)**2)return null;return best}
 function __tk643Hit(a,t){
  const bg=k=>k===`marshal`||k===`lord`||k===`chief`,fr=bg(a.tkKind)?(t.tvFighter?.12:.4):a.tvFighter?(t.tkKind===`marshal`||t.tkKind===`lord`?.0085/* <=1% with the random spread */:t.tkKind===`chief`?.017/* v657: <=2% on Đầu Mục */:t.tvFighter?.05:t.tkSide===`thuy`?.12/* v657: pirates last longer so the player gets kills */:t.cls===`boss`?.045:t.cls===`elite`?.15/* v662: Hiệu úy / Thống Lĩnh last longer */:.3):(bg(t.tkKind)?.003:(t.tvFighter?.012:.1)*(a.cls===`boss`?3:a.cls===`elite`?1.6:1));
- a.__tkHitAt=performance.now();t.hp-=t.max*fr*(.8+Math.random()*.4);t.hitT=.12;t.tkKind===`mob`&&t.homeX!==void 0&&(t.aggro=!0);
+ a.__tkHitAt=performance.now();const dm672=t.max*fr*(.8+Math.random()*.4);t.hp-=dm672;t.tvFighter&&a.hp>0&&__rf672u(a,t,dm672);t.hitT=.12;t.tkKind===`mob`&&t.homeX!==void 0&&(t.aggro=!0);
  t.hp<=0&&(t.hp=0,t.__tkKiller=a.tkSide,t.__killOwner452=`ai`,a.__tkProf&&(a.__tkProf.__pts=(a.__tkProf.__pts||0)+__tk662Pts(t),__tk649Title(a)));
  const cam=window.VLI_VIEWPORT_BUDGET?window.VLI_VIEWPORT_BUDGET.inCamera(a.x,a.y):!0;if(!cam||j.quiet)return;
  a.act=`at`;a.actT=0;
@@ -262,3 +262,12 @@ function __boat664N(){return TK657.ais*2-1}
 function __boat664Cells(i,w){const A=j.tk.Z.all,n=__boat664N(),a=Math.max(0,i-w),b=Math.min(n-1,i+w);return A.slice(Math.floor(a*A.length/n),Math.max(Math.floor(a*A.length/n)+1,Math.floor((b+1)*A.length/n)))}
 function __boat664Put(u,i){const n=__boat664N();i=((i%n)+n)%n;u.__slice664=i;const[x,y]=__tk643Pt(__boat664Cells(i,0));u.x=x;u.y=y;u.__tkWp=null;u._pp=null;return u}
 function __boat664Free(){const n=__boat664N(),c=new Array(n).fill(0);for(const u of j.enemies)u.tvFighter&&u.__slice664!=null&&!u.dead&&u.hp>0&&c[u.__slice664]++;let b=0;for(let i=1;i<n;i++)c[i]<c[b]&&(b=i);return b}
+/* v672: damage return of AI (Tỷ Võ / Tống Kim / Đua Thuyền), from their own stats (La Hán Trận, Hóa Hiểm Vi Di, Hộ Thể Hàn Băng, gear):
+ * melee hits are returned by meleedamagereturn_p, ranged hits by rangedamagereturn_p. Hỏa Liên Phần Hoa (melee) and Thúc Phược Chú / Túy Tiên Tá Cốt (ranged)
+ * take their shown % off it (at most 90% of it). Returned to the player it goes through the same caps as AI damage on the player (Tỷ Võ 15% / Tống Kim window). */
+function RF672(atk,t,c){if(!t||!t.tvFighter||!(c>0)||j.deadT>0||j.life<=0)return;const P=t.tvP||{},mel=atk&&atk.melee!=null?!!atk.melee:!(atk&&atk.ranged);let pct=+(mel?P.retMeleeP:P.retRangedP)||0;if(!(pct>0))return;
+ const cm=typeof Kl==`function`?Kl(t):null,red=cm?(mel?cm.ret:cm.rret):0;red>0&&(pct=Math.max(pct*.1,pct-red));let v=c*pct/100;
+ j.tyvo&&typeof aS==`function`&&(v=aS(v));j.tk&&j.tk.v2&&(v=__tk643Cap(t,`d`,v,j.P.life));window.__ln657&&(v=window.__ln657(v));if(!(v>0))return;
+ j.life-=v;j.lastHit=`Phản đòn của `+t.n;rf(N.x+s(-10,10),N.y-46,`-`+d(v)+` phản đòn`,`#ff9a5a`,11)}
+function __rf672u(a,t,dm){const P=t.tvP||{},sk=a.tvSkills&&a.tvSkills[0],mel=a.tvFighter&&sk&&sk.melee!=null?!!sk.melee:!a.ranged;let pct=+(mel?P.retMeleeP:P.retRangedP)||0;if(!(pct>0))return;
+ const cm=typeof Kl==`function`?Kl(t):null,red=cm?(mel?cm.ret:cm.rret):0;red>0&&(pct=Math.max(pct*.1,pct-red));const v=Math.min(dm*pct/100,a.max*.15);a.hp-=v;a.hp<=0&&(a.hp=0,a.__tkKiller=t.tkSide,a.__killOwner452=`ai`)}
