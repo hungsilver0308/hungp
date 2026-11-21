@@ -267,7 +267,7 @@ function __boat664Free(){const n=__boat664N(),c=new Array(n).fill(0);for(const u
  * take their shown % off it (at most 90% of it). Returned to the player it goes through the same caps as AI damage on the player (Tỷ Võ 15% / Tống Kim window). */
 function REF673(u){if(!u)return{m:0,r:0};if(u.__ref673)return u.__ref673;const fx=u.tvFxState||null,fac=fx?fx.fac:u.fac,sk=fx?fx.sk673:u.sk,r={m:0,r:0};
  if(sk&&(fac===`shaolin`||fac===`gaibang`||fac===`cuiyan`)){const g=(id,k)=>{const L=+sk[id]||0;if(!L||!w[id])return 0;const v=Xe(w[id],k,L);return v?Math.max(0,+v[0]||0):0};
-  if(fac===`shaolin`){r.m=Math.max(g(16,`meleedamagereturn_p`),g(202,`meleedamagereturn_p`));r.r=Math.max(g(16,`rangedamagereturn_p`),g(202,`rangedamagereturn_p`));if(+sk[709]>0&&typeof advancedValues310==`function`){const o=I;let v=null;try{I=Object.assign({},o,{fac,sk});v=advancedValues310(709)}catch(e){}finally{I=o}v&&(r.m+=+v.reflectPct||0,r.r+=+v.reflectPct||0)}}
+  if(fac===`shaolin`){r.m=Math.max(g(16,`meleedamagereturn_p`),g(202,`meleedamagereturn_p`));r.r=Math.max(g(16,`rangedamagereturn_p`),g(202,`rangedamagereturn_p`));if(+sk[709]>0&&typeof advancedValues310==`function`){const o=I;let v=null;try{I=Object.assign({},o,{fac,sk});v=advancedValues310(709)}catch(e){}finally{I=o}v&&(r.m=Math.max(r.m,+v.reflectPct||0),r.r=Math.max(r.r,+v.reflectPct||0))/* v674: La Hán Trận and Đại Thừa Như Lai Chú do not stack */}}
   else if(fac===`gaibang`)r.m=g(129,`meleedamagereturn_p`);
   else{r.m=g(100,`meleedamagereturn_p`);r.r=g(100,`rangedamagereturn_p`)}}
  return u.__ref673=r}
