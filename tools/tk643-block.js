@@ -262,12 +262,18 @@ function __boat664N(){return TK657.ais*2-1}
 function __boat664Cells(i,w){const A=j.tk.Z.all,n=__boat664N(),a=Math.max(0,i-w),b=Math.min(n-1,i+w);return A.slice(Math.floor(a*A.length/n),Math.max(Math.floor(a*A.length/n)+1,Math.floor((b+1)*A.length/n)))}
 function __boat664Put(u,i){const n=__boat664N();i=((i%n)+n)%n;u.__slice664=i;const[x,y]=__tk643Pt(__boat664Cells(i,0));u.x=x;u.y=y;u.__tkWp=null;u._pp=null;return u}
 function __boat664Free(){const n=__boat664N(),c=new Array(n).fill(0);for(const u of j.enemies)u.tvFighter&&u.__slice664!=null&&!u.dead&&u.hp>0&&c[u.__slice664]++;let b=0;for(let i=1;i<n;i++)c[i]<c[b]&&(b=i);return b}
-/* v672: damage return of AI (Tỷ Võ / Tống Kim / Đua Thuyền), from their own stats (La Hán Trận, Hóa Hiểm Vi Di, Hộ Thể Hàn Băng, gear):
+/* v672/v673: damage return of AI (Tỷ Võ / Tống Kim / Đua Thuyền / training AI) — only the factions that have a return skill, from those skills at the AI level (Thiếu Lâm La Hán Trận + Đại Thừa Như Lai Chú, Cái Bang Hóa Hiểm Vi Di, Thúy Yên Hộ Thể Hàn Băng taken as always on); gear return does not count for AI:
  * melee hits are returned by meleedamagereturn_p, ranged hits by rangedamagereturn_p. Hỏa Liên Phần Hoa (melee) and Thúc Phược Chú / Túy Tiên Tá Cốt (ranged)
  * take their shown % off it (at most 90% of it). Returned to the player it goes through the same caps as AI damage on the player (Tỷ Võ 15% / Tống Kim window). */
-function RF672(atk,t,c){if(!t||!t.tvFighter||!(c>0)||j.deadT>0||j.life<=0)return;const P=t.tvP||{},mel=atk&&atk.melee!=null?!!atk.melee:!(atk&&atk.ranged);let pct=+(mel?P.retMeleeP:P.retRangedP)||0;if(!(pct>0))return;
- const cm=typeof Kl==`function`?Kl(t):null,red=cm?(mel?cm.ret:cm.rret):0;red>0&&(pct=Math.max(pct*.1,pct-red));let v=c*pct/100;
+function REF673(u){if(!u)return{m:0,r:0};if(u.__ref673)return u.__ref673;const fx=u.tvFxState||null,fac=fx?fx.fac:u.fac,sk=fx?fx.sk673:u.sk,r={m:0,r:0};
+ if(sk&&(fac===`shaolin`||fac===`gaibang`||fac===`cuiyan`)){const g=(id,k)=>{const L=+sk[id]||0;if(!L||!w[id])return 0;const v=Xe(w[id],k,L);return v?Math.max(0,+v[0]||0):0};
+  if(fac===`shaolin`){r.m=Math.max(g(16,`meleedamagereturn_p`),g(202,`meleedamagereturn_p`));r.r=Math.max(g(16,`rangedamagereturn_p`),g(202,`rangedamagereturn_p`));if(+sk[709]>0&&typeof advancedValues310==`function`){const o=I;let v=null;try{I=Object.assign({},o,{fac,sk});v=advancedValues310(709)}catch(e){}finally{I=o}v&&(r.m+=+v.reflectPct||0,r.r+=+v.reflectPct||0)}}
+  else if(fac===`gaibang`)r.m=g(129,`meleedamagereturn_p`);
+  else{r.m=g(100,`meleedamagereturn_p`);r.r=g(100,`rangedamagereturn_p`)}}
+ return u.__ref673=r}
+function RF672(atk,t,c){if(!t||!t.tvFighter||!(c>0)||j.deadT>0||j.life<=0)return;const R=REF673(t),mel=atk&&atk.melee!=null?!!atk.melee:!(atk&&atk.ranged);let pct=mel?R.m:R.r;if(!(pct>0))return;
+ const cm=typeof Kl==`function`?Kl(t):null,red=cm?(mel?cm.ret:cm.rret):0;red>0&&(pct*=Math.max(.1,1-red/100));let v=Math.min(c*pct/100,j.P.life*.05)/* v673: at most 5% of the player's max life */;
  j.tyvo&&typeof aS==`function`&&(v=aS(v));j.tk&&j.tk.v2&&(v=__tk643Cap(t,`d`,v,j.P.life));window.__ln657&&(v=window.__ln657(v));if(!(v>0))return;
  j.life-=v;j.lastHit=`Phản đòn của `+t.n;rf(N.x+s(-10,10),N.y-46,`-`+d(v)+` phản đòn`,`#ff9a5a`,11)}
-function __rf672u(a,t,dm){const P=t.tvP||{},sk=a.tvSkills&&a.tvSkills[0],mel=a.tvFighter&&sk&&sk.melee!=null?!!sk.melee:!a.ranged;let pct=+(mel?P.retMeleeP:P.retRangedP)||0;if(!(pct>0))return;
- const cm=typeof Kl==`function`?Kl(t):null,red=cm?(mel?cm.ret:cm.rret):0;red>0&&(pct=Math.max(pct*.1,pct-red));const v=Math.min(dm*pct/100,a.max*.15);a.hp-=v;a.hp<=0&&(a.hp=0,a.__tkKiller=t.tkSide,a.__killOwner452=`ai`)}
+function __rf672u(a,t,dm){const R=REF673(t),sk=a.tvSkills&&a.tvSkills[0],mel=a.tvFighter&&sk&&sk.melee!=null?!!sk.melee:!a.ranged;let pct=mel?R.m:R.r;if(!(pct>0))return;
+ const cm=typeof Kl==`function`?Kl(t):null,red=cm?(mel?cm.ret:cm.rret):0;red>0&&(pct*=Math.max(.1,1-red/100));let v=dm*pct/100;a.tvFighter&&(v=Math.min(v,a.max*.05))/* v673: at most 5% of an AI's max life */;a.hp-=v;a.hp<=0&&(a.hp=0,a.__tkKiller=t.tkSide,a.__killOwner452=`ai`)}
