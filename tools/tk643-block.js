@@ -152,11 +152,11 @@ function __tk643Kill(e){
 function __tk643Down(){
  const tk=j.tk;if(tk.boat){const by=tk.lastBy,os=by&&by!==`thuy`&&by!==tk.side&&tk.score[by]!=null?by:null;os&&(tk.score[os]+=TK643.pts.player);tk.deaths=(tk.deaths||0)+1;
   j.deadT=5;j.life=0;N.poisonT=N.burnT=N.coldT=0;N.poisonDmg=0;N.pStk532=0;N.stun537=0;N.hurt537=0;j.manualCast296=null;j.autoApproach296=null;j.moveTo=null;j.pickTarget=null;X.target=null;j.hitSeq=[];
-  G(`<span class="bad">Bạn bị ${os?TK643.name[os]:`Thủy Tặc`} hạ</span>${os?` · ${TK643.name[os]} +${TK643.pts.player} điểm`:``}. Hồi sinh ở khu vực ${TK643.name[tk.side]} sau 5 giây.`);return}
+  G(`<span class="bad">Bạn bị ${os?TK643.name[os]:`Thủy Tặc`} hạ</span>${os?` · ${TK643.name[os]} +${TK643.pts.player} điểm`:``}. Hồi sinh sau 5 giây.`);return}
  const os=__tk643Opp(tk.side);tk.score[os]+=TK643.pts.player;tk.deaths=(tk.deaths||0)+1;
  j.deadT=5;j.life=0;N.poisonT=N.burnT=N.coldT=0;N.poisonDmg=0;N.pStk532=0;N.stun537=0;N.hurt537=0;j.manualCast296=null;j.autoApproach296=null;j.moveTo=null;j.pickTarget=null;X.target=null;j.hitSeq=[];
  G(`<span class="bad">Bạn bị hạ trong Tống Kim</span> · phe ${TK643.name[os]} +${TK643.pts.player} điểm. Hồi sinh ở doanh trại sau 5 giây.`)}
-function __tk643Respawn(){const tk=j.tk;[N.x,N.y]=__tk643Near(tk.side);j.moveTo=null;j.pickTarget=null;X.target=null;N._pp=null;G(tk.boat?`Hồi sinh ở khu vực ${TK643.name[tk.side]}.`:`Hồi sinh ở doanh trại phe ${TK643.name[tk.side]}.`)}
+function __tk643Respawn(){const tk=j.tk;[N.x,N.y]=tk.boat?__tk643Pt(tk.Z.all)/* v700: random spot like the AI */:__tk643Near(tk.side);j.moveTo=null;j.pickTarget=null;X.target=null;N._pp=null;G(tk.boat?`Hồi sinh ở một chỗ ngẫu nhiên trên thuyền.`:`Hồi sinh ở doanh trại phe ${TK643.name[tk.side]}.`)}
 function __tk643Tick(e){
  const tk=j.tk;if(!tk||!tk.v2)return!1;j.stall=0;
  if(!tk.ready){(tk.hudT=(tk.hudT||0)-e)<=0&&(tk.hudT=.5,__tk643Hud());return!1}
@@ -191,7 +191,7 @@ function __tk643Hud(){
  if(op){const al=j.enemies.reduce((q,u)=>(u.tvFighter&&!u.dead&&u.hp>0&&q[u.tkSide]++,q),{song:0,kim:0});
   set(`.tk-x`,`Phe ${TK643.name[tk.side]} · bạn ${tk.mine} điểm · bị hạ ${tk.deaths||0} · AI Tống ${al.song}/Kim ${al.kim}${tk.aiQ.length?` (+${tk.aiQ.length})`:``} · `+(tk.marshal?`Nguyên Soái: `+[`song`,`kim`].map(s=>TK643.name[s]+(j.enemies.some(u=>u.tkKind===`marshal`&&u.tkSide===s&&u.hp>0)?` còn`:` hạ`)).join(`, `):`Nguyên Soái sau ${Math.max(0,Math.ceil((TK643.marshalAt-tk.el)/60))} phút`))}}
 /* v646: Tỷ Võ opponents and AI Tống Kim ride a horse half of the time, like training AI (drawn with the AI mounted renderer) */
-function __tvRide644(a){if(!a)return a;a.tvRide=!(j.tk&&j.tk.boat)/* v658: nobody rides a horse on the boat (also the costliest AI drawing) */&&Math.random()<.5;if(a.tvRide){/* the mounted look needs a horse item (gm() only switches to riding poses with one) */try{const L=(i.items[10]&&i.items[10].list||[]).filter(h=>h&&h.k!=null),p=L.length?L[Math.random()*L.length|0]:null,hs=p&&Ki(10,p.k,p.lvl,0);hs&&a.tvAvatar?a.tvAvatar={...a.tvAvatar,eq:{...a.tvAvatar.eq,horse:hs}}:a.tvRide=!1}catch(x){a.tvRide=!1}}/* looks only: speed and stats unchanged (STANDARD v555: mounts are not part of the balance) */return a}
+function __tvRide644(a){if(!a)return a;a.tvRide=Math.random()<.5/* v658 kept the boat on foot; v700: Đua Thuyền AI ride at random like Tống Kim */;if(a.tvRide){/* the mounted look needs a horse item (gm() only switches to riding poses with one) */try{const L=(i.items[10]&&i.items[10].list||[]).filter(h=>h&&h.k!=null),p=L.length?L[Math.random()*L.length|0]:null,hs=p&&Ki(10,p.k,p.lvl,0);hs&&a.tvAvatar?a.tvAvatar={...a.tvAvatar,eq:{...a.tvAvatar.eq,horse:hs}}:a.tvRide=!1}catch(x){a.tvRide=!1}}/* looks only: speed and stats unchanged (STANDARD v555: mounts are not part of the balance) */return a}
 function __tvRideDraw644(e,t,n,r){if(!t.tvRide||!t.tvAvatar||typeof xm!=`function`)return 0;if(!t.tvJx){if(t.tvJxTry>3||!window.__prepareAIVisual321)return 0;t.tvJxTry=(t.tvJxTry||0)+1;const q={mounted:!0,avatar:t.tvAvatar,jx:null};t.tvJx=window.__prepareAIVisual321(q)||null;if(!t.tvJx||!t.tvJx.ride||!/骑马/.test(t.tvJx.asc&&t.tvJx.asc.st||``)){t.tvJx=null;t.tvRide=!1;return 0}try{typeof Sm==`function`&&Sm(t.tvJx)}catch(x){}}
  const act=r===`mag`?`at`:r,oj=j.jx,oP=j.P;let a=0;try{j.jx=t.tvJx;t.tvP&&(j.P={...t.tvP,main:t.tvSkills&&t.tvSkills[0]||t.tvP.main});a=xm(act,t.dir||0,t.actT||0,t.x,t.y,Jd,n,null,!0,t.actT||0,t.dir||0,!1,t)}catch(x){a=0}finally{j.jx=oj;j.P=oP}return a||0}
 function __tk643End(why){
