@@ -22,6 +22,13 @@
 
  /* v693: bấm lại Cài đặt Auto khi bảng Auto đang mở thì đóng */
  document.addEventListener('click',function(e){if(!document.body.classList.contains('jxpc'))return;var b=e.target.closest&&e.target.closest('#autoSettingsBtn');if(!b)return;var t=document.getElementById('t-auto');if(!document.body.classList.contains('compact')&&t&&!t.classList.contains('hidden')){e.stopPropagation();e.preventDefault();closePanel()}},true);
+
+ /* v697: chữ dài trong ô kỹ năng chính / dòng chế độ thì chạy; đánh dấu Tống Kim / Đua Thuyền */
+ setInterval(function(){if(!document.body.classList.contains('jxpc'))return;document.body.classList.toggle('jxtk',!!document.getElementById('tk643Hud'));
+  var p=document.getElementById('bridgeAuthPill');if(p){var w=Math.round(p.getBoundingClientRect().width)+20;document.body.style.setProperty('--pillw',w+'px')}
+  ['mainSk','stageLbl'].forEach(function(id){var e=document.getElementById(id);if(!e)return;var over=e.scrollWidth-e.clientWidth;if(e.classList.contains('jxmq')){var t=e.textContent;if(e.__t!==t){e.__t=t;e.classList.remove('jxmq')}else return;over=e.scrollWidth-e.clientWidth}
+   if(over>4){e.style.setProperty('--mq',over+'px');e.style.setProperty('--mqt',Math.max(4,over/25)+'s');e.__t=e.textContent;e.classList.add('jxmq')}});
+ },700);
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
  mq.addEventListener?mq.addEventListener('change',apply):mq.addListener(apply);
 })();

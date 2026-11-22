@@ -121,7 +121,7 @@ body.jxpc #pad #bKhinhCong>span,body.jxpc #pad #bKhinhCong .timer{display:none!i
 body.jxpc #pad #bKhinhCong .charges{top:auto!important;bottom:1px!important;z-index:6!important;font-size:9px!important;line-height:9px!important;height:9px!important;letter-spacing:1px;color:#ffe37a!important;text-shadow:0 0 2px #000}
 body.jxpc #pad #bKhinhCong .cd{z-index:2}
 /* v692: nút Cập nhật ngay ở góc trên phải, cạnh bản đồ nhỏ */
-body.jxpc #autoControls .app-update{position:fixed!important;left:auto!important;right:112px!important;top:44px!important;bottom:auto!important;transform:none!important;width:auto!important;height:26px!important;font-size:12px!important;color:#fff!important;z-index:21}
+body.jxpc #autoControls .app-update{position:fixed!important;left:auto!important;right:112px!important;top:44px!important;bottom:auto!important;transform:none!important;width:auto!important;height:26px!important;font-size:12px!important;color:#ffe37a!important;z-index:21}
 body.jxpc #autoControls #towerExitBtn{position:fixed!important;left:auto!important;right:112px!important;top:74px!important;bottom:auto!important;transform:none!important;width:auto!important;height:24px!important;font-size:12px!important;color:#fff!important}
 
 /* v693: #tabs chỉ chiếm 5 ô đầu (không che Chat / Auto / Cài đặt); hộp thoại luôn nằm trên cửa sổ */
@@ -143,3 +143,11 @@ body.jxpc #panel #mainuiPanelClose{top:16px!important;right:26px!important}
 body.jxpc #jxBot,body.jxpc #tabs,body.jxpc #autoControls #ctrlBtn,body.jxpc #autoControls #autoSettingsBtn,body.jxpc #jxMain,body.jxpc #q627trk,body.jxpc #hud.status-frame,body.jxpc #worldChat .wc-panel{will-change:transform;contain:layout paint}
 body.jxpc #pad .pbtn{will-change:transform}
 body.jxpc #panel{contain:layout paint}
+
+/* v697: kỹ năng chính (trái) và dòng ải / chế độ (phải) ngang hàng thanh trên; chữ dài thì chạy; Tống Kim / Đua Thuyền ẩn dòng chế độ */
+body.jxpc #mainSk{position:fixed!important;top:5px!important;left:8px!important;right:auto!important;width:calc(50% - 450px)!important;max-width:none!important;height:16px;line-height:16px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;z-index:20;font:12px/16px Tahoma,Verdana,sans-serif!important;color:#ffd94e!important;text-shadow:0 0 2px #000,0 0 2px #000}
+body.jxpc #skBuffs{top:26px!important}
+body.jxpc #top #stageLbl{top:5px!important;right:auto!important;left:calc(50% + 438px)!important;width:calc(50% - 438px - var(--pillw,170px))!important;max-width:none!important;height:16px;line-height:16px!important;text-align:left!important;text-overflow:clip!important;font-size:12px!important}
+body.jxpc.jxtk #top #stageLbl{display:none!important}
+body.jxpc .jxmq{animation:jxmq var(--mqt,8s) linear infinite alternate}
+@keyframes jxmq{0%,12%{text-indent:0}88%,100%{text-indent:calc(-1*var(--mq,0px))}}
