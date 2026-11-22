@@ -111,3 +111,15 @@ body.jxpc #modal .mbox{background:linear-gradient(#0d110fe6,#0d110fe6),url(../ui
 body.jxpc.compact #panel,body.jxpc.compact #mainuiShade{display:none!important}
 body.jxpc:not(.compact) #panel{display:flex!important;flex-direction:column}
 body.jxpc:not(.compact) #panel>.tab:not(.hidden){flex:1;min-height:0;overflow:auto}
+/* v692: hòm đồ — ô nhỏ hơn và ảnh trang bị giữ đúng cỡ gốc (không phóng to nên không vỡ hình) */
+body.jxpc .invgrid{grid-template-columns:repeat(auto-fill,minmax(78px,1fr))!important}
+body.jxpc .invgrid .it{min-height:84px}
+body.jxpc .invgrid .it img,body.jxpc #panel .it>img{position:absolute!important;inset:0 0 10px 0!important;margin:auto!important;width:auto!important;height:auto!important;max-width:calc(100% - 6px)!important;max-height:calc(100% - 14px)!important;object-fit:contain;image-rendering:auto}
+/* v692: khinh công = hình bàn chân + 3 chấm, không chữ */
+body.jxpc #pad #bKhinhCong{background:url(./khinh-cong-world44.webp) 50% 3px/24px 24px no-repeat,#000!important}
+body.jxpc #pad #bKhinhCong>span,body.jxpc #pad #bKhinhCong .timer{display:none!important}
+body.jxpc #pad #bKhinhCong .charges{top:auto!important;bottom:1px!important;z-index:6!important;font-size:9px!important;line-height:9px!important;height:9px!important;letter-spacing:1px;color:#ffe37a!important;text-shadow:0 0 2px #000}
+body.jxpc #pad #bKhinhCong .cd{z-index:2}
+/* v692: nút Cập nhật ngay ở góc trên phải, cạnh bản đồ nhỏ */
+body.jxpc #autoControls .app-update{position:fixed!important;left:auto!important;right:112px!important;top:44px!important;bottom:auto!important;transform:none!important;width:auto!important;height:26px!important;font-size:12px!important;color:#fff!important;z-index:21}
+body.jxpc #autoControls #towerExitBtn{position:fixed!important;left:auto!important;right:112px!important;top:74px!important;bottom:auto!important;transform:none!important;width:auto!important;height:24px!important;font-size:12px!important;color:#fff!important}
