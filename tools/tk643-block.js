@@ -143,11 +143,11 @@ function __tk643Kill(e){
   if(mine){tk.mine+=pts;tk.kills++;j.kills++;I.totalKills=(I.totalKills||0)+1;typeof qw==`function`&&qw(`kills`,1)}
   if(e.tkSide===`thuy`){(mine||e.tkKind!==`mob`&&e.__me657)&&__boat657Loot(e);
    if(e.tkKind!==`mob`){const who=ks&&tk.score[ks]!=null?`${TK643.name[ks]} +${pts} điểm`:`không phe nào được điểm`;G(`<b class="boss">${y(e.n)}</b> đã bị hạ · ${who}.`);j.banner={t:2.2,text:`${e.n} bị hạ`,sub:who}}}
-  else if(e.tkKind===`ai`)tk.respawn.push({kind:`ai`,t:4,side:e.tkSide,prof:e.__tkProf,build:e.__tkBuild});
+  else if(e.tkKind===`ai`)tk.respawn.push({kind:`ai`,t:tk.boat?5:10/* v685: AI back after 10 s in Tống Kim, 5 s in Đua Thuyền */,side:e.tkSide,prof:e.__tkProf,build:e.__tkBuild});
   return}const ks=__tk643Opp(e.tkSide),pts=__tk662Pts(e);tk.score[ks]+=pts;
  if(!e.__tkKiller&&ks===tk.side){tk.mine+=pts;tk.kills++;j.kills++;I.totalKills=(I.totalKills||0)+1;typeof qw==`function`&&qw(`kills`,1)}
  if(e.tkKind===`mob`)tk.respawn.push({kind:`mob`,t:12,side:e.tkSide,x:e.homeX,y:e.homeY,tid:e.__tkTid});
- else if(e.tkKind===`ai`)tk.respawn.push({kind:`ai`,t:4,side:e.tkSide,prof:e.__tkProf,build:e.__tkBuild});
+ else if(e.tkKind===`ai`)tk.respawn.push({kind:`ai`,t:tk.boat?5:10/* v685: AI back after 10 s in Tống Kim, 5 s in Đua Thuyền */,side:e.tkSide,prof:e.__tkProf,build:e.__tkBuild});
  else if(e.tkKind===`marshal`){G(`<b class="boss">Nguyên Soái ${TK643.name[e.tkSide]}</b> đã bị hạ · phe ${TK643.name[ks]} +${pts} điểm.`);j.banner={t:2.2,text:`Nguyên Soái ${TK643.name[e.tkSide]} bị hạ`,sub:`Phe ${TK643.name[ks]} +${pts} điểm`}}}
 function __tk643Down(){
  const tk=j.tk;if(tk.boat){const by=tk.lastBy,os=by&&by!==`thuy`&&by!==tk.side&&tk.score[by]!=null?by:null;os&&(tk.score[os]+=TK643.pts.player);tk.deaths=(tk.deaths||0)+1;
