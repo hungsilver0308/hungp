@@ -19,6 +19,9 @@
   m.addEventListener('pointerdown',function(e){var c=document.querySelector('#pad .sk.cur');if(!c)return;e.preventDefault();e.stopPropagation();c.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true}))})}
   var c=document.querySelector('#pad .sk.cur'),i=c&&c.querySelector('i'),bg=i?i.style.backgroundImage:'';if(m.__bg!==bg){m.__bg=bg;m.style.backgroundImage=bg}m.title=c?(c.title||'')+' (kỹ năng chính)':'Kỹ năng chính'}
  setInterval(mainSlot,400);
+
+ /* v693: bấm lại Cài đặt Auto khi bảng Auto đang mở thì đóng */
+ document.addEventListener('click',function(e){if(!document.body.classList.contains('jxpc'))return;var b=e.target.closest&&e.target.closest('#autoSettingsBtn');if(!b)return;var t=document.getElementById('t-auto');if(!document.body.classList.contains('compact')&&t&&!t.classList.contains('hidden')){e.stopPropagation();e.preventDefault();closePanel()}},true);
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
  mq.addEventListener?mq.addEventListener('change',apply):mq.addListener(apply);
 })();

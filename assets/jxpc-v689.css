@@ -123,3 +123,14 @@ body.jxpc #pad #bKhinhCong .cd{z-index:2}
 /* v692: nút Cập nhật ngay ở góc trên phải, cạnh bản đồ nhỏ */
 body.jxpc #autoControls .app-update{position:fixed!important;left:auto!important;right:112px!important;top:44px!important;bottom:auto!important;transform:none!important;width:auto!important;height:26px!important;font-size:12px!important;color:#fff!important;z-index:21}
 body.jxpc #autoControls #towerExitBtn{position:fixed!important;left:auto!important;right:112px!important;top:74px!important;bottom:auto!important;transform:none!important;width:auto!important;height:24px!important;font-size:12px!important;color:#fff!important}
+
+/* v693: #tabs chỉ chiếm 5 ô đầu (không che Chat / Auto / Cài đặt); hộp thoại luôn nằm trên cửa sổ */
+body.jxpc #tabs{width:155px!important;pointer-events:none}
+body.jxpc #tabs button{pointer-events:auto}
+body.jxpc #modal{z-index:60!important}
+body.jxpc #toast{z-index:61!important}
+/* v693: bảng Tống Kim / Đua Thuyền / Tỷ Võ dưới thanh trên; dòng ải / chế độ (stageLbl) góc trên phải cạnh bản đồ nhỏ */
+body.jxpc #tk643Hud{top:32px!important;z-index:19!important}
+body.jxpc .tyvo-hud{top:32px!important}
+body.jxpc #top #stageLbl{display:block!important;position:fixed!important;top:30px;right:112px;left:auto;width:auto!important;max-width:40vw;text-align:right;font:11px/14px Tahoma,Verdana,sans-serif;color:#e8dcc8;text-shadow:0 0 2px #000,0 0 2px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+body.jxpc #autoControls .app-update{top:50px!important}
