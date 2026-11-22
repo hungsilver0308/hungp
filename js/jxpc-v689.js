@@ -13,6 +13,12 @@
  function closePanel(){var c=document.getElementById('compactBtn');if(c&&!document.body.classList.contains('compact'))c.click()}
  document.addEventListener('click',function(e){if(!document.body.classList.contains('jxpc'))return;var b=e.target.closest&&e.target.closest('#mainuiPanelClose,#mainuiShade');if(b){e.stopPropagation();e.preventDefault();closePanel()}},true);
  document.addEventListener('keydown',function(e){if(e.key!=='Escape'||!document.body.classList.contains('jxpc'))return;var m=document.getElementById('modal');if(m&&!m.classList.contains('hidden'))return;if(!document.body.classList.contains('compact')){closePanel();e.preventDefault()}});
+
+ /* v691: ô lớn T hiện kỹ năng chính (ô .sk.cur của #pad); bấm = bấm ô đó */
+ function mainSlot(){if(!document.body.classList.contains('jxpc'))return;var m=document.getElementById('jxMain');if(!m){m=document.createElement('div');m.id='jxMain';(document.getElementById('battle')||document.body).appendChild(m);
+  m.addEventListener('pointerdown',function(e){var c=document.querySelector('#pad .sk.cur');if(!c)return;e.preventDefault();e.stopPropagation();c.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true}))})}
+  var c=document.querySelector('#pad .sk.cur'),i=c&&c.querySelector('i'),bg=i?i.style.backgroundImage:'';if(m.__bg!==bg){m.__bg=bg;m.style.backgroundImage=bg}m.title=c?(c.title||'')+' (kỹ năng chính)':'Kỹ năng chính'}
+ setInterval(mainSlot,400);
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
  mq.addEventListener?mq.addEventListener('change',apply):mq.addListener(apply);
 })();

@@ -52,14 +52,23 @@ body.jxpc #pad .ride img{position:absolute;left:3px;top:3px;width:30px;height:30
 body.jxpc #pad .pbtn .cd{border-radius:0!important}
 body.jxpc #pad .pbtn.tp span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:9px;line-height:10px;color:#ffe9a8}
 
-/* ô T / P: bật tắt Auto và cài đặt Auto */
-body.jxpc #autoControls{position:fixed!important;left:calc(50% - 30px)!important;right:auto!important;top:auto!important;bottom:36px!important;width:77px;height:39px;display:flex!important;gap:1px;z-index:10;transform:none!important}
-body.jxpc #autoControls #ctrlBtn,body.jxpc #autoControls #autoSettingsBtn{width:38px!important;height:39px!important;min-width:0;padding:0!important;margin:0;border:0!important;border-radius:0!important;background:#000!important;box-shadow:inset 0 0 0 1px #2c4a40!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:bold 10px/1 Tahoma,Verdana,sans-serif;color:#9fe3c0;order:0}
-body.jxpc #autoControls #autoSettingsBtn{order:2}
-body.jxpc #autoControls #autoSettingsBtn img{width:20px;height:20px;filter:sepia(1) saturate(2) hue-rotate(90deg) brightness(1.1)}
-body.jxpc #autoControls #ctrlBtn .ios-switch{transform:scale(.7)}
-body.jxpc #autoControls #ctrlBtn:not(.on){color:#888}
+/* v691: Auto và cài đặt Auto ở ô 7, 8 thanh công cụ phải */
+body.jxpc #autoControls{position:fixed!important;left:0!important;top:auto!important;right:auto!important;bottom:0!important;width:0!important;height:0!important;display:block!important;z-index:11;transform:none!important;background:none!important;border:0!important;padding:0!important}
+body.jxpc #autoControls #ctrlBtn,body.jxpc #autoControls #autoSettingsBtn{position:fixed!important;bottom:13px!important;top:auto!important;width:31px!important;height:30px!important;min-width:0;padding:0!important;margin:0;border:0!important;border-radius:0!important;box-shadow:none!important;display:block;font-size:0!important;color:transparent!important;overflow:hidden}
+body.jxpc #autoControls #ctrlBtn{left:calc(50% + 245px)!important;background:url(../ui/jx/tb_run.png) 0 0/62px 30px no-repeat!important}
+body.jxpc #autoControls #ctrlBtn.on{background-position:-31px 0!important}
+body.jxpc #autoControls #ctrlBtn>*{display:none!important}
+body.jxpc #autoControls #ctrlBtn::after{content:"Auto";position:absolute;left:0;right:0;bottom:0;font:bold 8px/9px Tahoma,Verdana,sans-serif;color:#9fe3c0;text-shadow:0 0 2px #000,0 0 2px #000;text-align:center}
+body.jxpc #autoControls #ctrlBtn:not(.on)::after{color:#999}
+body.jxpc #autoControls #autoSettingsBtn{left:calc(50% + 276px)!important;background:#000!important}
+body.jxpc #autoControls #autoSettingsBtn img{position:absolute;left:5px;top:4px;width:21px;height:21px;filter:sepia(1) saturate(2) hue-rotate(90deg) brightness(1.1)}
+body.jxpc #autoControls #ctrlBtn:hover,body.jxpc #autoControls #autoSettingsBtn:hover{filter:brightness(1.25)}
 body.jxpc #autoControls .app-update,body.jxpc #autoControls #towerExitBtn{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);width:auto!important;height:24px!important}
+/* v691: ô lớn T = kỹ năng chính đang tự đánh, ô lớn P = khinh công */
+body.jxpc #jxMain{position:fixed;left:calc(50% - 30px);bottom:36px;width:38px;height:39px;z-index:11;background:#000 center/34px 34px no-repeat;box-shadow:inset 0 0 0 1px #2c4a40;cursor:pointer}
+body.jxpc #jxMain:hover{box-shadow:inset 0 0 0 1px #9fe3c0}
+#jxMain{display:none}body.jxpc #jxMain{display:block}
+body.jxpc #pad #bKhinhCong{position:fixed!important;left:calc(50% + 9px)!important;bottom:36px!important;top:auto!important;width:37px!important;height:39px!important;z-index:11}
 
 /* 10 ô phải: thanh công cụ */
 body.jxpc #tabs{justify-content:flex-start!important;position:fixed!important;left:calc(50% + 59px)!important;bottom:13px!important;top:auto!important;right:auto!important;width:310px!important;height:30px!important;display:flex!important;gap:0!important;padding:0!important;margin:0!important;border:0!important;background:none!important;z-index:10;transform:none!important}
