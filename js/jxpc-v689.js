@@ -29,6 +29,9 @@
   ['mainSk','stageLbl'].forEach(function(id){var e=document.getElementById(id);if(!e)return;var over=e.scrollWidth-e.clientWidth;if(e.classList.contains('jxmq')){var t=e.textContent;if(e.__t!==t){e.__t=t;e.classList.remove('jxmq')}else return;over=e.scrollWidth-e.clientWidth}
    if(over>4){e.style.setProperty('--mq',over+'px');e.style.setProperty('--mqt',Math.max(4,over/25)+'s');e.__t=e.textContent;e.classList.add('jxmq')}});
  },700);
+
+ /* v699: nút ✕ ở góc khung chat (thay nút phóng to) tắt khung chat — máy tính và điện thoại */
+ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#worldChat .wc-close699');if(!b)return;e.stopPropagation();e.preventDefault();var p=document.querySelector('#worldChat .wc-panel'),t=document.querySelector('#worldChat .wc-toggle');if(p&&!p.hidden&&t)t.click()},true);
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
  mq.addEventListener?mq.addEventListener('change',apply):mq.addListener(apply);
 })();

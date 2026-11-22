@@ -30,7 +30,7 @@ const w=read('js/weather-v282.js');assert.ok(w.includes('const t=now/1000;')&&!w
  const missing=Object.keys(sb2.window.JXLOOK.sheets).filter(k=>!rk.has(k)&&!P.s[k]&&!k.startsWith('m/vli_pc_k'));assert.strictEqual(missing.length,0,'pack missing '+missing.slice(0,5));
  for(const f of P.pages)assert.ok(fs.existsSync(path.join(root,'img/jxpack-v282/'+f)),'page '+f);
  assert.ok(!g.includes('`https://volamidle.pages.dev/img/jx/`+u'),'volamidle url in runtime');}
-// one origin: no runtime file loads anything from another host (zalo.me is a community link opened by the player)
+// one origin: no runtime file loads anything from another host (zalo.me / facebook.com group are community links opened by the player)
 {const files=[modulePath,'index.html','js/weather-v282.js','js/nav-v278.js','js/jxpack-v282.js','js/weather-maps-v271.js','js/doll-data.js','js/multiplayer_bridge.js','js/cai-bang-long-chien-fx.js','js/phi-long-return.js','js/khang-long-pierce.js','js/thien-ha-vo-cau-return.js','assets/game.hungp-v79.css','assets/account-tabs-v247.css','jxlook.js'];
- for(const f of files){const hosts=new Set((read(f).match(/https?:\/\/[a-z0-9.-]+/gi)||[]).map(u=>u.toLowerCase()));for(const h of hosts)assert.ok(['https://zalo.me','http://www.w3.org'].includes(h),f+' loads from '+h);}}
+ for(const f of files){const hosts=new Set((read(f).match(/https?:\/\/[a-z0-9.-]+/gi)||[]).map(u=>u.toLowerCase()));for(const h of hosts)assert.ok(['https://zalo.me','https://www.facebook.com','http://www.w3.org'].includes(h),f+' loads from '+h);}}
 console.log('PASS v278-v284: '+maps+' maps navigation, scenery layers, runtime patches, weather');

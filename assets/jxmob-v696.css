@@ -43,3 +43,6 @@ body:not(.jxpc) #panel{background:linear-gradient(#0d110fe6,#0d110fe6),url(../ui
 body:not(.jxpc) #panel::before{content:"";position:sticky;top:0;display:block;height:9px;margin-bottom:-9px;background:url(../ui/jx/band_v.png) 0 0/auto 9px repeat-x;z-index:5;pointer-events:none}
 body:not(.jxpc) #panel .mainui-panel-header{background:url(../ui/jx/title.png) center 3px/180px 25px no-repeat,linear-gradient(#070d0a,#13201b)!important;color:#ffd94e!important;border:0!important}
 body:not(.jxpc) #modal .mbox{background:linear-gradient(#0d110fe6,#0d110fe6),url(../ui/jx/flor.png) #1b1d19!important;border:3px solid transparent!important;border-image:url(../ui/jx/frame.png) 12 13 12 13 stretch!important;border-radius:0!important}
+/* v699: số cấp nổi bật — nền đỏ sẫm viền vàng, số vàng sáng viền đen (máy tính và điện thoại) */
+#top .hero-level #topLevel{display:inline-block;min-width:22px;padding:0 4px!important;border:1px solid #d8b45a!important;border-radius:2px!important;background:linear-gradient(#7a2414,#3a0c06)!important;color:#fff27a!important;font-weight:700!important;text-align:center;text-shadow:0 0 2px #000,0 0 2px #000,0 1px 0 #000!important;box-shadow:0 0 4px #ffcf5a55,inset 0 1px 0 #ffffff22!important;line-height:14px!important}
+body.jxpc #top .hero-level #topLevel{font-size:12px!important}
