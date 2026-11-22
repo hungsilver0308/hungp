@@ -144,7 +144,7 @@
  function n150Dir(dx,dy){return ((Math.round(Math.atan2(-dx,dy)/(Math.PI/32))%64)+64)%64}
  function n150Gen(node,k,fixed=false){const w=node.wait||0,g=node.genData||0,r=n=>fixed||!(n>0)?0:Math.floor(Math.random()*n);
   switch(node.gen){case 1:return w+g;case 2:return w+k*g;case 3:return r(2)===1?w+k*g+r(g):w+k*g-r(Math.trunc(g/2));case 4:return w+r(g);case 5:return node.num>1?w+g*Math.abs(k-Math.trunc(node.num/2)):w;default:return w}}
- let n150Src678=null;function n150Enemies(){const c=n150Src678||j.aiCastSource||null;if(c&&c!==N&&(j.enemies||[]).includes(c)){/* v679: a Tỷ Võ / Tống Kim / Đua Thuyền AI's missiles meet the AI's own enemies (the player and the other side), never the caster or its side */const out=[];for(const e of j.enemies)if(e&&e!==c&&!e.dead&&e.hp>0&&!e.isPlayer&&c.tkSide&&e.tkSide&&e.tkSide!==c.tkSide)out.push(e);if(!c.tkAlly&&!(j.deadT>0)&&typeof N!=='undefined')out.push(N);return out}return (j.enemies||[]).filter(e=>e&&!e.dead&&e.hp>0&&!e.isPlayer)}
+ let n150Src678=null;function n150Enemies(){const c=n150Src678||j.aiCastSource||null;if(c&&c!==N&&(j.enemies||[]).includes(c)){/* v679: a Tỷ Võ / Tống Kim / Đua Thuyền AI's missiles meet the AI's own enemies (the player and the other side), never the caster or its side */const out=[];for(const e of j.enemies)if(e&&e!==c&&!e.dead&&e.hp>0&&!e.isPlayer&&c.tkSide&&e.tkSide&&e.tkSide!==c.tkSide)out.push(e);if(!c.tkAlly&&!(j.deadT>0)&&typeof N!=='undefined')out.push(N);return out}return (j.enemies||[]).filter(e=>e&&!e.dead&&e.hp>0&&!e.isPlayer&&!e.tkAlly)/* v681: the player's missiles pass through own-side AI */}
  // First enemy met along a straight flight (for missiles that vanish on contact / raise a collide event).
  function n150FirstHit(x1,y1,x2,y2,radius){const dx=x2-x1,dy=y2-y1,len2=dx*dx+dy*dy;if(!len2)return null;let best=null;
   for(const e of n150Enemies()){const ex=e.x,ey=e.y-14,t=((ex-x1)*dx+(ey-y1)*dy)/len2;if(t<0||t>1)continue;const px=x1+dx*t,py=y1+dy*t,r=(Number(e.r)||18)+radius;if((ex-px)**2+(ey-py)**2>r*r)continue;if(!best||t<best.t)best={t,enemy:e}}
@@ -518,7 +518,7 @@
   const enemies=j.enemies||[],clock=now();
   if(clock!==pierceClock339||enemies!==pierceEnemies339||enemies.length!==pierceCount339){
    pierceClock339=clock;pierceEnemies339=enemies;pierceCount339=enemies.length;pierceCells339.clear();let used=0;
-   for(const enemy of enemies){if(!enemy||enemy.dead||!(enemy.hp>0)||enemy.isPlayer)continue;const key=Math.floor(enemy.x/128)+','+Math.floor((enemy.y-14)/128);let bucket=pierceCells339.get(key);if(!bucket){bucket=pierceBuckets339[used]||(pierceBuckets339[used]=[]);used++;bucket.length=0;pierceCells339.set(key,bucket)}bucket.push(enemy)}
+   for(const enemy of enemies){if(!enemy||enemy.dead||!(enemy.hp>0)||enemy.isPlayer||enemy.tkAlly)continue;const key=Math.floor(enemy.x/128)+','+Math.floor((enemy.y-14)/128);let bucket=pierceCells339.get(key);if(!bucket){bucket=pierceBuckets339[used]||(pierceBuckets339[used]=[]);used++;bucket.length=0;pierceCells339.set(key,bucket)}bucket.push(enemy)}
    for(let i=used;i<pierceBuckets339.length;i++)pierceBuckets339[i].length=0;
   }
    const list=pierceScratch339;list.length=0;for(let x=Math.floor((Math.min(x1,x2)-128)/128);x<=Math.floor((Math.max(x1,x2)+128)/128);x++)for(let y=Math.floor((Math.min(y1,y2)-128)/128);y<=Math.floor((Math.max(y1,y2)+128)/128);y++){const bucket=pierceCells339.get(x+','+y);if(bucket)for(const e of bucket)list.push(e)}return list;
