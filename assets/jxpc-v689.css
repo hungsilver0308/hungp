@@ -134,3 +134,8 @@ body.jxpc #tk643Hud{top:32px!important;z-index:19!important}
 body.jxpc .tyvo-hud{top:32px!important}
 body.jxpc #top #stageLbl{display:block!important;position:fixed!important;top:30px;right:112px;left:auto;width:auto!important;max-width:40vw;text-align:right;font:11px/14px Tahoma,Verdana,sans-serif;color:#e8dcc8;text-shadow:0 0 2px #000,0 0 2px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 body.jxpc #autoControls .app-update{top:50px!important}
+/* v694: thanh tiêu đề cửa sổ có hoa văn viền như khung đáy JX */
+body.jxpc #panel .mainui-panel-header{height:46px!important;min-height:46px;margin:-3px -3px 0;padding:0!important;border:0!important;
+ background:url(../ui/jx/title.png) center 11px/200px 28px no-repeat,url(../ui/jx/crown.png) center 1px/360px 26px no-repeat,url(../ui/jx/cornerL.png) left 0/22px 46px no-repeat,url(../ui/jx/cornerR.png) right 0/22px 46px no-repeat,url(../ui/jx/band.png) 0 100%/auto 13px repeat-x,linear-gradient(#13201b,#070d0a 70%)!important;box-shadow:inset 0 1px 0 #5d7a6c}
+body.jxpc #panel .mainui-panel-header #mainuiPanelTitle{position:relative;top:4px}
+body.jxpc #panel #mainuiPanelClose{top:12px!important;right:26px!important}
