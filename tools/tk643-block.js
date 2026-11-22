@@ -298,4 +298,15 @@ function FXB683(e){const now=performance.now(),S=FXB683S;if(now-S.t>6){S.lastNea
  try{const ts=new Set;for(const sl of(j.field&&j.field.slots)||[])sl&&ts.add(sl.tid);for(const e of j.enemies||[])e&&e.tid!=null&&ts.add(e.tid);for(const t of(j.tk&&j.tk.map&&j.tk.map.m)||[])ts.add(t);for(const t of ts){const g=T[t]&&a.anim&&a.anim[T[t].anim];if(!g)continue;for(const act of[`st`,`run`,`at`,`hurt`,`die`]){const f=g[act]&&g[act].f;if(!f||seen.has(`a`+f))continue;seen.add(`a`+f);L.push(()=>nf(z(`img/a/`+f)))}}}catch(x){}
  try{const A=window.VLI_ADVANCED_SKILLS,T=window.VLI_SKILL_TIMING,P=j.P;if(P)for(const a of[P.main,...(P.actives||[])])if(a&&a.id&&!seen.has(`s`+a.id)){seen.add(`s`+a.id);L.push(()=>(!A||A.prepare(a)&&(!A.prepareImpact452||A.prepareImpact452(a)))&&(!T||!T.prepareAttack||T.prepareAttack(a)))}}catch(x){}
  return L}
-function __warm688(S){const now=performance.now();if(!S.w688){S.w688={t:now,c:__warmList688(),done:0}}const w=S.w688;let d=0;for(const c of w.c){let ok=!0;try{ok=c()}catch(x){}ok&&d++}w.done=d;return d>=w.c.length||now-w.t>2e4} function RR675(u){if(!u||!u.tvFighter)return 0;if(u.__rr675!=null)return u.__rr675;const fx=u.tvFxState||null,sk=fx&&fx.sk673;let v=0;if(sk&&fx.fac===`kunlun`&&+sk[630]>0&&w[630]){const x=Xe(w[630],`returnres_p`,+sk[630]);v=x?Math.max(0,+x[0]||0):0}return u.__rr675=v}
+function __warm688(S){const now=performance.now();if(!S.w688){S.w688={t:now,c:__warmList688(),done:0}}const w=S.w688;let d=0;for(const c of w.c){let ok=!0;try{ok=c()}catch(x){}ok&&d++}w.done=d;return d>=w.c.length||now-w.t>2e4} /* v705: auto watchdog. With auto on and monsters around, if the character neither attacks nor moves for 3 s, the "no path" marks are cleared and (when "find monsters" is on) it heads for the nearest monster. */
+function __autoWd704(dt){const W=__autoWd704;try{
+ if(I.autoAtk===false||T_()||j.town||j.deadT>0||!(j.life>0)||N.stun537>0||j.manualMove322||__jxLeapFlying()){W.t=0;W.x=null;return}
+ const moved=W.x==null||!(N.hurt537>0)&&Math.abs(N.x-W.x)+Math.abs(N.y-W.y)>2/* knock-back is not progress */;W.x=N.x;W.y=N.y;
+ if(moved||N.act===`at`){W.t=0;return}
+ W.t=(W.t||0)+dt;if(W.t<3)return;W.t=0;if(window.VLI627&&window.VLI627.pause&&window.VLI627.pause())return;const n=Rc();if(!n.length)return;
+ j.autoPathBlocks&&j.autoPathBlocks.clear();j.autoPathWatch=null;j.pickTarget=null;j.autoApproach296=null;
+ if(I.autoFind!==false){const t=zc(n);t&&(j.moveTo=t)}j.atkT=0;W.n=(W.n||0)+1}catch(e){}}
+window.VLI_AUTO_WD704={status:()=>({fires:__autoWd704.n||0,idle:+(__autoWd704.t||0).toFixed(2)})};
+/* v705: entering an event mode (Tống Kim, Đua Thuyền, Tỷ Võ, phó bản, tháp, boss thế giới, online) closes the open feature window and popup */
+let __ev705=!1;setInterval(()=>{try{const m=!!(j.tk||j.tyvo||j.dg||j.tower||j.wb||typeof $!==`undefined`&&$&&$.on);if(m&&!__ev705){try{const md=document.getElementById(`modal`);md&&!md.classList.contains(`hidden`)&&J(!0)}catch(e){}try{document.body.classList.contains(`compact`)||pA(!0)}catch(e){}}__ev705=m}catch(e){}},250);
+function RR675(u){if(!u||!u.tvFighter)return 0;if(u.__rr675!=null)return u.__rr675;const fx=u.tvFxState||null,sk=fx&&fx.sk673;let v=0;if(sk&&fx.fac===`kunlun`&&+sk[630]>0&&w[630]){const x=Xe(w[630],`returnres_p`,+sk[630]);v=x?Math.max(0,+x[0]||0):0}return u.__rr675=v}
