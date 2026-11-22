@@ -144,7 +144,7 @@
  function n150Dir(dx,dy){return ((Math.round(Math.atan2(-dx,dy)/(Math.PI/32))%64)+64)%64}
  function n150Gen(node,k,fixed=false){const w=node.wait||0,g=node.genData||0,r=n=>fixed||!(n>0)?0:Math.floor(Math.random()*n);
   switch(node.gen){case 1:return w+g;case 2:return w+k*g;case 3:return r(2)===1?w+k*g+r(g):w+k*g-r(Math.trunc(g/2));case 4:return w+r(g);case 5:return node.num>1?w+g*Math.abs(k-Math.trunc(node.num/2)):w;default:return w}}
- function n150Enemies(){return (j.enemies||[]).filter(e=>e&&!e.dead&&e.hp>0&&!e.isPlayer)}
+ let n150Src678=null;function n150Enemies(){const c=n150Src678||j.aiCastSource||null;if(c&&c!==N&&(j.enemies||[]).includes(c)){/* v679: a Tỷ Võ / Tống Kim / Đua Thuyền AI's missiles meet the AI's own enemies (the player and the other side), never the caster or its side */const out=[];for(const e of j.enemies)if(e&&e!==c&&!e.dead&&e.hp>0&&!e.isPlayer&&c.tkSide&&e.tkSide&&e.tkSide!==c.tkSide)out.push(e);if(!c.tkAlly&&!(j.deadT>0)&&typeof N!=='undefined')out.push(N);return out}return (j.enemies||[]).filter(e=>e&&!e.dead&&e.hp>0&&!e.isPlayer)}
  // First enemy met along a straight flight (for missiles that vanish on contact / raise a collide event).
  function n150FirstHit(x1,y1,x2,y2,radius){const dx=x2-x1,dy=y2-y1,len2=dx*dx+dy*dy;if(!len2)return null;let best=null;
   for(const e of n150Enemies()){const ex=e.x,ey=e.y-14,t=((ex-x1)*dx+(ey-y1)*dy)/len2;if(t<0||t>1)continue;const px=x1+dx*t,py=y1+dy*t,r=(Number(e.r)||18)+radius;if((ex-px)**2+(ey-py)**2>r*r)continue;if(!best||t<best.t)best={t,enemy:e}}
@@ -263,13 +263,13 @@
  // v363: the fire ball is drawn ahead of the dragon's mouth (off) but collides on the dragon's own line, from the caster on,
  // so monsters close to the caster or level with the head are hit too.
  function n354Dyn(event){if(event.__collision433)return;const d=event.__dyn354,o=d.off||{x:0,y:0},prev=d.prev||{x:event.x1-o.x,y:event.y1-o.y},cur={x:event.x-o.x,y:event.y-o.y};d.prev=cur;
-  const contacts=n150Contacts(prev.x,prev.y,cur.x,cur.y,12).filter(c=>!d.hits.has(c.enemy));if(!contacts.length)return;const ctx=d.ctx,node=d.node,meta=d.meta;
+  n150Src678=d.ctx&&d.ctx.src678||null;const contacts=n150Contacts(prev.x,prev.y,cur.x,cur.y,12).filter(c=>!d.hits.has(c.enemy));n150Src678=null;if(!contacts.length)return;const ctx=d.ctx,node=d.node,meta=d.meta;
   for(const c of contacts){d.hits.add(c.enemy);const point={x:prev.x+(cur.x-prev.x)*c.t,y:prev.y+(cur.y-prev.y)*c.t};
    if(ctx.contact){const layers=[meta?.hit,meta?.hitb].filter(Boolean);if(!layers.length)layers.push(meta?.van||meta?.vanb||N150.missiles[63]?.fx?.van);
     event.__contactSuppressed426=!n150Impact(c.enemy,layers,0,ctx.scale,d.dir16,ctx.rate,null,ctx.contact);
    }else if(meta&&(meta.hit||meta.hitb)&&d.hits.size<=8&&(!ctx.group||ctx.damage||confirmedReceipt426(ctx.root,c.enemy)))n150Impact(c.enemy,[meta.hit,meta.hitb],0,ctx.scale,d.dir16,ctx.rate);
    if(d.hits.size===1){if(ctx.sound)n351Missile(d.mid,'hit',0);ctx.damage?.(c.enemy);
-    if(node.ev.collide){const old=terminalTarget343;terminalTarget343=c.enemy;try{n150Cast(node.ev.collide,node.evLevel||d.level,{...ctx,primary:false,target:c.enemy,parent:{x:point.x,y:point.y,dir:d.dir}},0,0,d.depth+1)}finally{terminalTarget343=old}}}
+    if(node.ev.collide&&!(ctx.col678&&ctx.col678.has(c.enemy))){ctx.col678&&ctx.col678.add(c.enemy)/* v679: an AI cast raises its collide burst once per target, as the player's cast */;const old=terminalTarget343;terminalTarget343=c.enemy;try{n150Cast(node.ev.collide,node.evLevel||d.level,{...ctx,primary:false,target:c.enemy,parent:{x:point.x,y:point.y,dir:d.dir}},0,0,d.depth+1)}finally{terminalTarget343=old}}}
    if(d.colVan){const r=Math.max(0,Math.min(1,event.t/event.life));event.x=event.x2=c.enemy.x;event.y=event.y2=c.enemy.y-14;event.life=Math.max(0,event.t);
     // Attach the existing ending burst; preserve its original sprite layers and impact offset.
     if(ctx.root===324||ctx.root===325){event.__terminalFollow343={target:c.enemy,x:c.enemy.x,y:c.enemy.y};event.__advancedImpact339=ctx.root;}
@@ -322,7 +322,7 @@
  function n150Emit(id,from,to,target,scale,rate,flightScale,given=0,skill=null){
   const caster=j.aiCastSource||null,level=Math.max(1,Math.min(25,given||(caster?caster.sk?.[id]:(typeof I!=='undefined'?I:null)?.sk?.[id])||20));
   stats.native150=(stats.native150||0)+1;
-  const base={from,to,target,scale,rate,flightScale,group:cast?.group339||null,primary:true,parent:null,root:Number(id),damage433:cast433,contact:contactCast426,fixedGen:Number(id)===1081,sound:!caster&&!j.quiet}; // 1081: damage beats are scheduled from the same timeline
+  const base={from,to,target,scale,rate,flightScale,group:cast?.group339||null,primary:true,parent:null,root:Number(id),damage433:cast433,contact:contactCast426,fixedGen:Number(id)===1081,sound:!caster&&!j.quiet,src678:caster,col678:caster?new WeakSet:null}; // 1081: damage beats are scheduled from the same timeline
   const sid=Number(id),hero=caster||(typeof N!=='undefined'?N:null);
   // v354: pass-through flights (damage comes from the handlers); Cửu Cung Phi Tinh flies as far and as fast as the fan
   // handler's knives, then returns to the caster with them.
