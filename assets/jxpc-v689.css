@@ -1,0 +1,100 @@
+/* v689: giao diện máy tính kiểu Võ Lâm cổ điển (thanh trên mảnh, khung đáy JX, cửa sổ khung JX).
+ * Chỉ áp dụng khi body có class jxpc (máy tính: rộng ≥ 1024 px, chuột). Điện thoại giữ bố cục cũ. */
+body.jxpc #app{display:block!important;width:100vw!important;height:100vh!important;height:var(--app-h,100dvh)!important;max-width:none!important;transform:none!important;margin:0!important;box-shadow:none}
+body.jxpc #battle{position:fixed!important;inset:0!important;width:auto!important;height:auto!important;z-index:0}
+
+/* ---------- thanh trên ---------- */
+body.jxpc #top{position:fixed!important;top:0;left:calc(50% - 430px);transform:none!important;width:860px;height:26px;padding:0 8px!important;gap:8px;z-index:20;display:flex;align-items:center;
+ background:linear-gradient(#24302a,#0d1410 55%,#060a08)!important;border:1px solid #5d6f5c;border-top:0;border-radius:0 0 6px 6px;box-shadow:0 2px 6px #000c,inset 0 1px 0 #ffffff14;font:11px/1 Tahoma,Verdana,sans-serif}
+body.jxpc #top .hero-mark{display:flex;align-items:center;gap:4px;margin:0}
+body.jxpc #top .lvbox{display:none}
+body.jxpc #top .hero-level{position:static;display:flex;align-items:center;gap:3px;background:none;border:0;padding:0;font-size:11px;color:#c9c19a}
+body.jxpc #top .hero-level b{color:#ffd94e;font-size:12px}
+body.jxpc #top .topmid{flex:1;display:flex;align-items:center;gap:8px;min-width:0}
+body.jxpc #top .topmid .row{display:flex;align-items:center;gap:6px;flex:0 0 auto;margin:0}
+body.jxpc #top #heroName{color:#ffd94e;font-size:12px;text-shadow:0 1px 0 #000}
+body.jxpc #top #stageLbl{display:none}
+body.jxpc #top .top-power{display:flex;gap:3px;align-items:center;padding:1px 4px;border:1px solid #5d6f5c;border-radius:2px;background:#0008;font-size:10px;color:#c9c19a}
+body.jxpc #top .top-power b{color:#9fe36a}
+body.jxpc #hud.status-frame{display:flex!important;flex:1;gap:4px;padding:0!important;border:0!important;background:none!important;height:13px;align-items:center}
+body.jxpc #hud .bar{position:relative;flex:1;height:11px;min-width:0;border:1px solid #000;background:#141414;box-shadow:0 0 0 1px #4b5a49;border-radius:0;overflow:hidden}
+body.jxpc #hud .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:0;background-size:100% 100%!important}
+body.jxpc #hud .bar.hp{order:1}body.jxpc #hud .bar.mp{order:2}body.jxpc #hud .bar.xp{order:3}
+body.jxpc #hud .bar.hp i{background:url(../ui/jx/b_life.png) 0 0/100% 100% no-repeat!important}
+body.jxpc #hud .bar.mp i{background:url(../ui/jx/b_mana.png) 0 0/100% 100% no-repeat!important}
+body.jxpc #hud .bar.xp i{background:linear-gradient(#ffd836,#c8a028 45%,#7c6319)!important}
+body.jxpc #hud .bar .bar-label{display:none!important}
+body.jxpc #hud .bar span:not(.bar-label){position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:bold 9px/1 Tahoma,Verdana,sans-serif;color:#fff;text-shadow:0 0 2px #000,0 0 2px #000;width:auto!important;left:0!important;top:0!important}
+body.jxpc #top .gold-stack{display:flex;flex-direction:row;gap:8px;align-items:center;font-size:11px;color:#ffe9a8;margin:0}
+body.jxpc #top .gold-stack .coin{width:14px;height:14px}
+body.jxpc #top .gold-stack small{display:none}
+body.jxpc #top #giftBtn,body.jxpc #top #compactBtn{width:20px;height:20px;min-width:0;padding:0;font-size:12px;line-height:18px;border:1px solid #5d6f5c;border-radius:2px;background:linear-gradient(#2b3a33,#101814);box-shadow:none}
+body.jxpc #bridgeAuthPill{position:fixed!important;top:2px!important;right:8px!important;left:auto!important;transform:none!important;height:22px!important;padding:0 8px!important;font:11px/22px Tahoma,Verdana,sans-serif!important;border:1px solid #5d6f5c!important;border-radius:2px!important;background:linear-gradient(#2b3a33,#101814)!important;z-index:21}
+
+/* ---------- khung đáy JX ---------- */
+#jxBot{display:none}
+body.jxpc #jxBot{display:block;position:fixed;left:50%;bottom:0;width:800px;height:94px;margin-left:-400px;background:url(../ui/jx/hud.png) no-repeat;z-index:9;pointer-events:none}
+body.jxpc #jxBot::before,body.jxpc #jxBot::after{content:"";position:absolute;bottom:0;height:16px;width:calc(50vw - 400px);background:linear-gradient(#0000,#000a)}
+body.jxpc #jxBot::before{right:100%}body.jxpc #jxBot::after{left:100%}
+
+/* 9 ô trái: kỹ năng 1–4, HP, MP, khinh công, ngựa, về thành */
+body.jxpc #pad{position:fixed!important;left:calc(50% - 385px)!important;right:auto!important;bottom:14px!important;top:auto!important;width:342px!important;height:37px!important;display:grid!important;grid-template-columns:repeat(9,36px);column-gap:2px;padding:0;z-index:10;pointer-events:auto;transform:none!important}
+body.jxpc #pad .pbtn{position:relative!important;inset:auto!important;width:36px!important;height:37px!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#000!important;box-shadow:inset 0 0 0 1px #2c4a40!important;transform:none!important;font:9px/1 Tahoma,Verdana,sans-serif;color:#cfe8d6;overflow:hidden}
+body.jxpc #pad .pbtn:hover{box-shadow:inset 0 0 0 1px #9fe3c0!important}
+body.jxpc #pad .pbtn.sk i{position:absolute;inset:1px;border-radius:0!important;background-size:cover!important}
+body.jxpc #pad .pbtn.sk b{position:absolute;left:2px;top:1px;font-size:9px;color:#d7ffe6;text-shadow:0 0 2px #000;background:none}
+body.jxpc #pad .pbtn .potion-icon{position:absolute;left:5px;top:4px;width:26px;height:26px}
+body.jxpc #pad .pbtn.pot>span,body.jxpc #pad .khinh-cong>span{position:absolute;left:0;right:0;bottom:1px;text-align:center;font-size:8px;line-height:9px;color:#cfe8d6;text-shadow:0 0 2px #000}
+body.jxpc #pad .potion-count{position:absolute;right:1px;top:1px;font-size:9px;color:#ffe9a8;background:none;text-shadow:0 0 2px #000}
+body.jxpc #pad .khinh-cong .charges{position:absolute;top:2px;left:0;right:0;text-align:center;font-size:7px;color:#9fe3c0}
+body.jxpc #pad .khinh-cong .timer{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:7px;color:#888}
+body.jxpc #pad .ride img{position:absolute;left:3px;top:3px;width:30px;height:30px;object-fit:contain}
+body.jxpc #pad .pbtn .cd{border-radius:0!important}
+body.jxpc #pad .pbtn.tp span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:9px;line-height:10px;color:#ffe9a8}
+
+/* ô T / P: bật tắt Auto và cài đặt Auto */
+body.jxpc #autoControls{position:fixed!important;left:calc(50% - 30px)!important;right:auto!important;top:auto!important;bottom:36px!important;width:77px;height:39px;display:flex!important;gap:1px;z-index:10;transform:none!important}
+body.jxpc #autoControls #ctrlBtn,body.jxpc #autoControls #autoSettingsBtn{width:38px!important;height:39px!important;min-width:0;padding:0!important;margin:0;border:0!important;border-radius:0!important;background:#000!important;box-shadow:inset 0 0 0 1px #2c4a40!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:bold 10px/1 Tahoma,Verdana,sans-serif;color:#9fe3c0;order:0}
+body.jxpc #autoControls #autoSettingsBtn{order:2}
+body.jxpc #autoControls #autoSettingsBtn img{width:20px;height:20px;filter:sepia(1) saturate(2) hue-rotate(90deg) brightness(1.1)}
+body.jxpc #autoControls #ctrlBtn .ios-switch{transform:scale(.7)}
+body.jxpc #autoControls #ctrlBtn:not(.on){color:#888}
+body.jxpc #autoControls .app-update,body.jxpc #autoControls #towerExitBtn{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);width:auto!important;height:24px!important}
+
+/* 10 ô phải: thanh công cụ */
+body.jxpc #tabs{justify-content:flex-start!important;position:fixed!important;left:calc(50% + 59px)!important;bottom:13px!important;top:auto!important;right:auto!important;width:310px!important;height:30px!important;display:flex!important;gap:0!important;padding:0!important;margin:0!important;border:0!important;background:none!important;z-index:10;transform:none!important}
+body.jxpc #tabs button{position:relative;width:31px!important;height:30px!important;min-width:0!important;flex:0 0 31px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;font-size:0!important;color:transparent!important;background:url(../ui/jx/tb_task.png) 1px 1px no-repeat!important;box-shadow:none!important}
+body.jxpc #tabs button:hover{background-position:-27px 1px!important}
+body.jxpc #tabs button.on{background-position:-55px 1px!important}
+body.jxpc #tabs button[data-t=log]{background-image:url(../ui/jx/tb_task.png)!important}
+body.jxpc #tabs button[data-t=char]{background-image:url(../ui/jx/tb_char.png)!important}
+body.jxpc #tabs button[data-t=skill]{background-image:url(../ui/jx/tb_skill.png)!important}
+body.jxpc #tabs button[data-t=inv]{background-image:url(../ui/jx/tb_bag.png)!important}
+body.jxpc #tabs button[data-t=more]{background-image:url(../ui/jx/tb_sys.png)!important}
+body.jxpc #tabs button .dot{position:absolute;right:1px;top:1px;width:7px;height:7px}
+body.jxpc #tabs::before,body.jxpc #tabs::after{display:none!important}
+
+/* chat: khung trong suốt góc trái dưới */
+body.jxpc #worldChat{position:fixed!important;left:6px!important;right:auto!important;top:auto!important;bottom:98px!important;width:auto!important;height:auto!important;z-index:11!important;transform:none!important}
+body.jxpc #worldChat .wc-toggle{position:fixed!important;left:calc(50% + 214px)!important;bottom:13px!important;top:auto!important;right:auto!important;width:31px!important;height:30px!important;min-width:0;padding:0!important;border:0!important;border-radius:0!important;background:url(../ui/jx/tb_chat.png) 1px 1px no-repeat!important;font-size:0!important;color:transparent!important;box-shadow:none!important;z-index:11}
+body.jxpc #worldChat .wc-toggle:hover{background-position:-27px 1px!important}
+body.jxpc #worldChat .wc-toggle[aria-expanded=true]{background-position:-55px 1px!important}
+body.jxpc #worldChat .wc-unread{position:absolute;right:1px;top:1px;font-size:0;width:7px;height:7px;border-radius:50%;background:#e33}
+body.jxpc #worldChat .wc-panel{width:420px!important;height:230px!important;max-height:none!important;background:linear-gradient(90deg,#000a,#0006 75%,#0000)!important;border:0!important;border-radius:0!important;box-shadow:none!important;font:12px/1.35 Tahoma,Verdana,sans-serif}
+body.jxpc #worldChat .wc-tab{font:11px Tahoma,Verdana,sans-serif;color:#32dcad;background:none;border:0;border-radius:0;padding:1px 6px}
+body.jxpc #worldChat .wc-tab.active{color:#ffe635}
+body.jxpc #worldChat .wc-input{background:#000c;border:1px solid #2c4a40;color:#feffa0;border-radius:0}
+body.jxpc #worldChat .wc-send{border-radius:0;background:linear-gradient(#2b3a33,#101814);border:1px solid #5d6f5c;color:#ffe9a8}
+
+/* góc trái trên: kỹ năng chính, bùa, nhiệm vụ dịch xuống dưới thanh trên */
+body.jxpc #mainSk{top:30px!important;font:11px Tahoma,Verdana,sans-serif;color:#ffd94e}
+body.jxpc #skBuffs{top:48px!important}
+body.jxpc #q627trk{top:86px!important;background:linear-gradient(90deg,#000b,#0007)!important;border:1px solid #3b4b39!important;border-radius:0!important;font-family:Tahoma,Verdana,sans-serif!important}
+body.jxpc #toast{bottom:104px!important}
+
+/* ---------- cửa sổ kiểu JX ---------- */
+body.jxpc #panel{position:fixed!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-52%)!important;width:min(760px,94vw)!important;height:min(600px,calc(100vh - 140px))!important;max-height:none!important;z-index:30;
+ background:linear-gradient(#0d110fe6,#0d110fe6),url(../ui/jx/flor.png) #1b1d19!important;border:3px solid transparent!important;border-image:url(../ui/jx/frame.png) 12 13 12 13 stretch!important;border-radius:0!important;box-shadow:0 6px 30px #000e!important;font-family:Tahoma,Verdana,sans-serif}
+body.jxpc #panel .mainui-panel-header{height:28px;display:flex;align-items:center;justify-content:center;position:relative;background:url(../ui/jx/title.png) center/200px 28px no-repeat!important;border:0!important;color:#ffd94e;font:bold 13px Tahoma,Verdana,sans-serif;text-shadow:0 1px 0 #000}
+body.jxpc #panel #mainuiPanelClose{position:absolute;right:4px;top:3px;width:20px;height:20px;border:1px solid #5d6f5c;border-radius:2px;background:linear-gradient(#3a2620,#1a0e0b);color:#e8c48a;font-size:11px;padding:0}
+body.jxpc #modal .mbox{background:linear-gradient(#0d110fe6,#0d110fe6),url(../ui/jx/flor.png) #1b1d19!important;border:3px solid transparent!important;border-image:url(../ui/jx/frame.png) 12 13 12 13 stretch!important;border-radius:0!important;font-family:Tahoma,Verdana,sans-serif}
