@@ -90,6 +90,31 @@ function __tk643Go(){
  __tk643Hud()}
 /* v647: loading screen when the map or the game mode changes — the simulation waits until the map grid, background and
  * queued images are loaded (Tống Kim: also until every AI Tống Kim is built; Tỷ Võ: until the opponent is built). */
+/* v719: the map loading screen is its own scene: a full-screen picture taken from the game's own map art (6 views, one per load,
+   rotating), a slow pan, a dark edge, the game title and the progress bar in a framed panel. It is opaque, so the half-built map
+   under it is not seen. */
+const LD719=[1,2,3,4,5,6].map(n=>`img/loading-v719/${n}.webp`);let __ld719i=Math.floor(Math.random()*LD719.length);
+try{const im=new Image();im.decoding=`async`;im.src=LD719[__ld719i]}catch(e){}
+function __ld719Make(){
+ if(!document.getElementById(`ld719css`)){const st=document.createElement(`style`);st.id=`ld719css`;st.textContent=`
+#load647{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;background:#0d0a07;color:#e8dcc8;font:14px "IBM Plex Mono",monospace;pointer-events:auto;overflow:hidden}
+#load647 .l719bg{position:absolute;inset:-4%;background:#0d0a07 center/cover no-repeat;opacity:0;transition:opacity .5s;animation:l719pan 24s ease-in-out infinite alternate;will-change:transform}
+#load647 .l719bg.on{opacity:1}
+#load647 .l719sh{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 35%,rgba(8,5,2,.55) 75%,rgba(8,5,2,.85) 100%),linear-gradient(180deg,rgba(8,5,2,.55) 0,rgba(8,5,2,0) 22%,rgba(8,5,2,0) 55%,rgba(8,5,2,.9) 100%)}
+#load647 .l719ti{position:absolute;top:9%;left:0;right:0;text-align:center;font:700 clamp(26px,5.2vw,54px)/1.1 "Noto Serif","Times New Roman",serif;letter-spacing:.08em;color:#ffe2a0;text-shadow:0 0 2px #000,0 2px 0 #5a3a12,0 0 18px rgba(255,190,90,.45),0 3px 10px #000}
+#load647 .l719ti small{display:block;margin-top:.45em;font:400 clamp(11px,1.6vw,15px)/1.2 "Noto Serif","Times New Roman",serif;letter-spacing:.32em;color:#e6cf9c;text-shadow:0 1px 3px #000}
+#load647 .l719pn{position:relative;margin:0 0 max(7vh,40px);display:flex;flex-direction:column;align-items:center;gap:9px;padding:14px 26px 12px;min-width:min(420px,82vw);background:linear-gradient(180deg,rgba(28,20,12,.82),rgba(14,10,6,.9));border:1px solid #8a6a36;border-radius:6px;box-shadow:0 0 0 1px rgba(0,0,0,.7),inset 0 0 12px rgba(255,200,120,.08),0 6px 24px rgba(0,0,0,.6)}
+#load647 .l719pn:before,#load647 .l719pn:after{content:"";position:absolute;top:50%;width:18px;height:18px;margin-top:-9px;border:1px solid #c89a4a;background:#2a1d10;transform:rotate(45deg)}
+#load647 .l719pn:before{left:-10px}#load647 .l719pn:after{right:-10px}
+@keyframes l719pan{0%{transform:scale(1.08) translate(-1.5%,-1%)}100%{transform:scale(1) translate(1.5%,1%)}}
+@media (prefers-reduced-motion:reduce){#load647 .l719bg{animation:none}}`;document.head.appendChild(st)}
+ const o=document.createElement(`div`);o.id=`load647`;
+ o.innerHTML=`<div class="l719bg"></div><div class="l719sh"></div><div class="l719ti">Võ Lâm Idle<small>— KIẾM HIỆP GIANG HỒ —</small></div><div class="l719pn"><b class="l647t" style="color:#ffd98a;font-size:16px"></b><div style="width:min(340px,70vw);height:7px;background:#20180f;border:1px solid #6b5a3a;border-radius:4px;overflow:hidden"><i class="l647b" style="display:block;height:100%;width:0;background:linear-gradient(90deg,#a8752a,#f0c060);transition:width .2s"></i></div><small class="l647s" style="color:#bfae8c;min-height:1.2em"></small></div>`;
+ document.body.appendChild(o);return o}
+function __ld719Show(o){
+ const bg=o.querySelector(`.l719bg`);if(!bg)return;const src=LD719[__ld719i];__ld719i=(__ld719i+1)%LD719.length;
+ bg.classList.remove(`on`);const im=new Image();im.onload=()=>{bg.style.backgroundImage=`url("${src}")`;bg.classList.add(`on`)};im.src=src;
+ try{const nx=new Image();nx.src=LD719[__ld719i]}catch(e){}}
 function __load647(){
  const S=__load647,now=performance.now(),key=(j.town?`t`+(a.town&&a.town.id):String(Ht.key))+`|${j.tk?1:0}|${j.dg?j.dg.kind:``}|${j.tyvo?1:0}|${j.tower?1:0}`;
  if(S.key!==key){S.key=key;S.t0=now;S.on=1;S.qt=0;S.w688=null}
@@ -100,8 +125,8 @@ function __load647(){
   base688=!!Ht.g&&(!j.bgImg||j.bgImg.complete)&&(S.busy<4||el>8000)&&!tkWait&&!tvWait&&el>150,ready=el>(tkWait?90000:12000)&&!base688&&!S.w688||base688&&__warm688(S)||el>(tkWait?110000:32000);
  let o2=document.getElementById(`load647`);
  if(ready){S.on=0;o2&&(o2.style.display=`none`);return!1}
- if(el>120){if(!o2){o2=document.createElement(`div`);o2.id=`load647`;o2.style.cssText=`position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(10,8,6,.88);color:#e8dcc8;font:14px "IBM Plex Mono",monospace;pointer-events:auto`;o2.innerHTML=`<b class="l647t" style="color:#ffd98a;font-size:16px"></b><div style="width:min(320px,70vw);height:6px;background:#2a2218;border:1px solid #6b5a3a;border-radius:4px;overflow:hidden"><i class="l647b" style="display:block;height:100%;width:0;background:#d8a84a;transition:width .2s"></i></div><small class="l647s" style="color:#bfae8c"></small>`;document.body.appendChild(o2)}
-  o2.style.display=`flex`;
+ if(el>120){if(!o2){o2=__ld719Make()}
+  o2.style.display!==`flex`&&__ld719Show(o2);o2.style.display=`flex`;
   const done=tk&&tk.total?tk.total-tk.aiQ.length:0,pct=tkWait&&tk.total?done/tk.total:Math.min(.95,el/3000);
   o2.querySelector(`.l647t`).textContent=tkWait?(tk.boat?`Đang chuẩn bị Đua Thuyền…`:`Đang chuẩn bị chiến trường Tống Kim…`):tvWait?`Đang chuẩn bị đối thủ Tỷ Võ…`:`Đang tải bản đồ…`;
   o2.querySelector(`.l647b`).style.width=Math.round(pct*100)+`%`;
