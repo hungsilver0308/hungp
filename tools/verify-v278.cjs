@@ -7,7 +7,7 @@ assert.ok(version===JSON.parse(read('version.json')).version&&index.includes(mod
 assert.strictEqual((index.match(/riding-v276\.js/g)||[]).length,1,'riding runtime loaded once');
 assert.ok(index.indexOf('nav-v278.js')<index.indexOf(modulePath),'nav data before the game module');
 // runtime patches present
-for(const s of ['function Wt0(e)','__nav278Decode','__jxPathPool75','__repath278','(i>>2)+`,`+(a>>2)','Bk=(typeof matchMedia','__sv278Run','__jxRunSliced83','Math.ceil(I.attrPts/12)','maxCount=__nav278Mobile()?1500:4000','__occ278Begin(t,n.ai||n)','__occ278End(__H)','__mini278(o)','if(n.native&&i>240)continue;','desynchronized:false','__str280In(e)&&Ws(e)','__str280Tick(e)','__warm281Hero','__jxl282Draw(paint274,e,key','__str283Forget(e)','function __str280Margin(){return 250;}','__ai283Park(ai)','__ai283Point(avoid)','__str280.aiReuse++'])assert.ok(g.includes(s),'patch '+s);
+for(const s of ['function Wt0(e)','__nav278Decode','__jxPathPool75','__repath278','(i>>2)+`,`+(a>>2)','Bk=(typeof matchMedia','__sv278Run','__jxRunSliced83','Math.ceil(I.attrPts/12)','maxCount=__nav278Mobile()?1500:4000','__occ278Begin(t,n.ai||n)','__occ278End(__H)','__mini278(o)','if(n.native&&i>240)continue;','desynchronized:false','__str280In(e)&&Ws(e)','__str280Tick(e)','__warm281Hero','__jxl282Draw(paint274,e,key','__str283Forget(e)','function __str280Margin(){return 150;}','__ai283Park(ai)','__ai283Point(avoid)','__str280.aiReuse++'])assert.ok(g.includes(s),'patch '+s);
 assert.ok(!g.includes('20261025-v277')&&!g.includes('desynchronized:true'),'version strings');
 // navigation data
 const sandbox={window:{}};vm.runInNewContext(read('js/nav-v278.js'),sandbox);const NAV=sandbox.window.JMO_V278;

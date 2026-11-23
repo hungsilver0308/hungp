@@ -2,7 +2,7 @@
 (()=>{
  'use strict';
  const lastImageUse=new WeakMap(),warming=new WeakMap(),scratch=[],point=new Float64Array(2);
- const CAMERA_MARGIN=160;
+ const CAMERA_MARGIN=150;
  const IMAGE_BUDGET=(navigator.deviceMemory&&navigator.deviceMemory<=4?128:256)*1024*1024;
  let frameTime=performance.now(),lastSweep=frameTime,sweepPending=false,installed=false,lastWrittenSave=null;
  const stats={hiddenFX:0,discardedFX:0,sleepingEnemySteps:0,imageEvictions:0,imageBytes:0,imageEntries:0,protectedBytes:0,saveValidationReuses:0};
