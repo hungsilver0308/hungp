@@ -326,7 +326,12 @@ function __lr707Wrap(){if(typeof R===`undefined`||!R||R.__lr707)return;const o=R
  else if(h===void 0)__lr707Want(im)}return o.apply(this,arguments)}}
 setInterval(()=>{try{__lr707Wrap();if(!j.tk){__lr707.on=!1;return}const V=window.VLI_VIEWPORT_BUDGET;let c=0;for(const e of j.enemies||[])if(e&&!e.dead&&e.hp>0&&(!V||V.inCamera(e.x,e.y)))c++;__lr707.n=c;__lr707.on=c>(__lr707.crowd||25)}catch(e){}},250);
 window.VLI_LOWRES707={crowd:n=>{__lr707.crowd=n},status:()=>({on:__lr707.on,onScreen:__lr707.n,made:__lr707.made,swaps:__lr707.swaps,queue:__lr707.q.length})};
-/* v710: end-of-mode result banners (Tống Kim, Đua Thuyền, Tỷ Võ, phó bản, Boss tuần, qua sông, Tháp) stay 5 s, the time does not run while the map loading screen is up, and the map-name banner of the returning map does not replace them. */
-let __res710=null;setInterval(()=>{try{const B=j.banner;if(B&&B.res710){__res710=B}else if(__res710&&__res710.t>0&&B!==__res710){j.banner=__res710}
- if(__res710){const L=document.getElementById(`load647`),up=L&&L.style.display!==`none`&&L.offsetParent!==null||document.hidden;up&&(__res710.t=Math.max(__res710.t,5));__res710.t<=0&&(__res710=null)}}catch(e){}},50);
+/* v712: every banner (j.banner) shows for a fixed 3 s counted after the map loading screen (#load647) is gone: while the loading
+   screen is up (or the tab is hidden) the banner waits at 3 s; a new banner always starts at 3 s. End-of-mode result banners (res710)
+   are not replaced by the map-name banner of the returning map while they still show. (v710 tested the loading screen with
+   offsetParent, which is always null for its position:fixed element, so its hold never ran.) */
+let __res710=null,__ban712=null;function __load712(){const L=document.getElementById(`load647`);return!!(L&&L.isConnected&&L.style.display!==`none`)||document.hidden}
+setInterval(()=>{try{let B=j.banner;if(B&&B.res710)__res710=B;else if(__res710&&__res710.t>0&&B!==__res710)j.banner=B=__res710;
+ if(B&&B!==__ban712){__ban712=B;B.t=3}if(B&&__load712())B.t=3;__res710&&!(__res710.t>0)&&(__res710=null)}catch(e){}},50);
+window.VLI_BANNER712={status:()=>({banner:j.banner&&j.banner.text||null,t:j.banner?+(+j.banner.t).toFixed(2):0,loading:__load712()})};
 function RR675(u){if(!u||!u.tvFighter)return 0;if(u.__rr675!=null)return u.__rr675;const fx=u.tvFxState||null,sk=fx&&fx.sk673;let v=0;if(sk&&fx.fac===`kunlun`&&+sk[630]>0&&w[630]){const x=Xe(w[630],`returnres_p`,+sk[630]);v=x?Math.max(0,+x[0]||0):0}return u.__rr675=v}
