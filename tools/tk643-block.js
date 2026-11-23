@@ -93,7 +93,7 @@ function __tk643Go(){
 /* v719: the map loading screen is its own scene: a full-screen picture taken from the game's own map art (6 views, one per load,
    rotating; still since v721), a dark edge, the game title and the progress bar in a framed panel. It is opaque, so the half-built map
    under it is not seen. */
-const LD719=[1,2,3,4,5,6].map(n=>`img/loading-v719/${n}.webp`);let __ld719i=Math.floor(Math.random()*LD719.length);
+const LD719=[1,2,3,4,5,6].map(n=>`img/loading-v719/${n}.webp`);let __ld719i=Number.isInteger(window.__boot722bg)?window.__boot722bg:Math.floor(Math.random()*LD719.length);/* v722: the first map loading shows the picture of the game's boot screen */
 try{const im=new Image();im.decoding=`async`;im.src=LD719[__ld719i]}catch(e){}
 function __ld719Make(){
  if(!document.getElementById(`ld719css`)){const st=document.createElement(`style`);st.id=`ld719css`;st.textContent=`

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#121212">
-<meta name="game-version" content="20261105-v722">
+<meta name="game-version" content="20261105-v723">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Võ Lâm Idle">
@@ -17,29 +17,43 @@
 <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.B9t_rA5F.png?v=20261005-v1">
 <link rel="preload" as="image" href="./assets/st_0.Cvy0aYvo.webp?v=20261004-v2">
 <link rel="preload" as="image" href="./assets/st_1.eyNLLve3.webp?v=20261004-v2">
-<link rel="manifest" href="./assets/manifest.N3640dwC.json?v=20261105-v722">
+<link rel="manifest" href="./assets/manifest.N3640dwC.json?v=20261105-v723">
 <title>Võ Lâm Idle – Game Kiếm Hiệp Nhàn Rỗi Treo Máy Offline</title>
-<script src="./js/api-base-v378.js?v=20261105-v722"></script>
-<script src="./js/image-queue-v328.js?v=20261105-v722"></script>
-<script defer src="./js/riding-v276.js?v=20261105-v722"></script>
-<script defer src="./js/riding-extra-v351.js?v=20261105-v722"></script>
+<script src="./js/api-base-v378.js?v=20261105-v723"></script>
+<script src="./js/image-queue-v328.js?v=20261105-v723"></script>
+<script defer src="./js/riding-v276.js?v=20261105-v723"></script>
+<script defer src="./js/riding-extra-v351.js?v=20261105-v723"></script>
   <script src="./js/weather-maps-v271.js?v=20261025-v277"></script>
-<script src="./js/weather-v282.js?v=20261105-v722"></script>
-<script defer src="./js/nav-v278.js?v=20261105-v722"></script>
+<script src="./js/weather-v282.js?v=20261105-v723"></script>
+<script defer src="./js/nav-v278.js?v=20261105-v723"></script>
 <script defer src="./js/jxpack-v282.js?v=20261025-v284"></script>
-<script defer src="./js/khinh-cong-art-v342.js?v=20261105-v722"></script>
-<script type="module" crossorigin src="./assets/game.hungp-v294.js?v=20261105-v722"></script>
+<script defer src="./js/khinh-cong-art-v342.js?v=20261105-v723"></script>
+<script type="module" crossorigin src="./assets/game.hungp-v294.js?v=20261105-v723"></script>
 <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill.P2Xu9kJm.js">
-<link rel="stylesheet" crossorigin href="./assets/game.hungp-v79.css?v=20261105-v722">
-<link rel="stylesheet" href="./assets/account-tabs-v247.css?v=20261105-v722">
-<link rel="stylesheet" href="./assets/utility-actions-v342.css?v=20261105-v722">
-<link rel="stylesheet" href="./assets/panel-black-v446.css?v=20261105-v722">
-<link rel="stylesheet" href="./assets/jxpc-v689.css?v=20261105-v722">
-<link rel="stylesheet" href="./assets/jxmob-v696.css?v=20261105-v722">
+<link rel="stylesheet" crossorigin href="./assets/game.hungp-v79.css?v=20261105-v723">
+<link rel="stylesheet" href="./assets/account-tabs-v247.css?v=20261105-v723">
+<link rel="stylesheet" href="./assets/utility-actions-v342.css?v=20261105-v723">
+<link rel="stylesheet" href="./assets/panel-black-v446.css?v=20261105-v723">
+<link rel="stylesheet" href="./assets/jxpc-v689.css?v=20261105-v723">
+<link rel="stylesheet" href="./assets/jxmob-v696.css?v=20261105-v723">
 </head>
 <body class="compact">
-<div id="boot458" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#121611;color:#e8d9a8;font:15px/1.5 system-ui,sans-serif;letter-spacing:.02em">Đang tải dữ liệu game…</div>
-<script>document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('boot458');b&&b.remove()})</script>
+<style id="boot722css">
+#boot458{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;background:#0d0a07;color:#e8dcc8;font:14px "IBM Plex Mono",monospace;overflow:hidden;transition:opacity .35s}
+#boot458 .b722bg{position:absolute;inset:0;background:#0d0a07 center/cover no-repeat}
+#boot458 .b722sh{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 35%,rgba(8,5,2,.55) 75%,rgba(8,5,2,.85) 100%),linear-gradient(180deg,rgba(8,5,2,.55) 0,rgba(8,5,2,0) 22%,rgba(8,5,2,0) 55%,rgba(8,5,2,.9) 100%)}
+#boot458 .b722ti{position:absolute;top:9%;left:0;right:0;text-align:center;font:700 clamp(26px,5.2vw,54px)/1.1 "Noto Serif","Times New Roman",serif;letter-spacing:.08em;color:#ffe2a0;text-shadow:0 0 2px #000,0 2px 0 #5a3a12,0 0 18px rgba(255,190,90,.45),0 3px 10px #000}
+#boot458 .b722ti small{display:block;margin-top:.45em;font:400 clamp(11px,1.6vw,15px)/1.2 "Noto Serif","Times New Roman",serif;letter-spacing:.32em;color:#e6cf9c;text-shadow:0 1px 3px #000}
+#boot458 .b722pn{position:relative;margin:0 0 max(7vh,40px);display:flex;flex-direction:column;align-items:center;gap:9px;padding:14px 26px 12px;min-width:min(420px,82vw);background:linear-gradient(180deg,rgba(28,20,12,.82),rgba(14,10,6,.9));border:1px solid #8a6a36;border-radius:6px;box-shadow:0 0 0 1px rgba(0,0,0,.7),inset 0 0 12px rgba(255,200,120,.08),0 6px 24px rgba(0,0,0,.6)}
+#boot458 .b722pn:before,#boot458 .b722pn:after{content:"";position:absolute;top:50%;width:18px;height:18px;margin-top:-9px;border:1px solid #c89a4a;background:#2a1d10;transform:rotate(45deg)}
+#boot458 .b722pn:before{left:-10px}#boot458 .b722pn:after{right:-10px}
+</style>
+<div id="boot458"><div class="b722bg"></div><div class="b722sh"></div><div class="b722ti">Võ Lâm Idle<small>— KIẾM HIỆP GIANG HỒ —</small></div><div class="b722pn"><b style="color:#ffd98a;font-size:16px">Đang tải dữ liệu game…</b><div style="width:min(340px,70vw);height:7px;background:#20180f;border:1px solid #6b5a3a;border-radius:4px;overflow:hidden"><i id="b722bar" style="display:block;height:100%;width:3%;background:linear-gradient(90deg,#a8752a,#f0c060);transition:width .3s"></i></div><small id="b722s" style="color:#bfae8c;min-height:1.2em"></small></div></div>
+<script>/* v722: the game's first loading screen is the same scene as the map loading screen (#load647): same picture (handed over), title and bar */
+(function(){var n=1+Math.floor(Math.random()*6);window.__boot722bg=n-1;var b=document.getElementById('boot458');b.querySelector('.b722bg').style.backgroundImage='url("img/loading-v719/'+n+'.webp")';
+var t0=performance.now(),bar=document.getElementById('b722bar'),done=false,iv=setInterval(function(){if(done)return;var el=(performance.now()-t0)/1000;bar.style.width=Math.round(95*(1-Math.exp(-el/6)))+'%'},200);
+function gone(){if(!b.isConnected)return;clearInterval(iv);b.style.opacity='0';setTimeout(function(){b.remove()},380)}
+document.addEventListener('DOMContentLoaded',function(){done=true;bar.style.width='100%';var k=0,w=setInterval(function(){var L=document.getElementById('load647');if(L&&L.style.display==='flex'&&L.querySelector('.l719bg.on')||++k>15){clearInterval(w);gone()}},100)})})()</script>
 <div id="app">
   <header id="top">
       <div class="hero-mark">
@@ -162,14 +176,14 @@
   <div id="toast" role="status" aria-live="polite"></div>
 </div>
   <script src="./js/doll-data.js?v=20261123-doll-v719"></script>
-  <script src="./js/multiplayer_bridge.js?v=20261105-v722"></script>
-  <script src="./js/cai-bang-long-chien-fx.js?v=20261105-v722"></script>
-  <script src="./js/phi-long-return.js?v=20261105-v722"></script>
-  <script src="./js/khang-long-pierce.js?v=20261105-v722"></script>
-  <script src="./js/thien-ha-vo-cau-return.js?v=20261105-v722"></script>
-  <script src="./js/collision-hits-v433.js?v=20261105-v722"></script>
-  <script src="./js/cast-origin-v450.js?v=20261105-v722"></script>
-  <script src="./js/quests-v627.js?v=20261105-v722"></script>
-  <script src="./js/jxpc-v689.js?v=20261105-v722"></script>
+  <script src="./js/multiplayer_bridge.js?v=20261105-v723"></script>
+  <script src="./js/cai-bang-long-chien-fx.js?v=20261105-v723"></script>
+  <script src="./js/phi-long-return.js?v=20261105-v723"></script>
+  <script src="./js/khang-long-pierce.js?v=20261105-v723"></script>
+  <script src="./js/thien-ha-vo-cau-return.js?v=20261105-v723"></script>
+  <script src="./js/collision-hits-v433.js?v=20261105-v723"></script>
+  <script src="./js/cast-origin-v450.js?v=20261105-v723"></script>
+  <script src="./js/quests-v627.js?v=20261105-v723"></script>
+  <script src="./js/jxpc-v689.js?v=20261105-v723"></script>
 </body>
 </html>

@@ -175,3 +175,6 @@ body.jxpc #tabs button[data-t]{background-image:none!important}
 
 /* v721: feature popups 84% on PC; v722: main panel taller (up to the space between the top and bottom bars), width unchanged */
 body.jxpc #modal .mbox{transform:scale(.84);transform-origin:50% 50%}
+/* v723: the box opening animation keeps the 84% scale (it animated at 100% and then snapped to 84%) */
+body.jxpc #modal.modal-entering .mbox{animation-name:jxpcBoxEnter723}
+@keyframes jxpcBoxEnter723{0%{opacity:0;filter:brightness(.88);transform:translateY(12px) scale(.827)}70%{opacity:1;filter:brightness(1.05);transform:translateY(-1px) scale(.84)}100%{opacity:1;filter:none;transform:scale(.84)}}
