@@ -46,3 +46,5 @@ body:not(.jxpc) #modal .mbox{background:linear-gradient(#0d110fe6,#0d110fe6),url
 /* v699: số cấp nổi bật — nền đỏ sẫm viền vàng, số vàng sáng viền đen (máy tính và điện thoại) */
 #top .hero-level #topLevel{display:inline-block;min-width:22px;padding:0 4px!important;border:1px solid #d8b45a!important;border-radius:2px!important;background:linear-gradient(#7a2414,#3a0c06)!important;color:#fff27a!important;font-weight:700!important;text-align:center;text-shadow:0 0 2px #000,0 0 2px #000,0 1px 0 #000!important;box-shadow:0 0 4px #ffcf5a55,inset 0 1px 0 #ffffff22!important;line-height:14px!important}
 body.jxpc #top .hero-level #topLevel{font-size:12px!important}
+/* v715: phone inventory icons at their natural size (never stretched), like the PC layout, so they stay sharp */
+body:not(.jxpc) .invgrid .it img,body:not(.jxpc) #panel .it>img{position:absolute!important;inset:0 0 10px 0!important;margin:auto!important;width:auto!important;height:auto!important;max-width:calc(100% - 8px)!important;max-height:calc(100% - 16px)!important;object-fit:contain;image-rendering:auto}
