@@ -199,7 +199,7 @@ function __tk643End(why){
  const tok=Math.round((10+Math.min(60,tk.mine/25))*(1+I.lvl/100)*KS()*(win?1.5:draw?1.25:1)*(leave&&!tk.ready?0:1)),z=Z();z.tkTok=(z.tkTok||0)+tok;win&&(z.stat.tkWins=(z.stat.tkWins||0)+1);
  const res=leave?`Rời Tống Kim`:win?`<b class="up">Phe ${TK643.name[tk.side]} thắng!</b>`:draw?`Hai phe hòa`:`<b class="bad">Phe ${TK643.name[tk.side]} thua</b>`;
  G(`${res} · Tống ${tk.score.song} – Kim ${tk.score.kim} · điểm của bạn ${tk.mine} · +${tok} Tống Kim Lệnh`);
- j.banner={t:3,text:leave?`Rời Tống Kim`:win?`Thắng Tống Kim`:draw?`Tống Kim hòa`:`Thua Tống Kim`,sub:`Tống ${tk.score.song} – Kim ${tk.score.kim} · +${tok} Tống Kim Lệnh`};
+ j.banner={t:5,res710:!0,text:leave?`Rời Tống Kim`:win?`Thắng Tống Kim`:draw?`Tống Kim hòa`:`Thua Tống Kim`,sub:`Tống ${tk.score.song} – Kim ${tk.score.kim} · +${tok} Tống Kim Lệnh`};
  tk.aiQ=[];tk.job=null;j.tk=null;j.field=null;tk.map&&(j.free459=tk.prevFree||null,Ik(ic(Math.min(I.stage,ct))));typeof P==`function`&&P();j.enemies=[];j.corpses=[];I.wave=1;j.spawnT=.5;j.zoneShown=null;
  if(j.deadT>0||j.life<=0){j.deadT=0;j.life=j.P.life;j.mana=j.P.mana}
  __tk643Hud();L();Y()}
@@ -243,7 +243,7 @@ function __boat657End(why){
  if(!leave){try{DC().boat=_s(DC().boat)+1;const o=OC();o.boatN=_s(o.boatN)+1;zv({gold:win?6e3:3e3,fd:win?20:10,item:5,xpp:win?.04:.02},`Đua Thuyền ${mw.n}`);const L=jC(1),n=u(Math.floor(L/15)+1,1,co),h=win?6:draw?4:3;k(`ht`,n,h);rw=`${h} Huyền Tinh cấp ${n}, ${[qC(L),qC(L)].join(`, `)}`;Math.random()<(win?.06:.03)&&(k(`misc`,`wc`),rw+=`, 1 Thủy Tinh Trắng`);iy(`boat`)}catch(x){console.error(x)}}
  const res=leave?`Rời thuyền`:win?`<b class="up">${TK643.name[me]} thắng!</b>`:draw?`Hai phe hòa`:`<b class="bad">${TK643.name[me]} thua</b>`;
  G(`⛵ ${res} · ${sc} · điểm của bạn ${tk.mine}${why===`clear`?` · đã quét sạch Thủy Tặc`:``}${rw?` · thưởng: ${rw}`:` · không có thưởng`}`);
- j.banner={t:3,text:leave?`Rời thuyền`:win?`Thắng Đua Thuyền`:draw?`Đua Thuyền hòa`:`Thua Đua Thuyền`,sub:sc};
+ j.banner={t:5,res710:!0,text:leave?`Rời thuyền`:win?`Thắng Đua Thuyền`:draw?`Đua Thuyền hòa`:`Thua Đua Thuyền`,sub:sc};
  tk.aiQ=[];tk.job=null;j.tk=null;j.field=null;j.free459=tk.prevFree||null;Ik(ic(Math.min(I.stage,ct)));typeof P==`function`&&P();j.enemies=[];j.corpses=[];I.wave=1;j.spawnT=.5;j.zoneShown=null;
  if(j.deadT>0||j.life<=0){j.deadT=0;j.life=j.P.life;j.mana=j.P.mana}
  typeof sy==`function`&&sy();__tk643Hud();L();Y()}
@@ -288,7 +288,7 @@ function FXB683(e){const now=performance.now(),S=FXB683S;if(now-S.t>6){S.lastNea
   S.keep=S.lastFar>0?Math.max(.12,Math.min(1,(S.limit-S.lastNear)/S.lastFar)):1}
  S.t=now;S.n++;if(!e)return false;
  const x=e.x??e.x2??e.x1,y=e.y??e.y2??e.y1,px=FXB703px(e)*(S.ppw||1)**2;
- const T=j.tgt703,me=e.__me703||!Number.isFinite(x)||!Number.isFinite(y)||(x-N.x)**2+(y-N.y)**2<176400||T&&T.hp>0&&(x-T.x)**2+(y-T.y)**2<48400;
+ const T=j.tgt703,me=e.__me703||!Number.isFinite(x)||!Number.isFinite(y)||(x-N.x)**2+(y-N.y)**2<25e4/* v710: 500 px */||T&&T.hp>0&&(x-T.x)**2+(y-T.y)**2<48400;
  if(me){S.near+=px;return false}
  S.far+=px;if(S.keep>=1)return false;
  const k=e.__k683??(e.__k683=Math.random());if(k<S.keep)return false;S.skipped++;return true} window.VLI_FX_BUDGET683={status:()=>({...FXB683S})}; /* v686: entering Tống Kim / Đua Thuyền gives 50 of the best recovery potion (sinh lực + nội lực) the character's level can use; they stack with what is already in the bag */ function __pot686(){try{if(typeof TV509pot!==`function`||typeof vv!==`function`)return;const p=TV509pot(`both`);if(!p)return;const s=vv(`both`);s[p.tier]=(s[p.tier]||0)+50;typeof Sv===`function`&&Sv();typeof L===`function`&&L();G(`Nhận <b>50 ${y(p.n)}</b> (bình phục hồi) khi vào ${j.tk&&j.tk.boat?`Đua Thuyền`:`Tống Kim`}.`)}catch(x){}} /* v687: each Tống Kim / Đua Thuyền AI is made Ngang sức 60%, Cao thủ 30%, Tông sư 10% (Tỷ Võ strength levels); living at once (v697): the player's side at most 1 Tông sư + 4 Cao thủ, the other side 2 Tông sư + 6 Cao thủ (over the cap it steps down) */ function __tkDiff686(side){const tk=j.tk,ally=!!tk&&side===tk.side,cap=[99,ally?4:6,ally?1:3/* v703: enemy up to 3 Tông sư, player side 1 */]/* v697: player side ≤ 1 Tông sư + 4 Cao thủ, other side ≤ 2 Tông sư + 6 Cao thủ */,n=[0,0,0];for(const u of[...(j.enemies||[]),...((tk&&tk.pend)||[])])u&&u.tkKind===`ai`&&u.tkSide===side&&!u.dead&&u.hp>0&&n[u.tvDiff686|0]++;const r=Math.random();let d=r<.6?0:r<.9?1:2;while(d>0&&n[d]>=cap[d])d--;return d} /* v688: the loading screen also waits (up to 20 s) for the images used at once: the player's own character (every action; when riding, every facing on PC), the player's skill effects, and the characters of the AI on the map (Tống Kim / Đua Thuyền / Tỷ Võ / training AI), so the game does not load while playing */ function __warmList688(){const L=[],seen=new Set,mob=window.matchMedia?.('(pointer: coarse)').matches||innerWidth<700;const img=f=>{if(!f||seen.has(f))return;seen.add(f);L.push(()=>{const im=z(Xu+f);return!!(im&&im.complete&&im.naturalWidth&&im.__volamDecoded!==!1)})};
@@ -325,4 +325,7 @@ function __lr707Wrap(){if(typeof R===`undefined`||!R||R.__lr707)return;const o=R
  else if(h===void 0)__lr707Want(im)}return o.apply(this,arguments)}}
 setInterval(()=>{try{__lr707Wrap();if(!j.tk){__lr707.on=!1;return}const V=window.VLI_VIEWPORT_BUDGET;let c=0;for(const e of j.enemies||[])if(e&&!e.dead&&e.hp>0&&(!V||V.inCamera(e.x,e.y)))c++;__lr707.n=c;__lr707.on=c>(__lr707.crowd||25)}catch(e){}},250);
 window.VLI_LOWRES707={crowd:n=>{__lr707.crowd=n},status:()=>({on:__lr707.on,onScreen:__lr707.n,made:__lr707.made,swaps:__lr707.swaps,queue:__lr707.q.length})};
+/* v710: end-of-mode result banners (Tống Kim, Đua Thuyền, Tỷ Võ, phó bản, Boss tuần, qua sông, Tháp) stay 5 s, the time does not run while the map loading screen is up, and the map-name banner of the returning map does not replace them. */
+let __res710=null;setInterval(()=>{try{const B=j.banner;if(B&&B.res710){__res710=B}else if(__res710&&__res710.t>0&&B!==__res710){j.banner=__res710}
+ if(__res710){const L=document.getElementById(`load647`),up=L&&L.style.display!==`none`&&L.offsetParent!==null||document.hidden;up&&(__res710.t=Math.max(__res710.t,5));__res710.t<=0&&(__res710=null)}}catch(e){}},50);
 function RR675(u){if(!u||!u.tvFighter)return 0;if(u.__rr675!=null)return u.__rr675;const fx=u.tvFxState||null,sk=fx&&fx.sk673;let v=0;if(sk&&fx.fac===`kunlun`&&+sk[630]>0&&w[630]){const x=Xe(w[630],`returnres_p`,+sk[630]);v=x?Math.max(0,+x[0]||0):0}return u.__rr675=v}
