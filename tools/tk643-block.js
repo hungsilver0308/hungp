@@ -334,4 +334,17 @@ let __res710=null,__ban712=null;function __load712(){const L=document.getElement
 setInterval(()=>{try{let B=j.banner;if(B&&B.res710)__res710=B;else if(__res710&&__res710.t>0&&B!==__res710)j.banner=B=__res710;
  if(B&&B!==__ban712){__ban712=B;B.t=3}if(B&&__load712())B.t=3;__res710&&!(__res710.t>0)&&(__res710=null)}catch(e){}},50);
 window.VLI_BANNER712={status:()=>({banner:j.banner&&j.banner.text||null,t:j.banner?+(+j.banner.t).toFixed(2):0,loading:__load712()})};
+/* v713: the art of the player's skills stays ready. The main skill and every skill the player cast in the last 60 s are kept in the
+   effect image pool (never trimmed) and load ahead of the 2-at-a-time queue, up to 40 MB (20 MB on devices with 4 GB or less).
+   Skills beyond the cap only load first (not kept). Nothing about the skills themselves changes. */
+const __use713m=new Map;window.__use713=id=>{__use713m.set(+id,performance.now())};window.__pin713=new Set;window.__pri713=new Set;const __st713={pinnedMB:0,skills:[],extra:[]};
+function __key713(f){return /^(graphics\/hq-v251\/|fx\/advanced-v310\/|fx\/htz-v313\/|fx\/contact-v426\/)/.test(f)?f:window.VLI_MONSTER_HQ.cacheKey(f)}
+setInterval(()=>{try{const A=window.VLI_ADVANCED_SKILLS,H=window.VLI_MONSTER_HQ;if(!A||!A.skillFiles713||!H||typeof I===`undefined`||!I||!I.fac){window.__pin713.clear();window.__pri713.clear();return}
+ const now=performance.now(),cap=(navigator.deviceMemory&&navigator.deviceMemory<=4?20:40)*1048576;for(const [id,t] of __use713m)now-t>6e4&&__use713m.delete(id);
+ const ids=[];I.main&&ids.push(+I.main);for(const [id] of [...__use713m].sort((a,b)=>b[1]-a[1]))ids.includes(id)||ids.push(id);
+ const pin=new Set,pri=new Set,list=[];let used=0;const keep=[],extra=[];
+ for(const id of ids){const L=A.skillFiles713(id);if(!L.length)continue;let b=0;for(const [,w,h] of L)b+=w*h*4;const fit=used+b<=cap;fit?(used+=b,keep.push(id)):extra.push(id);for(const [f,w,h] of L){const k=__key713(f);(fit?pin:pri).add(k);list.push([f,w,h,fit])}}
+ window.__pin713=pin;window.__pri713=pri;__st713.pinnedMB=+(used/1048576).toFixed(1);__st713.skills=keep;__st713.extra=extra;
+ for(const [f,w,h,fit] of list){const im=H.residentImage(f,w,h,0,0,!0);!fit&&im&&pri.delete(__key713(f))}}catch(e){}},1000);
+window.VLI_SKILLART713={status:()=>({..._st713(),pinned:window.__pin713.size,priority:window.__pri713.size})};function _st713(){return{pinnedMB:__st713.pinnedMB,skills:__st713.skills,extra:__st713.extra}}
 function RR675(u){if(!u||!u.tvFighter)return 0;if(u.__rr675!=null)return u.__rr675;const fx=u.tvFxState||null,sk=fx&&fx.sk673;let v=0;if(sk&&fx.fac===`kunlun`&&+sk[630]>0&&w[630]){const x=Xe(w[630],`returnres_p`,+sk[630]);v=x?Math.max(0,+x[0]||0):0}return u.__rr675=v}
