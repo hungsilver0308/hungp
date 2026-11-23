@@ -181,6 +181,29 @@ Từ v538, người chơi bị AI / đối thủ Tỷ Võ đánh trúng cũng ch
 - **Hút sinh lực (v539):** mỗi đòn hồi tối đa = % hút × min(sát thương, máu tối đa của người hút).
 - **Hút nội lực (v540):** mỗi đòn hồi tối đa = % hút × min(sát thương, nội lực tối đa). Áp dụng cho cả vũ khí và chiêu thức (Thiên Nhẫn, Nhân Kiếm Hợp Nhất…).
 - **Kháng hiệu ứng bất lợi (v541):** giảm thời gian choáng/làm chậm/thiêu đốt/trúng độc tối đa 50% (kháng max vẫn chịu 50% thời gian). Không có yếu tố nào giảm xác suất bị hiệu ứng.
+- **Dòng thời gian hiệu ứng trên trang bị (v716, chủ dự án yêu cầu):**
+  - Dòng **giảm**:
+    - Các dòng: Thời gian choáng (`stuntimereduce_p`), Thời gian làm chậm (`freezetimereduce_p`), Thời gian trúng độc (`poisontimereduce_p`), Thời gian thiêu đốt (`burntimereduce_p`), Thời gian thọ thương (`hurttimereduce_p`, mới).
+    - **Chỉ giảm thời gian** hiệu ứng mà người mặc phải chịu: nửa tỉ lệ, tối đa 50% (`statusDur539`; thọ thương áp trong `G563`).
+    - **Không giảm sát thương.** Phần giảm sát thương theo hệ của bản idle (`statusRes`) đã bỏ.
+  - Dòng **tăng**:
+    - Các dòng: Tạo thành thời gian choáng / làm chậm / trúng độc / thiêu đốt / thọ thương (`anti_*timereduce_p`; làm chậm, thiêu đốt, thọ thương là dòng mới).
+    - Kéo dài hiệu ứng người mặc gây ra giống bùa hại: thời gian × (1 + giá trị %). Choáng, làm chậm, thiêu đốt, thọ thương áp trong `G563`; trúng độc áp trong `uc` (quái) và `PP532` (người chơi).
+    - Người đánh được xác định qua `Tc` (đòn lên quái/AI) và `Ec` (đòn lên người chơi).
+  - Hai dòng là hai thuộc tính riêng, không gộp. Cả 10 dòng luôn là dòng thường, không bị khoá như dòng ẩn của đồ bộ.
+  - Vũ khí Hoàng Kim / Bạch Kim mang cặp giảm/tăng theo hệ môn phái yêu cầu; vũ khí không yêu cầu môn phái thì theo hệ vũ khí:
+    | Môn phái | Cặp dòng |
+    |---|---|
+    | Thiếu Lâm, Thiên Vương | thọ thương |
+    | Đường Môn, Ngũ Độc | trúng độc |
+    | Nga My, Thúy Yên | làm chậm |
+    | Cái Bang, Thiên Nhẫn | thiêu đốt |
+    | Võ Đang, Côn Lôn | choáng |
+  - Dòng lệch hệ được đổi sang đúng hệ, giữ nguyên giá trị.
+  - Dòng thêm mới:
+    - giảm: dải gốc ở cùng cấp yêu cầu (lấy mức giữa); cấp chưa có dữ liệu thì lấy cấp gần nhất bên dưới;
+    - tăng: 5–15% (Hoàng Kim), 6–17% (Bạch Kim).
+  - Đồ cũ được chuyển đổi một lần khi tải save (`st716`).
 
 - **Chiêu 120:**
   - thời gian hồi cố định bằng mức cấp 1 (`cd525`): 710 = 30 s, 713 = 60 s, 715 = 45 s, 716 = 35 s;

@@ -347,4 +347,34 @@ setInterval(()=>{try{const A=window.VLI_ADVANCED_SKILLS,H=window.VLI_MONSTER_HQ;
  window.__pin713=pin;window.__pri713=pri;__st713.pinnedMB=+(used/1048576).toFixed(1);__st713.skills=keep;__st713.extra=extra;
  for(const [f,w,h,fit] of list){const im=H.residentImage(f,w,h,0,0,!0);!fit&&im&&pri.delete(__key713(f))}}catch(e){}},1000);
 window.VLI_SKILLART713={status:()=>({..._st713(),pinned:window.__pin713.size,priority:window.__pri713.size})};function _st713(){return{pinnedMB:__st713.pinnedMB,skills:__st713.skills,extra:__st713.extra}}
+/* v716: item status-time lines. Reduce lines (Thời gian choáng / làm chậm / trúng độc / thiêu đốt / thọ thương) only shorten the status the
+   wearer receives (half the value, at most 50%); increase lines (Tạo thành thời gian …) lengthen the status the wearer inflicts by the value,
+   like a faction curse. Hoàng Kim / Bạch Kim weapons carry the pair of their required faction's series (else their own): Kim = thọ thương, Mộc = trúng độc, Thủy = làm chậm,
+   Hỏa = thiêu đốt, Thổ = choáng; lines of another series are turned into it, and weapons with a faction requirement get the missing pair. */
+var __atk716=null,ST716a=null;
+(()=>{try{if(typeof i===`undefined`||!i||!i.attr||!i.ge||!i.sets)return;const A=i.attr,DS=i.attrDesc||(i.attrDesc={}),id=k=>{let x=A.indexOf(k);return x<0&&(x=A.length,A.push(k)),x};
+ const RED=[`hurttimereduce_p`,`poisontimereduce_p`,`freezetimereduce_p`,`burntimereduce_p`,`stuntimereduce_p`],INC=[`anti_hurttimereduce_p`,`anti_poisontimereduce_p`,`anti_freezetimereduce_p`,`anti_burntimereduce_p`,`anti_stuntimereduce_p`],NM=[`thọ thương`,`trúng độc`,`làm chậm`,`thiêu đốt`,`choáng`];
+ RED.forEach((k,s)=>{id(k);DS[k]=`Thời gian ${NM[s]}: #d1~%`});INC.forEach((k,s)=>{id(k);DS[k]=`Tạo thành thời gian ${NM[s]}: #d1+%`});
+ const RI=RED.map(id),II=INC.map(id),ALL716=new Set([...RED,...INC].map(id));ST716a=a=>ALL716.has(+a);const wpn=e=>e&&(e.d===0||e.d===1)&&e.s>=0&&e.s<=4,fac=e=>{const r=(e&&e.req||[]).find(r=>r[0]===39);return r&&r[1]>=0&&r[1]<=9?r[1]:-1};const FE=[0,0,1,1,2,2,3,3,4,4],ser=e=>{const f=fac(e);return f>=0?FE[f]:e.s}/* the series of the required faction (Nga My / Thúy Yên = Thủy …), else the weapon's own */;
+ let nk=Math.max(0,...Object.keys(i.ge).map(Number).filter(Number.isFinite))+1;const cl={},S={conv:0,addR:0,addI:0},defs={};
+ const conv=(x,want)=>{const g=i.ge[x],ck=x+`:`+want;if(cl[ck]==null){cl[ck]=nk++;i.ge[cl[ck]]={...g,a:want,p:(g.p||[]).map(v=>Array.isArray(v)?v.slice():v)}}return cl[ck]};
+ /* reduce value of an added line: the original range at the weapon's required level (middle one when several), else the nearest lower level */
+ const LV=it=>((it&&it.req||[]).find(r=>r[0]===36)||[0,0])[1],byLv={};for(const kind of [`gold`,`platina`])for(const it of i.sets[kind]||[])if(wpn(it))for(const x of [...(it.mag||[]),...(it.ext||[])]){const g=i.ge[x];if(g&&RI.includes(g.a)&&Array.isArray(g.p&&g.p[0])){const m=byLv[kind]||(byLv[kind]={}),l=LV(it);(m[l]||(m[l]=new Map)).set(JSON.stringify(g.p[0]),g.p[0])}}
+ const pick=(kind,l)=>{for(const k of [kind,kind===`gold`?`platina`:`gold`]){const m=byLv[k]||{},ls=Object.keys(m).map(Number).sort((a,b)=>a-b);const at=ls.filter(x=>x<=l).pop()??ls[0];if(at!=null){const v=[...m[at].values()].sort((a,b)=>a[0]+a[1]-b[0]-b[1]);return v[Math.floor((v.length-1)/2)]}}return[30,50]};defs.pick=pick;defs.LV=LV;
+ const iKs={};const run716=()=>{for(const kind of [`gold`,`platina`]){const L=i.sets[kind]||[];const defI=kind===`gold`?[5,15]:[6,17];defs[kind]={i:defI};
+  for(const it of L){if(!wpn(it))continue;const wr=RI[ser(it)],wi=II[ser(it)];let hasR=0,hasI=0;
+   for(const fld of [`mag`,`ext`])if(Array.isArray(it[fld]))it[fld]=it[fld].map(x=>{const g=i.ge[x];if(!g)return x;if(RI.includes(g.a)){hasR=1;if(g.a!==wr){S.conv++;return conv(x,wr)}}else if(II.includes(g.a)){hasI=1;if(g.a!==wi){S.conv++;return conv(x,wi)}}return x});
+   if(fac(it)>=0){it.mag=Array.isArray(it.mag)?it.mag:[];const key=(a,r)=>{const k=kind+`:`+a+`:`+r.join(`-`);return iKs[k]!=null?iKs[k]:(iKs[k]=nk++,i.ge[iKs[k]]={a,p:[r.slice(),[-1,-1],[0,0]]},iKs[k])};
+    if(!hasR){it.mag.push(key(wr,pick(kind,LV(it))));S.addR++}if(!hasI){it.mag.push(key(wi,defI));S.addI++}}}
+  }};run716();
+ /* item overrides can replace set rows later: run again after them (idempotent) */
+ {const ap=window.applyVIItemOverrides;typeof ap===`function`&&(window.applyVIItemOverrides=function(){const r=ap.apply(this,arguments);try{run716()}catch(x){}return r});for(const t of [300,1500,5000,12000])setTimeout(()=>{try{run716()}catch(x){}},t)}
+ window.__ST716m=e=>{try{if(!e||!e.set||!wpn(e)||!Array.isArray(e.mag))return;const wr=RI[ser(e)],wi=II[ser(e)];let hasR=0,hasI=0;for(const m of e.mag){if(!m)continue;if(RI.includes(m.a)){hasR=1;m.a=wr}else if(II.includes(m.a)){hasI=1;m.a=wi}}
+  if(fac(e)<0)return;const def=(i.sets[e.set.kind]||[]).find(x=>x.grp===e.set.grp&&x.d===e.d&&x.sid===e.set.sid),rng=(a,dv)=>{const g=def&&(def.mag||[]).map(x=>i.ge[x]).find(g=>g&&g.a===a);return g&&Array.isArray(g.p[0])?g.p[0]:dv},D0=defs[e.set.kind]||defs.gold;
+  if(!hasR){const r=rng(wr,pick(e.set.kind,LV(e)));e.mag.push({a:wr,p:[Math.round((r[0]+r[1])/2),-1,0],pre:1})}if(!hasI){const r=rng(wi,D0.i);e.mag.push({a:wi,p:[Math.round((r[0]+r[1])/2),-1,0],pre:1})}}catch(x){}};
+ window.VLI_ST716={...S,defaults:defs};
+ // attacker context for the increase lines
+ if(typeof Tc===`function`){const T0=Tc;Tc=function(e,t,n){const o=__atk716;__atk716=n===void 0?(j.P||null):n;try{return T0.apply(this,arguments)}finally{__atk716=o}}}
+ if(typeof Ec===`function`){const E0=Ec;Ec=function(e){const o=__atk716;__atk716=e&&(e.tvP||e.P)||null;try{return E0.apply(this,arguments)}finally{__atk716=o}}}
+}catch(e){window.VLI_ST716={error:String(e)}}})();
 function RR675(u){if(!u||!u.tvFighter)return 0;if(u.__rr675!=null)return u.__rr675;const fx=u.tvFxState||null,sk=fx&&fx.sk673;let v=0;if(sk&&fx.fac===`kunlun`&&+sk[630]>0&&w[630]){const x=Xe(w[630],`returnres_p`,+sk[630]);v=x?Math.max(0,+x[0]||0):0}return u.__rr675=v}
