@@ -91,14 +91,14 @@ function __tk643Go(){
 /* v647: loading screen when the map or the game mode changes — the simulation waits until the map grid, background and
  * queued images are loaded (Tống Kim: also until every AI Tống Kim is built; Tỷ Võ: until the opponent is built). */
 /* v719: the map loading screen is its own scene: a full-screen picture taken from the game's own map art (6 views, one per load,
-   rotating), a slow pan, a dark edge, the game title and the progress bar in a framed panel. It is opaque, so the half-built map
+   rotating; still since v721), a dark edge, the game title and the progress bar in a framed panel. It is opaque, so the half-built map
    under it is not seen. */
 const LD719=[1,2,3,4,5,6].map(n=>`img/loading-v719/${n}.webp`);let __ld719i=Math.floor(Math.random()*LD719.length);
 try{const im=new Image();im.decoding=`async`;im.src=LD719[__ld719i]}catch(e){}
 function __ld719Make(){
  if(!document.getElementById(`ld719css`)){const st=document.createElement(`style`);st.id=`ld719css`;st.textContent=`
 #load647{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;background:#0d0a07;color:#e8dcc8;font:14px "IBM Plex Mono",monospace;pointer-events:auto;overflow:hidden}
-#load647 .l719bg{position:absolute;inset:-4%;background:#0d0a07 center/cover no-repeat;opacity:0;transition:opacity .5s;animation:l719pan 24s ease-in-out infinite alternate;will-change:transform}
+#load647 .l719bg{position:absolute;inset:0;background:#0d0a07 center/cover no-repeat;opacity:0;transition:opacity .5s}/* v721: still picture (no pan / zoom) */
 #load647 .l719bg.on{opacity:1}
 #load647 .l719sh{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 35%,rgba(8,5,2,.55) 75%,rgba(8,5,2,.85) 100%),linear-gradient(180deg,rgba(8,5,2,.55) 0,rgba(8,5,2,0) 22%,rgba(8,5,2,0) 55%,rgba(8,5,2,.9) 100%)}
 #load647 .l719ti{position:absolute;top:9%;left:0;right:0;text-align:center;font:700 clamp(26px,5.2vw,54px)/1.1 "Noto Serif","Times New Roman",serif;letter-spacing:.08em;color:#ffe2a0;text-shadow:0 0 2px #000,0 2px 0 #5a3a12,0 0 18px rgba(255,190,90,.45),0 3px 10px #000}
@@ -106,8 +106,7 @@ function __ld719Make(){
 #load647 .l719pn{position:relative;margin:0 0 max(7vh,40px);display:flex;flex-direction:column;align-items:center;gap:9px;padding:14px 26px 12px;min-width:min(420px,82vw);background:linear-gradient(180deg,rgba(28,20,12,.82),rgba(14,10,6,.9));border:1px solid #8a6a36;border-radius:6px;box-shadow:0 0 0 1px rgba(0,0,0,.7),inset 0 0 12px rgba(255,200,120,.08),0 6px 24px rgba(0,0,0,.6)}
 #load647 .l719pn:before,#load647 .l719pn:after{content:"";position:absolute;top:50%;width:18px;height:18px;margin-top:-9px;border:1px solid #c89a4a;background:#2a1d10;transform:rotate(45deg)}
 #load647 .l719pn:before{left:-10px}#load647 .l719pn:after{right:-10px}
-@keyframes l719pan{0%{transform:scale(1.08) translate(-1.5%,-1%)}100%{transform:scale(1) translate(1.5%,1%)}}
-@media (prefers-reduced-motion:reduce){#load647 .l719bg{animation:none}}`;document.head.appendChild(st)}
+`;document.head.appendChild(st)}
  const o=document.createElement(`div`);o.id=`load647`;
  o.innerHTML=`<div class="l719bg"></div><div class="l719sh"></div><div class="l719ti">Võ Lâm Idle<small>— KIẾM HIỆP GIANG HỒ —</small></div><div class="l719pn"><b class="l647t" style="color:#ffd98a;font-size:16px"></b><div style="width:min(340px,70vw);height:7px;background:#20180f;border:1px solid #6b5a3a;border-radius:4px;overflow:hidden"><i class="l647b" style="display:block;height:100%;width:0;background:linear-gradient(90deg,#a8752a,#f0c060);transition:width .2s"></i></div><small class="l647s" style="color:#bfae8c;min-height:1.2em"></small></div>`;
  document.body.appendChild(o);return o}
@@ -143,7 +142,7 @@ function __tk643Hit(a,t){
  t.hp<=0&&(t.hp=0,t.__tkKiller=a.tkSide,t.__killOwner452=`ai`,a.__tkProf&&(a.__tkProf.__pts=(a.__tkProf.__pts||0)+__tk662Pts(t),__tk649Title(a)));
  const cam=window.VLI_VIEWPORT_BUDGET?window.VLI_VIEWPORT_BUDGET.inCamera(a.x,a.y):!0;if(!cam||j.quiet)return;
  a.act=`at`;a.actT=0;
- const nfx=(j.fx||[]).length;if(a.tvFighter&&a.tvSkills&&a.tvSkills[0]&&typeof vf==`function`&&(j.tk.boat?nfx<24&&!(nfx>10&&Math.random()<.6)&&Math.hypot(a.x-N.x,a.y-N.y)<650/* v658: the whole boat is on screen — far fewer AI-vs-unit skill effects */:!(nfx>50&&Math.random()<.7)&&Math.hypot(a.x-N.x,a.y-N.y)<900)/* v648: fewer AI-vs-AI skill effects when the screen is already busy */&&__aiArt720(a,a.tvSkills[0])/* v720 */){const n=I,cs666=j.aiCastSource;try{a.tvFxState&&(I=a.tvFxState),j.aiCastSource=a/* v666 */,vf(a,t,a.tvSkills[0])}catch(e){}finally{I=n,j.aiCastSource=cs666}}}
+ const nfx=(j.fx||[]).length;if(a.tvFighter&&a.tvSkills&&a.tvSkills[0]&&typeof vf==`function`&&(j.tk.boat?nfx<24&&!(nfx>10&&Math.random()<.6)&&Math.hypot(a.x-N.x,a.y-N.y)<650/* v658: the whole boat is on screen — far fewer AI-vs-unit skill effects */:!(nfx>50&&Math.random()<.7)&&Math.hypot(a.x-N.x,a.y-N.y)<900)/* v648: fewer AI-vs-AI skill effects when the screen is already busy */&&(__aiArt720(a,a.tvSkills[0])||(__aiRanged720(a)&&__uf720(a,t),!1))/* v720: skill art only when ready; v721: a ranged skill still loading shows a ranged basic shot */){const n=I,cs666=j.aiCastSource;try{a.tvFxState&&(I=a.tvFxState),j.aiCastSource=a/* v666 */,vf(a,t,a.tvSkills[0])}catch(e){}finally{I=n,j.aiCastSource=cs666}}}
 function __tk643Unit(e,dt){
  const tk=j.tk;if(!tk||!tk.ready)return!0;
  e.__tkT=(e.__tkT||0)-dt;/* v648: watchdog — an AI that has not moved 30 px in 4 s while not fighting in range gets a new goal; 3 times in a row -> moved to an open spot */if(e.tvFighter){const w=e.__tkW||(e.__tkW={x:e.x,y:e.y,t:0,n:0});w.t+=dt;if(w.t>=4){const still=Math.hypot(e.x-w.x,e.y-w.y)<30,fighting=e.__tkTarget===N||performance.now()-(e.__tkHitAt||0)<2500;if(still&&!fighting){w.n++;e.__tkWp=null;e.__tkTarget=null;e.__tkT=1.5;e._pp=null;e._pk=null;if(w.n>=3){const[x,y]=__tk643Pt(tk.boat&&e.__slice664!=null?__boat664Cells(e.__slice664,0):tk.Z.all);e.x=x;e.y=y;w.n=0}}else w.n=0;w.x=e.x;w.y=e.y;w.t=0}}let tg=e.__tkTarget;
@@ -425,4 +424,10 @@ window.VLI_AIART720={status:()=>({waiting:[...__aiNeed720.keys()],missing:[...__
    running and attacking were preloaded, so a mounted death stood still until its strips arrived. */
 function __rideDie720(cfg,dir,pr){const R=window.__jxRiding33;if(!R||!cfg||typeof nm!==`object`||!nm)return;const g=nm.tabs[cfg.sx]||{};for(const n in am){const r=cfg.rows&&cfg.rows[sm[n]];if(r==null||r<0)continue;const i=((g[n]||{})[r]||{})[`骑马死亡`];if(!i)continue;const k=cm(cfg.sx,i),m=nm.sheets[k];if(!m||!R.has(k))continue;const d=(((dir|0)%8)+8)%8;R.complete(k,m[5]>=8?d:Math.floor(d*m[5]/8),pr)}}
 setInterval(()=>{try{if(!window.__jxRiding33)return;j.jx&&j.jx.ride&&__rideDie720(j.jx,N.dir,2);if(!(j.tk||j.tyvo))return;const L=[];for(const t of j.enemies||[]){if(!t||t.dead||!t.tvRide||!(t.hp>0)||t.hp>t.max*.6)continue;const d=(t.x-N.x)**2+(t.y-N.y)**2;d<81e4&&L.push([d,t])}L.sort((a,b)=>a[0]-b[0]);for(const [d,t] of L.slice(0,6)){const e=__rideJx717(t);e&&__rideDie720(e,t.dir,d<302500?2:1)}}catch(e){}},300);
+/* v721: the fallback while the skill art loads follows the skill: a ranged skill -> ranged basic hit (series missile, range up to 200),
+   a melee skill -> melee basic hit at melee range. */
+function __aiRanged720(e){const sk=e&&e.tvFighter&&e.tvSkills&&e.tvSkills[0];if(!sk)return!1;const s=w[sk.id];return s?!s.melee:(+sk.rad||0)>150}
+function __aiFb720(e){if(!(j.tyvo||j.tk)||!e||!e.tvFighter||!e.tvSkills||!e.tvSkills[0])return 0;return __aiRanged720(e)?Math.max(e.r+24,Math.min(200,+e.tvSkills[0].rad||200)):e.r+24}
+function __aiFbR720(e){return!!(e&&e.tvFighter&&(j.tyvo||j.tk)&&e.__art720&&!e.__art720.ok&&__aiRanged720(e))}
+function __uf720(e,g){if(j.quiet||j.fx.length>cf||!g)return;const m=B.m[lf[e.series]],f=m&&m.fly;if(!f)return;const x1=e.x,y1=e.y-20,x2=g.x,y2=g.y-14,dx=x2-x1,dy=y2-y1;j.fx.push({k:`mis`,s:f,hit:m.hit,x1,y1,x2,y2,t:0,life:u(Math.hypot(dx,dy)/(m.spd||360),.08,.6),dir:ff(dx,dy),scale:u(66/f.w,.38,1.05)})}
 function RR675(u){if(!u||!u.tvFighter)return 0;if(u.__rr675!=null)return u.__rr675;const fx=u.tvFxState||null,sk=fx&&fx.sk673;let v=0;if(sk&&fx.fac===`kunlun`&&+sk[630]>0&&w[630]){const x=Xe(w[630],`returnres_p`,+sk[630]);v=x?Math.max(0,+x[0]||0):0}return u.__rr675=v}

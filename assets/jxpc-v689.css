@@ -102,7 +102,7 @@ body.jxpc #q627trk{top:86px!important;background:linear-gradient(90deg,#000b,#00
 body.jxpc #toast{bottom:104px!important}
 
 /* ---------- cửa sổ kiểu JX ---------- */
-body.jxpc #panel{position:fixed!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-52%)!important;width:min(760px,94vw)!important;height:min(600px,calc(100vh - 140px))!important;max-height:none!important;z-index:30;
+body.jxpc #panel{position:fixed!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-52%) scale(.84)!important;width:min(760px,94vw)!important;height:min(600px,calc(100vh - 140px))!important;max-height:none!important;z-index:30;
  background:linear-gradient(#0d110fe6,#0d110fe6),url(../ui/jx/flor.png) #1b1d19!important;border:3px solid transparent!important;border-image:url(../ui/jx/frame.png) 12 13 12 13 stretch!important;border-radius:0!important;box-shadow:0 6px 30px #000e!important;font-family:Tahoma,Verdana,sans-serif}
 body.jxpc #panel .mainui-panel-header{height:28px;display:flex;align-items:center;justify-content:center;position:relative;background:url(../ui/jx/title.png) center/200px 28px no-repeat!important;border:0!important;color:#ffd94e;font:bold 13px Tahoma,Verdana,sans-serif;text-shadow:0 1px 0 #000}
 body.jxpc #panel #mainuiPanelClose{position:absolute;right:4px;top:3px;width:20px;height:20px;border:1px solid #5d6f5c;border-radius:2px;background:linear-gradient(#3a2620,#1a0e0b);color:#e8c48a;font-size:11px;padding:0}
@@ -172,3 +172,6 @@ body.jxpc #top #giftBtn.on::after{content:"";position:absolute;right:1px;top:1px
 
 /* v701: drop the sample-game tb_* art under the 5 feature tabs (the [data-t] rules outranked v700) */
 body.jxpc #tabs button[data-t]{background-image:none!important}
+
+/* v721: feature popups 84% on PC */
+body.jxpc #modal .mbox{transform:scale(.84);transform-origin:50% 50%}
