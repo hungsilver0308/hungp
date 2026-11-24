@@ -442,12 +442,25 @@ function __uf720(e,g){if(j.quiet||j.fx.length>cf||!g)return;const m=B.m[lf[e.ser
 const __drs725={s:1,base:0,kd:0,n:0,t0:0,good:0,cool:0,fps:0,target:0,changes:0,chk:null,hold:0};
 function __drsOff725(){try{return localStorage.getItem(`drs725`)===`off`}catch(e){return!1}}
 function __drsKd725(k){__drs725.base=k;if(__drsOff725())return __drs725.kd=k;const mob=document.body.classList.contains(`mob`),fl=Math.min(k,mob?.7:.85);return __drs725.kd=Math.max(fl,k*__drs725.s)}
-function __drsTick725(t){requestAnimationFrame(__drsTick725);const D=__drs725;if(!D.t0){D.t0=t;D.n=0;return}D.n++;const el=t-D.t0;if(el<2000)return;const fps=D.n*1000/el;D.t0=t;D.n=0;D.fps=Math.round(fps);
+function __drsTick725(t){requestAnimationFrame(__drsTick725);__mtWrap726();const D=__drs725;if(!D.t0){D.t0=t;D.n=0;return}D.n++;const el=t-D.t0;if(el<2000)return;const fps=D.n*1000/el;D.t0=t;D.n=0;D.fps=Math.round(fps);
  const L=document.getElementById(`load647`);if(document.hidden||L&&L.style.display===`flex`||__drsOff725()||typeof kf!==`function`){D.good=0;return}if(D.cool>0){D.cool--;return}
  let tg=60;try{tg=Xk()}catch(e){}D.target=tg;const mob=document.body.classList.contains(`mob`),fl=mob?.7:.85,minS=D.base>0?Math.min(1,fl/D.base):.6;
  if(D.chk){const c=D.chk;D.chk=null;if(fps<c.fps*1.08&&fps<tg*.8){D.s=c.s;D.hold=performance.now()+6e4;D.changes++;try{kf()}catch(e){}return}}/* a step that did not help (CPU-bound frame) is undone and no step down for 60 s */
  if(fps<tg*.8&&D.s>minS+.001&&!(D.hold>performance.now())){D.chk={fps,s:D.s};D.s=Math.max(minS,D.s*.85);D.good=0;D.changes++;try{kf()}catch(e){}}
  else if(fps>=tg*.95){if(++D.good>=3&&D.s<1){D.s=Math.min(1,D.s/.88);D.good=0;D.cool=1;D.changes++;try{kf()}catch(e){}}}else D.good=0}
+/* v726: the map picture is drawn from 512 px tiles. The whole 3584 px map is a 49 MB texture; drawing it every frame kept half of
+   Chrome's canvas texture budget busy, and once the frame's images went past that budget the map was uploaded to the GPU again and again
+   (130-180 ms frames with an idle main thread, measured on a GTX 1650 laptop in Tống Kim). Tiles are cut once per map with
+   createImageBitmap (off the main thread) and only the ones on screen are drawn, each with a 2 px overlap so no seams show.
+   Hooked on the main canvas context's drawImage, so the map draw code itself (Pf) is unchanged. */
+const __mt726={img:null,T:512,P:2,cols:0,rows:0,tiles:null,ready:!1,busy:!1,fail:!1,iw:0,ih:0};
+function __mapTiles726(img){const M=__mt726;if(typeof createImageBitmap!=='function')return null;const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;if(!iw||!ih)return null;
+ if(M.img!==img||M.iw!==iw){if(M.tiles)for(const t of M.tiles)try{t&&t.b&&t.b.close&&t.b.close()}catch(e){}M.img=img;M.iw=iw;M.ih=ih;M.tiles=null;M.ready=!1;M.busy=!1;M.fail=!1}
+ if(M.ready)return M;if(M.busy||M.fail||iw*ih<4e6)return null;M.busy=!0;const T=M.T,P=M.P,cols=Math.ceil(iw/T),rows=Math.ceil(ih/T),jobs=[];
+ for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const sx=Math.max(0,x*T-P),sy=Math.max(0,y*T-P),ex=Math.min(iw,(x+1)*T+P),ey=Math.min(ih,(y+1)*T+P);jobs.push(createImageBitmap(img,sx,sy,ex-sx,ey-sy).then(b=>({b,sx,sy,sw:ex-sx,sh:ey-sy})))}
+ Promise.all(jobs).then(L=>{if(M.img!==img){for(const t of L)try{t.b.close()}catch(e){}return}M.tiles=L;M.cols=cols;M.rows=rows;M.ready=!0;M.busy=!1}).catch(()=>{M.busy=!1;M.fail=!0});return null}
+window.VLI_MAPTILES726={status:()=>({ready:__mt726.ready,busy:__mt726.busy,fail:__mt726.fail,tiles:__mt726.tiles?__mt726.tiles.length:0,size:__mt726.iw+'x'+__mt726.ih})};
+function __mtWrap726(){if(typeof R===`undefined`||!R||R.__mt726)return;const o=R.drawImage;R.__mt726=1;R.drawImage=function(im,sx,sy,sw,sh,dx,dy,dw,dh){if(arguments.length===9&&im instanceof HTMLImageElement&&/\/img\/z\//.test(im.src||``)&&sw>0&&sh>0&&dw>0&&dh>0){const mt=__mapTiles726(im);if(mt){const T=mt.T,kx=sw/dw,ky=sh/dh,a0=Math.max(0,Math.floor(sx/T)),a1=Math.min(mt.cols-1,Math.floor((sx+sw-1)/T)),b0=Math.max(0,Math.floor(sy/T)),b1=Math.min(mt.rows-1,Math.floor((sy+sh-1)/T));for(let ty=b0;ty<=b1;ty++)for(let tx=a0;tx<=a1;tx++){const q=mt.tiles[ty*mt.cols+tx];q&&o.call(this,q.b,0,0,q.sw,q.sh,dx+(q.sx-sx)/kx,dy+(q.sy-sy)/ky,q.sw/kx,q.sh/ky)}return}}return o.apply(this,arguments)}}
 requestAnimationFrame(__drsTick725);
 window.VLI_DRS725={status:()=>({scale:+__drs725.s.toFixed(3),kd:+(+__drs725.kd).toFixed(3),base:+(+__drs725.base).toFixed(3),fps:__drs725.fps,target:__drs725.target,changes:__drs725.changes,canvas:(()=>{const c=document.getElementById(`arena`);return c?c.width+`x`+c.height:``})()})};
 try{const d=Object.getOwnPropertyDescriptor(Node.prototype,`textContent`);if(d&&d.set&&!Node.prototype.__tc725){Object.defineProperty(Node.prototype,`textContent`,{configurable:!0,enumerable:d.enumerable,get:d.get,set(v){const f=this.firstChild;if(f&&f===this.lastChild&&f.nodeType===3&&this.nodeType===1&&f.data===String(v??``))return;d.set.call(this,v)}});Node.prototype.__tc725=!0}}catch(e){}
