@@ -431,4 +431,25 @@ function __aiRanged720(e){const sk=e&&e.tvFighter&&e.tvSkills&&e.tvSkills[0];if(
 function __aiFb720(e){if(!(j.tyvo||j.tk)||!e||!e.tvFighter||!e.tvSkills||!e.tvSkills[0])return 0;return __aiRanged720(e)?Math.max(e.r+24,Math.min(200,+e.tvSkills[0].rad||200)):e.r+24}
 function __aiFbR720(e){return!!(e&&e.tvFighter&&(j.tyvo||j.tk)&&e.__art720&&!e.__art720.ok&&__aiRanged720(e))}
 function __uf720(e,g){if(j.quiet||j.fx.length>cf||!g)return;const m=B.m[lf[e.series]],f=m&&m.fly;if(!f)return;const x1=e.x,y1=e.y-20,x2=g.x,y2=g.y-14,dx=x2-x1,dy=y2-y1;j.fx.push({k:`mis`,s:f,hit:m.hit,x1,y1,x2,y2,t:0,life:u(Math.hypot(dx,dy)/(m.spd||360),.08,.6),dir:ff(dx,dy),scale:u(66/f.w,.38,1.05)})}
+/* v725: laptop / phone performance.
+   1) Dynamic render resolution: every 2 s the frame rate is compared with the game's own target (Xk(): 60 PC, 30 phone, 30/15 saver,
+      120 super frames). Below 80% of it the canvas resolution steps down 15% (floor: 0.85 canvas px per screen px on PC, 0.7 on phones);
+      after 3 windows at 95% or better it steps back up. A step down that does not raise the frame rate by 8% (the frame is CPU-bound) is undone and
+      no step down happens for 60 s, so the picture is not blurred for nothing. Not while loading or in a hidden tab. Off with localStorage drs725=off.
+   2) Text that is set to what it already shows is left alone (the HUD rewrote ~12 labels 8x/s and the quest bar each frame; every
+      rewrite meant a layout).
+   3) The faction avatars of the character-creation window stop redrawing (10 per 100 ms) while that window is hidden. */
+const __drs725={s:1,base:0,kd:0,n:0,t0:0,good:0,cool:0,fps:0,target:0,changes:0,chk:null,hold:0};
+function __drsOff725(){try{return localStorage.getItem(`drs725`)===`off`}catch(e){return!1}}
+function __drsKd725(k){__drs725.base=k;if(__drsOff725())return __drs725.kd=k;const mob=document.body.classList.contains(`mob`),fl=Math.min(k,mob?.7:.85);return __drs725.kd=Math.max(fl,k*__drs725.s)}
+function __drsTick725(t){requestAnimationFrame(__drsTick725);const D=__drs725;if(!D.t0){D.t0=t;D.n=0;return}D.n++;const el=t-D.t0;if(el<2000)return;const fps=D.n*1000/el;D.t0=t;D.n=0;D.fps=Math.round(fps);
+ const L=document.getElementById(`load647`);if(document.hidden||L&&L.style.display===`flex`||__drsOff725()||typeof kf!==`function`){D.good=0;return}if(D.cool>0){D.cool--;return}
+ let tg=60;try{tg=Xk()}catch(e){}D.target=tg;const mob=document.body.classList.contains(`mob`),fl=mob?.7:.85,minS=D.base>0?Math.min(1,fl/D.base):.6;
+ if(D.chk){const c=D.chk;D.chk=null;if(fps<c.fps*1.08&&fps<tg*.8){D.s=c.s;D.hold=performance.now()+6e4;D.changes++;try{kf()}catch(e){}return}}/* a step that did not help (CPU-bound frame) is undone and no step down for 60 s */
+ if(fps<tg*.8&&D.s>minS+.001&&!(D.hold>performance.now())){D.chk={fps,s:D.s};D.s=Math.max(minS,D.s*.85);D.good=0;D.changes++;try{kf()}catch(e){}}
+ else if(fps>=tg*.95){if(++D.good>=3&&D.s<1){D.s=Math.min(1,D.s/.88);D.good=0;D.cool=1;D.changes++;try{kf()}catch(e){}}}else D.good=0}
+requestAnimationFrame(__drsTick725);
+window.VLI_DRS725={status:()=>({scale:+__drs725.s.toFixed(3),kd:+(+__drs725.kd).toFixed(3),base:+(+__drs725.base).toFixed(3),fps:__drs725.fps,target:__drs725.target,changes:__drs725.changes,canvas:(()=>{const c=document.getElementById(`arena`);return c?c.width+`x`+c.height:``})()})};
+try{const d=Object.getOwnPropertyDescriptor(Node.prototype,`textContent`);if(d&&d.set&&!Node.prototype.__tc725){Object.defineProperty(Node.prototype,`textContent`,{configurable:!0,enumerable:d.enumerable,get:d.get,set(v){const f=this.firstChild;if(f&&f===this.lastChild&&f.nodeType===3&&this.nodeType===1&&f.data===String(v??``))return;d.set.call(this,v)}});Node.prototype.__tc725=!0}}catch(e){}
+function __vis725(e){return!!(e&&e.isConnected&&e.getClientRects().length)}
 function RR675(u){if(!u||!u.tvFighter)return 0;if(u.__rr675!=null)return u.__rr675;const fx=u.tvFxState||null,sk=fx&&fx.sk673;let v=0;if(sk&&fx.fac===`kunlun`&&+sk[630]>0&&w[630]){const x=Xe(w[630],`returnres_p`,+sk[630]);v=x?Math.max(0,+x[0]||0):0}return u.__rr675=v}
