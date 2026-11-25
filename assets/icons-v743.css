@@ -17,10 +17,10 @@ body.jxpc #bridgeAuthPill::before{background-size:84px 28px!important;background
 body.jxpc #bridgeAuthPill:hover::before{background-position:-28px 0!important}
 body.jxpc #autoControls #autoSettingsBtn{background:url(../ui/jx/tb_sys.png) 1px 1px/84px 28px no-repeat,#000!important}
 body.jxpc #autoControls #autoSettingsBtn:hover{background-position:-27px 1px,0 0!important;filter:none!important}
-/* v743: phone Khinh công button like the PC one: black ground, foot icon on top, the three charge dots (white) at the bottom, no captions */
+/* v743: phone Khinh công button like the PC one: black ground, foot icon on top, the three charge dots (gold #ffe37a like PC since v744) at the bottom, no captions */
 body:not(.jxpc) #pad #bKhinhCong{background:url(./khinh-cong-world44.webp) 50% 3px/18px 18px no-repeat,#000!important;border-color:#6c8597!important}
 body:not(.jxpc) #pad #bKhinhCong>span,body:not(.jxpc) #pad #bKhinhCong .timer{display:none!important}
-body:not(.jxpc) #pad #bKhinhCong .charges{inset:auto 0 2px 0!important;top:auto!important;font-size:8px!important;line-height:8px!important;letter-spacing:1px;color:#fff!important;text-shadow:0 0 2px #000,0 0 1px #000;z-index:6!important}
+body:not(.jxpc) #pad #bKhinhCong .charges{inset:auto 0 2px 0!important;top:auto!important;font-size:8px!important;line-height:8px!important;letter-spacing:1px;color:#ffe37a!important;text-shadow:0 0 2px #000;z-index:6!important}
 /* v743: Thổ Địa Phù button on a black ground (was pale gold) */
 #pad #bTp{background:#000!important}
 /* v743: walker / horse icon exactly in the middle of the PC slot (it was absolutely placed at 3,3 in a 37 x 39 cell) */
