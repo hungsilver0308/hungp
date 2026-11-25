@@ -530,4 +530,9 @@ function __tkTop745(tk){const seen=new Set,L=[{n:`Bạn`,f:C[I.fac]&&C[I.fac].na
 const __tp745={x:null,y:null,map:null,el:null,t:0};
 function __tp745Tick(){try{if(typeof N!==`undefined`&&N&&typeof j!==`undefined`&&j){const S=__tp745,mk=String(Ht&&Ht.key);if(S.x!=null&&S.map===mk&&Math.hypot(N.x-S.x,N.y-S.y)>450){try{jf()}catch(e){}let el=S.el;if(!el){el=S.el=document.createElement(`div`);el.id=`tp745`;el.style.cssText=`position:fixed;inset:0;background:#000;z-index:8990;pointer-events:none;opacity:0;transition:opacity .28s ease-out`;document.body.appendChild(el)}el.style.transition=`none`;el.style.opacity=`1`;clearTimeout(S.t);S.t=setTimeout(()=>{el.style.transition=`opacity .28s ease-out`;el.style.opacity=`0`},180)}S.x=N.x;S.y=N.y;S.map=mk}}catch(e){}requestAnimationFrame(__tp745Tick)}
 requestAnimationFrame(__tp745Tick);
+/* v748: a player with a mount equipped is on the horse whenever a map or a game mode is entered (field map, town, Tống Kim, Đua Thuyền,
+   Tỷ Võ, tower, dungeon…), whatever the riding state was before. Checked every 0.3 s against the map key + mode; mounts stay out of
+   the balance (STANDARD v555). */
+let __mnt748=null;
+setInterval(()=>{try{if(!I||!I.fac||typeof Ht===`undefined`)return;const k=String(Ht.key)+`|${j.town?`t`:``}|${j.tk?1:0}|${j.dg?j.dg.kind:``}|${j.tyvo?1:0}|${j.tower?1:0}`;if(k===__mnt748)return;__mnt748=k;const h=I.eq&&I.eq.horse;if(!h||typeof ei===`function`&&!ei(h))return;typeof __rm732!==`undefined`&&(__rm732.off=!1);I.ride||__ride731(!0)}catch(e){}},300);
 function RR675(u){if(!u||!u.tvFighter)return 0;if(u.__rr675!=null)return u.__rr675;const fx=u.tvFxState||null,sk=fx&&fx.sk673;let v=0;if(sk&&fx.fac===`kunlun`&&+sk[630]>0&&w[630]){const x=Xe(w[630],`returnres_p`,+sk[630]);v=x?Math.max(0,+x[0]||0):0}return u.__rr675=v}
