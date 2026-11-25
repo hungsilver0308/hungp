@@ -117,7 +117,7 @@
         if (!paused) {
           paused = true;
           updateCloudStatus('Tạm dừng lưu');
-          alert('Tài khoản vừa được lưu từ trình duyệt hoặc máy khác, nên trình duyệt này tạm dừng lưu đám mây để không ghi đè các nhân vật đó.\n\nMuốn chơi tiếp ở đây: tải lại trang (sẽ hỏi chọn bản nào) hoặc bấm "Lưu ngay" trong mục Tài khoản.');
+          uiAlert751('Tài khoản vừa được lưu từ trình duyệt hoặc máy khác, nên trình duyệt này tạm dừng lưu đám mây để không ghi đè các nhân vật đó.\n\nMuốn chơi tiếp ở đây: tải lại trang (sẽ hỏi chọn bản nào) hoặc bấm "Lưu ngay" trong mục Tài khoản.');
         }
         return false;
       }
@@ -130,11 +130,31 @@
     return false;
   }
 
+  /* v751: the account dialogs are drawn in the page. Native alert/confirm are dismissed at once in some embedded browsers (the Claude
+     desktop browser pane among them): confirm() answered "Hủy" twice, so logging in with a different character on this browser always
+     ended in "Đã đăng xuất". Without a document (tests) the native calls are used. */
+  function uiDialog751(text, cancel) {
+    const doc = typeof document !== 'undefined' ? document : null;
+    if (!doc || typeof doc.createElement !== 'function' || !doc.body) return Promise.resolve(cancel ? confirm(text) : (alert(text), true));
+    return new Promise(done => {
+      const wrap = doc.createElement('div');
+      wrap.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:12px';
+      const box = doc.createElement('div');
+      box.style.cssText = 'max-width:420px;width:100%;background:linear-gradient(180deg,#1c140c,#0e0a06);border:1px solid #8a6a36;border-radius:8px;box-shadow:0 8px 28px #000c;padding:14px 16px;color:#e8dcc8;font:13px/1.5 "IBM Plex Mono",monospace';
+      const p = doc.createElement('div'); p.style.cssText = 'white-space:pre-wrap;margin-bottom:12px;max-height:60vh;overflow:auto'; p.textContent = text;
+      const row = doc.createElement('div'); row.style.cssText = 'display:flex;gap:8px;justify-content:flex-end';
+      const mk = (label, val, main) => { const b = doc.createElement('button'); b.type = 'button'; b.textContent = label; b.style.cssText = 'padding:6px 16px;border-radius:5px;cursor:pointer;font:inherit;border:1px solid ' + (main ? '#ca8a04;background:#ca8a04;color:#fff' : '#6b5a3a;background:#2a2218;color:#e8dcc8'); b.onclick = () => { wrap.remove(); done(val); }; return b; };
+      if (cancel) row.appendChild(mk('Hủy', false, false));
+      row.appendChild(mk('OK', true, true));
+      box.appendChild(p); box.appendChild(row); wrap.appendChild(box); doc.body.appendChild(wrap);
+    });
+  }
+  const uiAlert751 = text => uiDialog751(text, false), uiConfirm751 = text => uiDialog751(text, true);
   function signOutLocal(message) {
     token = ''; currentUser = ''; synced = false;
     localStorage.removeItem('volam_token'); localStorage.removeItem('volam_username');
     updateAuthPill();
-    if (message) alert(message);
+    if (message) uiAlert751(message);
   }
   const same = (a, b) => a && b && (a.d === b.d || (a.name === b.name && a.lvl === b.lvl && a.xp === b.xp));
   const label = (key, x) => `ô ${slotNo(key)}: "${x.name}" cấp ${x.lvl}`;
@@ -171,8 +191,8 @@
       if (diff.length) {
         const lines = diff.map(k => `• Ô ${slotNo(k)}: trình duyệt "${info(local[k]).name}" cấp ${info(local[k]).lvl}, máy chủ "${info(cloud[k]).name}" cấp ${info(cloud[k]).lvl}`).join('\n');
         const head = why === 'save' ? 'Tài khoản vừa được lưu từ nơi khác.\n' : '';
-        if (confirm(`${head}Các ô nhân vật sau khác nhau giữa trình duyệt này và máy chủ:\n${lines}\n\nOK: dùng bản trên máy chủ cho các ô này (bản hiện tại được giữ bản sao).\nHủy: giữ bản của trình duyệt này (sẽ hỏi có đưa lên máy chủ không).`)) keepLocal = false;
-        else if (!confirm(`Đưa các nhân vật của trình duyệt này lên máy chủ, thay cho bản trên máy chủ ở các ô trên?\n\nOK: thay trên máy chủ.\nHủy: đăng xuất, giữ nguyên cả hai.`)) {
+        if (await uiConfirm751(`${head}Các ô nhân vật sau khác nhau giữa trình duyệt này và máy chủ:\n${lines}\n\nOK: dùng bản trên máy chủ cho các ô này (bản hiện tại được giữ bản sao).\nHủy: giữ bản của trình duyệt này (sẽ hỏi có đưa lên máy chủ không).`)) keepLocal = false;
+        else if (!(await uiConfirm751(`Đưa các nhân vật của trình duyệt này lên máy chủ, thay cho bản trên máy chủ ở các ô trên?\n\nOK: thay trên máy chủ.\nHủy: đăng xuất, giữ nguyên cả hai.`))) {
           signOutLocal('Đã đăng xuất. Nhân vật trên trình duyệt này và trên máy chủ đều được giữ nguyên.');
           return 'none';
         }
@@ -189,17 +209,17 @@
       const added = cloudOnly.concat(newer, keepLocal ? [] : diff);
       if (reload) {
         restoreLock = true;
-        alert('Đã tải nhân vật từ máy chủ:\n' + added.map(k => '• ' + label(k, info(cloud[k]))).join('\n') + (diff.length && !keepLocal ? '\nBản cũ của trình duyệt này được giữ bản sao.' : ''));
+        await uiAlert751('Đã tải nhân vật từ máy chủ:\n' + added.map(k => '• ' + label(k, info(cloud[k]))).join('\n') + (diff.length && !keepLocal ? '\nBản cũ của trình duyệt này được giữ bản sao.' : ''));
         location.reload();
         return 'cloud';
       }
-      if (added.length) alert('Đã thêm nhân vật từ máy chủ vào trình duyệt này:\n' + added.map(k => '• ' + label(k, info(cloud[k]))).join('\n') + '\nVào mục chọn nhân vật để chơi.');
+      if (added.length) uiAlert751('Đã thêm nhân vật từ máy chủ vào trình duyệt này:\n' + added.map(k => '• ' + label(k, info(cloud[k]))).join('\n') + '\nVào mục chọn nhân vật để chơi.');
       // Anything this browser has that the account lacks (or the player chose to keep) goes up now.
       if (localOnly.length || older.length || (diff.length && keepLocal)) {
         if (why !== 'save' && !(diff.length && keepLocal)) { updateCloudStatus('Chưa lưu đám mây'); return 'local'; }
         conflictOpen = false;
         const ok = await triggerCloudSave(true);
-        if (diff.length && keepLocal) alert(ok ? 'Đã đưa nhân vật của trình duyệt này lên máy chủ.' : 'Chưa lưu được lên máy chủ, hãy thử lại.');
+        if (diff.length && keepLocal) uiAlert751(ok ? 'Đã đưa nhân vật của trình duyệt này lên máy chủ.' : 'Chưa lưu được lên máy chủ, hãy thử lại.');
         return 'local';
       }
       return added.length ? 'merged' : 'same';
@@ -406,13 +426,13 @@
           if (isRegMode) {
             // The new account holds this browser's character as revision 1.
             setSync(d.rev || 1);
-            alert(`Chào mừng ${currentUser}! Đã tạo tài khoản và lưu các nhân vật của trình duyệt này lên máy chủ.`);
+            uiAlert751(`Chào mừng ${currentUser}! Đã tạo tài khoản và lưu các nhân vật của trình duyệt này lên máy chủ.`);
             return;
           }
           try { localStorage.removeItem('volam_sync'); } catch (e) {}
           if (readPendingExit()) { await startupSync(); return; }
           const result = await reconcile({ rev: d.rev, all: d.all, raw: d.raw, state: d.state }, 'login');
-          if (result === 'same') alert(`Chào mừng ${currentUser}! Nhân vật trên trình duyệt này và trên máy chủ giống nhau.`);
+          if (result === 'same') uiAlert751(`Chào mừng ${currentUser}! Nhân vật trên trình duyệt này và trên máy chủ giống nhau.`);
           else if (result === 'local') updateCloudStatus('Chưa lưu đám mây');
           return;
           modal.style.display = 'none';
@@ -426,8 +446,8 @@
       document.getElementById('btnManualSaveBridge').onclick = async () => {
         if (!synced) { await startupSync(); if (!synced) return; }
         const ok = await triggerCloudSave(true);
-        if (ok) alert('Đã lưu nhân vật lên máy chủ.');
-        else if (token && !conflictOpen && !restoreLock) alert('Chưa lưu được lên máy chủ, hãy thử lại sau.');
+        if (ok) uiAlert751('Đã lưu nhân vật lên máy chủ.');
+        else if (token && !conflictOpen && !restoreLock) uiAlert751('Chưa lưu được lên máy chủ, hãy thử lại sau.');
       };
       document.getElementById('btnLogoutBridge').onclick = async () => {
         if (synced && !restoreLock) { const saved = await triggerCloudSave(true); if (!saved) queueExitSave(); }
@@ -439,7 +459,7 @@
         localStorage.removeItem('volam_sync');
         updateAuthPill();
         modal.style.display = 'none';
-        alert('Đã đăng xuất tài khoản.');
+        uiAlert751('Đã đăng xuất tài khoản.');
       };
     }
 
