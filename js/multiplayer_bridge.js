@@ -304,7 +304,7 @@
       pill.innerHTML = `🟢 <span>${currentUser}</span> <small style="color:#86efac;font-size:10px" id="cloudStatusTxt">(Lưu thủ công)</small>`;
       pill.title = `Tài khoản: ${currentUser} — bấm Lưu ngay để lưu đám mây`;
     } else {
-      pill.innerHTML = `☁️ <span>Đăng nhập</span>`;
+      pill.innerHTML = `<i class="auth-ico743" aria-hidden="true"></i><span>Đăng nhập</span>`;
       pill.title = `Nhấp để Đăng nhập hoặc Tạo tài khoản lưu đám mây`;
     }
   }
