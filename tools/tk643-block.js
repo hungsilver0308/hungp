@@ -530,4 +530,9 @@ function __tkTop745(tk){const seen=new Set,L=[{n:`Bạn`,f:C[I.fac]&&C[I.fac].na
 const __tp745={x:null,y:null,map:null,el:null,t:0};
 function __tp745Tick(){try{if(typeof N!==`undefined`&&N&&typeof j!==`undefined`&&j){const S=__tp745,mk=String(Ht&&Ht.key);if(S.x!=null&&S.map===mk&&Math.hypot(N.x-S.x,N.y-S.y)>450){try{jf()}catch(e){}let el=S.el;if(!el){el=S.el=document.createElement(`div`);el.id=`tp745`;el.style.cssText=`position:fixed;inset:0;background:#000;z-index:8990;pointer-events:none;opacity:0;transition:opacity .28s ease-out`;document.body.appendChild(el)}el.style.transition=`none`;el.style.opacity=`1`;clearTimeout(S.t);S.t=setTimeout(()=>{el.style.transition=`opacity .28s ease-out`;el.style.opacity=`0`},180)}S.x=N.x;S.y=N.y;S.map=mk}}catch(e){}requestAnimationFrame(__tp745Tick)}
 requestAnimationFrame(__tp745Tick);
+/* v746: the centre-screen notice (j.banner: map name, Tống Kim side, boss down, …) is drawn as a small framed window sized to its text
+   instead of a dark strip across the whole screen. */
+function __ban746(t){const B=j.banner;let w=0;try{t.font=`20px "IBM Plex Mono", monospace`;w=t.measureText(B.text||``).width;t.font=`12px "IBM Plex Mono", monospace`;w=Math.max(w,t.measureText(B.sub||``).width)}catch(e){w=M.w*.5}
+ w=Math.min(M.w-16,Math.ceil(w)+48);const x=Math.round((M.w-w)/2)+.5,y=Math.round(M.h*.36)+.5,h=54,r=6;t.beginPath();t.moveTo(x+r,y);t.arcTo(x+w,y,x+w,y+h,r);t.arcTo(x+w,y+h,x,y+h,r);t.arcTo(x,y+h,x,y,r);t.arcTo(x,y,x+w,y,r);t.closePath();
+ const g=t.createLinearGradient(0,y,0,y+h);g.addColorStop(0,`rgba(28,20,12,.9)`);g.addColorStop(1,`rgba(14,10,6,.92)`);t.fillStyle=g;t.fill();t.lineWidth=1;t.strokeStyle=`#8a6a36`;t.stroke()}
 function RR675(u){if(!u||!u.tvFighter)return 0;if(u.__rr675!=null)return u.__rr675;const fx=u.tvFxState||null,sk=fx&&fx.sk673;let v=0;if(sk&&fx.fac===`kunlun`&&+sk[630]>0&&w[630]){const x=Xe(w[630],`returnres_p`,+sk[630]);v=x?Math.max(0,+x[0]||0):0}return u.__rr675=v}
