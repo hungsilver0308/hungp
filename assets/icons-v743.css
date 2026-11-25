@@ -28,3 +28,7 @@ body.jxpc #pad #bRide>img{position:static!important;left:auto!important;top:auto
 body:not(.jxpc) #pad #bRide{background:#000!important}
 /* v752: phone top bar without the character portrait — level, name, power and bars only, like PC */
 body:not(.jxpc) #top .hero-mark .lvbox{display:none!important}
+/* v752: phone top bar: the name sits on its own line above the level box (left edge), the rest stays */
+body:not(.jxpc) #top{position:relative}
+body:not(.jxpc) #top .hero-identity{position:absolute!important;left:6px;top:5px;width:auto!important;max-width:46px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;z-index:2}
+body:not(.jxpc) #top .hero-identity #heroName{overflow:hidden;text-overflow:ellipsis}
