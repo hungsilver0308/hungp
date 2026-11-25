@@ -477,4 +477,10 @@ window.VLI_RIDE727={allowed:()=>__ra727s.size};
    horse first; AI ride only when their main skill can be used on horseback. */
 window.__HL730=new Set([10,11,29,30,31,35,41,47,50,54,68,71,82,85,88,91,102,105,108,111,113,122,125,128,138,145,148,155,158,164,165,172,176,179,182,249,267,271,303,318,319,323,324,325,328,336,337,339,341,342,343,345,347,349,351,353,357,359,362,365,368,372,375,380,385,713,1055,1056,1059,1060,1061,1062,1063,1065,1066,1069,1071,1073,1074,1076,1078,1079,1080,1081]);
 function __hl730(id){return window.__HL730.has(+id)}
+/* v732: getting off the horse for a skill and back on is silent; after 1 s of moving without casting, a character that got off for a
+   HorseLimit skill rides again (manual running, auto search for monsters / boss, quest auto-walk). A rider who got off with the button stays
+   on foot. */
+function __ride731(on){if(!I||!I.fac)return!1;const h=I.eq&&I.eq.horse;if(!h||typeof ei==`function`&&!ei(h))return!1;if(!!I.ride===!!on)return!1;I.ride=!!on;j.dirty=!0;F();L();const b=document.querySelector(`#bRide`),t=on?`Xuống ngựa`:`Lên ngựa`;b&&(b.title=t,b.setAttribute(`aria-label`,t),b.classList.toggle(`on`,!!on));return!0}
+let __rm732={off:!1,cast:0,serial:-1,x:0,y:0,moved:0};
+setInterval(()=>{try{const S=__rm732;if(!S.off||!I||!I.fac)return;if(I.ride){S.off=!1;return}const now=performance.now();if(j.castSerial322!==S.serial){S.serial=j.castSerial322;S.cast=now;S.moved=0}if(N.act===`at`){S.cast=now;S.moved=0}const d=Math.hypot(N.x-S.x,N.y-S.y);S.x=N.x;S.y=N.y;if(d>2||N.act===`run`)S.moved+=.2;else S.moved=0;if(now-S.cast>=1e3&&S.moved>=.4&&!(j.life<=0)&&!(j.deadT>0)){__ride731(!0)&&(S.off=!1)}}catch(e){}},200);
 function RR675(u){if(!u||!u.tvFighter)return 0;if(u.__rr675!=null)return u.__rr675;const fx=u.tvFxState||null,sk=fx&&fx.sk673;let v=0;if(sk&&fx.fac===`kunlun`&&+sk[630]>0&&w[630]){const x=Xe(w[630],`returnres_p`,+sk[630]);v=x?Math.max(0,+x[0]||0):0}return u.__rr675=v}
