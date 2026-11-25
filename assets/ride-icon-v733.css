@@ -7,3 +7,10 @@
 #bRide:not(.ride-gold){outline:2px solid #6c8597!important;outline-offset:-2px}
 /* v734: phone layout: the Khinh công button shows only its icon and charges, no caption */
 body:not(.jxpc) #bKhinhCong>span{display:none!important}
+/* v741: ride button icons sit exactly in the middle of the button; the walker is the doll's standing frame in white */
+#pad #bRide{display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important}
+#pad #bRide>img{display:block;margin:0!important;flex:none;object-fit:contain}
+/* v741: the "Về thành" button shows the Thổ Địa Phù item icon */
+#pad #bTp{display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important}
+#pad #bTp>.tp-icon{display:block;width:26px;height:28px;object-fit:contain;image-rendering:auto;filter:drop-shadow(0 1px 1px rgba(0,0,0,.7));pointer-events:none}
+body.jxpc #pad #bTp>.tp-icon{width:22px;height:24px}
