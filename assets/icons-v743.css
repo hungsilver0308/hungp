@@ -30,5 +30,26 @@ body:not(.jxpc) #pad #bRide{background:#000!important}
 body:not(.jxpc) #top .hero-mark .lvbox{display:none!important}
 /* v752: phone top bar: the name sits on its own line above the level box (left edge), the rest stays */
 body:not(.jxpc) #top{position:relative}
-body:not(.jxpc) #top .hero-identity{position:absolute!important;left:6px;top:5px;width:auto!important;max-width:46px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;z-index:2}
+body:not(.jxpc) #top .hero-identity{position:absolute!important;left:6px;top:5px;width:auto!important;max-width:66px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;z-index:2}
 body:not(.jxpc) #top .hero-identity #heroName{overflow:hidden;text-overflow:ellipsis}
+/* v754: phone top bar — left: name, level, Lực chiến; middle: stage line and bars; right: silver and KNB on the top line, then the
+   login pill, the full-screen button and the gift box (outermost) evenly spaced (6 px) on the line below. Below 381 px the login pill
+   shows its icon only and the money line uses a smaller font, so nothing overlaps on the narrowest phones. */
+body:not(.jxpc) #top .top-power{position:absolute!important;left:6px;top:52px;margin:0!important;z-index:2}
+body:not(.jxpc) #top .topmid{flex:1 1 auto!important;margin-left:20px!important;margin-right:194px!important;align-self:center;min-width:0;width:auto!important;max-width:none!important}
+body:not(.jxpc) #top .hero-mark{align-self:center}
+body:not(.jxpc) #top #hud{width:100%!important;max-width:100%!important;box-sizing:border-box}
+body:not(.jxpc) #top #stageLbl{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body:not(.jxpc) #top .gold-stack{position:absolute!important;right:6px;top:5px;display:flex!important;flex-direction:row!important;align-items:center;gap:8px;margin:0!important}
+body:not(.jxpc) #top #giftBtn{position:absolute!important;right:6px;top:28px;margin:0!important}
+body:not(.jxpc) #top #compactBtn{position:absolute!important;right:46px;top:28px;margin:0!important}
+body:not(.jxpc) #bridgeAuthPill{position:absolute!important;right:86px;top:28px;height:26px!important;box-sizing:border-box;display:flex!important;align-items:center;margin:0!important}
+@media (max-width:380px){
+ body:not(.jxpc) #top .gold-stack{gap:5px}
+ body:not(.jxpc) #top .gold-stack .money-line{font-size:11px!important}
+ body:not(.jxpc) #top .gold-stack .coin{width:14px!important;height:auto!important}
+ body:not(.jxpc) #bridgeAuthPill{width:30px!important;height:30px!important;top:26px!important;padding:0!important;justify-content:center;border-radius:50%!important}
+ body:not(.jxpc) #bridgeAuthPill>span,body:not(.jxpc) #bridgeAuthPill>small{display:none!important}
+ body:not(.jxpc) #bridgeAuthPill .auth-ico743{margin:0!important}
+ body:not(.jxpc) #top .topmid{margin-right:126px!important}
+}
