@@ -535,4 +535,10 @@ requestAnimationFrame(__tp745Tick);
    the balance (STANDARD v555). */
 let __mnt748=null;
 setInterval(()=>{try{if(!I||!I.fac||typeof Ht===`undefined`)return;const k=String(Ht.key)+`|${j.town?`t`:``}|${j.tk?1:0}|${j.dg?j.dg.kind:``}|${j.tyvo?1:0}|${j.tower?1:0}`;if(k===__mnt748)return;__mnt748=k;const h=I.eq&&I.eq.horse;if(!h||typeof ei===`function`&&!ei(h))return;typeof __rm732!==`undefined`&&(__rm732.off=!1);I.ride||__ride731(!0)}catch(e){}},300);
+/* v749: zoom (owner). The view shows Z times the usual area (Z = I.zoom749 / 100, steps of 10%, 60-160%); the canvas keeps its pixel
+   size, so only the world scale changes (kf: M.w / M.h × Z, Kd ÷ Z; pointer mapping ÷ Z). Default: phones 120% (20% farther), PC 100%.
+   Setting in Khác → Cài đặt → Hiển thị. */
+function __zoom749(){const v=+(I&&I.zoom749);if(v>=60&&v<=160)return v/100;try{return document.body.classList.contains(`mob`)||typeof Ef===`function`&&Ef()?1.2:1}catch(e){return 1}}
+function __zoomSet749(d){if(!I)return;const cur=Math.round(__zoom749()*100);I.zoom749=Math.max(60,Math.min(160,Math.round((cur+d)/10)*10));j.dirty=!0;try{kf()}catch(e){}const l=document.getElementById(`zoom749v`);l&&(l.textContent=I.zoom749+`%`)}
+document.addEventListener(`click`,e=>{const b=e.target&&e.target.closest&&e.target.closest(`[data-zoom749]`);if(!b)return;e.preventDefault();const d=b.dataset.zoom749;d===`0`?(I&&(delete I.zoom749,j.dirty=!0),(()=>{try{kf()}catch(x){}})(),(()=>{const l=document.getElementById(`zoom749v`);l&&(l.textContent=Math.round(__zoom749()*100)+`%`)})()):__zoomSet749(+d)});
 function RR675(u){if(!u||!u.tvFighter)return 0;if(u.__rr675!=null)return u.__rr675;const fx=u.tvFxState||null,sk=fx&&fx.sk673;let v=0;if(sk&&fx.fac===`kunlun`&&+sk[630]>0&&w[630]){const x=Xe(w[630],`returnres_p`,+sk[630]);v=x?Math.max(0,+x[0]||0):0}return u.__rr675=v}
