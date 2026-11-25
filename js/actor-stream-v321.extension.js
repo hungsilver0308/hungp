@@ -10,7 +10,7 @@
  }
  function warm(actor,act,dir,priority=0){
   const hero=actor===N,conf=hero?j.jx:actor.jx,ride=hero?conf?.ride:actor.mounted;
-  if(ride){const attack=hero?j.P?.main:actor.attack;return mounted(conf,act==='at'&&(typeof __anim734==='function'?__anim734(attack)===11:!attack?.useAR)&&conf?.asc?.mg?'mg':act,dir,priority);}
+  if(ride){const attack=hero?j.P?.main:actor.attack;return mounted(conf,act==='at'&&(typeof __anim734==='function'?__anim734(attack)>10:!attack?.useAR)&&conf?.asc?.mg?'mg':act,dir,priority);}
   const avatar=hero?I:actor.avatar;if(!avatar||typeof Ud!=='function')return true;
   const ready=Ud(avatar,act);stats.foot++;
   if(priority>=2&&typeof Hd==='function')for(const sheet of Hd(avatar,act)||[]){const im=Yd[Xu+sheet.f];if(im)im.fetchPriority='high';}
@@ -32,7 +32,7 @@
    if(warm(ai,act,dir,0))warm(ai,act==='run'?'at':'run',dir,0);
   }
  }
- function attackReady(actor,skill,dir){if(j.quiet||window.JXAFK||document.hidden)return true;const conf=actor===N?j.jx:actor.jx;if(conf?.ride)return mounted(conf,(typeof __anim734==='function'?__anim734(skill)===11:!skill?.useAR)&&conf.asc?.mg?'mg':'at',dir,2);return warm(actor,'at',dir,2);}
+ function attackReady(actor,skill,dir){if(j.quiet||window.JXAFK||document.hidden)return true;const conf=actor===N?j.jx:actor.jx;if(conf?.ride)return mounted(conf,(typeof __anim734==='function'?__anim734(skill)>10:!skill?.useAR)&&conf.asc?.mg?'mg':'at',dir,2);return warm(actor,'at',dir,2);}
  function movementReady(ai,dir){if(j.quiet||window.JXAFK||document.hidden)return true;const ready=warm(ai,'run',dir,2);if(!ready)stats.aiWaits++;return ready;}
  const after=window.VLI_RUNTIME_PERF.afterTick;window.VLI_RUNTIME_PERF.afterTick=function(){const result=after.apply(this,arguments);try{pass()}catch{stats.errors++}return result};
  window.VLI_ACTOR_STREAM={version:'321',refresh:()=>{next=0;pass(true)},warm,movementReady,attackReady,status:()=>({map,ring:544,maxAI:mobile()?3:6,...stats})};

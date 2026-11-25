@@ -173,7 +173,7 @@
     const scaled=aiSnapshotStats(aiStatsForFaction(fac,build,lvl));
     const attack=aiSkill(fac,scaled.stats,scaled.factor,build);
     const wantsMount=!(attack&&attack.id&&window.__HL730&&window.__HL730.has(+attack.id))/* v731: ride only when the main skill can be used on horseback (was random) */,avatar=aiEquipment(fac,sex,wantsMount),mounted=wantsMount&&!!avatar.eq.horse;
-    avatar.__anim734=typeof __anim734==="function"?__anim734(attack):attack&&attack.useAR?9:11;avatar.__mag733=avatar.__anim734===11;/* v734: pose from the attack's CharAnimId */
+    avatar.__anim734=typeof __anim734==="function"?__anim734(attack):attack&&attack.useAR?9:11;avatar.__mag733=avatar.__anim734>10;/* v734: pose from the attack's CharAnimId */
     const fallback=x===null||y===null?aiWalkPoint(null,null,null,[{x:N.x,y:N.y},...(j.aiPlayers||[])]):null;
     const spawnX=x??fallback[0],spawnY=y??fallback[1];
     const model={id:`${Date.now()}-${Math.random().toString(36).slice(2)}`,fac,sex,name,lvl,
@@ -391,7 +391,7 @@
       if(!ai.jx&&nm&&I)ai.jx=aiJx(ai.avatar,ai.mounted);
       if(I.showEnemyStatusColor!==false)ctx.filter=Gf(ai)||"none";
       let drawn=0,old=j.jx,oldP=j.P;
-      const jxAction=ai.act==="at"&&ai.avatar&&ai.avatar.__anim734===11&&ai.jx?.asc?.mg?"mg":ai.act;/* v734 */
+      const jxAction=ai.act==="at"&&ai.avatar&&ai.avatar.__anim734>10&&ai.jx?.asc?.mg?"mg":ai.act;/* v734 */
       if(ai.jx&&(ai.jx.asc?.[jxAction]||ai.mounted&&ai.act==="die")&&typeof xm==="function"){
         try{j.jx=ai.jx;j.P={...ai.P,main:ai.attack};drawn=xm(ai.act,ai.dir,ai.actT,ai.x,ai.y,Jd,1,ai.animKey,!!ai.mounted,ai.actT,ai.dir)}catch{}
         finally{j.jx=old;j.P=oldP;}
