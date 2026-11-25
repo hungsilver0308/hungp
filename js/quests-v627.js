@@ -207,7 +207,7 @@ function opts(m,name,title){
   // Dã Tẩu
   if(name==='Dã Tẩu'){
     const q=s.yt.q;
-    if(!q)o.push(['Nhận nhiệm vụ Dã Tẩu',()=>{s.yt.q=genYt();bump();talk(m,name,title,`Dã Tẩu: Có việc cho ngươi đây — ${goal(s.yt.q)}.`);autoRun('yt',1400)}]);
+    if(!q)o.push(['Nhận nhiệm vụ Dã Tẩu',()=>{s.yt.q=genYt();bump();B.close();autoRun('yt',0)/* v733: accept closes the dialog and sets off at once (was a 1.4 s wait on the dialog) */}]);
     else{
       if(q.kind==='equip'&&!q.done)o.push(['Nộp trang bị',()=>{const l=B.equips().slice(0,q.n);if(l.length<q.n){B.K('Chưa đủ trang bị phù hợp');return}B.take(l);q.done=true;ytFinish();talk(m,name,title,'Dã Tẩu: Đồ tốt đấy. Đây là phần thưởng của ngươi.')}]);
       if(q.kind==='gold'&&!q.done)o.push([`Nộp ${B.fmt(q.gold)} lượng`,()=>{if(B.I.gold<q.gold){B.K('Không đủ ngân lượng');return}B.I.gold-=q.gold;q.done=true;ytFinish();talk(m,name,title,'Dã Tẩu: Tốt, tốt. Cầm lấy phần thưởng.')}]);
@@ -218,13 +218,13 @@ function opts(m,name,title){
   // sư môn
   if(isMaster(m,name,title)&&s.mp.tier<MP.length){
     const T=MP[s.mp.tier],ctx={F:esc(FAC[fac()]),E:ELDER[fac()]};
-    if(s.mp.st===0&&lvl()>=T.lv)o.push([`Sư môn: ${T.n} (cấp ${T.lv})`,()=>{s.mp.q=build(T.task);s.mp.st=1;bump();talk(m,name,title,fill(T.a,{...ctx,...words(s.mp.q)}));autoRun('mp',1600)}]);
+    if(s.mp.st===0&&lvl()>=T.lv)o.push([`Sư môn: ${T.n} (cấp ${T.lv})`,()=>{s.mp.q=build(T.task);s.mp.st=1;bump();B.close();autoRun('mp',0)/* v733 */}]);
     if(s.mp.st===2)o.push([`Báo cáo sư môn: ${T.n}`,()=>{const k=s.mp.tier;B.zv({xpp:.5,gold:300+k*200,fd:10+k*2},`Sư môn · ${T.n}`);s.mp.tier++;s.mp.st=0;s.mp.q=null;bump();B.K(`Hoàn thành nhiệm vụ sư môn: ${T.n}`);talk(m,name,title,fill(T.b,ctx))}]);
   }
   // cốt truyện
   if(s.ct.ch<CT.length){
     const C=CT[s.ct.ch];
-    if(s.ct.st===0&&C.from[0]===m&&C.from[1]===name&&lvl()>=C.lv)o.push([`Cốt truyện ${s.ct.ch+1}: ${C.t}`,()=>{s.ct.q=build(C.task.kind==='talk'?{kind:'talk',npc:C.to}:C.task);s.ct.st=1;bump();talk(m,name,title,fill(C.a,words(s.ct.q)));autoRun('ct',1600)}]);
+    if(s.ct.st===0&&C.from[0]===m&&C.from[1]===name&&lvl()>=C.lv)o.push([`Cốt truyện ${s.ct.ch+1}: ${C.t}`,()=>{s.ct.q=build(C.task.kind==='talk'?{kind:'talk',npc:C.to}:C.task);s.ct.st=1;bump();B.close();autoRun('ct',0)/* v733 */}]);
     if(s.ct.st===2&&C.to[0]===m&&C.to[1]===name)o.push([`Báo cáo: ${C.t}`,()=>ctFinish(m,name,title)]);
   }
   return o;

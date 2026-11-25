@@ -1,0 +1,3 @@
+/* v733: the ride button shows the player's state: horse while riding, a walker on foot */
+#bRide.on .ride-walk,#bRide:not(.on) .ride-horse{display:none!important}
+#pad #bRide .ride-walk{width:24px;height:24px}

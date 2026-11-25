@@ -173,6 +173,7 @@
     const scaled=aiSnapshotStats(aiStatsForFaction(fac,build,lvl));
     const attack=aiSkill(fac,scaled.stats,scaled.factor,build);
     const wantsMount=!(attack&&attack.id&&window.__HL730&&window.__HL730.has(+attack.id))/* v731: ride only when the main skill can be used on horseback (was random) */,avatar=aiEquipment(fac,sex,wantsMount),mounted=wantsMount&&!!avatar.eq.horse;
+    avatar.__mag733=!!(attack&&attack.id&&!attack.useAR);/* v733: inner-force attack -> cast pose on foot */
     const fallback=x===null||y===null?aiWalkPoint(null,null,null,[{x:N.x,y:N.y},...(j.aiPlayers||[])]):null;
     const spawnX=x??fallback[0],spawnY=y??fallback[1];
     const model={id:`${Date.now()}-${Math.random().toString(36).slice(2)}`,fac,sex,name,lvl,
