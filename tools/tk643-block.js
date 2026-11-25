@@ -507,4 +507,8 @@ const A2T734=(()=>{const m={},g={MeleeWCut:`1,2,3,20`,MeleeWPuncture:`4,5,6,21,2
    (__tk643Hit, AI reflect on units) set __unit736 and keep their fixed % of max life. */
 function __tc737(a){if(!a||a.__tc737)return a;a.__tc737=1;const d=Object.getOwnPropertyDescriptor(a,`hp`);let get,set;if(d&&d.get){get=d.get;set=d.set}else{let v=+a.hp||0;get=()=>v;set=x=>{v=+x}}const w={t:-9,spent:0};
  Object.defineProperty(a,`hp`,{configurable:!0,enumerable:!0,get,set(x){x=+x;const v=get();if(!(x<v)||!(v>0)||!j.tk||j.tyvo||a.__unit736||a.__tvKill568){set.call(a,x);return}const now=RT563(),mx=Math.max(1,+a.max||1);now-w.t>=3&&(w.t=now,w.spent=0);const al=Math.max(0,Math.min(v-x,mx*.15,mx*.3-w.spent));w.spent+=al;set.call(a,v-al)}});return a}
+/* v739 (owner): trùm cam (stage boss, cls boss without goldBoss) loses at most 10% of its max life per cast / hit, Trùm Hoàng Kim at most
+   2.5% (was 25% / 10%, only above 1,000,000 damage and only for bosses at >= 90% of the player's level). The cast budget (CP533) shares the cap
+   across the hits of one cast. World boss, Tống Kim / Đua Thuyền bosses keep their own caps. Cap505 is rebound here so the patched v505 text stays. */
+const Cap505o739=Cap505;Cap505=function(t,c){if(t&&!t.isPlayer&&!t.avatar&&!t.wb&&!t.tk&&!(j.dg&&j.dg.kind===`wb`&&j.dg.boss===t)&&(t.goldBoss||t.cls===`boss`)){const p=t.goldBoss?.025:.1;return Math.min(c,p*(t.max||t.hp||0))}return Cap505o739(t,c)};window.VLI_CAP505&&(window.VLI_CAP505.cap=Cap505);
 function RR675(u){if(!u||!u.tvFighter)return 0;if(u.__rr675!=null)return u.__rr675;const fx=u.tvFxState||null,sk=fx&&fx.sk673;let v=0;if(sk&&fx.fac===`kunlun`&&+sk[630]>0&&w[630]){const x=Xe(w[630],`returnres_p`,+sk[630]);v=x?Math.max(0,+x[0]||0):0}return u.__rr675=v}

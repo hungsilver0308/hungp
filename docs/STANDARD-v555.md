@@ -34,6 +34,7 @@
 | Sát thương/1 lần xuất chiêu | 131,299 | 157,559 | 189,071 | 226,885 | 272,262 | 326,715 | 392,058 |
 
 - **Phạm vi áp dụng:** đánh quái, boss, người chơi, AI và đối thủ Tỷ Võ đều theo chuẩn này. Các giới hạn sát thương trên boss vẫn giữ (Cap505).
+  - **Giới hạn sát thương lên trùm (v739, chủ dự án yêu cầu):** trùm cam (trùm ải, `cls==='boss'` không có `goldBoss`) mất tối đa **10%** máu tối đa mỗi lần xuất chiêu/đòn, Trùm Hoàng Kim tối đa **2,5%** (trước: 25% / 10%, chỉ khi sát thương trên 1.000.000 và trùm từ 90% cấp người chơi). Quỹ lần xuất chiêu (`CP533`) dùng chung giới hạn cho các đòn của một lần xuất chiêu. Trùm thế giới và trùm Tống Kim / Đua Thuyền giữ giới hạn riêng (`Cap505` gốc, được gán lại trong khối TK643).
 
 ## 2. Quỹ sát thương theo lần xuất chiêu (v533)
 
