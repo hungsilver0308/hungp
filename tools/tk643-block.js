@@ -541,4 +541,9 @@ setInterval(()=>{try{if(!I||!I.fac||typeof Ht===`undefined`)return;const k=Strin
 function __zoom749(){const v=+(I&&I.zoom749);if(v>=60&&v<=160)return v/100;try{return document.body.classList.contains(`mob`)||typeof Ef===`function`&&Ef()?1.2:1}catch(e){return 1}}
 function __zoomSet749(d){if(!I)return;const cur=Math.round(__zoom749()*100);I.zoom749=Math.max(60,Math.min(160,Math.round((cur+d)/10)*10));j.dirty=!0;try{kf()}catch(e){}const l=document.getElementById(`zoom749v`);l&&(l.textContent=I.zoom749+`%`)}
 document.addEventListener(`click`,e=>{const b=e.target&&e.target.closest&&e.target.closest(`[data-zoom749]`);if(!b)return;e.preventDefault();const d=b.dataset.zoom749;d===`0`?(I&&(delete I.zoom749,j.dirty=!0),(()=>{try{kf()}catch(x){}})(),(()=>{const l=document.getElementById(`zoom749v`);l&&(l.textContent=Math.round(__zoom749()*100)+`%`)})()):__zoomSet749(+d)});
+/* v750: some armours and hats have no art of their own in the riding sheets (body rows 42, 43, 45: the red court robes; 68: the red
+   Hoàng Kim armour; hat 42). For them the mounted look fell back to the item's base picture row, so a red armour on foot became an orange
+   cà sa on the horse. They now use the riding row whose colours are closest to the on-foot art (colour histograms of the standing frame). */
+const RIDEMAP750={m:{armor:{42:61,43:61,45:48,68:52},helm:{42:13}},f:{armor:{42:61,43:52,45:61,68:61},helm:{42:8}}};
+function __rideRow750(e,row){if(row==null)return row;const M=RIDEMAP750[I&&I.sex?`f`:`m`],t=M&&M[e];return t&&t[row]!=null?t[row]:row}
 function RR675(u){if(!u||!u.tvFighter)return 0;if(u.__rr675!=null)return u.__rr675;const fx=u.tvFxState||null,sk=fx&&fx.sk673;let v=0;if(sk&&fx.fac===`kunlun`&&+sk[630]>0&&w[630]){const x=Xe(w[630],`returnres_p`,+sk[630]);v=x?Math.max(0,+x[0]||0):0}return u.__rr675=v}
