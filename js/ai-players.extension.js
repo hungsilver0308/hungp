@@ -169,7 +169,7 @@
     const fac=aiPick(factions)||I.fac;
     const allowed=fac==="shaolin"||fac==="tianwang"?[0]:["emei","cuiyan"].includes(fac)?[1]:[0,1];
     const sex=aiPick(allowed),name=aiPick(aiNames[sex?"f":"m"])||"Lữ Khách";
-    const lvl=Math.max(1,Math.round(I.lvl*aiRand(.5,1))),wantsMount=Math.random()<.5,avatar=aiEquipment(fac,sex,wantsMount),mounted=wantsMount&&!!avatar.eq.horse,build=aiRecommendedBuild(fac,lvl);
+    const lvl=Math.max(1,Math.round(I.lvl*aiRand(.5,1))),wantsMount=Math.random()<.25/* v730: a quarter of training AI ride (was half) */,avatar=aiEquipment(fac,sex,wantsMount),mounted=wantsMount&&!!avatar.eq.horse,build=aiRecommendedBuild(fac,lvl);
     const scaled=aiSnapshotStats(aiStatsForFaction(fac,build,lvl));
     const attack=aiSkill(fac,scaled.stats,scaled.factor,build);
     const fallback=x===null||y===null?aiWalkPoint(null,null,null,[{x:N.x,y:N.y},...(j.aiPlayers||[])]):null;
