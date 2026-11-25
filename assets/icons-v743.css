@@ -1,8 +1,6 @@
 /* v743: icons from the original game's toolbar (ui/jx/tb_*.png, 3 states of 28 px: normal, hover, pressed) instead of drawn ones:
    Cài đặt Auto = tb_sys (gear), Phần thưởng = the treasure chest picked by the owner (ui/training/chest.png), Đăng nhập = tb_friend */
-#autoSettingsBtn>img{display:none!important}
-body:not(.jxpc) #autoSettingsBtn{background:url(../ui/jx/tb_sys.png) 0 0/300% 100% no-repeat,#000!important}
-body:not(.jxpc) #autoSettingsBtn:hover{background-position:50% 0,0 0!important}
+body.jxpc #autoSettingsBtn>img{display:none!important}/* v752: phones keep the old wrench icon */
 body:not(.jxpc) #giftBtn{font-size:0!important;color:transparent!important;background:url(../ui/training/chest.png) 50% 55%/84% auto no-repeat,#000!important;position:relative}
 body:not(.jxpc) #giftBtn:hover{filter:brightness(1.2)}
 #giftBtn.on::after{content:"";position:absolute;right:1px;top:1px;width:7px;height:7px;border-radius:50%;background:#e0402a;box-shadow:0 0 0 1px #000}
@@ -28,3 +26,5 @@ body.jxpc #pad #bRide{display:flex!important;align-items:center!important;justif
 body.jxpc #pad #bRide>img{position:static!important;left:auto!important;top:auto!important;width:28px!important;height:28px!important;margin:0!important}
 /* v743: phone ride button on a black ground like Khinh công and Thổ Địa Phù */
 body:not(.jxpc) #pad #bRide{background:#000!important}
+/* v752: phone top bar without the character portrait — level, name, power and bars only, like PC */
+body:not(.jxpc) #top .hero-mark .lvbox{display:none!important}
