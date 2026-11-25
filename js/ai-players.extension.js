@@ -169,9 +169,10 @@
     const fac=aiPick(factions)||I.fac;
     const allowed=fac==="shaolin"||fac==="tianwang"?[0]:["emei","cuiyan"].includes(fac)?[1]:[0,1];
     const sex=aiPick(allowed),name=aiPick(aiNames[sex?"f":"m"])||"Lữ Khách";
-    const lvl=Math.max(1,Math.round(I.lvl*aiRand(.5,1))),wantsMount=Math.random()<.25/* v730: a quarter of training AI ride (was half) */,avatar=aiEquipment(fac,sex,wantsMount),mounted=wantsMount&&!!avatar.eq.horse,build=aiRecommendedBuild(fac,lvl);
+    const lvl=Math.max(1,Math.round(I.lvl*aiRand(.5,1))),build=aiRecommendedBuild(fac,lvl);
     const scaled=aiSnapshotStats(aiStatsForFaction(fac,build,lvl));
     const attack=aiSkill(fac,scaled.stats,scaled.factor,build);
+    const wantsMount=!(attack&&attack.id&&window.__HL730&&window.__HL730.has(+attack.id))/* v731: ride only when the main skill can be used on horseback (was random) */,avatar=aiEquipment(fac,sex,wantsMount),mounted=wantsMount&&!!avatar.eq.horse;
     const fallback=x===null||y===null?aiWalkPoint(null,null,null,[{x:N.x,y:N.y},...(j.aiPlayers||[])]):null;
     const spawnX=x??fallback[0],spawnY=y??fallback[1];
     const model={id:`${Date.now()}-${Math.random().toString(36).slice(2)}`,fac,sex,name,lvl,
