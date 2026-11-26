@@ -224,7 +224,7 @@ function __tk643End(why){
  const res=leave?`Rời Tống Kim`:win?`<b class="up">Phe ${TK643.name[tk.side]} thắng!</b>`:draw?`Hai phe hòa`:`<b class="bad">Phe ${TK643.name[tk.side]} thua</b>`;
  G(`${res} · Tống ${tk.score.song} – Kim ${tk.score.kim} · điểm của bạn ${tk.mine} · +${tok} Tống Kim Lệnh`);
  j.banner={t:5,res710:!0,text:leave?`Rời Tống Kim`:win?`Thắng Tống Kim`:draw?`Tống Kim hòa`:`Thua Tống Kim`,sub:`Tống ${tk.score.song} – Kim ${tk.score.kim} · +${tok} Tống Kim Lệnh`};
- tk.aiQ=[];tk.job=null;j.tk=null;j.field=null;tk.map&&(j.free459=tk.prevFree||null,Ik(ic(Math.min(I.stage,ct))));typeof P==`function`&&P();j.enemies=[];j.corpses=[];I.wave=1;j.spawnT=.5;j.zoneShown=null;
+ tk.aiQ=[];tk.job=null;j.tk=null;j.field=null;tk.map&&(j.free459=tk.prevFree||null,Ik(ic(Math.min(I.stage,ct))),__safe759());typeof P==`function`&&P();j.enemies=[];j.corpses=[];I.wave=1;j.spawnT=.5;j.zoneShown=null;
  if(j.deadT>0||j.life<=0){j.deadT=0;j.life=j.P.life;j.mana=j.P.mana}
  __tk643Hud();L();Y()}
 /* v647: Tống Kim and Đi thuyền have no daily limit; each entry costs the price of 50 of the best life/mana potions the player's level can use (average of the two) */
@@ -268,7 +268,7 @@ function __boat657End(why){
  const res=leave?`Rời thuyền`:win?`<b class="up">${TK643.name[me]} thắng!</b>`:draw?`Hai phe hòa`:`<b class="bad">${TK643.name[me]} thua</b>`;
  G(`⛵ ${res} · ${sc} · điểm của bạn ${tk.mine}${why===`clear`?` · đã quét sạch Thủy Tặc`:``}${rw?` · thưởng: ${rw}`:` · không có thưởng`}`);
  j.banner={t:5,res710:!0,text:leave?`Rời thuyền`:win?`Thắng Đua Thuyền`:draw?`Đua Thuyền hòa`:`Thua Đua Thuyền`,sub:sc};
- tk.aiQ=[];tk.job=null;j.tk=null;j.field=null;j.free459=tk.prevFree||null;Ik(ic(Math.min(I.stage,ct)));typeof P==`function`&&P();j.enemies=[];j.corpses=[];I.wave=1;j.spawnT=.5;j.zoneShown=null;
+ tk.aiQ=[];tk.job=null;j.tk=null;j.field=null;j.free459=tk.prevFree||null;Ik(ic(Math.min(I.stage,ct)));__safe759();typeof P==`function`&&P();j.enemies=[];j.corpses=[];I.wave=1;j.spawnT=.5;j.zoneShown=null;
  if(j.deadT>0||j.life<=0){j.deadT=0;j.life=j.P.life;j.mana=j.P.mana}
  typeof sy==`function`&&sy();__tk643Hud();L();Y()}
 /* v664: Đua Thuyền map 9338 = the original boat 337 (scene 中原北区\\渡船, unscaled) lengthened: three copies of the picture and of the walk grid
@@ -546,4 +546,15 @@ document.addEventListener(`click`,e=>{const b=e.target&&e.target.closest&&e.targ
    cà sa on the horse. They now use the riding row whose colours are closest to the on-foot art (colour histograms of the standing frame). */
 const RIDEMAP750={m:{armor:{42:61,43:61,45:48,68:52},helm:{42:13}},f:{armor:{42:61,43:52,45:61,68:61},helm:{42:8}}};
 function __rideRow750(e,row){if(row==null)return row;const M=RIDEMAP750[I&&I.sex?`f`:`m`],t=M&&M[e];return t&&t[row]!=null?t[row]:row}
+/* v759: after Tống Kim / Đua Thuyền the field map was entered with the battlefield's coordinates (snapped to the nearest cell), which
+   could be inside rocks or a small walled-off pocket: auto found no route to any monster and stood still. The character is now put in
+   the map's main walkable area: its own cell if that area holds at least 30% of the walkable cells, else the nearest such cell to the
+   map centre; then the usual clearance search (__spawn379). Auto orders and route blacklists from the battlefield are cleared. */
+function __safe759(){try{const g=Ht&&Ht.g;if(!g||!g.ok)return;const W=g.gw,H=g.gh,ok=g.ok,free=g.free||ok.reduce((a,b)=>a+(b?1:0),0),need=free*.3;
+ const comp=s=>{if(!ok[s])return 0;const seen=new Uint8Array(W*H),q=new Int32Array(W*H);let h=0,t=0;q[t++]=s;seen[s]=1;while(h<t){const k=q[h++],kx=k%W,ky=k/W|0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=kx+dx,ny=ky+dy;if(nx<0||ny<0||nx>=W||ny>=H)continue;const f=ny*W+nx;if(seen[f]||!ok[f])continue;seen[f]=1;q[t++]=f;if(t>=need)return t}}return t};
+ const cell=(x,y)=>Math.max(0,Math.min(H-1,Math.floor(y/g.ch)))*W+Math.max(0,Math.min(W-1,Math.floor(x/g.cw)));let s=cell(N.x,N.y);
+ if(comp(s)<need){const c=cell(D.w/2,D.h/2),seen=new Uint8Array(W*H),q=new Int32Array(W*H);let h=0,t=0,found=-1;q[t++]=c;seen[c]=1;const tried=new Set;
+  while(h<t){const k=q[h++];if(ok[k]&&!tried.has(k)){tried.add(k);if(tried.size<400&&comp(k)>=need){found=k;break}}const kx=k%W,ky=k/W|0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=kx+dx,ny=ky+dy;if(nx<0||ny<0||nx>=W||ny>=H)continue;const f=ny*W+nx;if(seen[f])continue;seen[f]=1;q[t++]=f}}
+  if(found>=0){N.x=(found%W+.5)*g.cw;N.y=((found/W|0)+.5)*g.ch}}
+ [N.x,N.y]=__spawn379(N.x,N.y);j.moveTo=null;j.pickTarget=null;j.autoApproach296=null;j.autoPathBlocks&&j.autoPathBlocks.clear();try{X.target=null}catch(e){}try{jf()}catch(e){}}catch(e){}}
 function RR675(u){if(!u||!u.tvFighter)return 0;if(u.__rr675!=null)return u.__rr675;const fx=u.tvFxState||null,sk=fx&&fx.sk673;let v=0;if(sk&&fx.fac===`kunlun`&&+sk[630]>0&&w[630]){const x=Xe(w[630],`returnres_p`,+sk[630]);v=x?Math.max(0,+x[0]||0):0}return u.__rr675=v}
