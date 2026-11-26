@@ -3,8 +3,8 @@
  * Người chơi vào ngẫu nhiên 1 phe. Mọi đơn vị (quái, AI, Nguyên Soái) nằm trong j.enemies, có tkSide; đơn vị
  * cùng phe với người chơi có tkAlly (người chơi không chọn / không gây sát thương). Đơn vị đánh đơn vị: __tk643Unit
  * (ở ngoài màn hình chỉ tính toán, không vẽ hiệu ứng). Đơn vị phe địch nhắm người chơi thì dùng code gốc (ll / tvFighter).
- * Điểm: quái 10, AI 20, Nguyên Soái 1000 (xuất hiện phút 10, mỗi phe 1), hạ người chơi 100. 20 phút, phe nhiều điểm thắng. */
-const TK643={dur:1200,marshalAt:600,mobs:50,ais:20/* v662: 20 AI per side (player side 19); v686: 50 mobs per side */,pts:{mob:10,ai:20,marshal:1000,player:100,chief:300,lord:1000},name:{song:`Tống`,kim:`Kim`,chinh:`Chính Phái`,ta:`Tà Phái`,thuy:`Thủy Tặc`}};
+ * Điểm: quái 10, AI 50 (v757), Nguyên Soái 1000 (xuất hiện phút 10, mỗi phe 1), hạ người chơi 100. 20 phút, phe nhiều điểm thắng. */
+const TK643={dur:1200,marshalAt:600,mobs:50,ais:20/* v662: 20 AI per side (player side 19); v686: 50 mobs per side */,pts:{mob:10,ai:50/* v757: was 20 */,marshal:1000,player:100,chief:300,lord:1000},name:{song:`Tống`,kim:`Kim`,chinh:`Chính Phái`,ta:`Tà Phái`,thuy:`Thủy Tặc`}};
 /* v657: Đua Thuyền (Đi thuyền) runs on the same engine: j.tk.boat, sides Chính Phái / Tà Phái (10 per side incl. the player),
  * neutral Thủy Tặc (tkSide thuy) in 9 waves of 20, every 2 minutes; Đầu Mục (waves 3, 6: HP 5x trùm cam), Thủ Lĩnh (wave 9: HP 10x trùm cam, Hoàng Kim). */
 /* v661: monsters, Nguyên Soái, Đầu Mục, Thủ Lĩnh find targets twice as far (mob 320 -> 640, bosses 420 -> 840); their home leash doubles too (480 -> 960, chase 520 -> 1040) */
@@ -85,7 +85,7 @@ function __tk643Go(){
   j.banner={t:3,text:`Bạn thuộc ${me}`,sub:`Hạ ${op} và Thủy Tặc · 6 đợt Thủy Tặc, mỗi đợt cách 1,5 phút`};
   G(`⛵ Đua Thuyền: bạn thuộc <b>${me}</b> (bạn + ${TK657.ais-1} AI Đua Thuyền) đấu <b>${op}</b> (${TK657.ais} AI). Khu vực ${me} ở phía ${b.x>=o2.x?`bên phải`:`bên trái`} thuyền. Thủy Tặc lên thuyền 6 đợt, đợt 3 có <b class="boss">Đầu Mục Thủy Tặc</b>, đợt 6 có <b style="color:#ffd24a">Thủ Lĩnh Thủy Tặc</b>. 10 phút, phe nhiều điểm hơn thắng.`);
   __tk643Hud();return}
- j.banner={t:3,text:`Bạn thuộc phe ${me}`,sub:`Hạ quân ${op}: Binh sĩ 10 · Hiệu úy 20 · Thống Lĩnh 50 · AI 20 · Nguyên Soái 1000 · người chơi 100 điểm`};
+ j.banner={t:3,text:`Bạn thuộc phe ${me}`,sub:`Hạ quân ${op}: Binh sĩ 10 · Hiệu úy 20 · Thống Lĩnh 50 · AI 50 · Nguyên Soái 1000 · người chơi 100 điểm`};
  G(`Tống Kim: bạn thuộc <b>phe ${me}</b>. Doanh trại phe ${me} ở ${tk.zone[tk.side]===tk.Z.tr?`góc trên bên phải`:`góc dưới bên trái`} bản đồ. Trận đấu 20 phút, phe nhiều điểm hơn thắng.`);
  __tk643Hud()}
 /* v647: loading screen when the map or the game mode changes — the simulation waits until the map grid, background and
@@ -311,13 +311,13 @@ function FXB703px(e){const L=e.sprites||(e.s?[e.s]:null);if(!L)return 0;let a=0;
 function FXB683(e){const now=performance.now(),S=FXB683S;if(now-S.t>6){S.lastNear=S.near;S.lastFar=S.far;S.near=S.far=0;S.frames++;
   if(FXB703mob===null||S.frames%120===0)FXB703mob=!!(window.matchMedia?.('(pointer: coarse)').matches||innerWidth<700);
   const c=FXB703cv&&FXB703cv.isConnected?FXB703cv:(FXB703cv=document.getElementById('arena')),cw=c&&c.width||1280,ch=c&&c.height||720,cs=c&&c.clientWidth?cw/c.clientWidth:1,zw=typeof Kd!=='undefined'&&Kd>0?Kd:1;
-  S.ppw=cs*zw*1.4/* canvas px per world unit (approx.) */;S.limit=cw*ch*(FXB703mob?.45:.8);
-  S.keep=S.lastFar>0?Math.max(.12,Math.min(1,(S.limit-S.lastNear)/S.lastFar)):1}
+  S.ppw=cs*zw*1.4/* canvas px per world unit (approx.) */;S.limit=cw*ch*(FXB703mob?.2:.5)/* v757: was .45 / .8 */;
+  S.keep=S.lastFar>0?Math.max(FXB703mob?.05:.1,Math.min(1,(S.limit-S.lastNear)/S.lastFar)):1}
  S.t=now;S.n++;if(!e)return false;
  const x=e.x??e.x2??e.x1,y=e.y??e.y2??e.y1,px=FXB703px(e)*(S.ppw||1)**2;
  /* v724: always drawn in every mode, and only these: effects within 500 px of the player (a flying effect by where it is now), effects within 220 px of the player's target, and every effect the player casts */
  let cx=x,cy=y;if(e.x==null&&Number.isFinite(e.x1)&&Number.isFinite(e.x2)&&Number.isFinite(e.y1)&&Number.isFinite(e.y2)){const f=e.life>0?Math.min(1,Math.max(0,(+e.t||0)/e.life)):1;cx=e.x1+(e.x2-e.x1)*f;cy=e.y1+(e.y2-e.y1)*f}
- const T=j.tgt703,me=e.__me703||!Number.isFinite(cx)||!Number.isFinite(cy)||(cx-N.x)**2+(cy-N.y)**2<250000||T&&T.hp>0&&(cx-T.x)**2+(cy-T.y)**2<48400;
+ /* v757 (owner): only the player's own skill effects are always drawn in full; every other effect (AI, monsters, near or far) shares the budget, which is smaller (PC 50%, phone 20% of the canvas area, at least 10% / 5% of each kept) */const me=e.__me703||!Number.isFinite(cx)||!Number.isFinite(cy);
  if(me){S.near+=px;return false}
  S.far+=px;if(S.keep>=1)return false;
  const k=e.__k683??(e.__k683=Math.random());if(k<S.keep)return false;S.skipped++;return true} window.VLI_FX_BUDGET683={status:()=>({...FXB683S})}; /* v686: entering Tống Kim / Đua Thuyền gives 50 of the best recovery potion (sinh lực + nội lực) the character's level can use; they stack with what is already in the bag */ function __pot686(){try{if(typeof TV509pot!==`function`||typeof vv!==`function`)return;const p=TV509pot(`both`);if(!p)return;const s=vv(`both`);s[p.tier]=(s[p.tier]||0)+50;typeof Sv===`function`&&Sv();typeof L===`function`&&L();G(`Nhận <b>50 ${y(p.n)}</b> (bình phục hồi) khi vào ${j.tk&&j.tk.boat?`Đua Thuyền`:`Tống Kim`}.`)}catch(x){}} /* v687: each Tống Kim / Đua Thuyền AI is made Ngang sức 60%, Cao thủ 30%, Tông sư 10% (Tỷ Võ strength levels); living at once (v697): the player's side at most 1 Tông sư + 4 Cao thủ, the other side 2 Tông sư + 6 Cao thủ (over the cap it steps down) */ function __tkDiff686(side){const tk=j.tk,ally=!!tk&&side===tk.side,cap=[99,ally?4:6,ally?1:3/* v703: enemy up to 3 Tông sư, player side 1 */]/* v697: player side ≤ 1 Tông sư + 4 Cao thủ, other side ≤ 2 Tông sư + 6 Cao thủ */,n=[0,0,0];for(const u of[...(j.enemies||[]),...((tk&&tk.pend)||[])])u&&u.tkKind===`ai`&&u.tkSide===side&&!u.dead&&u.hp>0&&n[u.tvDiff686|0]++;const r=Math.random();let d=r<.6?0:r<.9?1:2;while(d>0&&n[d]>=cap[d])d--;return d} /* v688: the loading screen also waits (up to 20 s) for the images used at once: the player's own character (every action; when riding, every facing on PC), the player's skill effects, and the characters of the AI on the map (Tống Kim / Đua Thuyền / Tỷ Võ / training AI), so the game does not load while playing */ function __warmList688(){const L=[],seen=new Set,mob=window.matchMedia?.('(pointer: coarse)').matches||innerWidth<700;const img=f=>{if(!f||seen.has(f))return;seen.add(f);L.push(()=>{const im=z(Xu+f);return!!(im&&im.complete&&im.naturalWidth&&im.__volamDecoded!==!1)})};
