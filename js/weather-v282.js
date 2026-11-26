@@ -91,13 +91,16 @@ function __wxLayer708(ctx){
 let __wxLast708=0;// if the arena stops drawing (menus, hidden tab) the layer is cleared so no tint is left behind
 function __wxIdle708(){if(__wx708&&performance.now()-__wxLast708>400){__wxv708.tint=__wxv708.flash=__wxv708.mist=__wxv708.night=0;__wxApply708()}if(__wx708)setTimeout(__wxIdle708,500)}
 function __wxApply708(){const L=__wx708;if(!L)return;const v=__wxv708,o=L.set,q=x=>Math.round(x*250)/250;
+ /* v756: the layer is in CSS px, the game's view (M, hero, HUD rects) in canvas units; they differ by the zoom of v749 (phones 120% by
+    default), which put the joystick / minimap holes in the wrong place: a bright square beside the joystick at night */
+ const sc=(L.root.clientWidth&&M.w)?L.root.clientWidth/M.w:1;
  // holes for the HUD the game draws on the canvas after the weather (closed minimap, touch joystick, map banner)
  let hs=[];try{hs=(v.tint>0||v.flash>0||v.mist>0||v.night>0)&&runtime.hud?runtime.hud():[]}catch(e){}
- const clip=hs.length?'polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0'+hs.map(([x,y,w,h])=>{x=Math.round(x);y=Math.round(y);w=Math.round(w);h=Math.round(h);return','+x+'px '+y+'px,'+(x+w)+'px '+y+'px,'+(x+w)+'px '+(y+h)+'px,'+x+'px '+(y+h)+'px,'+x+'px '+y+'px,0 0'}).join('')+')':'none';
+ const clip=hs.length?'polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0'+hs.map(([x,y,w,h])=>{x=Math.round(x*sc);y=Math.round(y*sc);w=Math.round(w*sc);h=Math.round(h*sc);return','+x+'px '+y+'px,'+(x+w)+'px '+y+'px,'+(x+w)+'px '+(y+h)+'px,'+x+'px '+(y+h)+'px,'+x+'px '+y+'px,0 0'}).join('')+')':'none';
  if(clip!==o.clip){o.clip=clip;L.root.style.clipPath=clip}
  // night: a 2x view-sized layer with the same radial gradient as the canvas veil (stops .22/.62/.82 between the inner and outer radius), moved with a transform so the light circle follows the hero without repainting
- const n=q(Math.min(1,v.night));if(n>0){const w=M.w,h=M.h,key=w+'x'+h+':'+(v.mob?1:0);if(key!==o.key){o.key=key;const a=Math.min(w,h)*(v.mob?.16:.14),b=Math.max(w,h)*.62;L.night.style.width=2*w+'px';L.night.style.height=2*h+'px';L.night.style.bottom='auto';L.night.style.background='radial-gradient(circle at 50% 50%, rgba(8,14,36,.22) '+a.toFixed(1)+'px, rgba(6,12,32,.62) '+(a+.4*(b-a)).toFixed(1)+'px, rgba(3,6,20,.82) '+b.toFixed(1)+'px)'}
-  const tx=Math.round(v.hx-w),ty=Math.round(v.hy-h);if(tx!==o.tx||ty!==o.ty){o.tx=tx;o.ty=ty;L.night.style.transform='translate('+tx+'px,'+ty+'px)'}}
+ const n=q(Math.min(1,v.night));if(n>0){const w=M.w*sc,h=M.h*sc,key=w+'x'+h+':'+(v.mob?1:0);if(key!==o.key){o.key=key;const a=Math.min(w,h)*(v.mob?.16:.14),b=Math.max(w,h)*.62;L.night.style.width=2*w+'px';L.night.style.height=2*h+'px';L.night.style.bottom='auto';L.night.style.background='radial-gradient(circle at 50% 50%, rgba(8,14,36,.22) '+a.toFixed(1)+'px, rgba(6,12,32,.62) '+(a+.4*(b-a)).toFixed(1)+'px, rgba(3,6,20,.82) '+b.toFixed(1)+'px)'}
+  const tx=Math.round(v.hx*sc-w),ty=Math.round(v.hy*sc-h);if(tx!==o.tx||ty!==o.ty){o.tx=tx;o.ty=ty;L.night.style.transform='translate('+tx+'px,'+ty+'px)'}}
  if(n!==o.night){o.night=n;L.night.style.opacity=n}
  const t=q(v.tint),f=q(v.flash),m=q(v.mist);
  if(v.tc!==o.tc){o.tc=v.tc;L.tint.style.backgroundColor=v.tc}

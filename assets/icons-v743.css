@@ -57,3 +57,8 @@ body:not(.jxpc) #bridgeAuthPill{position:absolute!important;right:86px;top:28px;
 body.jxpc #tabs{overflow:visible!important;contain:none!important}
 body.jxpc #tabs button[data-t=more]{transform:translateX(155px);z-index:12}
 body.jxpc #worldChat .wc-toggle,body.jxpc #autoControls #ctrlBtn,body.jxpc #autoControls #autoSettingsBtn,body.jxpc #top #giftBtn,body.jxpc #bridgeAuthPill{transform:translateX(-31px)!important}
+/* v756: PC chat unread dot drawn like the gift / tab dots (8 px, #e0402a, dark ring) */
+body.jxpc #worldChat .wc-unread{right:1px!important;top:1px!important;width:8px!important;height:8px!important;min-width:0!important;padding:0!important;border:0!important;border-radius:50%!important;background:#e0402a!important;box-shadow:0 0 0 1px #000!important;font-size:0!important;color:transparent!important}
+/* v756: phone login pill, gift and full-screen buttons share one height and one centre line */
+html body:not(.jxpc) #top #bridgeAuthPill{height:32px!important;min-height:32px!important;max-height:32px!important;line-height:30px!important}
+@media (max-width:380px){html body:not(.jxpc) #top #bridgeAuthPill{width:32px!important;height:32px!important;min-height:32px!important;top:28px!important}}
