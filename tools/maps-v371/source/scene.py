@@ -23,7 +23,7 @@ def ground(d):
         r = g[p + i * 146:p + (i + 1) * 146]
         if len(r) < 146: break
         x, y = struct.unpack_from('<2i', r); frame = struct.unpack_from('<H', r, 140)[0]
-        covers.append((_name(r[8:136]), frame, x, y / 2))
+        covers.append((_name(r[8:136]), frame, x, y / 2, r[143]))  # v771: draw layer
     return tiles, covers
 
 def objects(d):

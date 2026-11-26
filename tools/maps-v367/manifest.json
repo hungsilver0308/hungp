@@ -46,8 +46,8 @@
       8
     ],
     "note": "Replace the incorrect outdoor background with the original cave crop, then refine collision from 32x16 to 8x8 at that exact crop origin.",
-    "backgroundSha256": "992cfd5f947c03b3a6972d1364b160861b56170c882a569881ecb085675101b4",
-    "previewSha256": "811e3254c2079adad1d64078c341bc3f52447c9c86ca80dc3821bbd4eadd374a",
+    "backgroundSha256": "7f2083fe3e2e369cd8c86d28006ec63f5e4713db91ed02befc0fcea847b74f9f",
+    "previewSha256": "d9b52994d0025ce88065ac56014d77aaad58c7c525362e80767298a5c01bbefe",
     "originalIncorrectBackgroundSha256": "0753c93fe31e1db246e9f46d07263280aa7adb966e1572bcd1d82e5e9b1661c0",
     "tiles": [
       {

@@ -64,7 +64,7 @@ def records(mid, i0, j0, i1, j1, margin=1):
                             rep = _neighbour_tile(m['path'], rx, ry, x, y)
                             if rep: tiles.append((rep[0], rep[1], (i - i0) * 512 + x, (j - j0) * 512 + y))
             ax = (L + ox + i0) * 512; ay = (T + oy + j0) * 512
-            for (n, f, x, y) in c: covers.append((n, f, x - ax, y - ay))
+            for (n, f, x, y, *ly) in c: covers.append((n, f, x - ax, y - ay, ly[0] if ly else 0))
             for o in objects(d):
                 objs.append(dict(o, ax=ax, ay=ay))
     return tiles, covers, objs
@@ -104,7 +104,7 @@ def render(mid, i0, j0, i1, j1, layers=('ground', 'covers', 'objects'), obj_mode
             if not s or f >= len(s['frames']) or s['frames'][f]['img'] is None: continue
             fr = s['frames'][f]; paste(canvas, fr['img'], int(x + fr['x']), int(y + fr['y']))
     if 'covers' in layers:
-        for n, f, x, y in covers:
+        for n, f, x, y, *_ in sorted(covers, key=lambda c: c[4]):  # v771: the original draws covers by layer
             s = sprite(n)
             if not s or f >= len(s['frames']) or s['frames'][f]['img'] is None: continue
             fr = s['frames'][f]; paste(canvas, fr['img'], int(round(x - s['cx'] + fr['x'])), int(round(y - s['cy'] + fr['y'])))
