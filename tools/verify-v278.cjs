@@ -13,7 +13,7 @@ assert.ok(!g.includes('20261025-v277')&&!g.includes('desynchronized:true'),'vers
 const sandbox={window:{}};vm.runInNewContext(read('js/nav-v278.js'),sandbox);const NAV=sandbox.window.JMO_V278;
 let maps=0;
 for(const [id,v] of Object.entries(NAV)){
- assert.deepStrictEqual([v.w,v.h,v.gw,v.gh,v.cw,v.ch],id==='195'?[2304,2304,288,288,8,8]:[3584,3584,448,448,8,8],id);
+ assert.deepStrictEqual([v.w,v.h,v.gw,v.gh,v.cw,v.ch],[3584,3584,448,448,8,8]/* v766: Nhạn Đãng sơn rebuilt at 3584 px */,id);
  const b=Buffer.from(v.ok,'base64');let p=0,i=0,free=0;while(i<b.length){const val=b[i++];let c,cnt=0,sh=0;do{c=b[i++];cnt+=(c&127)*2**sh;sh+=7}while(c>=128);if(val)free+=cnt;p+=cnt;}
  assert.strictEqual(p,v.gw*v.gh,'cells '+id);assert.ok(free>v.gw*v.gh*.05,'walkable '+id);
  if(v.occ){const o=JSON.parse(read('img/occlusion-v278/'+v.occ+'.json'));assert.ok(o.objects.length>0);
