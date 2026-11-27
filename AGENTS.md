@@ -11,3 +11,9 @@ Bản v626 là mốc cho cấu hình chiêu (đợt sát thương, khung hoạt 
 - **Trùm cam = trùm ải**: quái `cls==='boss'` (không có `goldBoss`), tên màu cam nhạt `#ffb070` (`lp.boss`); chỉ có ở ải cuối của mỗi bản đồ (`cc(stage)`: `oc(stage)===ot`) và ở đợt cuối (`I.wave===st`), dựng trong `Gs()`.
 - **Trùm vàng = Trùm Hoàng Kim**: `goldBoss:true`, tên "Trùm Hoàng Kim · …" màu vàng `#ffd24a` (`lp.gold`); xuất hiện theo thời gian luyện công ngoài thành (`Z().gbT`, mỗi `jv`=1800 giây), dựng trong `dy()`.
 - **Luật AI (v642):** người chơi AI không chọn trùm cam làm mục tiêu (lọc trong `aiStep`), nhưng chiêu của AI trúng trùm cam vẫn gây sát thương bình thường; AI vẫn chọn đánh Trùm Hoàng Kim. Máu Trùm Hoàng Kim = 20× trùm ải cùng cấp (trước v641 là 2×).
+
+**Chuẩn hiệu năng (chủ dự án quy định, v783):**
+- **500 px quanh nhân vật là phạm vi chuẩn**: trong vòng 500 px, mọi thứ vẽ đầy đủ (hình nhân vật, quái, AI, hiệu ứng chiêu và hiệu ứng phụ, bùa chú / trạng thái, màu trạng thái). Các tối ưu hiệu năng chỉ được giảm chi tiết **ngoài** phạm vi này.
+- Hình chính của mọi chiêu (cả AI) luôn được vẽ ở mọi khoảng cách (v778); chỉ hiệu ứng xung quanh mới bị lược ngoài phạm vi (`FXB683`, PC 500 px).
+- Mã: `R783` trong tools/tk643-block.js (`__far782`); bán kính vẽ đầy đủ hiệu ứng trên PC trong `FXB683` (`25e4` = 500²).
+- Tối ưu ở mức vừa phải, không hy sinh rõ hình ảnh.

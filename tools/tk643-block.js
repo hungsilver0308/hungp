@@ -594,15 +594,15 @@ document.addEventListener(`click`,ev=>{const b=ev.target&&ev.target.closest&&ev.
 const PK605o773=PK605;PK605=function(e,t){const cap=__cap773();if(!(cap<1/0)||!e||e.tvPick605!==void 0)return PK605o773(e,t);e.tvPick605=0;const L=Math.max(1,Math.floor(+t)||1),f=C[e.factionKey],all=(f?.skills||[]).map(x=>w[x]).filter(x=>x&&x.req<=L&&x.req<cap&&Qe(x)&&!jr(x)),top=all.reduce((m,x)=>Math.max(m,x.req),0),pool=all.filter(x=>x.req>=Math.min(80,top));if(!pool.length)return;const s=pool[Math.floor(Math.random()*pool.length)],q=Number(s.eqt);e.tvPick605=s.id;if((Jn.has(s.id)||Yn.has(s.id))&&q>=0&&q<=5){e.weaponCode=q;e.weaponName=qn[q]||e.weaponName}};
 /* v782: Tống Kim / Đua Thuyền on phones (measured: canvas work, not game logic, takes most of a frame with 100+ units):
    - foot shadows come from a pre-drawn picture (one drawImage) instead of an ellipse path filled for every unit every frame (same look);
-   - curse / state sprites on monsters and AI are drawn only within 400 px of the player (the player's own stay). Everywhere else nothing changes. */
+   - curse / state sprites on monsters and AI are drawn only within 500 px of the player (v783; 400 in v782) (the player's own stay). Everywhere else nothing changes. */
 function __lite782(){return!!(j&&j.tk&&typeof __nav278Mobile===`function`&&__nav278Mobile())}
 const __shdC782=new Map;
 function __shd782(t,x,y,rx,ry,c){if(!__lite782()||!(rx>0)||!(ry>0)){t.fillStyle=c;t.beginPath();t.ellipse(x,y,rx,ry,0,0,7);t.fill();return}
  const k=c+`|`+Math.round(rx*2)+`|`+Math.round(ry*2);let cv=__shdC782.get(k);if(!cv){const W=Math.ceil(rx*2)+2,H=Math.ceil(ry*2)+2;cv=document.createElement(`canvas`);cv.width=W;cv.height=H;const g=cv.getContext(`2d`);g.fillStyle=c;g.beginPath();g.ellipse(W/2,H/2,rx,ry,0,0,7);g.fill();__shdC782.size>256&&__shdC782.clear();__shdC782.set(k,cv)}
  t.drawImage(cv,x-cv.width/2,y-cv.height/2)}
-/* v782: status tint (ctx.filter sepia / saturate / hue-rotate: each filtered draw goes through its own layer, very costly on phones) only within 400 px
+/* v782: status tint (ctx.filter sepia / saturate / hue-rotate: each filtered draw goes through its own layer, very costly on phones) only within 500 px (v783)
    in Tống Kim / Đua Thuyền on phones; the others draw in their own colours. */
-function __kfSkip782(u){return __far782(u)}/* owner: moderate - only the 400 px circle, no per-frame cap */
-function __far782(u){return __lite782()&&u&&u!==N&&(u.x-N.x)**2+(u.y-N.y)**2>16e4}
+function __kfSkip782(u){return __far782(u)}/* owner: moderate - only the 500 px circle, no per-frame cap */
+const R783=500/* v783 (owner): the performance standard - full detail within 500 px of the player; optimisations work outside it */;function __far782(u){return __lite782()&&u&&u!==N&&(u.x-N.x)**2+(u.y-N.y)**2>R783*R783}
 function __skLock773(id){const s=w[id];if(!s||!Qe(s)||(s.req||0)<__cap773())return!1;K(`${s.n} bị khóa ở chế độ ${__tier773Name()} (chỉ dùng chiêu dưới cấp ${j.tk.cap773})`);return!0}
 function RR675(u){if(!u||!u.tvFighter)return 0;if(u.__rr675!=null)return u.__rr675;const fx=u.tvFxState||null,sk=fx&&fx.sk673;let v=0;if(sk&&fx.fac===`kunlun`&&+sk[630]>0&&w[630]){const x=Xe(w[630],`returnres_p`,+sk[630]);v=x?Math.max(0,+x[0]||0):0}return u.__rr675=v}
