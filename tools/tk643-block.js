@@ -54,7 +54,7 @@ function __tk643Pump(){
  const tk=j.tk;if(!tk||!tk.v2||!tk.prep||tk.ready||tk.fail||j.tk!==tk)return;
  const t0=performance.now();
  while(tk.aiQ.length&&performance.now()-t0<40){
-  const it=tk.aiQ[0];__cap773()<1/0&&PK605(it.prof,I.lvl)/* v775: Sơ / Trung cấp: every AI draws its own skill among the faction's top allowed ones (Trung cấp: the 8x skills) */;const key=I.lvl+`:`+it.prof.factionKey+`:`+(it.prof.sex||0)+`:`+__cap773()/* v773 */+`:`+(it.prof.tvPick605||0);let b=TK647B.get(key);
+  const it=tk.aiQ[0];PK605(it.prof,I.lvl)/* v775: every AI draws its own skill among the faction's top allowed ones (Sơ cấp: 6x, Trung cấp: 8x; v777: Cao cấp too: 150 skills, 8x below level 150) */;const key=I.lvl+`:`+it.prof.factionKey+`:`+(it.prof.sex||0)+`:`+__cap773()/* v773 */+`:`+(it.prof.tvPick605||0);let b=TK647B.get(key);
   if(!b){
    if(!tk.job||tk.jobKey!==key){const old=j.tyvo;try{j.tyvo={mode:`jianghu`,difficulty:0,streak:0,botBuildCache:tk.cache};tk.job=pS(it.prof,I.lvl);tk.jobKey=key;tk.jobProf=it.prof}catch(e){console.error(e);tk.aiQ.shift();tk.job=null;continue}finally{j.tyvo=old}}
    let r;try{do r=tk.job.next();while(!r.done&&performance.now()-t0<40)}catch(e){console.error(e);r={done:!0,value:null}}
