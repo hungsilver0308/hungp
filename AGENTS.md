@@ -15,6 +15,6 @@ Bản v626 là mốc cho cấu hình chiêu (đợt sát thương, khung hoạt 
 **Chuẩn hiệu năng (chủ dự án quy định, v784):**
 - **Phạm vi chuẩn quanh nhân vật: 500 px trên PC, 250 px trên điện thoại.** Trong phạm vi này mọi thứ vẽ đầy đủ (hình nhân vật, quái, AI, hiệu ứng chiêu và hiệu ứng phụ, bùa chú / trạng thái, màu trạng thái). Các tối ưu hiệu năng chỉ được giảm chi tiết **ngoài** phạm vi này.
 - Hình chính của mọi chiêu (cả AI) luôn được vẽ ở mọi khoảng cách (v778); chỉ hiệu ứng xung quanh mới bị lược ngoài phạm vi (`FXB683`).
-- Hiệu ứng phụ của chiêu (v786): PC vẽ đầy đủ mọi hiệu ứng trong 500 px; điện thoại trong 250 px chỉ vẽ đầy đủ hiệu ứng phụ của người chơi (luôn đầy đủ từ v780), hiệu ứng phụ của AI vẫn lược theo ngân sách.
-- Mã: `__R784()` trong tools/tk643-block.js (`__far782`); vòng vẽ đầy đủ hiệu ứng PC trong `FXB683` (`25e4` = 500²).
+- Hiệu ứng phụ của chiêu (v787): trên cả PC và điện thoại, hiệu ứng phụ của người chơi luôn vẽ đầy đủ (v780); hiệu ứng phụ của AI / quái lược theo ngân sách ở mọi khoảng cách, kể cả trong phạm vi chuẩn.
+- Mã: `__R784()` trong tools/tk643-block.js (`__far782`); `FXB683` không còn vòng vẽ đầy đủ cho hiệu ứng của người khác.
 - Tối ưu ở mức vừa phải, không hy sinh rõ hình ảnh.
