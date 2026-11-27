@@ -54,7 +54,7 @@ function __tk643Pump(){
  const tk=j.tk;if(!tk||!tk.v2||!tk.prep||tk.ready||tk.fail||j.tk!==tk)return;
  const t0=performance.now();
  while(tk.aiQ.length&&performance.now()-t0<40){
-  const it=tk.aiQ[0],key=I.lvl+`:`+it.prof.factionKey+`:`+(it.prof.sex||0);let b=TK647B.get(key);
+  const it=tk.aiQ[0],key=I.lvl+`:`+it.prof.factionKey+`:`+(it.prof.sex||0)+`:`+__cap773()/* v773 */;let b=TK647B.get(key);
   if(!b){
    if(!tk.job||tk.jobKey!==key){const old=j.tyvo;try{j.tyvo={mode:`jianghu`,difficulty:0,streak:0,botBuildCache:tk.cache};tk.job=pS(it.prof,I.lvl);tk.jobKey=key;tk.jobProf=it.prof}catch(e){console.error(e);tk.aiQ.shift();tk.job=null;continue}finally{j.tyvo=old}}
    let r;try{do r=tk.job.next();while(!r.done&&performance.now()-t0<40)}catch(e){console.error(e);r={done:!0,value:null}}
@@ -195,7 +195,7 @@ function __tk643Tick(e){
  (tk.hudT=(tk.hudT||0)-e)<=0&&(tk.hudT=.25,__tk643Hud());
  if(tk.left<=0){__tk643End(`time`);return!0}return!1}
 function __tk643Clock(){const t=Math.max(0,Math.ceil(j.tk.left));return`${String(t/60|0).padStart(2,`0`)}:${String(t%60).padStart(2,`0`)}`}
-function __tk643Label(){const tk=j.tk;if(tk.boat)return tk.ready?`Đua Thuyền · ${TK643.name[tk.side]} · Chính ${tk.score.chinh} – Tà ${tk.score.ta} · đợt ${tk.wave}/${TK657.waves} · còn ${__tk643Clock()}`:`Đua Thuyền · đang chuẩn bị…`;return tk.ready?`Tống Kim · phe ${TK643.name[tk.side]} · Tống ${tk.score.song} – Kim ${tk.score.kim} · còn ${__tk643Clock()}`:`Tống Kim · đang chuẩn bị chiến trường…`}
+function __tk643Label(){const tk=j.tk;if(tk.boat)return tk.ready?`Đua Thuyền ${__tier773Name()} · ${TK643.name[tk.side]} · Chính ${tk.score.chinh} – Tà ${tk.score.ta} · đợt ${tk.wave}/${TK657.waves} · còn ${__tk643Clock()}`:`Đua Thuyền · đang chuẩn bị…`;return tk.ready?`Tống Kim ${__tier773Name()} · phe ${TK643.name[tk.side]} · Tống ${tk.score.song} – Kim ${tk.score.kim} · còn ${__tk643Clock()}`:`Tống Kim ${__tier773Name()} · đang chuẩn bị chiến trường…`}
 function __tk643Hud(){
  /* v646: compact bar — score + clock on one line; "+" shows details (side, own points, deaths, AI alive, Nguyên Soái) */
  let h=o(`#tk643Hud`);const tk=j.tk;if(!tk||!tk.v2){h&&h.remove();return}
@@ -224,7 +224,7 @@ function __tk643End(why){
  const res=leave?`Rời Tống Kim`:win?`<b class="up">Phe ${TK643.name[tk.side]} thắng!</b>`:draw?`Hai phe hòa`:`<b class="bad">Phe ${TK643.name[tk.side]} thua</b>`;
  G(`${res} · Tống ${tk.score.song} – Kim ${tk.score.kim} · điểm của bạn ${tk.mine} · +${tok} Tống Kim Lệnh`);
  j.banner={t:5,res710:!0,text:leave?`Rời Tống Kim`:win?`Thắng Tống Kim`:draw?`Tống Kim hòa`:`Thua Tống Kim`,sub:`Tống ${tk.score.song} – Kim ${tk.score.kim} · +${tok} Tống Kim Lệnh`};
- tk.aiQ=[];tk.job=null;j.tk=null;j.field=null;tk.map&&(j.free459=tk.prevFree||null,Ik(ic(Math.min(I.stage,ct))),__safe759());typeof P==`function`&&P();j.enemies=[];j.corpses=[];I.wave=1;j.spawnT=.5;j.zoneShown=null;
+ tk.aiQ=[];tk.job=null;j.tk=null;try{F()}catch(e){}j.field=null;tk.map&&(j.free459=tk.prevFree||null,Ik(ic(Math.min(I.stage,ct))),__safe759());typeof P==`function`&&P();j.enemies=[];j.corpses=[];I.wave=1;j.spawnT=.5;j.zoneShown=null;
  if(j.deadT>0||j.life<=0){j.deadT=0;j.life=j.P.life;j.mana=j.P.mana}
  __tk643Hud();L();Y()}
 /* v647: Tống Kim and Đi thuyền have no daily limit; each entry costs the price of 50 of the best life/mana potions the player's level can use (average of the two) */
@@ -241,10 +241,10 @@ function __tk649Look(o,side){try{a.anim&&!a.anim.enemy004&&Object.assign(a.anim,
 function __boat657Start(){
  j.town&&J_();j.tower&&Ly(!1);window.JMO_V278&&!window.JMO_V278[9338]&&(window.JMO_V278[9338]=TK664N)/* v664: the boat lengthened by joining copies of its deck (map 9338) */;const id=window.JMO_V278&&window.JMO_V278[9338]?9338:window.JMO&&window.JMO[mw.map]?mw.map:mw.fallback;
  j.field=null;j.moveTo=null;j.pickTarget=null;X.target=null;
- j.tk={wave:0,score:{chinh:0,ta:0},kills:0,v2:!0,boat:!0,mine:0,deaths:0,respawn:[],aiQ:[],builds:new Map,cache:new Map,left:TK657.dur,el:0,need:0,prevFree:j.free459||null,map:{id,n:mw.n,m:[T[pw]?pw:674],boss:T[pw]?pw:674}};
+ j.tk={wave:0,score:{chinh:0,ta:0},kills:0,v2:!0,boat:!0,mine:0,deaths:0,respawn:[],aiQ:[],builds:new Map,cache:new Map,left:TK657.dur,el:0,need:0,prevFree:j.free459||null,map:{id,n:mw.n,m:[T[pw]?pw:674],boss:T[pw]?pw:674}};__tier773Set(j.tk);
  j.free459=null;typeof P==`function`&&P();j.enemies=[];j.corpses=[];j.ground=[];j.hitSeq=[];j.fx=[];j.spawnT=.5;j.stall=0;
  j.zoneShown=`boat`;Wt(id);[N.x,N.y]=__spawn379(D.w/2,D.h/2);j.bgImg=z(`img/z/${id}.jpg`);jf();Fm(mw.fallback);
- j.life=j.P.life;j.mana=j.P.mana;j.banner={t:2.6,text:`Đua Thuyền · ${mw.n}`,sub:`Chính Phái – Tà Phái · 6 đợt Thủy Tặc · 10 phút`};j.logDirty=!0;J(!0);Y()}
+ j.life=j.P.life;j.mana=j.P.mana;j.banner={t:2.6,text:`Đua Thuyền · ${mw.n}`,sub:`${__tier773Name()} · Chính Phái – Tà Phái · 6 đợt Thủy Tặc · 10 phút`};j.logDirty=!0;J(!0);Y()}
 function __boat657Pirate(kind,x,y){const tk=j.tk,L=Math.max(10,I.lvl),tid=tk.map.m[0],o=xc(tid,kind===`mob`?L:L+2,kind===`mob`?`elite`:`boss`,x,y);
  kind===`chief`?(o.hp=o.max*=5,o.dmg*=1.2,o.n=`Đầu Mục Thủy Tặc`):kind===`lord`?(o.hp=o.max*=10,o.dmg*=1.4,o.goldBoss=!0,o.n=`Thủ Lĩnh Thủy Tặc`):o.n=`Thủy Tặc`;
  o.tk=!0;o.tkSide=`thuy`;o.tkAlly=!1;o.tkKind=kind;o.__tkTid=tid;o.homeX=x;o.homeY=y;o.aggro=!1;return o}
@@ -268,7 +268,7 @@ function __boat657End(why){
  const res=leave?`Rời thuyền`:win?`<b class="up">${TK643.name[me]} thắng!</b>`:draw?`Hai phe hòa`:`<b class="bad">${TK643.name[me]} thua</b>`;
  G(`⛵ ${res} · ${sc} · điểm của bạn ${tk.mine}${why===`clear`?` · đã quét sạch Thủy Tặc`:``}${rw?` · thưởng: ${rw}`:` · không có thưởng`}`);
  j.banner={t:5,res710:!0,text:leave?`Rời thuyền`:win?`Thắng Đua Thuyền`:draw?`Đua Thuyền hòa`:`Thua Đua Thuyền`,sub:sc};
- tk.aiQ=[];tk.job=null;j.tk=null;j.field=null;j.free459=tk.prevFree||null;Ik(ic(Math.min(I.stage,ct)));__safe759();typeof P==`function`&&P();j.enemies=[];j.corpses=[];I.wave=1;j.spawnT=.5;j.zoneShown=null;
+ tk.aiQ=[];tk.job=null;j.tk=null;try{F()}catch(e){}j.field=null;j.free459=tk.prevFree||null;Ik(ic(Math.min(I.stage,ct)));__safe759();typeof P==`function`&&P();j.enemies=[];j.corpses=[];I.wave=1;j.spawnT=.5;j.zoneShown=null;
  if(j.deadT>0||j.life<=0){j.deadT=0;j.life=j.P.life;j.mana=j.P.mana}
  typeof sy==`function`&&sy();__tk643Hud();L();Y()}
 /* v664: Đua Thuyền map 9338 = the original boat 337 (scene 中原北区\\渡船, unscaled) lengthened: three copies of the picture and of the walk grid
@@ -557,4 +557,19 @@ function __safe759(){try{const g=Ht&&Ht.g;if(!g||!g.ok)return;const W=g.gw,H=g.g
   while(h<t){const k=q[h++];if(ok[k]&&!tried.has(k)){tried.add(k);if(tried.size<400&&comp(k)>=need){found=k;break}}const kx=k%W,ky=k/W|0;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const nx=kx+dx,ny=ky+dy;if(nx<0||ny<0||nx>=W||ny>=H)continue;const f=ny*W+nx;if(seen[f])continue;seen[f]=1;q[t++]=f}}
   if(found>=0){N.x=(found%W+.5)*g.cw;N.y=((found/W|0)+.5)*g.ch}}
  [N.x,N.y]=__spawn379(N.x,N.y);j.moveTo=null;j.pickTarget=null;j.autoApproach296=null;j.autoPathBlocks&&j.autoPathBlocks.clear();try{X.target=null}catch(e){}try{jf()}catch(e){}}catch(e){}}
+/* v773: Tống Kim / Đua Thuyền có 3 chế độ. Người chơi và mọi AI trong trận chỉ dùng chiêu tấn công có cấp yêu cầu dưới mức khóa của chế độ:
+ * Sơ cấp: dưới cấp 80 (khóa chiêu 80 / 120 / 150), phí 50%; Trung cấp: dưới cấp 120 (khóa 120 / 150), phí 80%; Cao cấp: mọi chiêu, phí 100%.
+ * Cấp vào chơi, số quái / AI và luật khác không đổi. Lựa chọn được nhớ trong I.tier773. */
+const TIER773=[{n:`Sơ cấp`,cap:80,fee:.5,rule:`Chiêu dưới cấp 80`},{n:`Trung cấp`,cap:120,fee:.8,rule:`Chiêu dưới cấp 120`},{n:`Cao cấp`,cap:1/0,fee:1,rule:`Dùng mọi chiêu`}];
+function __tier773(){const t=I&&I.tier773;return t===0||t===1||t===2?t:2}
+function __fee773(t=__tier773()){return Math.round(__fee647()*TIER773[t].fee)}
+function __cap773(){return typeof j!==`undefined`&&j&&j.tk&&j.tk.cap773||1/0}
+function __tier773Set(tk){const t=__tier773();tk.tier773=t;tk.cap773=TIER773[t].cap;try{F()}catch(e){}}
+function __tier773Name(tk=j.tk){return tk&&tk.tier773!=null?TIER773[tk.tier773].n:``}
+function __tier773Html(){if(j.tk)return``;const c=__tier773();return`<div class="tier773" role="radiogroup" aria-label="Chế độ">${TIER773.map((t,k)=>`<button type="button" class="tier773-b${k===c?` on`:``}" data-tier773="${k}" role="radio" aria-checked="${k===c}"><b>${t.n}</b><small>${t.rule}</small><span>${d(__fee773(k))} lượng</span></button>`).join(``)}</div>`}
+function __tier773Btn(){const f=__fee773();document.querySelectorAll(`.fee773`).forEach(x=>x.textContent=d(f));const tg=document.querySelector(`#tkGo`);if(tg){const ok=I.gold>=f;tg.disabled=!ok;tg.innerHTML=ok?`Vào chiến trường · ${__tier773Name({tier773:__tier773()})} · <span class="fee773">${d(f)}</span> lượng`:`Cần <span class="fee773">${d(f)}</span> lượng`}const bg=document.querySelector(`#boatGo`);if(bg){const lv=gw(),ok=lv&&I.gold>=f&&!PC();bg.disabled=!ok;bg.innerHTML=`${lv?I.gold>=f?`Lên thuyền · ${__tier773Name({tier773:__tier773()})}`:`Thiếu ngân lượng`:`Cần cấp ${dw}`}<span aria-hidden="true"> →</span>`}}
+document.addEventListener(`click`,ev=>{const b=ev.target&&ev.target.closest&&ev.target.closest(`[data-tier773]`);if(!b||j.tk)return;I.tier773=+b.dataset.tier773;j.dirty=!0;try{L()}catch(e){}const g=b.closest(`.tier773`);g&&g.querySelectorAll(`[data-tier773]`).forEach(x=>{const on=x===b;x.classList.toggle(`on`,on);x.setAttribute(`aria-checked`,on)});__tier773Btn()});
+/* v773: AI Tống Kim / Đua Thuyền pick their skill only among the tier's allowed ones (highest allowed tier, like PK605 does for 8x / 150) */
+const PK605o773=PK605;PK605=function(e,t){const cap=__cap773();if(!(cap<1/0)||!e||e.tvPick605!==void 0)return PK605o773(e,t);e.tvPick605=0;const L=Math.max(1,Math.floor(+t)||1),f=C[e.factionKey],all=(f?.skills||[]).map(x=>w[x]).filter(x=>x&&x.req<=L&&x.req<cap&&Qe(x)&&!jr(x)),top=all.reduce((m,x)=>Math.max(m,x.req),0),pool=all.filter(x=>x.req>=Math.min(80,top));if(!pool.length)return;const s=pool[Math.floor(Math.random()*pool.length)],q=Number(s.eqt);e.tvPick605=s.id;if((Jn.has(s.id)||Yn.has(s.id))&&q>=0&&q<=5){e.weaponCode=q;e.weaponName=qn[q]||e.weaponName}};
+function __skLock773(id){const s=w[id];if(!s||!Qe(s)||(s.req||0)<__cap773())return!1;K(`${s.n} bị khóa ở chế độ ${__tier773Name()} (chỉ dùng chiêu dưới cấp ${j.tk.cap773})`);return!0}
 function RR675(u){if(!u||!u.tvFighter)return 0;if(u.__rr675!=null)return u.__rr675;const fx=u.tvFxState||null,sk=fx&&fx.sk673;let v=0;if(sk&&fx.fac===`kunlun`&&+sk[630]>0&&w[630]){const x=Xe(w[630],`returnres_p`,+sk[630]);v=x?Math.max(0,+x[0]||0):0}return u.__rr675=v}
