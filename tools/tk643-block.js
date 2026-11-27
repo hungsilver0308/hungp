@@ -220,7 +220,7 @@ function __tvRideDraw644(e,t,n,r){if(!t.tvRide||!t.tvAvatar||typeof xm!=`functio
  const act=r===`mag`?`at`:r,oj=j.jx,oP=j.P;let a=0;try{j.jx=t.tvJx;t.tvP&&(j.P={...t.tvP,main:t.tvSkills&&t.tvSkills[0]||t.tvP.main});window.__rideNoBuild727=!__rideAllow727(t);window.__rideAI727=!0;a=xm(act,t.dir||0,t.actT||0,t.x,t.y,Jd,n,null,!0,t.actT||0,t.dir||0,!1,t)}catch(x){a=0}finally{window.__rideNoBuild727=!1;window.__rideAI727=!1;j.jx=oj;j.P=oP}return a||0}
 function __tk643End(why){
  const tk=j.tk;if(!tk)return;if(tk.boat)return __boat657End(why);const op=__tk643Opp(tk.side||`song`),me=tk.score[tk.side||`song`]||0,them=tk.score[op]||0,leave=why===`leave`||!tk.ready,win=!leave&&me>them,draw=!leave&&me===them;
- const tok=Math.round((10+Math.min(60,tk.mine/25))*(1+I.lvl/100)*KS()*(win?1.5:draw?1.25:1)*(leave&&!tk.ready?0:1)),z=Z();z.tkTok=(z.tkTok||0)+tok;win&&(z.stat.tkWins=(z.stat.tkWins||0)+1);
+ const tok=Math.round((10+Math.min(60,tk.mine/25))*(1+I.lvl/100)*KS()*(win?1.5:draw?1.25:1)*(leave&&!tk.ready?0:1)),z=Z();z.tkTok=(z.tkTok||0)+tok;{const T=Tx();T.best=Math.max(+T.best||0,tk.mine|0)}/* v774: best points today */win&&(z.stat.tkWins=(z.stat.tkWins||0)+1);
  const res=leave?`Rời Tống Kim`:win?`<b class="up">Phe ${TK643.name[tk.side]} thắng!</b>`:draw?`Hai phe hòa`:`<b class="bad">Phe ${TK643.name[tk.side]} thua</b>`;
  G(`${res} · Tống ${tk.score.song} – Kim ${tk.score.kim} · điểm của bạn ${tk.mine} · +${tok} Tống Kim Lệnh`);
  j.banner={t:5,res710:!0,text:leave?`Rời Tống Kim`:win?`Thắng Tống Kim`:draw?`Tống Kim hòa`:`Thua Tống Kim`,sub:`Tống ${tk.score.song} – Kim ${tk.score.kim} · +${tok} Tống Kim Lệnh`};
