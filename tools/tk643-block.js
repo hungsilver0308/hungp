@@ -427,7 +427,19 @@ window.VLI_AIART720={status:()=>({waiting:[...__aiNeed720.keys()],missing:[...__
    mounted player, and for mounted Tống Kim / Đua Thuyền / Tỷ Võ AI under 60% life (6 nearest within 900 px). Before, only standing,
    running and attacking were preloaded, so a mounted death stood still until its strips arrived. */
 function __rideDie720(cfg,dir,pr){const R=window.__jxRiding33;if(!R||!cfg||typeof nm!==`object`||!nm)return;const g=nm.tabs[cfg.sx]||{};for(const n in am){const r=cfg.rows&&cfg.rows[sm[n]];if(r==null||r<0)continue;const i=((g[n]||{})[r]||{})[`骑马死亡`];if(!i)continue;const k=cm(cfg.sx,i),m=nm.sheets[k];if(!m||!R.has(k))continue;const d=(((dir|0)%8)+8)%8;R.complete(k,m[5]>=8?d:Math.floor(d*m[5]/8),pr)}}
-setInterval(()=>{try{if(!window.__jxRiding33)return;j.jx&&j.jx.ride&&__rideDie720(j.jx,N.dir,2);return;/* v727: AI death strips are no longer preloaded (it kept loading 2048 px pages: ~1 per second in Tống Kim) */const L=[];for(const t of j.enemies||[]){if(!t||t.dead||!t.tvRide||!(t.hp>0)||t.hp>t.max*.6)continue;const d=(t.x-N.x)**2+(t.y-N.y)**2;d<81e4&&L.push([d,t])}L.sort((a,b)=>a[0]-b[0]);for(const [d,t] of L.slice(0,6)){const e=__rideJx717(t);e&&__rideDie720(e,t.dir,d<302500?2:1)}}catch(e){}},300);
+/* v777: mounted art loads by priority.
+   Player: death on horseback (骑马死亡) in the facing in use and the 4 main facings (up / down / left / right) at priority 2, standing and running in those 4 facings at 1.
+   Mounted AI (Tống Kim / Đua Thuyền / Tỷ Võ and the field): the 6 nearest (3 on phones) under 70% life load their death in the facing in use at 1.5 (pages 250 ms apart,
+   still below the player's art), the 2 nearest also in the 4 main facings. riding-v276 draws the nearest facing already loaded while the exact one is still coming,
+   so a mounted death no longer stands still. Measured in Tống Kim: warming every AI's death and standing / running in 4 facings overflowed the 128 MB riding cache
+   (pages evicted and reloaded, 46 -> 16 fps), so AI warming stays on the deaths about to happen. (v727 had stopped preloading AI deaths.) */
+function __rideReq777(cfg,acts,dirs,pr){const R=window.__jxRiding33;if(!R||!cfg||typeof nm!==`object`||!nm)return!0;const g=nm.tabs[cfg.sx]||{};let done=!0;for(const n in am){const r=cfg.rows&&cfg.rows[sm[n]];if(r==null||r<0)continue;for(const a of acts){const i=a&&((g[n]||{})[r]||{})[a];if(!i)continue;const k=cm(cfg.sx,i),m=nm.sheets[k];if(!m||!R.has(k))continue;for(const d of dirs){const dd=(((d|0)%8)+8)%8;R.complete(k,Math.floor(dd*m[5]/8),pr)||(done=!1)}}}return done}
+setInterval(()=>{try{if(!window.__jxRiding33||document.hidden)return;const D4=[0,2,4,6];
+ if(j.jx&&j.jx.ride){const A=j.jx.asc||{},cur=(((N.dir|0)%8)+8)%8;__rideReq777(j.jx,[`骑马死亡`],[cur,...D4],2)&&__rideReq777(j.jx,[A.st,A.run],D4,1)}
+ const mob=typeof __nav278Mobile===`function`&&__nav278Mobile(),L=[];
+ for(const t of j.enemies||[])t&&!t.dead&&t.tvRide&&t.hp>0&&t.hp<t.max*.7&&L.push([(t.x-N.x)**2+(t.y-N.y)**2,t,null]);
+ for(const a of j.aiPlayers||[])a&&!a.dead&&a.mounted&&a.jx&&a.hp>0&&a.hp<a.max*.7&&L.push([(a.x-N.x)**2+(a.y-N.y)**2,a,a.jx]);
+ L.sort((x,y)=>x[0]-y[0]);const prev=window.__rideAI727;window.__rideAI727=!0;try{let n=0;for(const [d,t,cf] of L){if(n>=(mob?3:6)||d>1e6)break;const c=cf||__rideJx717(t);if(!c)continue;__rideReq777(c,[`骑马死亡`],n<2?[t.dir,...D4]:[t.dir],1.5);n++}}finally{window.__rideAI727=prev}}catch(e){}},300);
 /* v721: the fallback while the skill art loads follows the skill: a ranged skill -> ranged basic hit (series missile, range up to 200),
    a melee skill -> melee basic hit at melee range. */
 function __aiRanged720(e){const sk=e&&e.tvFighter&&e.tvSkills&&e.tvSkills[0];if(!sk)return!1;const s=w[sk.id];return s?!s.melee:(+sk.rad||0)>150}
