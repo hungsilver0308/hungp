@@ -593,13 +593,10 @@ document.addEventListener(`click`,ev=>{const b=ev.target&&ev.target.closest&&ev.
 /* v773: AI Tống Kim / Đua Thuyền pick their skill only among the tier's allowed ones (highest allowed tier, like PK605 does for 8x / 150) */
 const PK605o773=PK605;PK605=function(e,t){const cap=__cap773();if(!(cap<1/0)||!e||e.tvPick605!==void 0)return PK605o773(e,t);e.tvPick605=0;const L=Math.max(1,Math.floor(+t)||1),f=C[e.factionKey],all=(f?.skills||[]).map(x=>w[x]).filter(x=>x&&x.req<=L&&x.req<cap&&Qe(x)&&!jr(x)),top=all.reduce((m,x)=>Math.max(m,x.req),0),pool=all.filter(x=>x.req>=Math.min(80,top));if(!pool.length)return;const s=pool[Math.floor(Math.random()*pool.length)],q=Number(s.eqt);e.tvPick605=s.id;if((Jn.has(s.id)||Yn.has(s.id))&&q>=0&&q<=5){e.weaponCode=q;e.weaponName=qn[q]||e.weaponName}};
 /* v782: Tống Kim / Đua Thuyền on phones (measured: canvas work, not game logic, takes most of a frame with 100+ units):
-   - foot shadows come from a pre-drawn picture (one drawImage) instead of an ellipse path filled for every unit every frame (same look);
    - curse / state sprites on monsters and AI are drawn only within the standard radius (v784: 500 px PC / 250 px phones) (the player's own stay). Everywhere else nothing changes. */
 function __lite782(){return!!(j&&j.tk&&typeof __nav278Mobile===`function`&&__nav278Mobile())}
-const __shdC782=new Map;
-function __shd782(t,x,y,rx,ry,c){if(!__lite782()||!(rx>0)||!(ry>0)){t.fillStyle=c;t.beginPath();t.ellipse(x,y,rx,ry,0,0,7);t.fill();return}
- const k=c+`|`+Math.round(rx*2)+`|`+Math.round(ry*2);let cv=__shdC782.get(k);if(!cv){const W=Math.ceil(rx*2)+2,H=Math.ceil(ry*2)+2;cv=document.createElement(`canvas`);cv.width=W;cv.height=H;const g=cv.getContext(`2d`);g.fillStyle=c;g.beginPath();g.ellipse(W/2,H/2,rx,ry,0,0,7);g.fill();__shdC782.size>256&&__shdC782.clear();__shdC782.set(k,cv)}
- t.drawImage(cv,x-cv.width/2,y-cv.height/2)}
+
+function __shd782(t,x,y,rx,ry,c){t.fillStyle=c;t.beginPath();t.ellipse(x,y,rx,ry,0,0,7);t.fill()}/* v785: back to the plain ellipse (v781). The pre-drawn picture was no faster when measured, and on phone GPUs drawing from a small canvas can upload it again for every shadow */
 /* v782: status tint (ctx.filter sepia / saturate / hue-rotate: each filtered draw goes through its own layer, very costly on phones) only within the standard radius (250 px on phones)
    in Tống Kim / Đua Thuyền on phones; the others draw in their own colours. */
 function __kfSkip782(u){return __far782(u)}/* owner: moderate - only the standard circle, no per-frame cap */
