@@ -466,12 +466,17 @@ function __uf720(e,g){if(j.quiet||j.fx.length>cf||!g)return;const m=B.m[lf[e.ser
 const __drs725={s:1,base:0,kd:0,n:0,t0:0,good:0,cool:0,fps:0,target:0,changes:0,chk:null,hold:0};
 function __drsOff725(){try{return localStorage.getItem(`drs725`)===`off`}catch(e){return!1}}
 function __drsKd725(k){__drs725.base=k;if(__drsOff725())return __drs725.kd=k;const mob=document.body.classList.contains(`mob`),fl=Math.min(k,mob?(j&&j.tk?.8:.85)/* v782: 0.8 in Tống Kim / Đua Thuyền (owner: moderate) */:1);/* v728: floor 1 canvas px per screen px on PC, 0.85 on phones (was 0.85 / 0.7: too soft) */return __drs725.kd=Math.max(fl,k*__drs725.s)}
+/* v789: a resolution step no longer flashes black or jerks the camera. Setting the canvas size clears it; this tick runs in its own animation frame,
+   often after the game has drawn, so the cleared canvas was shown (a black frame). kf() also snapped the camera onto the hero - riding, the smooth
+   camera trails further behind, so the snap was a visible jerk. Now the camera stays where it was (a resolution step does not change the view) and the
+   frame is drawn again at once. Other kf() callers (rotation, zoom, window size) are unchanged. */
+function __drsApply789(){const vx=V.x,vy=V.y;try{kf()}catch(e){}V.x=vx;V.y=vy;try{Kk(0,0)}catch(e){}}
 function __drsTick725(t){requestAnimationFrame(__drsTick725);__mtWrap726();const D=__drs725;if(!D.t0){D.t0=t;D.n=0;return}D.n++;const el=t-D.t0;if(el<2000)return;const fps=D.n*1000/el;D.t0=t;D.n=0;D.fps=Math.round(fps);
  const L=document.getElementById(`load647`);if(document.hidden||L&&L.style.display===`flex`||__drsOff725()||typeof kf!==`function`){D.good=0;return}if(D.cool>0){D.cool--;return}
  let tg=60;try{tg=Xk()}catch(e){}D.target=tg;const mob=document.body.classList.contains(`mob`),fl=mob?(j&&j.tk?.8:.85)/* v782 */:1,minS=D.base>0?Math.min(1,fl/D.base):.6;
- if(D.chk){const c=D.chk;D.chk=null;if(fps<c.fps*1.08&&fps<tg*.8){D.s=c.s;D.hold=performance.now()+6e4;D.changes++;try{kf()}catch(e){}return}}/* a step that did not help (CPU-bound frame) is undone and no step down for 60 s */
- if(fps<tg*.8&&D.s>minS+.001&&!(D.hold>performance.now())){D.chk={fps,s:D.s};D.s=Math.max(minS,D.s*.85);D.good=0;D.changes++;try{kf()}catch(e){}}
- else if(fps>=tg*.95){if(++D.good>=3&&D.s<1){D.s=Math.min(1,D.s/.88);D.good=0;D.cool=1;D.changes++;try{kf()}catch(e){}}}else D.good=0}
+ if(D.chk){const c=D.chk;D.chk=null;if(fps<c.fps*1.08&&fps<tg*.8){D.s=c.s;D.hold=performance.now()+6e4;D.changes++;__drsApply789();return}}/* a step that did not help (CPU-bound frame) is undone and no step down for 60 s */
+ if(fps<tg*.8&&D.s>minS+.001&&!(D.hold>performance.now())){D.chk={fps,s:D.s};D.s=Math.max(minS,D.s*.85);D.good=0;D.changes++;__drsApply789()}
+ else if(fps>=tg*.95){if(++D.good>=3&&D.s<1){D.s=Math.min(1,D.s/.88);D.good=0;D.cool=1;D.changes++;__drsApply789()}}else D.good=0}
 /* v726: the map picture is drawn from 512 px tiles. The whole 3584 px map is a 49 MB texture; drawing it every frame kept half of
    Chrome's canvas texture budget busy, and once the frame's images went past that budget the map was uploaded to the GPU again and again
    (130-180 ms frames with an idle main thread, measured on a GTX 1650 laptop in Tống Kim). Tiles are cut once per map with
@@ -548,8 +553,10 @@ function __tkTop745(tk){const seen=new Set,L=[{n:`Bạn`,f:C[I.fac]&&C[I.fac].na
 /* v745: a jump of the character across the map (respawn after death, Thổ Địa Phù, teleports) no longer pans the camera from the old spot
    to the new one — the pan made the map, monsters and riding art of every place in between load at once and stalled the game. The screen
    goes black for a moment, the camera is put straight on the character (jf) and the scene fades back in, like a map change. */
-const __tp745={x:null,y:null,map:null,el:null,t:0};
-function __tp745Tick(){try{if(typeof N!==`undefined`&&N&&typeof j!==`undefined`&&j){const S=__tp745,mk=String(Ht&&Ht.key);if(S.x!=null&&S.map===mk&&Math.hypot(N.x-S.x,N.y-S.y)>450){try{jf()}catch(e){}let el=S.el;if(!el){el=S.el=document.createElement(`div`);el.id=`tp745`;el.style.cssText=`position:fixed;inset:0;background:#000;z-index:8990;pointer-events:none;opacity:0;transition:opacity .28s ease-out`;document.body.appendChild(el)}el.style.transition=`none`;el.style.opacity=`1`;clearTimeout(S.t);S.t=setTimeout(()=>{el.style.transition=`opacity .28s ease-out`;el.style.opacity=`0`},180)}S.x=N.x;S.y=N.y;S.map=mk}}catch(e){}requestAnimationFrame(__tp745Tick)}
+const __tp745={x:null,y:null,map:null,el:null,t:0,at:0};
+/* v789: the jump test allows the distance the character can really cover in the time since the last check (450 px + 1200 px/s): a frame stall
+   while riding (loading art in Tống Kim) let the horse run past 450 px between two frames, which was taken for a teleport - a black flash and a camera jerk */
+function __tp745Tick(){try{if(typeof N!==`undefined`&&N&&typeof j!==`undefined`&&j){const S=__tp745,mk=String(Ht&&Ht.key),now=performance.now(),dts=S.at?Math.min(5,(now-S.at)/1e3):0;S.at=now;if(S.x!=null&&S.map===mk&&Math.hypot(N.x-S.x,N.y-S.y)>450+1200*dts){try{jf()}catch(e){}let el=S.el;if(!el){el=S.el=document.createElement(`div`);el.id=`tp745`;el.style.cssText=`position:fixed;inset:0;background:#000;z-index:8990;pointer-events:none;opacity:0;transition:opacity .28s ease-out`;document.body.appendChild(el)}el.style.transition=`none`;el.style.opacity=`1`;clearTimeout(S.t);S.t=setTimeout(()=>{el.style.transition=`opacity .28s ease-out`;el.style.opacity=`0`},180)}S.x=N.x;S.y=N.y;S.map=mk}}catch(e){}requestAnimationFrame(__tp745Tick)}
 requestAnimationFrame(__tp745Tick);
 /* v748: a player with a mount equipped is on the horse whenever a map or a game mode is entered (field map, town, Tống Kim, Đua Thuyền,
    Tỷ Võ, tower, dungeon…), whatever the riding state was before. Checked every 0.3 s against the map key + mode; mounts stay out of
