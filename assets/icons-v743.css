@@ -74,3 +74,10 @@ html body:not(.jxpc) #top #bridgeAuthPill{height:32px!important;min-height:32px!
 .event-feature-actions .tier773{order:-1}
 .event-feature-actions:has(.tier773){flex-wrap:wrap}
 .event-feature-actions .tier773{flex:1 1 100%;margin:0 0 6px}
+/* v781 (owner): the full-screen / compact square (#compactBtn) is removed on PC and phones (compact stays on, set at start). Phones: the gift box takes its
+   place at the right edge, the login pill moves 40 px right, and the stage line / bars get the 40 px back. */
+html body #top #compactBtn{display:none!important}
+html body:not(.jxpc) #top #giftBtn{right:6px!important}
+html body:not(.jxpc) #top #bridgeAuthPill,html body:not(.jxpc) #bridgeAuthPill{right:46px!important}
+html body:not(.jxpc) #top .topmid{margin-right:154px!important}
+@media (max-width:380px){html body:not(.jxpc) #top .topmid{margin-right:86px!important}}
