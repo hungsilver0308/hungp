@@ -20,7 +20,7 @@
    flightPoint333(event,at,point);
    const start=j.fx.length;
    emitNode(rule.ef,point,{x:event.x2,y:event.y2},0,event.depth+1,event.target,event.scale,event.rate||1,null,event.flightScale||1);
-   for(let i=start;i<j.fx.length;i++)j.fx[i].__trail333={parent:event.id,dir:event.dir,at,x:point.x,y:point.y,end:at>=event.life-1e-9};
+   for(let i=start;i<j.fx.length;i++){j.fx[i].__trail333={parent:event.id,dir:event.dir,at,x:point.x,y:point.y,end:at>=event.life-1e-9};event.__me703&&(j.fx[i].__me703=1);event.__ai683&&(j.fx[i].__ai683=1)}/* v780: a trail belongs to whoever cast the flight */
    stats.trails333=(stats.trails333||0)+(j.fx.length-start);
   }
  }

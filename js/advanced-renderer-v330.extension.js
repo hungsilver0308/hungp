@@ -73,7 +73,7 @@
    flightPoint333(event,at,point);
    const start=j.fx.length;
    emitNode(rule.ef,point,{x:event.x2,y:event.y2},0,event.depth+1,event.target,event.scale,event.rate||1,null,event.flightScale||1);
-   for(let i=start;i<j.fx.length;i++)j.fx[i].__trail333={parent:event.id,dir:event.dir,at,x:point.x,y:point.y,end:at>=event.life-1e-9};
+   for(let i=start;i<j.fx.length;i++){j.fx[i].__trail333={parent:event.id,dir:event.dir,at,x:point.x,y:point.y,end:at>=event.life-1e-9};event.__me703&&(j.fx[i].__me703=1);event.__ai683&&(j.fx[i].__ai683=1)}/* v780: a trail belongs to whoever cast the flight */
    stats.trails333=(stats.trails333||0)+(j.fx.length-start);
   }
  }
@@ -462,7 +462,7 @@
  function finishFlight343(event,target=null,skill=0){if(event.__collision433)return;if(event.__contactSuppressed426||event.__dyn354?.ctx.contact||(target&&skill&&!confirmedReceipt426(skill,target)))return;
   const oldTarget=terminalTarget343,oldSkill=terminalSkill343,oldEnd=terminalEnd345;terminalTarget343=target||event.__terminalFollow343?.target||null;terminalSkill343=skill||event.__advancedImpact339||0;terminalEnd345=terminalTarget343?0:event.__piercingFlight343?.rootSkill345||event.__advancedEndpoint345||event.__aiEnd714||0;
   const point=target?{x:target.x,y:target.y}:event,meta=event.meta,rule=event.spec;
-  try{const bv615=burst([meta.hit,meta.hitb,meta.van,meta.vanb],point.x,point.y,0,event.scale,event.dir,event.rate||1);if(bv615&&event.id===105)bv615.__r615=1;for(const key of ['ec','ev'])if(rule[key])emitNode(rule[key],point,point,0,event.depth+1,target||event.target,event.scale,event.rate||1,null,event.flightScale||1);if(event.n150End&&target)event.n150End(point,target,event);}finally{terminalTarget343=oldTarget;terminalSkill343=oldSkill;terminalEnd345=oldEnd;}
+  const st780=j.fx.length;try{const bv615=burst([meta.hit,meta.hitb,meta.van,meta.vanb],point.x,point.y,0,event.scale,event.dir,event.rate||1);if(bv615&&event.id===105)bv615.__r615=1;for(const key of ['ec','ev'])if(rule[key])emitNode(rule[key],point,point,0,event.depth+1,target||event.target,event.scale,event.rate||1,null,event.flightScale||1);if(event.n150End&&target)event.n150End(point,target,event);}finally{terminalTarget343=oldTarget;terminalSkill343=oldSkill;terminalEnd345=oldEnd;if(event.__me703||event.__ai683)for(let i=st780;i<j.fx.length;i++){const c=j.fx[i];c&&(event.__me703&&(c.__me703=1),event.__ai683&&(c.__ai683=1))}/* v780: a flight's end effects belong to its caster */}
  }
  function step(event){const clock=now(),record=event.__advanced310;if(record.last===clock)return record.alive??true;if(event.__cancel354)return record.alive=false;const dt=Math.max(0,clock-record.last);record.last=clock;const follow=event.__terminalFollow343;if(follow){const dx=follow.target.x-follow.x,dy=follow.target.y-follow.y;for(const key of ['x','x1','x2'])if(Number.isFinite(event[key]))event[key]+=dx;for(const key of ['y','y1','y2'])if(Number.isFinite(event[key]))event[key]+=dy;follow.x=follow.target.x;follow.y=follow.target.y;}const pending=Math.max(0,-event.t),wait=Math.min(dt,pending),elapsedClock=wait+(dt-wait)*(event.rate||1);event.t+=elapsedClock;if(event.t<0)return record.alive=true;
   if(event.__contact426){const pending=event.__contact426;delete event.__contact426;if(!contactOutcome426(pending.ctx,pending.enemy,true))return record.alive=false;}
@@ -660,6 +660,7 @@
   if(event&&r.ctx.id===138){event.__noFollow352=true;delete event.__terminalFollow343;delete event.__follow352;delete event.__follow353;}
   if(logical){collisionStats433.impacts++;if(event){const receipt=event.__logicalImpact435||(event.__logicalImpact435={skill:r.ctx.id,targets:new Set});receipt.targets.add(enemy);}}
   else if(event)event.__impactLayer436=true;
+  if(event&&r.visual){r.visual.__me703&&(event.__me703=1);r.visual.__ai683&&(event.__ai683=1)}/* v780: a hit flash belongs to whoever cast the skill */
  }
  function applyImpact435(r,enemy,phase,point){const plan=r.effect435;if(!plan)return null;
   const off=offset435(r,enemy);if(plan.legacy&&!plan.existing)off.y-=14;
