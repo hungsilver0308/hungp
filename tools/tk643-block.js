@@ -656,5 +656,13 @@ function __sub795(e,n){const cv=new Map;for(const[t,p]of n){const m=SUB795[t];if
    from level 21 damage is as before. */
 function __lo798(){const o=window.__ln657;if(typeof o!==`function`||o.__w798)return;const f=function(d,dot){if(d>0&&I&&(I.lvl||1)<=20)d*=.5;return o.call(this,d,dot)};f.__w798=1;window.__ln657=f}
 setInterval(__lo798,1e3);setTimeout(__lo798,0);
+/* v800 (owner): a player who has reached the top level of the current map (its last ải's level) goes straight to that map's last ải in
+   Vượt Ải mode, without playing the earlier ải; beating it opens the next map as before. Checked on level-up and once after loading, not every
+   frame, so a death at the last ải (which steps back one ải) does not throw the player back in at once. Not during a quest that holds the map. */
+function __ls800(){if(!j.__ls800)return;if(j.free459||!I||!I.fac||j.town||j.tower||j.tk||j.tyvo||j.dg||j.deadT>0||$.on)return;j.__ls800=!1;
+ if(!I.push||I.stage>ct||oc(I.stage)>=ot)return;const m=ic(I.stage);if(!m||I.lvl<m.hi)return;if(window.VLI627&&VLI627.hold())return;
+ const s=rc(I.stage)*ot+ot;I.maxStage=Math.max(I.maxStage,s);const push=I.push;j.fx=[];j.txt=[];j.ground=[];j.aiPlayers=[];_g(s);I.push=push;j.dirty=!0;
+ G(`Đã đạt cấp tối đa của <b>${y(m.n)}</b> - vào thẳng ải cuối.`)}
+setTimeout(()=>{try{j.__ls800=!0}catch(e){}},4e3);
 function __skLock773(id){const s=w[id];if(!s||!Qe(s)||(s.req||0)<__cap773())return!1;K(`${s.n} bị khóa ở chế độ ${__tier773Name()} (chỉ dùng chiêu dưới cấp ${j.tk.cap773})`);return!0}
 function RR675(u){if(!u||!u.tvFighter)return 0;if(u.__rr675!=null)return u.__rr675;const fx=u.tvFxState||null,sk=fx&&fx.sk673;let v=0;if(sk&&fx.fac===`kunlun`&&+sk[630]>0&&w[630]){const x=Xe(w[630],`returnres_p`,+sk[630]);v=x?Math.max(0,+x[0]||0):0}return u.__rr675=v}
