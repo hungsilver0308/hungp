@@ -1206,6 +1206,10 @@ const BOTS = [
   }
 ];
 
+// v794 (chủ dự án): tắt hẳn bot - không còn nhân vật bot nào trong thế giới online (đi lại, nói chuyện, tổ đội, giao dịch, rao bán, số người online).
+// Mọi chỗ dùng BOTS đều là vòng lặp hoặc tìm kiếm có kiểm tra, nên danh sách rỗng là đủ.
+BOTS.length = 0;
+
 // Khởi tạo các Bot vào danh sách người chơi thế giới
 function initBots() {
   for (const bot of BOTS) {
