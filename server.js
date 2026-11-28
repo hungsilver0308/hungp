@@ -605,10 +605,7 @@ async function getAuthUserAsync(req) {
 // 1.5. HỆ THỐNG WORLD CHAT (SSE & REST API CHO VINARPG)
 // ==========================================
 const chatClients = new Set();
-const chatHistory = [
-  { id: 'm_init_1', name: 'Độc Cô Kiếm', faction: 'huashan', level: 90, message: 'Chào mừng các vị hiệp khách bước vào giang hồ!', time: '12:00' },
-  { id: 'm_init_2', name: 'Tiểu Long Nữ', faction: 'cuiyan', level: 85, message: 'Hệ thống chat thế giới & lưu đám mây đã kết nối thành công.', time: '12:01' }
-];
+const chatHistory = []; // v794 (chủ dự án): không còn tin chào sẵn của bot; chỉ tin người chơi thật
 const chatPresence = new Map(); // clientId -> { name, faction, level, profile, lastSeen }
 
 function broadcastChatMessage(msgObj) {
@@ -632,38 +629,7 @@ function broadcastChatPresence() {
     try { client.write(sseData); } catch (e) {}
   }
 }
-let botChatBag = [];
-let lastBotChat = -1;
-
-// BOT chat tự động định kỳ
-setInterval(() => {
-  if (chatClients.size === 0) return;
-  const botMsgs = [
-    { name: 'Độc Cô Kiếm', faction: 'huashan', level: 95, message: 'Có ai cùng tổ đội vượt Tháp II không?' },
-    { name: 'Tiểu Long Nữ', faction: 'cuiyan', level: 88, message: 'Vừa nhặt được Lam Thủy Tinh ở bãi quái!' },
-    { name: 'Kiều Phong', faction: 'gaibang', level: 92, message: 'Tống Kim trận này đông vui quá chừng.' },
-    { name: 'Vô Danh Tăng', faction: 'shaolin', level: 99, message: 'Vạn vật giai không, an nhiên luyện công.' }
-  ];
-  // Không lặp câu: lấy lần lượt theo một túi xáo trộn, hết túi mới xáo lại và không trùng câu vừa gửi.
-  if (!botChatBag.length) {
-    botChatBag = botMsgs.map((_, i) => i);
-    for (let i = botChatBag.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [botChatBag[i], botChatBag[k]] = [botChatBag[k], botChatBag[i]]; }
-    if (botChatBag.length > 1 && botChatBag[botChatBag.length - 1] === lastBotChat) botChatBag.unshift(botChatBag.pop());
-  }
-  const idx = botChatBag.pop();
-  lastBotChat = idx;
-  const b = botMsgs[idx];
-  const now = new Date();
-  const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-  broadcastChatMessage({
-    id: 'm_bot_' + Date.now(),
-    name: b.name,
-    faction: b.faction,
-    level: b.level,
-    message: b.message,
-    time: timeStr
-  });
-}, 45000);
+// v794 (chủ dự án): đã tắt hẳn tin chat tự động của bot trên kênh Thế giới (trước: mỗi 45 giây một câu).
 
 const server = http.createServer((req, res) => {
   // CORS Preflight
