@@ -133,7 +133,7 @@ function __load647(){
  return!0}
 function __tk643Pick(e){
  const tk=j.tk,me=e.tkSide,ai=!!e.tvFighter,home=e.homeX!==void 0,tc=tk.tc;let best=null,bd=1/0;
- for(const u of j.enemies){if(u.dead||!(u.hp>0)||!u.tkSide||u.tkSide===me)continue;/* v657: any other side is hostile (Thủy Tặc fight both factions) */if(home&&!ai&&Math.hypot(u.x-e.homeX,u.y-e.homeY)>TK661.home)continue;let d=(u.x-e.x)**2+(u.y-e.y)**2;if(ai){if(d>520*520)continue;const c=tc&&u!==e.__tkTarget?tc.get(u)||0:0;if(c>=2)continue;d*=1+c*1.5}d<bd&&(bd=d,best=u)}
+ for(const u of j.enemies){if(u.dead||!(u.hp>0)||!u.tkSide||u.tkSide===me)continue;/* v657: any other side is hostile (Thủy Tặc fight both factions) */if(home&&!ai&&Math.hypot(u.x-e.homeX,u.y-e.homeY)>TK661.home)continue;let d=(u.x-e.x)**2+(u.y-e.y)**2;if(ai){if(d>520*520||e.__ban794&&__ban794(e,u))continue;const c=tc&&u!==e.__tkTarget?tc.get(u)||0:0;if(c>=2)continue;d*=1+c*1.5}d<bd&&(bd=d,best=u)}
  if(me!==tk.side&&j.deadT<=0&&j.life>0&&!(home&&!ai&&Math.hypot(N.x-e.homeX,N.y-e.homeY)>TK661.home)){const d=(N.x-e.x)**2+(N.y-e.y)**2;d<=bd&&(bd=d,best=N)}
  if(bd>(ai?520:e.tkKind===`mob`?TK661.mob:TK661.big)**2)return null;return best}
 function __tk643Hit(a,t){
@@ -156,6 +156,7 @@ function __tk643Unit(e,dt){
  if(e.homeX!==void 0&&!e.tvFighter&&Math.hypot(e.x-e.homeX,e.y-e.homeY)>TK661.back){e.__tkTarget=null;e.__tkT=1.5;mv(e.homeX,e.homeY,e.spd*1.4*dt);return!0}
  const sk=e.tvFighter&&e.tvSkills&&e.tvSkills[0],range=sk?Math.max(e.r+24,Math.min(260,+sk.rad||0)):(e.ranged?200:e.r+24)+(tg.r||12)*.5,d=Math.hypot(tg.x-e.x,tg.y-e.y);
  e.dir=qf(tg.x-e.x,tg.y-e.y);e.face=tg.x>=e.x?1:-1;
+ if(e.tvFighter&&__stk794(e,tg,d<=range+14?performance.now():e.__tkHitAt)){e.__tkTarget=null;e.__tkT=0;e._pp=null;e._pk=null;e.moving=!1;return!0}/* v794: in range a Tống Kim hit always lands (counts as progress); out of range and not closer for 3 s -> another target */
  if(e.__tkMv?d>range-6:d>range+14){e.__tkMv=!0;mv(tg.x,tg.y,e.spd*slow*dt);return!0}e.__tkMv=!1;
  e.moving=!1;e.__tkCd=(e.__tkCd==null?(e.tvFighter?e.tvSkillCd||.4:e.atkCd||.8):e.__tkCd)-dt*pet670/(1+(cm670?Math.max(0,cm670.slow):0)/100)*(cm670&&cm670.cast>0&&(e.tvFighter?sk&&!(w[sk.id]||{}).phys:e.ranged)?Math.max(.1,1-cm670.cast/100):1)/* v670: attack pace with Bi Tô Thanh Phong / Khi Hàn Ngạo Tuyết (movement curse no longer slows attacks) */;
  if(e.__tkCd<=0){e.__tkCd=e.tvFighter?Math.max(.7,sk&&typeof cl==`function`?cl(sk):1):Math.max(.8,e.cd||1.2);__tk643Hit(e,tg)}
@@ -626,5 +627,24 @@ function __fxLite791(e,f,th,args){const ctx=typeof R!==`undefined`&&R;
  const t=e.t,m=e.meta,bk=m&&m.fly&&m.flyb?m.flyb:null;globalThis.__fxL791=!0;if(Number.isFinite(t)&&t>0)e.t=Math.floor(t*15)/15;if(bk)m.flyb=null;
  try{return f.apply(th,args)}finally{e.t=t;if(bk)m.flyb=bk;globalThis.__fxL791=!1}}
 window.__fxLite791=__fxLite791;
+/* v794 (owner): an AI player that cannot reach its monster (an obstacle in the way - melee skills above all - or a path that does not get closer)
+   drops it: 3 s locked on the same monster without dealing it a hit and without getting 30 px closer -> that monster is left alone for 8 s and
+   another is chosen. Cheaper than searching a way round: one clock per AI, no extra path search. Hits are read where damage is dealt (Tc,
+   the caster of field AI casts) and from the Tống Kim unit hit (__tkHitAt). */
+function __stk794(u,tg,hitAt){const now=performance.now();if(!tg||tg===N){u.__tg794=null;return!1}const d=Math.hypot(tg.x-u.x,tg.y-u.y);
+ if(u.__tg794!==tg){u.__tg794=tg;u.__t794=now;u.__d794=d;return!1}if(d<u.__d794-30){u.__d794=d;u.__t794=now}if((hitAt||0)>u.__t794)u.__t794=hitAt;
+ if(now-u.__t794<3e3)return!1;(u.__ban794||(u.__ban794=new Map)).set(tg,now+8e3);u.__tg794=null;return!0}
+function __ban794(u,tg){const m=u.__ban794;if(!m||!m.size)return!1;const t=m.get(tg);if(t===void 0)return!1;if(t>performance.now())return!0;m.delete(tg);return!1}
+if(typeof Tc===`function`&&!Tc.__w794){const T0=Tc;Tc=function(e,t,n,c){try{const cs=c||n&&n.caster||j.aiCastSource;cs&&cs!==N&&t&&(cs.__hit794=performance.now())}catch(x){}return T0.apply(this,arguments)};Tc.__w794=1}
+/* v794 (owner): mounts. Lam Lân Thần Lộc has 4 lines like the other top Thần Mã (kháng tất cả 8%, sinh lực tối đa 12%, tốc độ đánh nội công 10%,
+   hút sinh lực nội công 5%; the nội lực tối đa line is gone) - owned ones are rebuilt. "Chí tôn" mounts from Rương Ngựa (outside the Thần Mã book;
+   they had no lines) get 4 random lines once, with top-Thần-Mã values (CT794). Mounts stay out of the balance (STANDARD v555). */
+const CT794=[[`allres_p`,8,12],[`lifemax_p`,6,12],[`attackspeed_v`,8,10],[`castspeed_v`,8,10],[`steallifeenhance_p`,4,5],[`steallife_m542`,4,5],[`deadlystrikeenhance_p`,6,8],[`five_elements_enhance_v`,15,20],[`meleedamagereturn_p`,10,12]];
+function __ve794(k){let x=Ve[k];if(x===void 0){x=i.attr.indexOf(k);x>=0&&(Ve[k]=x)}return x>=0?x:void 0}
+function __ct794(h){if(!h||h.d!==10||h.thanma||h.hbt!==6||h.ct794||I&&I.chal===`white`)return!1;const P=CT794.filter(([k])=>__ve794(k)!==void 0),mag=[];for(let n=0;n<4&&P.length;n++){const[k,a,b]=P.splice(Math.random()*P.length|0,1)[0];mag.push({a:__ve794(k),p:[a+Math.floor(Math.random()*(b-a+1)),0,0],n:``,pre:1})}h.mag=mag;h.r=4;h.ct794=1;return!0}
+function __lltl794(h){if(!h||h.thanma!==`lltl`)return!1;const t=fn(`lltl`);if(!t)return!1;const want=t[6].map(([k])=>k).join(),src=h._bopyHorseOriginal&&Array.isArray(h._bopyHorseOriginal.mag)?h._bopyHorseOriginal.mag:h.mag||[];if(src.map(m=>i.attr[m.a]).join()===want)return!1;
+ h.mag=t[6].filter(([k])=>__ve794(k)!==void 0).map(([k,v])=>({a:__ve794(k),p:[v,0,0],n:``,pre:1}));h.r=4;delete h._bopyHorseOriginal;pn(h);return!0}
+function __mnt794(){try{if(!I||!I.fac)return;__ve794(`steallife_m542`);__ve794(`castspeed_v`);let ch=!1;for(const h of I.inv||[])h&&h.d===10&&(__ct794(h)|__lltl794(h))&&(ch=!0);for(const h of Object.values(I.eq||{}))h&&h.d===10&&(__ct794(h)|__lltl794(h))&&(ch=!0);if(ch){j.dirty=!0;try{F()}catch(e){}try{L()}catch(e){}}}catch(e){}}
+setInterval(__mnt794,2e3);
 function __skLock773(id){const s=w[id];if(!s||!Qe(s)||(s.req||0)<__cap773())return!1;K(`${s.n} bị khóa ở chế độ ${__tier773Name()} (chỉ dùng chiêu dưới cấp ${j.tk.cap773})`);return!0}
 function RR675(u){if(!u||!u.tvFighter)return 0;if(u.__rr675!=null)return u.__rr675;const fx=u.tvFxState||null,sk=fx&&fx.sk673;let v=0;if(sk&&fx.fac===`kunlun`&&+sk[630]>0&&w[630]){const x=Xe(w[630],`returnres_p`,+sk[630]);v=x?Math.max(0,+x[0]||0):0}return u.__rr675=v}
