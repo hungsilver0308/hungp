@@ -617,12 +617,6 @@ function __kfDraw788(ctx,f,n){const L=[ctx];typeof R!==`undefined`&&R&&R!==ctx&&
 function __R791(){return typeof __nav278Mobile===`function`&&__nav278Mobile()?250:500}
 function __fxl791(e){if(!e||e.__me703||typeof N===`undefined`||!N)return!1;const x=e.x??e.x2??e.x1,y=e.y??e.y2??e.y1;if(!Number.isFinite(x)||!Number.isFinite(y))return!1;const r=__R791(),d=(x-N.x)**2+(y-N.y)**2;return e.__l791=e.__l791?d>r*r:d>r*r*1.21}
 window.__fxl791=__fxl791;
-/* v791: path search of Tống Kim / Đua Thuyền units (not the player) stops after 4000 cells on phones / 8000 on PC (was up to 24000: 40-65 ms frames on a
-   slow phone, ~13% of searches over 8 ms) and walks to the closest place it reached, then searches on from there. If that place is no farther on than
-   ~3 cells (a dead end), the full search runs as before, so no unit is left stuck. */
-var __ast791=0;
-function __ast791c(e,t,n){if(!(j&&j.tk)||e===N)return $t(e.x,e.y,t,n);__ast791=typeof __nav278Mobile===`function`&&__nav278Mobile()?4e3:8e3;let p;try{p=$t(e.x,e.y,t,n)}finally{__ast791=0}
- if(p&&p.__partial791){const q=p[p.length-1],g=Ht.g,c=g?Math.max(g.cw,g.ch):16;if(!q||Math.hypot(q.x-e.x,q.y-e.y)<c*3)p=$t(e.x,e.y,t,n)}return p}
 /* v791 (B, C): how such a picture is drawn lighter, without touching the renderer: its clock is read at 15 steps a second for the frame (the frame
    changes at most 15 times a second; positions come from the update, not from here), a flight's back layer is left out while it has a main one,
    and the context's scaling quality is 'low' instead of 'high' for that draw. Everything is put back right after the draw. */
