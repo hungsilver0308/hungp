@@ -646,5 +646,11 @@ function __lltl794(h){if(!h||h.thanma!==`lltl`)return!1;const t=fn(`lltl`);if(!t
  h.mag=t[6].filter(([k])=>__ve794(k)!==void 0).map(([k,v])=>({a:__ve794(k),p:[v,0,0],n:``,pre:1}));h.r=4;delete h._bopyHorseOriginal;pn(h);return!0}
 function __mnt794(){try{if(!I||!I.fac)return;__ve794(`steallife_m542`);__ve794(`castspeed_v`);let ch=!1;for(const h of I.inv||[])h&&h.d===10&&(__ct794(h)|__lltl794(h))&&(ch=!0);for(const h of Object.values(I.eq||{}))h&&h.d===10&&(__ct794(h)|__lltl794(h))&&(ch=!0);if(ch){j.dirty=!0;try{F()}catch(e){}try{L()}catch(e){}}}catch(e){}}
 setInterval(__mnt794,2e3);
+/* v795 (owner): a passive "+% damage for skill X" whose X is a sub-layer this game does not play (a 90 / 150 skill's second layer, follow-up
+   blast or extra hit - listed as "chưa khả dụng") now supports that skill's main attack instead. Sub-layers that are played (Nr) and supports
+   of available skills are unchanged. Several converted lines of one source to the same main skill count once (the largest), on top of a direct line.
+   Found from the skill data: child, start / fly / collide / vanished events and the fx event chain (e.g. 1091 <- 1089 <- 1061). */
+const SUB795={317:318,272:271,1083:1055,408:325,407:324,1087:1059,327:323,225:41,1088:1060,326:322,220:32,1086:1058,1084:1058,1099:1071,1100:1071,1097:1069,1094:1066,1096:1066,1095:1067,1091:1061,1064:1063,1093:1065,1101:1073,1107:1079,1109:1081,1108:1080};
+function __sub795(e,n){const cv=new Map;for(const[t,p]of n){const m=SUB795[t];if(m===void 0||!w[m])continue;n.delete(t);cv.set(m,Math.max(cv.get(m)||0,p))}for(const[m,p]of cv)n.set(m,(n.get(m)||0)+p);return n}
 function __skLock773(id){const s=w[id];if(!s||!Qe(s)||(s.req||0)<__cap773())return!1;K(`${s.n} bị khóa ở chế độ ${__tier773Name()} (chỉ dùng chiêu dưới cấp ${j.tk.cap773})`);return!0}
 function RR675(u){if(!u||!u.tvFighter)return 0;if(u.__rr675!=null)return u.__rr675;const fx=u.tvFxState||null,sk=fx&&fx.sk673;let v=0;if(sk&&fx.fac===`kunlun`&&+sk[630]>0&&w[630]){const x=Xe(w[630],`returnres_p`,+sk[630]);v=x?Math.max(0,+x[0]||0):0}return u.__rr675=v}
