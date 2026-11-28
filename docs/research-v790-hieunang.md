@@ -1,4 +1,6 @@
-# Nghiên cứu hiệu năng Tống Kim / Đua Thuyền (đo trên v789, chưa triển khai)
+# Nghiên cứu hiệu năng Tống Kim / Đua Thuyền (đo trên v789)
+
+**Trạng thái:** mục 1 (kèm mở rộng bộ nhớ), 2 B–C và 3 đã triển khai ở v791 (docs/v791.md). Mục 2 A, D chưa làm.
 
 Đo bằng Playwright + swiftshader, `Math.random` cố định, CPU giả lập chậm 4× (điện thoại, 412 px) và 2× (PC, 1366 px), Tống Kim cao cấp.
 Lưu ý: swiftshader không có GPU nên **không đo được chi phí tô hình của GPU**; các con số là CPU và số lần vẽ.
