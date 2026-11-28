@@ -81,3 +81,7 @@ html body:not(.jxpc) #top #giftBtn{right:6px!important}
 html body:not(.jxpc) #top #bridgeAuthPill,html body:not(.jxpc) #bridgeAuthPill{right:46px!important}
 html body:not(.jxpc) #top .topmid{margin-right:154px!important}
 @media (max-width:380px){html body:not(.jxpc) #top .topmid{margin-right:86px!important}}
+
+/* v812: skill list - points needed for the next level past the skill's max */
+#t-skill .sk-name .sk-next811{margin-left:auto;margin-right:6px;padding:1px 8px;border:1px solid rgba(214,170,90,.45);border-radius:4px;color:#f0c979;font-size:11px;white-space:nowrap;background:rgba(0,0,0,.25)}
+#t-skill .sk-name .sk-next811+.tag{margin-left:0}
