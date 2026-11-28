@@ -664,5 +664,17 @@ function __ls800(){if(!j.__ls800)return;if(j.free459||!I||!I.fac||j.town||j.towe
  const s=rc(I.stage)*ot+ot,push=I.push;I.maxStage=Math.max(I.maxStage,s);I.stage=s;I.wave=st;I.push=push;if(j.field){const f=j.field,sl=l(f.slots),t=ic(I.stage);let b=j.enemies.find(e=>!e.dead&&e.hp>0&&e.cls===`boss`&&!e.goldBoss);if(!b){b=xc(t.boss,Math.min(Ee,sc(I.stage)+1),`boss`,sl.x,sl.y);b.homeX=sl.x;b.homeY=sl.y;b.aggro=!1;j.enemies.push(b)}f.quest={kills:0,target:3,boss:b};G(`<b class="boss">${y(b.n)}</b> xuất hiện trên bản đồ!`)}j.dirty=!0;/* v801: the last wave (the boss) of the last ải; v806 (owner): within the same map nothing is reset - the monsters stay, only the boss comes out */
  G(`Đã đạt cấp tối đa của <b>${y(m.n)}</b> - vào thẳng đợt cuối ải cuối.`)}
 setTimeout(()=>{try{j.__ls800=!0}catch(e){}},4e3);
+/* v809: the hero's long trips on big native maps (a stage boss beyond the walls of Ba Lăng huyện: one connected area, but the way round
+   is longer than the 24000-cell A* budget, so auto marked the boss unreachable and stood still). When A* finds nothing for the hero, a breadth-first
+   distance field from the goal (whole map, once; kept while the goal stays within 3 cells) gives the way. Only for the hero (N), only after A* failed. */
+const __bf809={map:null,goal:-1,dist:null,q:null};
+function __bfs809(a,o,s,c,l,d){const gw=a.gw,gh=a.gh,cw=a.cw,ch=a.ch,n=gw*gh,B=__bf809,goal=d*gw+l;
+ const near=B.map===a&&B.dist&&B.dist.length===n&&Math.abs(B.goal%gw-l)<=3&&Math.abs((B.goal/gw|0)-d)<=3;
+ if(!near){const dist=B.dist&&B.dist.length===n?B.dist:new Int32Array(n),q=B.q&&B.q.length===n?B.q:new Int32Array(n);dist.fill(-1);let h=0,t=0;dist[goal]=0;q[t++]=goal;
+  while(h<t){const k=q[h++],x=k%gw,y=k/gw|0,dk=dist[k]+1;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const nx=x+dx,ny=y+dy,nk=ny*gw+nx;if(nx<0||ny<0||nx>=gw||ny>=gh||dist[nk]>=0||!o(nx,ny))continue;if(dx&&dy&&(!o(x+dx,y)||!o(x,y+dy)))continue;dist[nk]=dk;q[t++]=nk}}
+  B.map=a;B.goal=goal;B.dist=dist;B.q=q}
+ const dist=B.dist;let k=c*gw+s;if(dist[k]<0)return null;const path=[];let guard=n;
+ while(dist[k]>0&&guard-->0){const x=k%gw,y=k/gw|0;let best=k,bd=dist[k];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;const nx=x+dx,ny=y+dy;if(nx<0||ny<0||nx>=gw||ny>=gh)continue;const nk=ny*gw+nx,v=dist[nk];if(v>=0&&v<bd&&!(dx&&dy&&(!o(x+dx,y)||!o(x,y+dy)))){bd=v;best=nk}}if(best===k)break;k=best;path.push({x:(k%gw+.5)*cw,y:((k/gw|0)+.5)*ch})}
+ return path.length?path:null}
 function __skLock773(id){const s=w[id];if(!s||!Qe(s)||(s.req||0)<__cap773())return!1;K(`${s.n} bị khóa ở chế độ ${__tier773Name()} (chỉ dùng chiêu dưới cấp ${j.tk.cap773})`);return!0}
 function RR675(u){if(!u||!u.tvFighter)return 0;if(u.__rr675!=null)return u.__rr675;const fx=u.tvFxState||null,sk=fx&&fx.sk673;let v=0;if(sk&&fx.fac===`kunlun`&&+sk[630]>0&&w[630]){const x=Xe(w[630],`returnres_p`,+sk[630]);v=x?Math.max(0,+x[0]||0):0}return u.__rr675=v}
