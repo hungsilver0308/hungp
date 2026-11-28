@@ -661,7 +661,7 @@ setInterval(__lo798,1e3);setTimeout(__lo798,0);
    frame, so a death at the last ải (which steps back one ải) does not throw the player back in at once. Not during a quest that holds the map. */
 function __ls800(){if(!j.__ls800)return;if(j.free459||!I||!I.fac||j.town||j.tower||j.tk||j.tyvo||j.dg||j.deadT>0||$.on)return;j.__ls800=!1;
  if(!I.push||I.stage>ct||oc(I.stage)>=ot&&I.wave>=st)return;const m=ic(I.stage);if(!m||I.lvl<m.hi)return;if(window.VLI627&&VLI627.hold())return;
- const s=rc(I.stage)*ot+ot,push=I.push;I.maxStage=Math.max(I.maxStage,s);if(I.stage!==s){j.fx=[];j.txt=[];j.ground=[];j.aiPlayers=[];_g(s);I.push=push;I.wave=st}else{I.wave=st;j.field&&Gs()}j.dirty=!0;/* v801: the last wave (the boss) of the last ải */
+ const s=rc(I.stage)*ot+ot,push=I.push;I.maxStage=Math.max(I.maxStage,s);I.stage=s;I.wave=st;I.push=push;if(j.field){const f=j.field,sl=l(f.slots),t=ic(I.stage);let b=j.enemies.find(e=>!e.dead&&e.hp>0&&e.cls===`boss`&&!e.goldBoss);if(!b){b=xc(t.boss,Math.min(Ee,sc(I.stage)+1),`boss`,sl.x,sl.y);b.homeX=sl.x;b.homeY=sl.y;b.aggro=!1;j.enemies.push(b)}f.quest={kills:0,target:3,boss:b};G(`<b class="boss">${y(b.n)}</b> xuất hiện trên bản đồ!`)}j.dirty=!0;/* v801: the last wave (the boss) of the last ải; v806 (owner): within the same map nothing is reset - the monsters stay, only the boss comes out */
  G(`Đã đạt cấp tối đa của <b>${y(m.n)}</b> - vào thẳng đợt cuối ải cuối.`)}
 setTimeout(()=>{try{j.__ls800=!0}catch(e){}},4e3);
 function __skLock773(id){const s=w[id];if(!s||!Qe(s)||(s.req||0)<__cap773())return!1;K(`${s.n} bị khóa ở chế độ ${__tier773Name()} (chỉ dùng chiêu dưới cấp ${j.tk.cap773})`);return!0}
