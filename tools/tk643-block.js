@@ -310,7 +310,7 @@ function __rf672u(a,t,dm){const R=REF673(t),sk=a.tvSkills&&a.tvSkills[0],mel=a.t
 /* v703: effect budget by drawn area (canvas pixels), not by count. Effects near the player (500 px since v724), near the player's current target (220 px) or cast by the player are always drawn; when the far AI effects of a frame cover more than the budget, each keeps a fixed share (stable per effect, no flicker) so the screen fills less. Damage, timing and skill setup are untouched. */
 function FXB703px(e){const L=e.sprites||(e.s?[e.s]:null);if(!L)return 0;let a=0;for(const s of L){if(!s)continue;let z=FXB703size.get(s);if(z===undefined){z=Math.max(+s.w||0,+s.h||0);if(s.rects)for(let i=0;i<s.rects.length;i+=6)z=Math.max(z,+s.rects[i+2]||0,+s.rects[i+3]||0);FXB703size.set(s,z)}const k=(+e.scale||1)*(e.sprites?5/7*(Number.isFinite(s.scale)&&s.scale>0?s.scale:1):1)*z;a+=k*k}return a}
 function FXB683(e){const now=performance.now(),S=FXB683S;if(now-S.t>6){S.lastNear=S.near;S.lastFar=S.far;S.near=S.far=0;S.frames++;
-  if(FXB703mob===null||S.frames%120===0)FXB703mob=!!(window.matchMedia?.('(pointer: coarse)').matches||innerWidth<700);
+  if(FXB703mob===null||S.frames%120===0)FXB703mob=!!(window.__lite813||window.matchMedia?.('(pointer: coarse)').matches||innerWidth<700)/* v813: light mode */;
   const c=FXB703cv&&FXB703cv.isConnected?FXB703cv:(FXB703cv=document.getElementById('arena')),cw=c&&c.width||1280,ch=c&&c.height||720,cs=c&&c.clientWidth?cw/c.clientWidth:1,zw=typeof Kd!=='undefined'&&Kd>0?Kd:1;
   S.ppw=cs*zw*1.4/* canvas px per world unit (approx.) */;S.limit=cw*ch*(FXB703mob?.32:.55)/* v760: was .2 / .5 (v757), .45 / .8 before */;
   {const k0=S.lastFar>0?Math.max(FXB703mob?.25:.3,Math.min(1,(S.limit-S.lastNear)/S.lastFar)):1;S.keep=S.keep==null?k0:k0<S.keep?S.keep+(k0-S.keep)*.15:S.keep+(k0-S.keep)*.03}/* v760: the share moves slowly, so effects do not switch on and off from frame to frame */}
@@ -466,7 +466,7 @@ function __uf720(e,g){if(j.quiet||j.fx.length>cf||!g)return;const m=B.m[lf[e.ser
    3) The faction avatars of the character-creation window stop redrawing (10 per 100 ms) while that window is hidden. */
 const __drs725={s:1,base:0,kd:0,n:0,t0:0,good:0,cool:0,fps:0,target:0,changes:0,chk:null,hold:0};
 function __drsOff725(){try{return localStorage.getItem(`drs725`)===`off`}catch(e){return!1}}
-function __drsKd725(k){__drs725.base=k;if(__drsOff725())return __drs725.kd=k;const mob=document.body.classList.contains(`mob`),fl=Math.min(k,mob?.85:1);/* v728: floor 1 canvas px per screen px on PC, 0.85 on phones (was 0.85 / 0.7: too soft) */return __drs725.kd=Math.max(fl,k*__drs725.s)}
+function __drsKd725(k){__drs725.base=k;if(__drsOff725())return __drs725.kd=k;const mob=document.body.classList.contains(`mob`),fl=Math.min(k,.75)/* v813 (owner): 75% of a screen pixel when frames are slow, phones and PC */;/* v728: floor 1 canvas px per screen px on PC, 0.85 on phones (was 0.85 / 0.7: too soft) */return __drs725.kd=Math.max(fl,k*__drs725.s)}
 /* v789: a resolution step no longer flashes black or jerks the camera. Setting the canvas size clears it; this tick runs in its own animation frame,
    often after the game has drawn, so the cleared canvas was shown (a black frame). kf() also snapped the camera onto the hero - riding, the smooth
    camera trails further behind, so the snap was a visible jerk. Now the camera stays where it was (a resolution step does not change the view) and the
@@ -474,7 +474,7 @@ function __drsKd725(k){__drs725.base=k;if(__drsOff725())return __drs725.kd=k;con
 function __drsApply789(){const vx=V.x,vy=V.y;try{kf()}catch(e){}V.x=vx;V.y=vy;try{Kk(0,0)}catch(e){}}
 function __drsTick725(t){requestAnimationFrame(__drsTick725);__mtWrap726();const D=__drs725;if(!D.t0){D.t0=t;D.n=0;return}D.n++;const el=t-D.t0;if(el<2000)return;const fps=D.n*1000/el;D.t0=t;D.n=0;D.fps=Math.round(fps);
  const L=document.getElementById(`load647`);if(document.hidden||L&&L.style.display===`flex`||__drsOff725()||typeof kf!==`function`){D.good=0;return}if(D.cool>0){D.cool--;return}
- let tg=60;try{tg=Xk()}catch(e){}D.target=tg;const mob=document.body.classList.contains(`mob`),fl=mob?.85:1,minS=D.base>0?Math.min(1,fl/D.base):.6;
+ let tg=60;try{tg=Xk()}catch(e){}D.target=tg;const mob=document.body.classList.contains(`mob`),fl=.75/* v813 */,minS=D.base>0?Math.min(1,fl/D.base):.6;
  if(D.chk){const c=D.chk;D.chk=null;if(fps<c.fps*1.08&&fps<tg*.8){D.s=c.s;D.hold=performance.now()+6e4;D.changes++;__drsApply789();return}}/* a step that did not help (CPU-bound frame) is undone and no step down for 60 s */
  if(fps<tg*.8&&D.s>minS+.001&&!(D.hold>performance.now())){D.chk={fps,s:D.s};D.s=Math.max(minS,D.s*.85);D.good=0;D.changes++;__drsApply789()}
  else if(fps>=tg*.95){if(++D.good>=3&&D.s<1){D.s=Math.min(1,D.s/.88);D.good=0;D.cool=1;D.changes++;__drsApply789()}}else D.good=0}
@@ -615,7 +615,7 @@ function __kfDraw788(ctx,f,n){const L=[ctx];typeof R!==`undefined`&&R&&R!==ctx&&
    (B) the animation shows every other frame of the sheet (same timing, half the different atlas frames / pages touched), and (C) a flight's back layer
    (meta.flyb, drawn behind the main one) is left out and the picture is scaled with the cheaper smoothing. The main picture of every skill is still drawn;
    the player's own effects and everything inside the circle are unchanged. Decided per effect with a small margin (in past 110%, back within 100%) so nothing flickers on the edge. */
-function __R791(){return typeof __nav278Mobile===`function`&&__nav278Mobile()?250:500}
+function __R791(){return window.__lite813||typeof __nav278Mobile===`function`&&__nav278Mobile()?250:500}/* v813: light mode as on phones */
 function __fxl791(e){if(!e||e.__me703||typeof N===`undefined`||!N)return!1;const x=e.x??e.x2??e.x1,y=e.y??e.y2??e.y1;if(!Number.isFinite(x)||!Number.isFinite(y))return!1;const r=__R791(),d=(x-N.x)**2+(y-N.y)**2;return e.__l791=e.__l791?d>r*r:d>r*r*1.21}
 window.__fxl791=__fxl791;
 /* v791 (B, C): how such a picture is drawn lighter, without touching the renderer: its clock is read at 15 steps a second for the frame (the frame
