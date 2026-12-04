@@ -23,15 +23,33 @@
   // v359: the account keeps every character slot of the game (jxidle, jxidle_2, jxidle_3), not only the active one.
   let synced = false, conflictOpen = false, paused = false;
   function syncInfo() { try { return JSON.parse(localStorage.getItem('volam_sync') || 'null'); } catch (e) { return null; } }
-  function setSync(rev) { try { localStorage.setItem('volam_sync', JSON.stringify({ user: currentUser.toLowerCase(), rev: Number(rev) || 0, all: 1 })); } catch (e) {} synced = true; }
+  function setSync(rev, slots) { try { const o = { user: currentUser.toLowerCase(), rev: Number(rev) || 0, all: 1 }; const prev = syncInfo(); if (slots) o.meta = metaOf(slots); else if (prev && prev.meta && prev.user === o.user) o.meta = prev.meta; localStorage.setItem('volam_sync', JSON.stringify(o)); } catch (e) {} synced = true; }
+  // v827: what the account holds per slot after the last sync ({slot: {id, name, lvl}}), so an upload that would replace a character
+  // of the account by a different, lower one (or drop it) is noticed: asked on "Lưu ngay", skipped on the automatic exit save.
+  function metaOf(slots) { const m = {}; for (const [k, v] of Object.entries(slots || {})) { const x = info(v); if (x) m[k] = { id: x.id, name: x.name, lvl: x.lvl }; } return m; }
+  function risky(all) {
+    const s = syncInfo(), meta = s && s.user === currentUser.toLowerCase() && s.meta;
+    if (!meta) return [];
+    const out = [];
+    for (const [k, c] of Object.entries(meta)) {
+      const x = all[k] ? info(all[k]) : null;
+      if (!x) { if (c.lvl > 1) out.push(`• Ô ${slotNo(k)}: máy chủ "${c.name}" cấp ${c.lvl} sẽ bị xoá`); continue; }
+      const sameC = c.id ? c.id === x.id : c.name === x.name;
+      if (!sameC && x.lvl < c.lvl) out.push(`• Ô ${slotNo(k)}: máy chủ "${c.name}" cấp ${c.lvl} sẽ bị thay bằng "${x.name}" cấp ${x.lvl}`);
+    }
+    return out;
+  }
   // A revision recorded before v359 described a single slot, so it does not prove the other slots are in sync.
   function syncedRev() { const s = syncInfo(); return s && s.user === currentUser.toLowerCase() && s.all ? s.rev : null; }
 
   // Save slot and signature exactly like the game (iu/du in the bundle): slot 0 is "jxidle", slot n is
   // "jxidle_<n+1>", and a save is {d, h} where h is the salted hash of d. A save written with a wrong h is
   // rejected by the game as edited, which is why cloud restores used to show no character.
+  // v827: the game's own active slot (window.SLOT). jxidle_slot holds "menu" while the player switches characters, and the exit
+  // save that runs as the page reloads read that as slot 1: the character being left was uploaded into slot 1 of the account.
   function slotKey() {
-    const n = parseInt(localStorage.getItem('jxidle_slot'), 10) || 0;
+    const g = window.SLOT;
+    const n = Number.isInteger(g) && g >= 0 ? g : (parseInt(localStorage.getItem('jxidle_slot'), 10) || 0);
     return n > 0 ? 'jxidle_' + (n + 1) : 'jxidle';
   }
   function saveHash(text) {
@@ -92,13 +110,15 @@
   // manual: the player pressed "Lưu ngay" (or chose to upload): a refused save then asks what to keep. An automatic
   // save that is refused (the account was saved from another browser since) pauses cloud saving on this browser
   // instead, so two open browsers never keep replacing each other.
-  async function triggerCloudSave(manual = false) {
+  async function triggerCloudSave(manual = false, chosen = false) {
     if (!manual) return false;
     if (!token || !currentUser || isSaving || !synced || conflictOpen || restoreLock || (paused && !manual)) return false;
     const all = collectLocal(), keys = Object.keys(all);
     const baseRev = syncedRev();
     if (!keys.length || baseRev === null) return false;
     const raw = all[slotKey()] || all[keys[0]];
+    const warn = chosen ? [] : risky(all);
+    if (warn.length && !(await uiConfirm751(`Lưu lên máy chủ sẽ thay nhân vật khác trên tài khoản:\n${warn.join('\n')}\n\nOK: vẫn lưu.\nHủy: không lưu.`))) return false;
 
     isSaving = true;
     updateCloudStatus('Đang lưu...');
@@ -110,7 +130,7 @@
       });
       const d = await res.json().catch(() => ({}));
       if (res.status === 401) { signOutLocal('Phiên đăng nhập đã hết hạn, hãy đăng nhập lại.'); return false; }
-      if (d.ok) { paused = false; setSync(d.rev); localStorage.removeItem(pendingExitKey()); updateCloudStatus('Mây ✓'); return true; }
+      if (d.ok) { paused = false; setSync(d.rev, all); localStorage.removeItem(pendingExitKey()); updateCloudStatus('Mây ✓'); return true; }
       if (d.conflict) {
         isSaving = false;
         if (manual) { paused = false; await reconcile(d, 'save'); return false; }
@@ -177,7 +197,7 @@
         if (key === active || !localKeys.length) reload = true;
       };
       // This browser continues the latest revision: nothing to ask.
-      if (why !== 'save' && syncedRev() === rev && localKeys.length) { setSync(rev); return 'same'; }
+      if (why !== 'save' && syncedRev() === rev && localKeys.length) { setSync(rev, cloud); return 'same'; }
       // The same character (same rank id) on both sides: the further one (level, then experience) wins, no question.
       const ahead = (a, b) => a.lvl > b.lvl || (a.lvl === b.lvl && a.xp >= b.xp);
       const sameChar = (a, b) => a && b && (a.id ? a.id === b.id : a.name === b.name);
@@ -205,7 +225,7 @@
         const first = cloudKeys.includes('jxidle') ? 'jxidle' : cloudKeys.sort((a, b) => slotNo(a) - slotNo(b))[0];
         localStorage.setItem('jxidle_slot', String(slotNo(first) - 1));
       }
-      setSync(rev);
+      setSync(rev, cloud);
       const added = cloudOnly.concat(newer, keepLocal ? [] : diff);
       if (reload) {
         restoreLock = true;
@@ -218,7 +238,7 @@
       if (localOnly.length || older.length || (diff.length && keepLocal)) {
         if (why !== 'save' && !(diff.length && keepLocal)) { updateCloudStatus('Chưa lưu đám mây'); return 'local'; }
         conflictOpen = false;
-        const ok = await triggerCloudSave(true);
+        const ok = await triggerCloudSave(true, diff.length && keepLocal);
         if (diff.length && keepLocal) uiAlert751(ok ? 'Đã đưa nhân vật của trình duyệt này lên máy chủ.' : 'Chưa lưu được lên máy chủ, hãy thử lại.');
         return 'local';
       }
@@ -260,7 +280,7 @@
     try {
       const res=await fetch('/api/save',{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`},body:JSON.stringify(pending.data)});
       const data=await res.json();
-      if(data.ok) { localStorage.removeItem(pendingExitKey());setSync(data.rev); }
+      if(data.ok) { localStorage.removeItem(pendingExitKey());let a=null;try{a=JSON.parse(pending.data.all)}catch(e){}setSync(data.rev,a); }
       // A stale exit never overwrites a different browser's newer save. Keep the local copy for manual resolution.
       else if(data.conflict) { paused=true;updateCloudStatus('Lần thoát trước chưa lưu'); }
     } catch(e) {}
@@ -268,6 +288,7 @@
   function queueExitSave(event) {
     if(exitQueued||restoreLock||!token||!currentUser||!synced||conflictOpen||paused)return;
     const all=collectLocal(),keys=Object.keys(all),baseRev=syncedRev();if(!keys.length||baseRev===null)return;
+    if(risky(all).length){updateCloudStatus('Chưa lưu đám mây');return;}/* v827: never replace another character of the account unasked */
     const data={raw:all[slotKey()]||all[keys[0]],all:JSON.stringify(all),baseRev,saveId:newSaveId()};
     try { localStorage.setItem(pendingExitKey(),JSON.stringify({data})); } catch(e) { /* Existing local slots remain; still try the exit transport. */ }
     exitQueued=true;
@@ -425,7 +446,7 @@
 
           if (isRegMode) {
             // The new account holds this browser's character as revision 1.
-            setSync(d.rev || 1);
+            setSync(d.rev || 1, bodyData.all ? JSON.parse(bodyData.all) : null);
             uiAlert751(`Chào mừng ${currentUser}! Đã tạo tài khoản và lưu các nhân vật của trình duyệt này lên máy chủ.`);
             return;
           }
@@ -498,7 +519,7 @@
         const msg = JSON.parse(event.data);
         if (msg.type === 'save_exit_result') {
           const pending = readPendingExit();
-          if (msg.ok && pending?.data?.saveId === msg.saveId) { localStorage.removeItem(pendingExitKey()); setSync(msg.rev); }
+          if (msg.ok && pending?.data?.saveId === msg.saveId) { localStorage.removeItem(pendingExitKey()); let a = null; try { a = JSON.parse(pending.data.all); } catch (e) {} setSync(msg.rev, a); }
         } else if (msg.type === 'players' && Array.isArray(msg.list)) {
           for (const p of msg.list) otherPlayers.set(p.id, p);
         } else if (msg.type === 'player_leave' && msg.id) {
