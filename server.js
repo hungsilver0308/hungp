@@ -491,6 +491,17 @@ async function persistAuth434(user) {
   const update=user.token?{$set:{token:user.token,lastLogin:user.lastLogin}}:{$unset:{token:''}};
   try{await mongoUsersCol.updateOne({username:user.username},update);}catch(e){console.error('[DB] Auth update failed:',e.message);}
 }
+// v827: the anti-cheat level check compares the uploaded character with the same character as the account last stored it
+// (same rankId in the saved slots), not with the account summary: that summary kept the level of the character the account
+// was made with (3) and every later save was reported as a level jump and summarised at level 3. A character the account
+// has not stored yet starts from its own level.
+function baseState827(user,incoming){
+  const prev=JSON.parse(JSON.stringify(user.state||null));if(!prev||!incoming||typeof incoming!=='object')return prev;
+  const id=incoming.rankId||'';let found=null;
+  try{const slots=user.all?JSON.parse(user.all):{};if(user.raw)slots.__raw=user.raw;
+    for(const v of Object.values(slots)){const st=stateFromRaw(v);if(st&&(id?st.rankId===id:st.name===incoming.name)&&(!found||(Number(st.lvl)||1)>(Number(found.lvl)||1)))found=st;}}catch(e){}
+  const base=found||incoming;prev.lvl=Number(base.lvl)||1;prev.xp=Number(base.xp)||0;prev.imported=true;return prev;
+}
 const cloudWrites434=new Map();
 function saveAccount434(session,data) {
   if(!session)return Promise.resolve({status:401,body:{ok:false,error:'Chưa đăng nhập!'}});
@@ -506,7 +517,7 @@ function saveAccount434(session,data) {
     if(!data?.state)return {status:400,body:{ok:false,error:'Dữ liệu không hợp lệ!'}};
     const rev=Number(user.rev)||0;
     if(Number(data.baseRev)!==rev)return {status:409,body:{ok:false,conflict:true,error:'Nhân vật trên máy chủ đã thay đổi',...cloudPayload(user)}};
-    const nextUser={...user,state:sanitizeAndValidateState(JSON.parse(JSON.stringify(user.state||null)),data.state,key)};
+    const nextUser={...user,state:sanitizeAndValidateState(baseState827(user,data.state),data.state,key)};
     if(nextUser.state.name)nextUser.heroName=nextUser.state.name;
     if(nextUser.state.fac)nextUser.fac=nextUser.state.fac;
     if(stateFromRaw(data.raw))nextUser.raw=data.raw;
