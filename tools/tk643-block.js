@@ -75,8 +75,10 @@ function __tk643Spawn(){
  tk.total=tk.aiQ.length;[N.x,N.y]=__tk643Near(tk.side);j.moveTo=null;j.pickTarget=null;X.target=null;tk.prep=1;__tk643Pump()}
 function __tk643Go(){
  const tk=j.tk;if(!tk||tk.ready)return;
+ /* v839 (owner): Công Thành — 25 mobs per side, none within 1000 px of the Long Trụ (the farthest try is kept if a camp lies that close) */
+ if(tk.ct&&!tk.ctSpot)tk.ctSpot=__ct834Spot();const sp839=tk.ct?tk.ctSpot:null,far839=q=>sp839?Math.hypot(q[0]-sp839[0],q[1]-sp839[1]):1e9;
  if(!tk.boat)for(const side of[`song`,`kim`]){const z=tk.zone[side],homes=[];
-  for(let n=0;n<TK643.mobs;n++){let p=null;for(let t=0;t<14;t++){const q=__tk643Pt(z.deep);if(!homes.some(h=>Math.hypot(h[0]-q[0],h[1]-q[1])<70)){p=q;break}p=q}homes.push(p);j.enemies.push(__tk643Mob(side,p[0],p[1]))}}
+  for(let n=0;n<(tk.ct?CT834.mobs:TK643.mobs);n++){let p=null,bf=null;for(let t=0;t<(sp839?40:14);t++){const q=__tk643Pt(z.deep),f=far839(q);if(f<CT834.clear){(!bf||f>far839(bf))&&(bf=q);continue}if(!homes.some(h=>Math.hypot(h[0]-q[0],h[1]-q[1])<70)){p=q;break}p=q}p=p||bf;homes.push(p);j.enemies.push(__tk643Mob(side,p[0],p[1]))}}
  j.enemies.push(...tk.pend);tk.pend=[];
  [N.x,N.y]=__tk643Near(tk.side);j.life=j.P.life;j.mana=j.P.mana;
  tk.ready=1;tk.left=tk.boat?TK657.dur:TK643.dur;tk.el=0;j.stall=0;
@@ -690,7 +692,7 @@ function __bossLeft818(st){try{const m=rc(st);if(!(I.bb798&&I.bb798[m]))return 0
    its life is 10× a Nguyên Soái. Breaking it captures it for the side that dealt the last blow (it stands again, full life,
    in that side's colour); the side holding it gains 100 points every 10 s. Nguyên Soái comes back like an ordinary monster
    and is worth 200 points. Higher score at the end wins. */
-const CT834={tick:10,pts:100,marshal:200,hpX:5/* v836 (owner): 5× Nguyên Soái */,img:{none:[`img/longtru-v834/vo.webp`,[245,446,85,399]],song:[`img/longtru-v834/song.webp`,[245,446,83,383]],kim:[`img/longtru-v834/kim.webp`,[245,446,85,392]]},tid:90834,sc:.64,cap:.01/* v836 (owner): at most 1% per hit */,cost:300,last:200,share:30,near:450};
+const CT834={tick:10,pts:500/* v839 (owner): was 100 */,marshal:200,hpX:5/* v836 (owner): 5× Nguyên Soái */,img:{none:[`img/longtru-v834/vo.webp`,[245,446,85,399]],song:[`img/longtru-v834/song.webp`,[245,446,83,383]],kim:[`img/longtru-v834/kim.webp`,[245,446,85,392]]},tid:90834,sc:.64,cap:.01/* v836 (owner): at most 1% per hit */,cost:300,last:200,share:30,near:450,mobs:25/* v839 (owner): mobs per side */,clear:1000/* v839: no mob camp this close to the Long Trụ */};
 /* v835 (owner): Công Thành Lệnh buys pieces of the gold (Hoàng Kim) sets of the player's own school, set by set */
 function __ctSets835(){const fac=C[I.fac]?C[I.fac].id:-1,cap=I.lvl+15,q=(e,t)=>(e.req.find(r=>r[0]===t)||[0,-1])[1],out=new Map;
  for(const e of i.sets.gold){if(!Ra(e)||q(e,39)!==fac||q(e,36)>cap||/[\u3400-\u9fff]/.test(e.n))continue;let s=out.get(e.grp);s||out.set(e.grp,s=[]);s.push(e)}
@@ -712,7 +714,7 @@ function __ct834Spot(){const g=Ht.g,tk=j.tk,W=g.gw,H=g.gh,all=tk.Z.all,inA=new U
  for(const k of all){const da=Math.hypot(X(k)-A.x,Y(k)-A.y),db=Math.hypot(X(k)-B.x,Y(k)-B.y),mid=Math.abs(da-db)/Math.max(1,da+db);if(mid>.18)continue;const s=D[k]-mid*40;s>bs&&(bs=s,best=k)}
  return[X(best),Y(best)]}
 function __ct834Look(o){const k=o.tkSide==='song'||o.tkSide==='kim'?o.tkSide:'none',s=CT834.img[k];o.img=z(s[0]);o.sz=s[1];o.n=k==='none'?`Long Trụ (chưa chiếm)`:`${TK643.name[k]} Long Trụ`/* v836 (owner): named after the side holding it */}
-function __ct834Pillar(){const tk=j.tk,[x,y]=__ct834Spot(),L=Math.max(10,I.lvl)+5,o=xc(tk.map.boss!=null?tk.map.boss:l(tk.map.m),L,`boss`,x,y);
+function __ct834Pillar(){const tk=j.tk,[x,y]=tk.ctSpot||__ct834Spot(),L=Math.max(10,I.lvl)+5,o=xc(tk.map.boss!=null?tk.map.boss:l(tk.map.m),L,`boss`,x,y);
  o.hp=o.max*=480*CT834.hpX;T[CT834.tid]||(T[CT834.tid]=Object.assign({},T[o.tid],{n:`Long Trụ`,anim:void 0,img:void 0,height:0}),rp.add(CT834.tid));o.dmg=0;o.tk=!0;o.tkSide=`none`;o.tkAlly=!1;o.tkKind=`pillar`;{let v=o.hp;Object.defineProperty(o,`hp`,{configurable:!0,enumerable:!0,get(){return v},set(x){x=+x;if(x<v&&v>0&&!o.__free834)x=Math.max(x,v-o.max*CT834.cap);v=x}})}/* v835 (owner): any single hit (AI, monster or player) takes at most 0.5% of its life */for(const k in CT834.img)z(CT834.img[k][0]);o.tid=CT834.tid;o.r=34;o.__px=x;o.__py=y;o.aggro=!1;o.ranged=!1;__ct834Look(o);tk.pillar=o;__ct836Block(o);return o}
 function __ct834Cap(e){const tk=j.tk;if(!tk||!tk.ct)return!0;const ks=e.__tkKiller&&e.__tkKiller!==`none`?e.__tkKiller:tk.side;
  const byMe836=!(e.__tkKiller&&e.__tkKiller!==`none`);byMe836&&(tk.mine+=CT834.last,G(`Bạn đánh đòn cuối phá Long Trụ: <b>+${CT834.last} điểm cá nhân</b>.`));e.tkSide=ks;e.tkAlly=ks===tk.side;e.hp=e.max;e.__hp834=e.max;e.__tkKiller=null;e.dead=!1;e.poison=e.poisonT=e.burnT=e.coldT=0;__ct834Look(e);tk.ctT=0;
