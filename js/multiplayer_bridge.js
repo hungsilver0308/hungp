@@ -158,7 +158,7 @@
     if (!doc || typeof doc.createElement !== 'function' || !doc.body) return Promise.resolve(cancel ? confirm(text) : (alert(text), true));
     return new Promise(done => {
       const wrap = doc.createElement('div');
-      wrap.style.cssText = 'position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:12px';
+      wrap.style.cssText = 'position:fixed;inset:0;z-index:1000001;/* v837: above the account window (999999) */background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:12px';
       const box = doc.createElement('div');
       box.style.cssText = 'max-width:420px;width:100%;background:linear-gradient(180deg,#1c140c,#0e0a06);border:1px solid #8a6a36;border-radius:8px;box-shadow:0 8px 28px #000c;padding:14px 16px;color:#e8dcc8;font:13px/1.5 "IBM Plex Mono",monospace';
       const p = doc.createElement('div'); p.style.cssText = 'white-space:pre-wrap;margin-bottom:12px;max-height:60vh;overflow:auto'; p.textContent = text;
@@ -467,7 +467,7 @@
       document.getElementById('btnManualSaveBridge').onclick = async () => {
         if (!synced) { await startupSync(); if (!synced) return; }
         const ok = await triggerCloudSave(true);
-        if (ok) uiAlert751('Đã lưu nhân vật lên máy chủ.');
+        if (ok) { modal.style.display = 'none'; uiAlert751('Đã lưu nhân vật lên máy chủ.'); } // v837: the account window closes when the saved notice shows
         else if (token && !conflictOpen && !restoreLock) uiAlert751('Chưa lưu được lên máy chủ, hãy thử lại sau.');
       };
       document.getElementById('btnLogoutBridge').onclick = async () => {

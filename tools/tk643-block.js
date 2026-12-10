@@ -134,7 +134,7 @@ function __load647(){
  return!0}
 function __tk643Pick(e){
  const tk=j.tk,me=e.tkSide,ai=!!e.tvFighter,home=e.homeX!==void 0,tc=tk.tc;let best=null,bd=1/0;
- for(const u of j.enemies){if(u.dead||!(u.hp>0)||!u.tkSide||u.tkSide===me)continue;/* v657: any other side is hostile (Thủy Tặc fight both factions) */if(home&&!ai&&Math.hypot(u.x-e.homeX,u.y-e.homeY)>TK661.home)continue;let d=(u.x-e.x)**2+(u.y-e.y)**2;if(ai){if(d>520*520||e.__ban794&&__ban794(e,u))continue;const c=tc&&u!==e.__tkTarget?tc.get(u)||0:0;if(c>=(u.tkKind===`pillar`?10:2))continue;/* v834: up to 10 AI on the Long Trụ */d*=1+c*1.5}d<bd&&(bd=d,best=u)}
+ for(const u of j.enemies){if(u.dead||!(u.hp>0)||!u.tkSide||u.tkSide===me)continue;/* v657: any other side is hostile (Thủy Tặc fight both factions) */if(home&&!ai&&Math.hypot(u.x-e.homeX,u.y-e.homeY)>TK661.home)continue;let d=(u.x-e.x)**2+(u.y-e.y)**2;if(ai){if(d>520*520||e.__ban794&&__ban794(e,u))continue;const c=tc&&u!==e.__tkTarget?tc.get(u)||0:0;if(c>=(u.tkKind===`pillar`?6:2))continue;/* v834: several AI on the Long Trụ; v837 (owner): at most 6 */d*=1+c*1.5}d<bd&&(bd=d,best=u)}
  if(me!==tk.side&&j.deadT<=0&&j.life>0&&!(home&&!ai&&Math.hypot(N.x-e.homeX,N.y-e.homeY)>TK661.home)){const d=(N.x-e.x)**2+(N.y-e.y)**2;d<=bd&&(bd=d,best=N)}
  if(bd>(ai?520:e.tkKind===`mob`?TK661.mob:TK661.big)**2)return null;return best}
 function __tk643Hit(a,t){
