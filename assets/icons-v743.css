@@ -87,6 +87,6 @@ html body:not(.jxpc) #top .topmid{margin-right:154px!important}
 #t-skill .sk-name .sk-next811+.tag{margin-left:0}
 
 /* v828: Tống Kim tab in Hoạt động giang hồ (4 tabs); headings use a serif with every Vietnamese letter (Georgia on Windows lacks ồ, ầ … and drew the mark beside the letter) */
-.event-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.event-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
 .event-heading h3,.event-section-head h4,.event-feature h4,.dungeon-card h5,.boat-bonus>b{font-family:"Times New Roman","Noto Serif",Georgia,serif}
 .tk-shop828{display:grid;gap:6px;margin:8px 0 12px}.tk-shop828-row{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid #3b4b39;border-radius:6px;background:#ffffff08;color:#e8dcc8}.tk-shop828-row span{flex:1}.tk-shop828-row small{color:#bba77a}
