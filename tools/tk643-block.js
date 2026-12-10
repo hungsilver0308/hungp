@@ -223,10 +223,10 @@ function __tvRideDraw644(e,t,n,r){if(!t.tvRide||!t.tvAvatar||typeof xm!=`functio
  const act=r===`mag`?`at`:r,oj=j.jx,oP=j.P;let a=0;try{j.jx=t.tvJx;t.tvP&&(j.P={...t.tvP,main:t.tvSkills&&t.tvSkills[0]||t.tvP.main});window.__rideNoBuild727=!__rideAllow727(t);window.__rideAI727=!0;a=xm(act,t.dir||0,t.actT||0,t.x,t.y,Jd,n,null,!0,t.actT||0,t.dir||0,!1,t)}catch(x){a=0}finally{window.__rideNoBuild727=!1;window.__rideAI727=!1;j.jx=oj;j.P=oP}return a||0}
 function __tk643End(why){
  const tk=j.tk;if(!tk)return;if(tk.boat)return __boat657End(why);const op=__tk643Opp(tk.side||`song`),me=tk.score[tk.side||`song`]||0,them=tk.score[op]||0,leave=why===`leave`||!tk.ready,win=!leave&&me>them,draw=!leave&&me===them;
- const tok=Math.round((10+Math.min(60,tk.mine/25))*(1+I.lvl/100)*KS()*(win?1.5:draw?1.25:1)*(leave&&!tk.ready?0:1)),z=Z();z.tkTok=(z.tkTok||0)+tok;{const T=Tx();T.best=Math.max(+T.best||0,tk.mine|0)}/* v774: best points today */win&&(z.stat.tkWins=(z.stat.tkWins||0)+1);
+ const tok=Math.round((10+Math.min(60,tk.mine/25))*(1+I.lvl/100)*KS()*(win?1.5:draw?1.25:1)*(leave&&!tk.ready?0:1)),z=Z();tk.ct?z.ctTok=(z.ctTok||0)+tok/* v835: Công Thành Lệnh */:z.tkTok=(z.tkTok||0)+tok;{const T=Tx();T.best=Math.max(+T.best||0,tk.mine|0)}/* v774: best points today */win&&(z.stat.tkWins=(z.stat.tkWins||0)+1);
  const n834=tk.ct?`Công Thành`:`Tống Kim`,res=leave?`Rời ${n834}`:win?`<b class="up">Phe ${TK643.name[tk.side]} thắng!</b>`:draw?`Hai phe hòa`:`<b class="bad">Phe ${TK643.name[tk.side]} thua</b>`;
- G(`${res} · Tống ${tk.score.song} – Kim ${tk.score.kim} · điểm của bạn ${tk.mine} · +${tok} Tống Kim Lệnh`);
- j.banner={t:5,res710:!0,text:leave?`Rời ${n834}`:win?`Thắng ${n834}`:draw?`${n834} hòa`:`Thua ${n834}`,sub:`Tống ${tk.score.song} – Kim ${tk.score.kim} · +${tok} Tống Kim Lệnh`};
+ G(`${res} · Tống ${tk.score.song} – Kim ${tk.score.kim} · điểm của bạn ${tk.mine} · +${tok} ${tk.ct?`Công Thành Lệnh`:`Tống Kim Lệnh`}`);
+ j.banner={t:5,res710:!0,text:leave?`Rời ${n834}`:win?`Thắng ${n834}`:draw?`${n834} hòa`:`Thua ${n834}`,sub:`Tống ${tk.score.song} – Kim ${tk.score.kim} · +${tok} ${tk.ct?`Công Thành Lệnh`:`Tống Kim Lệnh`}`};
  tk.aiQ=[];tk.job=null;j.tk=null;try{F()}catch(e){}j.field=null;tk.map&&(j.free459=tk.prevFree||null,Ik(ic(Math.min(I.stage,ct))),__safe759());typeof P==`function`&&P();j.enemies=[];j.corpses=[];I.wave=1;j.spawnT=.5;j.zoneShown=null;
  if(j.deadT>0||j.life<=0){j.deadT=0;j.life=j.P.life;j.mana=j.P.mana}
  __tk643Hud();L();Y()}
@@ -690,7 +690,13 @@ function __bossLeft818(st){try{const m=rc(st);if(!(I.bb798&&I.bb798[m]))return 0
    its life is 10× a Nguyên Soái. Breaking it captures it for the side that dealt the last blow (it stands again, full life,
    in that side's colour); the side holding it gains 100 points every 10 s. Nguyên Soái comes back like an ordinary monster
    and is worth 200 points. Higher score at the end wins. */
-const CT834={tick:10,pts:100,marshal:200,hpX:10,img:{none:[`img/longtru-v834/vo.webp`,[245,446,85,399]],song:[`img/longtru-v834/song.webp`,[245,446,83,383]],kim:[`img/longtru-v834/kim.webp`,[245,446,85,392]]},tid:90834,sc:.64};
+const CT834={tick:10,pts:100,marshal:200,hpX:10,img:{none:[`img/longtru-v834/vo.webp`,[245,446,85,399]],song:[`img/longtru-v834/song.webp`,[245,446,83,383]],kim:[`img/longtru-v834/kim.webp`,[245,446,85,392]]},tid:90834,sc:.64,cap:.005,cost:300};
+/* v835 (owner): Công Thành Lệnh buys pieces of the gold (Hoàng Kim) sets of the player's own school, set by set */
+function __ctSets835(){const fac=C[I.fac]?C[I.fac].id:-1,cap=I.lvl+15,q=(e,t)=>(e.req.find(r=>r[0]===t)||[0,-1])[1],out=new Map;
+ for(const e of i.sets.gold){if(!Ra(e)||q(e,39)!==fac||q(e,36)>cap||/[\u3400-\u9fff]/.test(e.n))continue;let s=out.get(e.grp);s||out.set(e.grp,s=[]);s.push(e)}
+ return[...out.entries()].map(([grp,list])=>{list.sort((a,b)=>a.d-b.d);const w=list.map(e=>e.n.split(` `));let k=0;for(;k<w[0].length&&w.every(x=>x[k]===w[0][k]);k++);return{grp,name:w[0].slice(0,Math.max(1,k)).join(` `),req:Math.max(...list.map(e=>q(e,36))),list}}).sort((a,b)=>a.req-b.req)}
+function __ctBuy835(grp,n){const z=Z(),s=__ctSets835().find(x=>String(x.grp)===String(grp)),e=s&&s.list[n];if(!e)return;if((z.ctTok||0)<CT834.cost){K(`Cần ${CT834.cost} Công Thành Lệnh`);return}
+ const it=eo(`gold`,e,5);if(!it)return;z.ctTok-=CT834.cost;vh(it,!0,!0,!0);G(`🏯 Đổi ${CT834.cost} Công Thành Lệnh lấy <b style="color:${gt[it.r]}">${y(it.n)}</b>.`);L();Y()}
 function __ct834Go(){if(j.tk)return;window.__ct834Want=1;try{Dx()}finally{window.__ct834Want=0}}
 function __ct834Spot(){const g=Ht.g,tk=j.tk,W=g.gw,H=g.gh,all=tk.Z.all,inA=new Uint8Array(W*H);for(const k of all)inA[k]=1;
  /* clearance: steps (8-neighbour) to the nearest cell outside the main walkable area */
@@ -701,12 +707,12 @@ function __ct834Spot(){const g=Ht.g,tk=j.tk,W=g.gw,H=g.gh,all=tk.Z.all,inA=new U
  return[X(best),Y(best)]}
 function __ct834Look(o){const s=CT834.img[o.tkSide==='song'||o.tkSide==='kim'?o.tkSide:'none'];o.img=z(s[0]);o.sz=s[1]}
 function __ct834Pillar(){const tk=j.tk,[x,y]=__ct834Spot(),L=Math.max(10,I.lvl)+5,o=xc(tk.map.boss!=null?tk.map.boss:l(tk.map.m),L,`boss`,x,y);
- o.hp=o.max*=480*CT834.hpX;T[CT834.tid]||(T[CT834.tid]=Object.assign({},T[o.tid],{n:`Long Trụ`,anim:void 0,img:void 0,height:0}),rp.add(CT834.tid));o.dmg=0;o.tk=!0;o.tkSide=`none`;o.tkAlly=!1;o.tkKind=`pillar`;o.n=`Long Trụ`;for(const k in CT834.img)z(CT834.img[k][0]);o.tid=CT834.tid;o.r=34;o.__px=x;o.__py=y;o.aggro=!1;o.ranged=!1;__ct834Look(o);tk.pillar=o;return o}
+ o.hp=o.max*=480*CT834.hpX;T[CT834.tid]||(T[CT834.tid]=Object.assign({},T[o.tid],{n:`Long Trụ`,anim:void 0,img:void 0,height:0}),rp.add(CT834.tid));o.dmg=0;o.tk=!0;o.tkSide=`none`;o.tkAlly=!1;o.tkKind=`pillar`;o.n=`Long Trụ`;{let v=o.hp;Object.defineProperty(o,`hp`,{configurable:!0,enumerable:!0,get(){return v},set(x){x=+x;if(x<v&&v>0&&!o.__free834)x=Math.max(x,v-o.max*CT834.cap);v=x}})}/* v835 (owner): any single hit (AI, monster or player) takes at most 0.5% of its life */for(const k in CT834.img)z(CT834.img[k][0]);o.tid=CT834.tid;o.r=34;o.__px=x;o.__py=y;o.aggro=!1;o.ranged=!1;__ct834Look(o);tk.pillar=o;return o}
 function __ct834Cap(e){const tk=j.tk;if(!tk||!tk.ct)return!0;const ks=e.__tkKiller&&e.__tkKiller!==`none`?e.__tkKiller:tk.side;
  e.tkSide=ks;e.tkAlly=ks===tk.side;e.hp=e.max;e.__hp834=e.max;e.__tkKiller=null;e.dead=!1;e.poison=e.poisonT=e.burnT=e.coldT=0;__ct834Look(e);tk.ctT=0;
  for(const u of j.enemies)u.__tkTarget===e&&(u.__tkTarget=null,u.__tkT=0);X.target===e&&(X.target=null);j.pickTarget===e&&(j.pickTarget=null);
  const mine=ks===tk.side;G(`<b style="color:#ffd24a">Long Trụ</b> bị phá · phe <b>${TK643.name[ks]}</b> chiếm Long Trụ (+${CT834.pts} điểm mỗi ${CT834.tick} giây).`);j.banner={t:2.4,text:`Phe ${TK643.name[ks]} chiếm Long Trụ`,sub:mine?`Giữ Long Trụ: +${CT834.pts} điểm mỗi ${CT834.tick} giây`:`Phá Long Trụ để giành lại`};return!0}
-function __ct834Tick(e){const tk=j.tk,p=tk.pillar;if(!p)return;p.x=p.__px;p.y=p.__py;p.hurt529=0;p.hvx529=p.hvy529=0;p.stun=0;p.moving=!1;p.__hp834!=null&&p.hp>p.__hp834&&(p.hp=p.__hp834);p.__hp834=p.hp;/* no healing: only breaking it counts */
+function __ct834Tick(e){const tk=j.tk,p=tk.pillar;if(!p)return;p.x=p.__px;p.y=p.__py;p.hurt529=0;p.hvx529=p.hvy529=0;p.stun=0;p.moving=!1;p.__hp834!=null&&p.hp>p.__hp834&&(p.__free834=1,p.hp=p.__hp834,p.__free834=0);p.__hp834=p.hp;/* no healing: only breaking it counts */
  if(p.tkSide===`song`||p.tkSide===`kim`){tk.ctT=(tk.ctT||0)+e;for(;tk.ctT>=CT834.tick;)tk.ctT-=CT834.tick,tk.score[p.tkSide]+=CT834.pts}}
 function __skLock773(id){const s=w[id];if(!s||!Qe(s)||(s.req||0)<__cap773())return!1;K(`${s.n} bị khóa ở chế độ ${__tier773Name()} (chỉ dùng chiêu dưới cấp ${j.tk.cap773})`);return!0}
 function RR675(u){if(!u||!u.tvFighter)return 0;if(u.__rr675!=null)return u.__rr675;const fx=u.tvFxState||null,sk=fx&&fx.sk673;let v=0;if(sk&&fx.fac===`kunlun`&&+sk[630]>0&&w[630]){const x=Xe(w[630],`returnres_p`,+sk[630]);v=x?Math.max(0,+x[0]||0):0}return u.__rr675=v}

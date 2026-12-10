@@ -90,3 +90,4 @@ html body:not(.jxpc) #top .topmid{margin-right:154px!important}
 .event-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
 .event-heading h3,.event-section-head h4,.event-feature h4,.dungeon-card h5,.boat-bonus>b{font-family:"Times New Roman","Noto Serif",Georgia,serif}
 .tk-shop828{display:grid;gap:6px;margin:8px 0 12px}.tk-shop828-row{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid #3b4b39;border-radius:6px;background:#ffffff08;color:#e8dcc8}.tk-shop828-row span{flex:1}.tk-shop828-row small{color:#bba77a}
+.ct-set835{display:grid;gap:4px;padding:8px;border:1px solid #5a4a2a;border-radius:8px;background:#0003}.ct-set835>b{color:#ffd24a}.ct-set835>small{color:#bba77a;margin-bottom:2px}
