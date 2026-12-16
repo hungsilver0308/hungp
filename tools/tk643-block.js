@@ -228,6 +228,7 @@ function __tk643End(why){
  const tok=Math.round((10+Math.min(60,tk.mine/25))*(1+I.lvl/100)*KS()*(win?1.5:draw?1.25:1)*(leave&&!tk.ready?0:1)),z=Z();tk.ct?z.ctTok=(z.ctTok||0)+tok/* v835: Công Thành Lệnh */:z.tkTok=(z.tkTok||0)+tok;{const T=tk.ct?__ctTx835():Tx();T.best=Math.max(+T.best||0,tk.mine|0)}/* v774: best points today */win&&(tk.ct?z.stat.ctWins=(z.stat.ctWins||0)+1:z.stat.tkWins=(z.stat.tkWins||0)+1);tk.ct&&__ct836Unblock(tk);
  const n834=tk.ct?`Công Thành`:`Tống Kim`,res=leave?`Rời ${n834}`:win?`<b class="up">Phe ${TK643.name[tk.side]} thắng!</b>`:draw?`Hai phe hòa`:`<b class="bad">Phe ${TK643.name[tk.side]} thua</b>`;
  G(`${res} · Tống ${tk.score.song} – Kim ${tk.score.kim} · điểm của bạn ${tk.mine} · +${tok} ${tk.ct?`Công Thành Lệnh`:`Tống Kim Lệnh`}`);
+ leave||__tk841Res(n834,win,draw,tk.score.song|0,tk.score.kim|0,`phe Tống`,`phe Kim`,tk.mine)/* v841: ticker */;
  j.banner={t:5,res710:!0,text:leave?`Rời ${n834}`:win?`Thắng ${n834}`:draw?`${n834} hòa`:`Thua ${n834}`,sub:`Tống ${tk.score.song} – Kim ${tk.score.kim} · +${tok} ${tk.ct?`Công Thành Lệnh`:`Tống Kim Lệnh`}`};
  tk.aiQ=[];tk.job=null;j.tk=null;try{F()}catch(e){}j.field=null;tk.map&&(j.free459=tk.prevFree||null,Ik(ic(Math.min(I.stage,ct))),__safe759());typeof P==`function`&&P();j.enemies=[];j.corpses=[];I.wave=1;j.spawnT=.5;j.zoneShown=null;
  if(j.deadT>0||j.life<=0){j.deadT=0;j.life=j.P.life;j.mana=j.P.mana}
@@ -271,6 +272,7 @@ function __boat657End(why){
  const tk=j.tk,me=tk.side||`chinh`,op=__tk643Opp(me),a=tk.score[me]||0,b=tk.score[op]||0,leave=why===`leave`||!tk.ready,win=!leave&&a>b,draw=!leave&&a===b,sc=`Chính ${tk.score.chinh} – Tà ${tk.score.ta}`;let rw=``;
  if(!leave){try{DC().boat=_s(DC().boat)+1;const o=OC();o.boatN=_s(o.boatN)+1;zv({gold:win?6e3:3e3,fd:win?20:10,item:5,xpp:win?.04:.02},`Đua Thuyền ${mw.n}`);const L=jC(1),n=u(Math.floor(L/15)+1,1,co),h=win?6:draw?4:3;k(`ht`,n,h);rw=`${h} Huyền Tinh cấp ${n}, ${[qC(L),qC(L)].join(`, `)}`;Math.random()<(win?.06:.03)&&(k(`misc`,`wc`),rw+=`, 1 Thủy Tinh Trắng`);iy(`boat`)}catch(x){console.error(x)}}
  const res=leave?`Rời thuyền`:win?`<b class="up">${TK643.name[me]} thắng!</b>`:draw?`Hai phe hòa`:`<b class="bad">${TK643.name[me]} thua</b>`;
+ leave||__tk841Res(`Đua Thuyền`,win,draw,tk.score.chinh|0,tk.score.ta|0,`Chính Phái`,`Tà Phái`,tk.mine)/* v841: ticker */;
  G(`⛵ ${res} · ${sc} · điểm của bạn ${tk.mine}${why===`clear`?` · đã quét sạch Thủy Tặc`:``}${rw?` · thưởng: ${rw}`:` · không có thưởng`}`);
  j.banner={t:5,res710:!0,text:leave?`Rời thuyền`:win?`Thắng Đua Thuyền`:draw?`Đua Thuyền hòa`:`Thua Đua Thuyền`,sub:sc};
  tk.aiQ=[];tk.job=null;j.tk=null;try{F()}catch(e){}j.field=null;j.free459=tk.prevFree||null;Ik(ic(Math.min(I.stage,ct)));__safe759();typeof P==`function`&&P();j.enemies=[];j.corpses=[];I.wave=1;j.spawnT=.5;j.zoneShown=null;
