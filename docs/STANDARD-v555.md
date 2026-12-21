@@ -217,6 +217,7 @@ Từ v538, người chơi bị AI / đối thủ Tỷ Võ đánh trúng cũng ch
   - Chiêu 90 (luyện bằng đánh quái / Kỹ Năng Mật Tịch, trừ các chiêu 90 cộng điểm `Zn`) luyện được quá cấp tối đa gốc, tới cấp nhân vật − 80 + 1 (giống giới hạn vượt cấp của chiêu khác, tính cả cấp trùng sinh; không thấp hơn cấp tối đa gốc) (`__c845`).
   - Tiến độ cần cho mỗi cấp từ cấp tối đa trở lên = tiến độ của bước cuối dưới tối đa (`tr(max−1)`) × ⌈cấp × 0,5⌉ — cùng hệ số với điểm kỹ năng khi nâng chiêu khác vượt cấp (`C505`): 20/20 → 21 cần ×10, 21 → 22 ×11 (`__tr845`). Dưới tối đa giữ `tr(cấp)`.
   - Mỗi Kỹ Năng Mật Tịch bù 50% tiến độ của cấp hiện tại khi dưới tối đa; từ cấp tối đa trở lên bù cố định 50% bước cuối trước tối đa (`tr(max−1)`), nên cấp tối đa 20: 20 → 21 cần 20 cuốn, 21 → 22 cần 22 cuốn (v847). Hiệu quả chiêu ngoại suy như các chiêu vượt cấp khác.
+  - Từ v849 chiêu **tấn công** bậc 150 (tối đa 25, yêu cầu cấp 150) dùng cùng cơ chế (`T90`; tiến độ khi hạ quái ghi nhận qua lớp bọc `Tc`, công thức `Tc` gốc không đổi): học cấp đầu bằng 1 Kỹ Năng Mật Tịch (không tốn điểm kỹ năng), luyện bằng đánh quái / sách; cấp 1–25 tiến độ thường `tr(cấp)`, từ 25 trở lên `tr(24)` × ⌈cấp × 0,5⌉ (25 → 26 ×13), sách trên 25 cộng cố định ⌈tr(24) × 0,5⌉ = 925; giới hạn cấp nhân vật − 150 + 1, không thấp hơn 25. Chiêu 150 không tấn công (Ngọc Tuyền Tâm Kinh) vẫn cộng điểm. Điểm kỹ năng đã cộng vào chiêu tấn công 150 được trả lại qua mức sàn điểm khi tải (v506/v799), cấp chiêu giữ nguyên.
   - Vật phẩm `bk90` đổi tên "Võ Lâm Mật Tịch" → **"Kỹ Năng Mật Tịch"**.
 
 - **Chiêu 120:**
