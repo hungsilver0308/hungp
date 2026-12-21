@@ -213,6 +213,12 @@ Từ v538, người chơi bị AI / đối thủ Tỷ Võ đánh trúng cũng ch
   - Dòng bộ (`ext`, kích hoạt khi mặc đủ món) không đổi.
   - Món đã lăn mang cờ `rnd844`; bước sửa dữ liệu khi tải save không bù lại dòng gốc cho món này. Đồ đã có từ trước giữ nguyên.
 
+- **Chiêu 90 luyện vượt cấp (v845, chủ dự án yêu cầu):**
+  - Chiêu 90 (luyện bằng đánh quái / Kỹ Năng Mật Tịch, trừ các chiêu 90 cộng điểm `Zn`) luyện được quá cấp tối đa gốc, tới cấp nhân vật − 80 + 1 (giống giới hạn vượt cấp của chiêu khác, tính cả cấp trùng sinh; không thấp hơn cấp tối đa gốc) (`__c845`).
+  - Tiến độ cần cho mỗi cấp từ cấp tối đa trở lên = tiến độ của bước cuối dưới tối đa (`tr(max−1)`) × ⌈cấp × 0,5⌉ — cùng hệ số với điểm kỹ năng khi nâng chiêu khác vượt cấp (`C505`): 20/20 → 21 cần ×10, 21 → 22 ×11 (`__tr845`). Dưới tối đa giữ `tr(cấp)`.
+  - Mật Tịch bù 50% tiến độ của cấp hiện tại như cũ (theo `__tr845`). Hiệu quả chiêu ngoại suy như các chiêu vượt cấp khác.
+  - Vật phẩm `bk90` đổi tên "Võ Lâm Mật Tịch" → **"Kỹ Năng Mật Tịch"**.
+
 - **Chiêu 120:**
   - thời gian hồi cố định bằng mức cấp 1 (`cd525`): 710 = 30 s, 713 = 60 s, 715 = 45 s, 716 = 35 s;
   - khi tăng vượt cấp, hiệu quả ngoại suy theo bước trung bình mỗi cấp (AV526), có trần: xác suất/né/đỡ ≤ 75, ngưỡng % máu ≤ 90, thời gian hồi giảm còn ≥ 25%.
