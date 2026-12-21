@@ -25,6 +25,7 @@
     - các kỹ năng theo loại vũ khí (Quyền/Côn/Đao/Kiếm… pháp) tính chung một nhóm, lấy mức cao nhất;
     - bùa lợi và vòng sáng chỉ tính khi đang bật.
   - Dòng % trên trang bị (ngoại công: Tăng hiệu quả sát thương - ngoại công, tỉ lệ sát thương vũ khí; nội công: dòng nội công tương ứng) vẫn cộng như cũ và cân nhau giữa nội/ngoại.
+- **(v852) Sàn chỉ số khi đo tỉ lệ cộng thêm:** tỉ lệ sát thương vũ khí (`wr`) và tỉ lệ cộng thêm từ trang bị / bị động (`gs`) trong lớp v519 được đo so với sát thương thô ở chỉ số chính, nhưng không thấp hơn mức chuẩn **20 + 40% tổng điểm tiềm năng của nhân vật** (`ref852`, tính cả điểm chưa cộng nên không đổi khi cộng điểm). Sát thương nền (`b0`) vẫn theo chỉ số chính thật. Nhờ vậy sát thương chỉ tăng khi cộng chỉ số chính (trước đây Võ Đang Nội công 0 → 100 làm sát thương giảm 20%). Chỉ số chính ≥ mức chuẩn: không thay đổi gì (đo 10 phái × cấp 30/60/120/200 với bộ điểm gợi ý: mọi chiêu giữ đúng số).
 - **Chiêu hỗ trợ, bị động, bùa lợi/hại** giữ nguyên hiệu quả gốc. Không chuẩn hoá synergy (v519 đã gỡ syn514).
 - **Không dao động:** không có biên ±15% trên sát thương chiêu (`roll517`).
 - **Mốc chuẩn** ở cấp 1000, 5005 điểm tiềm năng, đối tượng trung tính:
