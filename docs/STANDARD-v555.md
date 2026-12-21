@@ -205,6 +205,13 @@ Từ v538, người chơi bị AI / đối thủ Tỷ Võ đánh trúng cũng ch
     - giảm: dải gốc ở cùng cấp yêu cầu (lấy mức giữa); cấp chưa có dữ liệu thì lấy cấp gần nhất bên dưới;
     - tăng: 5–15% (Hoàng Kim), 6–17% (Bạch Kim).
   - Đồ cũ được chuyển đổi một lần khi tải save (`st716`).
+  - Từ v844, đồ Hoàng Kim bộ mới rơi / đổi có dòng thuộc tính ngẫu nhiên (xem mục Đồ Hoàng Kim bộ ngẫu nhiên), nên vũ khí Hoàng Kim mới không còn chắc chắn mang cặp dòng theo hệ; Bạch Kim và đồ cũ giữ nguyên.
+
+- **Đồ Hoàng Kim bộ ngẫu nhiên (v844, chủ dự án yêu cầu, `__gr844`):**
+  - Số dòng thuộc tính (`mag`) giữ đúng như món gốc; dòng lẻ vẫn là dòng ẩn như cũ.
+  - Thuộc tính mỗi dòng rút ngẫu nhiên, không trùng, từ các dòng mà đồ Hoàng Kim cùng loại ô (`d`) mang: cùng môn phái yêu cầu hoặc không yêu cầu, cấp yêu cầu chênh tối đa 20 (thiếu thì 40, rồi mọi cấp). Giá trị lăn trong khoảng của dòng đó như trước (may mắn áp như cũ).
+  - Dòng bộ (`ext`, kích hoạt khi mặc đủ món) không đổi.
+  - Món đã lăn mang cờ `rnd844`; bước sửa dữ liệu khi tải save không bù lại dòng gốc cho món này. Đồ đã có từ trước giữ nguyên.
 
 - **Chiêu 120:**
   - thời gian hồi cố định bằng mức cấp 1 (`cd525`): 710 = 30 s, 713 = 60 s, 715 = 45 s, 716 = 35 s;
